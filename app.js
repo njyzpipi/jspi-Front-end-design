@@ -13,145 +13,318 @@ let viewer;
 let selectedId = reports[0].id;
 let currentFilter = 'all';
 const entities = new Map();
-const layerState = {events:true,routes:true,zones:true,borders:true,terrain:true};
-const mapLayers = {countryBorders:[],terrain:null};
+const layerState = {events:true,zones:true,borders:true,highResolution:true};
+const countryBorderLayers = [];
+const boundaryLayerCache = new Map();
+let borderSuppressedByZoom=false;
+let highResolutionLayer;
+let closeUpImageryLayer;
+let activeBoundaryLevel='';
+let requestedBoundaryLevel='';
+let loadingBoundaryLevel=false;
+const globalView = {longitude:23,latitude:24,height:21300000};
 const colors = {high:'#ff705f',watch:'#f3b856',normal:'#57c8f2'};
 const typeNames = {security:'安全态势',infrastructure:'基础设施',humanitarian:'人道动态'};
 
+async function loadFileGlobeAssets(){
+  // Classic scripts can load from file URLs even when the browser blocks XHR.
+  const script=document.createElement('script');
+  script.src='./assets/world/offline_globe_assets.js';
+  try{
+    await new Promise((resolve,reject)=>{
+      script.onload=resolve;
+      script.onerror=()=>reject(new Error('Could not read the offline globe assets.'));
+      document.head.append(script);
+    });
+    return window.ORBIT_OFFLINE_GLOBE_ASSETS;
+  }finally{
+    delete window.ORBIT_OFFLINE_GLOBE_ASSETS;
+    script.remove();
+  }
+}
+
+function useOfflineCesiumData(data){
+  // The vendored build also starts its bundled worker directly for file URLs.
+  const assetsUrl=new URL('./assets/cesium/Assets/',document.baseURI).href;
+  const fetchJson=Cesium.Resource.prototype.fetchJson;
+  Cesium.Resource.prototype.fetchJson=function(){
+    if(this.url.startsWith(assetsUrl)){
+      const asset=this.url.slice(assetsUrl.length);
+      if(Object.hasOwn(data,asset))return Promise.resolve(data[asset]);
+    }
+    return fetchJson.call(this);
+  };
+}
+
 async function initGlobe(){
-  if(!window.Cesium){showToast('CesiumJS 未能加载，请检查网络连接');return;}
+  const status=document.getElementById('mapStatus');
+  if(!window.Cesium){status.textContent='本地 CesiumJS 加载失败';return;}
   Cesium.Ion.defaultAccessToken = undefined;
-  viewer = new Cesium.Viewer('cesiumContainer',{
-    imageryProvider:new Cesium.SingleTileImageryProvider({url:createWorldTexture(),rectangle:Cesium.Rectangle.MAX_VALUE}),
-    terrainProvider:new Cesium.EllipsoidTerrainProvider(),
-    baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,
-    navigationHelpButton:false,animation:false,timeline:false,fullscreenButton:false,
-    infoBox:false,selectionIndicator:false,shouldAnimate:true,requestRenderMode:false,
-    scene3DOnly:true
-  });
+  const highResolutionTilingScheme=new Cesium.GeographicTilingScheme();
+  const tileMatrixWidths=[2,3,5,10,20,40,80,160];
+  const tileMatrixHeights=[1,2,3,5,10,20,40,80];
+  highResolutionTilingScheme.getNumberOfXTilesAtLevel=level=>tileMatrixWidths[level];
+  highResolutionTilingScheme.getNumberOfYTilesAtLevel=level=>tileMatrixHeights[level];
+  let baseImagery;
+  let offlineAssets;
+  try{
+    if(location.protocol==='file:')offlineAssets=await loadFileGlobeAssets();
+    baseImagery=await Cesium.SingleTileImageryProvider.fromUrl(offlineAssets?.earth??'./assets/world/earth_daymap_8k.jpg');
+  }catch(error){
+    console.error('Local Earth imagery could not be loaded.',error);
+    status.textContent='8K 本地影像加载失败';
+    return;
+  }
+  const isLocalTileServer=location.protocol!=='file:';
+  const highResolutionProvider=isLocalTileServer
+    ? new Cesium.UrlTemplateImageryProvider({
+      url:'./assets/world/blue-marble/500m/{z}/{y}/{x}.jpg',
+      tilingScheme:highResolutionTilingScheme,
+      tileWidth:512,
+      tileHeight:512,
+      minimumLevel:3,
+      maximumLevel:7,
+      credit:'NASA GIBS · Blue Marble (MODIS)'
+    })
+    : new Cesium.WebMapTileServiceImageryProvider({
+      url:'https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/BlueMarble_NextGeneration/default/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg',
+      layer:'BlueMarble_NextGeneration',
+      style:'default',
+      format:'image/jpeg',
+      tileMatrixSetID:'500m',
+      tileMatrixLabels:Array.from({length:8},(_,level)=>String(level)),
+      tilingScheme:highResolutionTilingScheme,
+      minimumLevel:3,
+      maximumLevel:7,
+      credit:'NASA GIBS · Blue Marble (MODIS)'
+    });
+  const baseLayer=new Cesium.ImageryLayer(baseImagery);
+  baseLayer.brightness=.94;
+  baseLayer.contrast=1.08;
+  try{
+    if(offlineAssets)useOfflineCesiumData(offlineAssets.json);
+    viewer = new Cesium.Viewer('cesiumContainer',{
+      baseLayer,
+      skyBox:offlineAssets?new Cesium.SkyBox({sources:offlineAssets.sky}):undefined,
+      terrainProvider:new Cesium.EllipsoidTerrainProvider(),
+      baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,
+      navigationHelpButton:false,animation:false,timeline:false,fullscreenButton:false,
+      infoBox:false,selectionIndicator:false,shouldAnimate:false,requestRenderMode:true,
+      maximumRenderTimeChange:Number.POSITIVE_INFINITY,
+      scene3DOnly:true,useBrowserRecommendedResolution:false
+    });
+  }catch(error){
+    console.error('Cesium could not initialize.',error);
+    status.textContent='三维地球初始化失败';
+    return;
+  }
   viewer.scene.globe.enableLighting=false;
+  viewer.scene.globe.maximumScreenSpaceError=2;
+  viewer.scene.globe.tileCacheSize=1200;
+  viewer.resolutionScale=1;
+  viewer.scene.moon.show=false;
   viewer.scene.globe.baseColor=Cesium.Color.fromCssColorString('#0a1724');
   viewer.scene.globe.showGroundAtmosphere=true;
   viewer.scene.skyAtmosphere.show=true;
   viewer.scene.fog.enabled=true;
   viewer.scene.fog.density=0.00008;
   viewer.scene.backgroundColor=Cesium.Color.fromCssColorString('#03070d');
-  viewer.scene.screenSpaceCameraController.minimumZoomDistance=280000;
+  viewer.scene.screenSpaceCameraController.minimumZoomDistance=1800;
   viewer.scene.screenSpaceCameraController.maximumZoomDistance=29000000;
-  viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(27,30,18000000),orientation:{heading:0,pitch:Cesium.Math.toRadians(-90),roll:0}});
-  addGrid();addCountryLabels();addReports();addFocusZones();addRoutes();
-  loadCountryBoundaries();
-  loadDetailedMap();
+  viewer.scene.screenSpaceCameraController.inertiaZoom=.35;
+  viewer.scene.screenSpaceCameraController.inertiaTranslate=.45;
+  viewer.scene.screenSpaceCameraController.inertiaSpin=.6;
+  bindWheelZoom();
+  highResolutionLayer=new Cesium.ImageryLayer(highResolutionProvider);
+  highResolutionLayer.alpha=1;
+  viewer.imageryLayers.add(highResolutionLayer);
+  highResolutionLayer.show=layerState.highResolution;
+  let imageryErrors=0;
+  highResolutionProvider.errorEvent.addEventListener((error)=>{
+    error.retry=false;
+    imageryErrors++;
+    if(imageryErrors===1)status.textContent=isLocalTileServer
+      ? '高清本地瓦片尚未齐全 · 缺失区域以 8K 地表补齐'
+      : '高清影像服务暂不可用 · 显示 8K 地表';
+  });
+  const closeUpProvider=new Cesium.UrlTemplateImageryProvider({
+    url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    tilingScheme:new Cesium.WebMercatorTilingScheme(),
+    tileWidth:256,
+    tileHeight:256,
+    minimumLevel:0,
+    maximumLevel:19,
+    credit:'Esri · World Imagery'
+  });
+  closeUpImageryLayer=new Cesium.ImageryLayer(closeUpProvider);
+  closeUpImageryLayer.show=false;
+  viewer.imageryLayers.add(closeUpImageryLayer);
+  closeUpProvider.errorEvent.addEventListener(error=>{
+    error.retry=false;
+    status.textContent='在线高清影像不可用 · 显示本地地表影像';
+  });
+  viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(globalView.longitude,globalView.latitude,globalView.height),orientation:{heading:0,pitch:Cesium.Math.toRadians(-90),roll:0}});
+  viewer.camera.percentageChanged=.08;
+  viewer.camera.changed.addEventListener(scheduleBoundaryLevel);
+  viewer.camera.changed.addEventListener(updateCloseUpImagery);
+  updateCloseUpImagery();
+  addCountryLabels();addReports();addFocusZones();
+  scheduleBoundaryLevel();
   viewer.screenSpaceEventHandler.setInputAction((movement)=>{
     const picked=viewer.scene.pick(movement.position);
     if(picked&&picked.id&&picked.id.properties&&picked.id.properties.reportId){selectReport(picked.id.properties.reportId.getValue());}
   },Cesium.ScreenSpaceEventType.LEFT_CLICK);
 }
-async function loadDetailedMap(){
-  const status=document.getElementById('mapStatus');
-  status.textContent='本地国界已启用 · 正在加载在线影像';
-  try{
-    const imagery=await Cesium.ArcGisMapServerImageryProvider.fromUrl('https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer');
-    viewer.imageryLayers.remove(viewer.imageryLayers.get(0),true);
-    viewer.imageryLayers.addImageryProvider(imagery,0);
-    const terrain=await Cesium.ArcGisMapServerImageryProvider.fromUrl('https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer');
-    mapLayers.terrain=viewer.imageryLayers.addImageryProvider(terrain);
-    mapLayers.terrain.alpha=.3;
-    status.textContent='卫星影像 · 本地国家边界 · 地形阴影';
-  }catch(error){
-    console.warn('Detailed map layers could not be loaded.',error);
-    status.textContent='在线影像服务不可用 · 已使用本地国家边界';
-  }
+function updateCloseUpImagery(){
+  if(!viewer||!closeUpImageryLayer)return;
+  const height=viewer.camera.positionCartographic.height;
+  closeUpImageryLayer.show=layerState.highResolution&&height<5000000;
+  borderSuppressedByZoom=height<650000;
+  setLayers();
+  viewer.scene.requestRender();
 }
-async function loadCountryBoundaries(){
-  const status=document.getElementById('mapStatus');
-  try{
-    const features=window.ORBIT_COUNTRY_BOUNDARIES.features;
-    const batchSize=12;
-    for(let start=0;start<features.length;start+=batchSize){
-      const lines=features.slice(start,start+batchSize).map(feature=>({
-        type:'Feature',
-        properties:{name:feature.properties.ADMIN},
-        geometry:{type:'MultiLineString',coordinates:countryRings(feature.geometry)}
-      }));
-      const dataSource=await Cesium.GeoJsonDataSource.load({type:'FeatureCollection',features:lines},{
-        stroke:Cesium.Color.fromCssColorString('#a4e2f1').withAlpha(.82),
-        strokeWidth:1.15,
-        clampToGround:false
-      });
-      dataSource.entities.values.forEach(entity=>{
-        if(entity.polyline)entity.polyline.arcType=Cesium.ArcType.NONE;
-      });
-      dataSource.show=layerState.borders;
-      await viewer.dataSources.add(dataSource);
-      mapLayers.countryBorders.push(dataSource);
-      status.textContent=`正在加载完整国家边界 · ${Math.min(start+batchSize,features.length)} / ${features.length}`;
+function bindWheelZoom(){
+  const controller=viewer.scene.screenSpaceCameraController;
+  controller.zoomEventTypes=controller.zoomEventTypes.filter(type=>type!==Cesium.CameraEventType.WHEEL);
+  viewer.screenSpaceEventHandler.setInputAction(delta=>{
+    const camera=viewer.camera;
+    const height=camera.positionCartographic.height;
+    const factor=Math.exp(-Cesium.Math.clamp(delta,-180,180)*.0015);
+    const target=Cesium.Math.clamp(height*factor,controller.minimumZoomDistance,controller.maximumZoomDistance);
+    const surfaceNormal=Cesium.Ellipsoid.WGS84.geodeticSurfaceNormalCartographic(camera.positionCartographic);
+    const verticalFraction=-Cesium.Cartesian3.dot(camera.directionWC,surfaceNormal);
+    if(verticalFraction>.5){
+      camera.zoomIn((height-target)/verticalFraction);
+    }else{
+      camera.move(surfaceNormal,target-height);
     }
-    status.textContent=`完整精度国家边界已加载 · ${features.length} 个国家/地区`;
-  }catch(error){
-    console.error('Local country boundaries could not be loaded.',error);
-    status.textContent='本地国家边界加载失败';
+  },Cesium.ScreenSpaceEventType.WHEEL);
+}
+const boundaryLevels=[
+  {id:'world',label:'全球概览',maximumHeight:12000000,file:'./assets/world/ne_10m_admin_0_countries_lod_world.js'},
+  {id:'regional',label:'区域细节',maximumHeight:3500000,file:'./assets/world/ne_10m_admin_0_countries_lod_region.js'},
+  {id:'detailed',label:'完整精度',maximumHeight:0,file:'./assets/world/ne_10m_admin_0_countries_lod_detail.js'}
+];
+const closeBoundaryLevel={id:'none',label:'城市近景',maximumHeight:-1,file:''};
+function liveBoundaryLayer(layer){
+  return layer&&(!layer.isDestroyed||!layer.isDestroyed());
+}
+function scheduleBoundaryLevel(){
+  if(!viewer)return;
+  clearTimeout(scheduleBoundaryLevel.timer);
+  scheduleBoundaryLevel.timer=setTimeout(()=>{
+    const height=viewer.camera.positionCartographic.height;
+    const level=height<650000
+      ? closeBoundaryLevel
+      : boundaryLevels.find(item=>height>item.maximumHeight)||boundaryLevels.at(-1);
+    if(level.id===activeBoundaryLevel){
+      requestedBoundaryLevel='';
+      return;
+    }
+    if(level.id===requestedBoundaryLevel)return;
+    requestedBoundaryLevel=level.id;
+    void drainBoundaryLevels();
+  },420);
+}
+async function drainBoundaryLevels(){
+  if(loadingBoundaryLevel)return;
+  loadingBoundaryLevel=true;
+  while(requestedBoundaryLevel){
+    const level=requestedBoundaryLevel==='none'
+      ? closeBoundaryLevel
+      : boundaryLevels.find(item=>item.id===requestedBoundaryLevel);
+    requestedBoundaryLevel='';
+    if(!level)continue;
+    if(level.id===activeBoundaryLevel)continue;
+    try{
+      const nextLayers=await buildBoundaryLevel(level);
+      if(requestedBoundaryLevel){
+        nextLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=false;});
+        continue;
+      }
+      countryBorderLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=false;});
+      const validLayers=nextLayers.filter(liveBoundaryLayer);
+      countryBorderLayers.splice(0,countryBorderLayers.length,...validLayers);
+      countryBorderLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=layerState.borders&&!borderSuppressedByZoom;});
+      activeBoundaryLevel=level.id;
+      document.getElementById('mapStatus').textContent=`NASA 500m 影像 · Natural Earth ${level.label}`;
+      viewer.scene.requestRender();
+    }catch(error){
+      console.error(`Local ${level.id} country boundaries could not be loaded.`,error);
+      document.getElementById('mapStatus').textContent='8K 本地影像 · 国界加载失败';
+      requestedBoundaryLevel='';
+    }
   }
+  loadingBoundaryLevel=false;
 }
-function countryRings(geometry){
-  if(geometry.type==='Polygon')return geometry.coordinates;
-  if(geometry.type==='MultiPolygon')return geometry.coordinates.flat();
-  return [];
+async function buildBoundaryLevel(level){
+  if(level.id==='none')return [];
+  const cachedLayers=boundaryLayerCache.get(level.id);
+  if(cachedLayers)return cachedLayers;
+  const script=document.createElement('script');
+  script.src=level.file;
+  let features;
+  try{
+    await new Promise((resolve,reject)=>{
+      script.onload=resolve;
+      script.onerror=()=>reject(new Error(`Could not load ${level.file}`));
+      document.head.append(script);
+    });
+    features=window.ORBIT_COUNTRY_BOUNDARIES.features;
+  }finally{
+    delete window.ORBIT_COUNTRY_BOUNDARIES;
+    script.remove();
+  }
+  const nextLayers=[];
+  const batchSize=8;
+  const boundaryStyle={
+    world:{width:1.1,alpha:.34},
+    regional:{width:1.35,alpha:.52},
+    detailed:{width:1.7,alpha:.78}
+  }[level.id]||{width:1.2,alpha:.45};
+  const boundaryColor=Cesium.Color.fromCssColorString('#79d8ed').withAlpha(boundaryStyle.alpha);
+  try{
+    for(let start=0;start<features.length;start+=batchSize){
+      const collection=new Cesium.PolylineCollection();
+      features.slice(start,start+batchSize).forEach(feature=>{
+      countryLines(feature.geometry).forEach(line=>{
+          collection.add({
+          positions:Cesium.Cartesian3.fromDegreesArray(line.flat()),
+            width:boundaryStyle.width,
+            material:Cesium.Material.fromType(Cesium.Material.ColorType,{
+              color:boundaryColor
+            })
+          });
+        });
+      });
+      collection.show=false;
+      viewer.scene.primitives.add(collection);
+      nextLayers.push(collection);
+      await new Promise(resolve=>setTimeout(resolve,0));
+    }
+  }catch(error){
+    nextLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=false;});
+    throw error;
+  }
+  const validLayers=nextLayers.filter(liveBoundaryLayer);
+  boundaryLayerCache.set(level.id,validLayers);
+  return validLayers;
 }
-function createWorldTexture(){
-  const canvas=document.createElement('canvas');canvas.width=3072;canvas.height=1536;const ctx=canvas.getContext('2d');
-  const ocean=ctx.createLinearGradient(0,0,0,canvas.height);ocean.addColorStop(0,'#061522');ocean.addColorStop(.48,'#10293a');ocean.addColorStop(1,'#071722');ctx.fillStyle=ocean;ctx.fillRect(0,0,canvas.width,canvas.height);
-  const project=(coords)=>coords.map(([lon,lat])=>[(lon+180)/360*canvas.width,(90-lat)/180*canvas.height]);
-  const land=[
-    [[-168,70],[-150,72],[-135,62],[-126,54],[-124,42],[-117,32],[-108,29],[-98,20],[-91,18],[-84,25],[-80,32],[-74,40],[-67,45],[-60,52],[-79,58],[-93,66],[-111,72],[-130,70],[-148,72]],
-    [[-53,82],[-37,78],[-25,70],[-40,59],[-52,61],[-61,70]],
-    [[-81,12],[-70,8],[-61,-4],[-51,-2],[-45,-10],[-39,-21],[-48,-31],[-53,-45],[-66,-56],[-72,-42],[-76,-25],[-79,-7]],
-    [[-11,36],[-8,44],[-4,50],[4,55],[15,57],[24,63],[35,70],[48,67],[63,72],[84,75],[101,70],[119,63],[138,55],[151,48],[161,57],[174,53],[178,45],[164,38],[145,43],[132,35],[121,26],[113,19],[107,9],[100,2],[91,6],[83,18],[74,22],[65,25],[56,26],[49,18],[43,12],[40,4],[33,-3],[28,-10],[20,-18],[12,-23],[13,-34],[20,-35],[31,-30],[34,-20],[40,-12],[48,-16],[50,-25],[42,-34],[32,-35],[20,-34],[14,-27],[9,-16],[3,-5],[-2,5],[-7,12],[-13,21],[-16,29]],
-    [[-10,36],[-5,35],[2,37],[10,34],[19,31],[28,31],[34,24],[42,12],[50,0],[48,-12],[43,-21],[38,-30],[27,-35],[18,-34],[12,-27],[8,-17],[3,-6],[-1,5],[-7,12],[-12,21],[-16,29]],
-    [[112,-11],[130,-12],[146,-17],[153,-27],[147,-39],[132,-44],[118,-34],[113,-23]],
-    [[47,-13],[50,-17],[49,-25],[45,-24]],
-    [[130,33],[137,35],[142,42],[145,44],[141,35]],
-    [[95,5],[107,3],[119,-3],[127,-8],[120,-9],[110,-5],[102,-1]],
-    [[-8,58],[-3,59],[0,55],[-4,51],[-7,54]],
-    [[-180,-72],[-120,-74],[-60,-73],[0,-75],[60,-73],[120,-74],[180,-72],[180,-90],[-180,-90]]
-  ];
-  land[3]=[[-11,36],[-8,44],[-4,50],[4,55],[15,57],[24,63],[35,70],[48,67],[63,72],[84,75],[101,70],[119,63],[138,55],[151,48],[161,57],[174,53],[178,45],[164,38],[145,43],[132,35],[121,26],[113,19],[107,9],[100,2],[91,6],[83,18],[74,22],[65,25],[56,26],[49,18],[43,12],[40,4],[33,-3],[28,-10],[20,-18],[13,-23],[12,-34],[20,-35],[31,-30],[34,-20],[40,-12],[48,-16],[50,-25],[42,-34],[32,-35],[20,-34],[14,-27],[9,-16],[3,-5],[-2,5],[-7,12],[-13,21],[-16,29]];
-  land.forEach((coords,index)=>{const points=project(coords);ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();const fill=ctx.createLinearGradient(0,Math.min(...points.map(p=>p[1])),0,Math.max(...points.map(p=>p[1])));fill.addColorStop(0,index===10?'#102332':'#315061');fill.addColorStop(1,index===10?'#0c1d2b':'#1b3a4b');ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle='rgba(111,193,222,.62)';ctx.lineWidth=2;ctx.stroke();});
-  const drawLine=(coords,color,width,dash=[])=>{const points=project(coords);ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);};
-  const borders=[
-    [[-125,49],[-110,49],[-102,49],[-95,49],[-89,47],[-82,45]], [[-117,32],[-111,31],[-106,31],[-103,29],[-97,26]],
-    [[-103,28],[-102,23],[-98,20],[-95,18]], [[-79,9],[-75,5],[-72,-3],[-68,-7],[-64,-10]],
-    [[-72,-18],[-68,-22],[-64,-24],[-58,-27],[-54,-30]], [[-58,-8],[-54,-13],[-51,-19],[-48,-23]],
-    [[-8,55],[-5,51],[-2,50],[1,48],[3,46],[7,44],[9,42],[13,42],[17,40],[20,39],[23,38],[27,40],[29,45],[24,48],[20,50],[17,54],[14,55],[10,54],[7,52],[4,51]],
-    [[-1,43],[2,42],[4,41],[7,43],[10,44]], [[5,46],[7,45],[8,43]], [[8,47],[11,47],[13,45],[16,46]],
-    [[17,54],[22,55],[28,54],[30,51],[28,48]], [[24,48],[27,47],[29,45]], [[29,41],[33,42],[37,41]],
-    [[30,36],[35,35],[39,37],[42,40]], [[35,32],[38,30],[43,29],[48,30]], [[48,30],[51,27],[55,26],[57,24]],
-    [[60,35],[65,35],[70,33],[74,32],[78,30],[82,28],[86,27],[89,25]], [[68,24],[72,22],[76,20],[79,18]],
-    [[73,35],[77,34],[80,31]], [[79,30],[83,29],[87,28],[91,27]], [[91,27],[96,28],[99,25],[103,23]],
-    [[96,22],[100,21],[104,19],[108,18]], [[105,40],[109,40],[112,39],[116,38],[120,38]],
-    [[110,35],[114,34],[117,32],[120,30]], [[119,43],[123,42],[127,41],[130,42]], [[127,40],[130,38],[132,35]],
-    [[106,31],[109,30],[112,28]], [[121,23],[116,22],[112,21]], [[124,40],[126,37],[128,35]],
-    [[140,46],[138,42],[140,39],[138,36]], [[-8,31],[-2,31],[4,30],[10,30],[15,28],[20,25]],
-    [[12,15],[17,14],[22,13],[26,10]], [[20,-3],[25,-4],[30,-5],[34,-8]], [[26,-12],[30,-14],[33,-17]],
-    [[29,-22],[32,-25],[28,-29],[25,-31]], [[20,-34],[24,-29],[25,-24]], [[112,-22],[121,-23],[130,-25],[139,-25]],
-    [[121,-15],[130,-15],[138,-17]], [[129,-35],[134,-34],[139,-35],[143,-38]]
-  ];
-  borders.forEach(line=>drawLine(line,'rgba(133,204,222,.48)',1.5,[7,5]));
-  const relief=[[[-125,50],[-119,45],[-114,40],[-109,35],[-105,32]],[[-75,-5],[-72,-12],[-70,-20],[-68,-28],[-70,-38]],[[-2,44],[4,45],[8,44],[12,46],[16,47],[20,46]],[[72,35],[78,32],[83,30],[88,28],[92,29]],[[80,31],[85,32],[89,30],[94,29]],[[35,41],[38,39],[42,38],[46,39]],[[27,-27],[30,-29],[33,-28],[35,-26]]];
-  relief.forEach(line=>drawLine(line,'rgba(213,236,205,.22)',7));
-  const labels=[['CANADA',-103,58],['UNITED STATES',-100,39],['MEXICO',-102,22],['BRAZIL',-52,-11],['ARGENTINA',-65,-37],['UNITED KINGDOM',-3,54],['FRANCE',2,47],['GERMANY',10,51],['SPAIN',-4,40],['RUSSIA',93,60],['EGYPT',30,27],['INDIA',79,23],['CHINA',104,36],['JAPAN',138,37],['AUSTRALIA',134,-25]];
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 17px Arial, sans-serif';
-  labels.forEach(([name,lon,lat])=>{const [x,y]=project([[lon,lat]])[0];ctx.fillStyle='rgba(226,242,247,.82)';ctx.shadowColor='#0b1c27';ctx.shadowBlur=6;ctx.fillText(name,x,y);ctx.shadowBlur=0;});
-  ctx.strokeStyle='rgba(104,181,213,.16)';ctx.lineWidth=1;
-  for(let lat=-60;lat<=60;lat+=30){const y=(90-lat)/180*canvas.height;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke();}
-  for(let lon=-150;lon<180;lon+=30){const x=(lon+180)/360*canvas.width;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.stroke();}
-  const lights=[[-74,40],[-118,34],[-99,19],[-46,-23],[-3,52],[2,49],[13,52],[29,41],[31,30],[37,55],[55,25],[77,29],[103,1],[116,40],[121,31],[127,37],[139,36],[151,-34],[18,-34]];
-  lights.forEach(([lon,lat],i)=>{const [x,y]=project([[lon,lat]])[0];ctx.beginPath();ctx.arc(x,y,i%4===0?3:2,0,Math.PI*2);ctx.fillStyle='rgba(119,222,255,.78)';ctx.shadowBlur=12;ctx.shadowColor='#55c9fb';ctx.fill();ctx.shadowBlur=0;});
-  return canvas.toDataURL('image/png');
-}
-function addGrid(){
-  for(let lat=-60;lat<=60;lat+=30){const positions=[];for(let lon=-180;lon<=180;lon+=3)positions.push(lon,lat);viewer.entities.add({polyline:{positions:Cesium.Cartesian3.fromDegreesArray(positions),width:0.6,material:Cesium.Color.fromCssColorString('#70b9df').withAlpha(.17)}});}
-  for(let lon=-180;lon<180;lon+=30){const positions=[];for(let lat=-85;lat<=85;lat+=3)positions.push(lon,lat);viewer.entities.add({polyline:{positions:Cesium.Cartesian3.fromDegreesArray(positions),width:.6,material:Cesium.Color.fromCssColorString('#70b9df').withAlpha(.13)}});}
+function countryLines(geometry){
+  const lines=geometry.type==='LineString'
+    ? [geometry.coordinates]
+    : geometry.type==='MultiLineString'
+      ? geometry.coordinates
+      : [];
+  return lines.map(line=>{
+    const clean=[];
+    line.forEach(([longitude,latitude])=>{
+      const point=[Math.abs(latitude)>=89.999999999?0:longitude,latitude];
+      const previous=clean[clean.length-1];
+      if(!previous||previous[0]!==point[0]||previous[1]!==point[1])clean.push(point);
+    });
+    return clean;
+  }).filter(line=>line.length>=2);
 }
 function addCountryLabels(){
   const labels=[['CANADA',-103,58],['UNITED STATES',-100,39],['MEXICO',-102,22],['BRAZIL',-52,-11],['ARGENTINA',-65,-37],['UNITED KINGDOM',-3,54],['FRANCE',2,47],['GERMANY',10,51],['SPAIN',-4,40],['RUSSIA',93,60],['EGYPT',30,27],['INDIA',79,23],['CHINA',104,36],['JAPAN',138,37],['AUSTRALIA',134,-25]];
@@ -167,15 +340,7 @@ function addReports(){
 }
 function addFocusZones(){
   const zones=[{name:'NERAVA',lon:31.4,lat:35.2,r:180000,color:'#ff705f'},{name:'VEYRA',lon:38,lat:28,r:220000,color:'#f3b856'},{name:'SORELL',lon:24.5,lat:30.3,r:190000,color:'#53bff0'}];
-  zones.forEach(z=>viewer.entities.add({name:z.name,position:Cesium.Cartesian3.fromDegrees(z.lon,z.lat),ellipse:{semiMajorAxis:z.r,semiMinorAxis:z.r*.72,material:Cesium.Color.fromCssColorString(z.color).withAlpha(.075),outline:true,outlineColor:Cesium.Color.fromCssColorString(z.color).withAlpha(.43),outlineWidth:1}}));
-}
-function addRoutes(){
-  const routes=[[31.4,35.2,38,28],[38,28,24.5,30.3],[31.4,35.2,24.5,30.3],[36.7,28.6,29.6,32.3]];
-  routes.forEach((r,i)=>{
-    const positions=[];const start=Cesium.Cartesian3.fromDegrees(r[0],r[1],1000);const end=Cesium.Cartesian3.fromDegrees(r[2],r[3],1000);const geodesic=new Cesium.EllipsoidGeodesic(Cesium.Cartographic.fromDegrees(r[0],r[1]),Cesium.Cartographic.fromDegrees(r[2],r[3]));
-    for(let n=0;n<=80;n++){const p=geodesic.interpolateUsingFraction(n/80);const h=Cesium.Cartesian3.fromRadians(p.longitude,p.latitude,15000+Math.sin(Math.PI*n/80)*180000);positions.push(h);}
-    viewer.entities.add({id:`route-${i}`,polyline:{positions,width:1.5,arcType:Cesium.ArcType.NONE,material:new Cesium.PolylineGlowMaterialProperty({glowPower:.14,color:Cesium.Color.fromCssColorString('#43bce9').withAlpha(.56)})}});
-  });
+  zones.forEach(z=>viewer.entities.add({name:z.name,position:Cesium.Cartesian3.fromDegrees(z.lon,z.lat),ellipse:{semiMajorAxis:z.r,semiMinorAxis:z.r*.72,height:50,material:Cesium.Color.fromCssColorString(z.color).withAlpha(.075),outline:true,outlineColor:Cesium.Color.fromCssColorString(z.color).withAlpha(.43),outlineWidth:1}}));
 }
 function renderList(){
   const list=document.getElementById('reportList');const filtered=reports.filter(r=>currentFilter==='all'||r.type===currentFilter);
@@ -192,7 +357,21 @@ function selectReport(id,fly=false){
   const report=reports.find(r=>r.id===id);if(!report)return;selectedId=id;renderList();renderDetail(report);
   if(viewer){const entity=entities.get(id);viewer.selectedEntity=entity;if(fly)viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(report.coords[0],report.coords[1],1700000),orientation:{heading:0,pitch:Cesium.Math.toRadians(-48),roll:0},duration:2.1});}
 }
-function setLayers(){if(!viewer)return;reports.forEach(r=>{const e=entities.get(r.id);e.show=layerState.events&&(currentFilter==='all'||r.type===currentFilter);});viewer.entities.values.forEach(e=>{if(e.id&&String(e.id).startsWith('route-'))e.show=layerState.routes;});viewer.entities.values.forEach(e=>{if(e.ellipse&&!String(e.id||'').startsWith('report-'))e.show=layerState.zones;});mapLayers.countryBorders.forEach(layer=>{layer.show=layerState.borders;});if(mapLayers.terrain)mapLayers.terrain.show=layerState.terrain;}
+function setLayers(){
+  if(!viewer)return;
+  reports.forEach(report=>{
+    const visible=layerState.events&&(currentFilter==='all'||report.type===currentFilter);
+    const entity=entities.get(report.id);
+    if(entity)entity.show=visible;
+  });
+  viewer.entities.values.forEach(entity=>{
+    if(entity.ellipse&&!entity.properties?.reportId)entity.show=layerState.zones;
+  });
+  countryBorderLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=layerState.borders&&!borderSuppressedByZoom;});
+  if(highResolutionLayer)highResolutionLayer.show=layerState.highResolution;
+  if(closeUpImageryLayer)closeUpImageryLayer.show=layerState.highResolution&&viewer.camera.positionCartographic.height<5000000;
+  viewer.scene.requestRender();
+}
 function showToast(message){const toast=document.getElementById('toast');toast.textContent=message;toast.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove('show'),2100);}
 function drawSparkline(){const canvas=document.getElementById('sparkline');const ctx=canvas.getContext('2d');const w=canvas.width,h=canvas.height;const values=[18,21,17,27,24,33,30,44,38,52,43,58,48,63,54,60,46,51,37,44,31,36,23,29];ctx.clearRect(0,0,w,h);const pts=values.map((v,i)=>[i*w/(values.length-1),h-4-v*.55]);const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'rgba(62,192,239,.24)');grad.addColorStop(1,'rgba(62,192,239,0)');ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle=grad;ctx.fill();ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#56c9ed';ctx.lineWidth=2;ctx.stroke();}
 function bindUI(){
@@ -201,7 +380,7 @@ function bindUI(){
   document.querySelectorAll('#filterMenu button').forEach(b=>b.addEventListener('click',()=>{currentFilter=b.dataset.filter;document.getElementById('filterButton').innerHTML=`${b.textContent} <span>⌄</span>`;document.querySelector('#filterMenu .active')?.classList.remove('active');b.classList.add('active');document.getElementById('filterMenu').classList.remove('open');renderList();setLayers();}));
   document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>{const layer=b.dataset.layer;layerState[layer]=!layerState[layer];b.classList.toggle('active',layerState[layer]);setLayers();}));
   document.querySelectorAll('.focus-row').forEach(b=>b.addEventListener('click',()=>{const report=reports.find(r=>r.city===b.dataset.city);if(report)selectReport(report.id,true);}));
-  document.getElementById('resetCamera').addEventListener('click',()=>{if(viewer)viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(27,30,18000000),orientation:{heading:0,pitch:Cesium.Math.toRadians(-90),roll:0},duration:2});document.getElementById('locationName').textContent='全球视图';showToast('已返回全球态势视角');});
+  document.getElementById('resetCamera').addEventListener('click',()=>{if(viewer)viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(globalView.longitude,globalView.latitude,globalView.height),orientation:{heading:0,pitch:Cesium.Math.toRadians(-90),roll:0},duration:2});document.getElementById('locationName').textContent='全球视图';showToast('已返回全球态势视角');});
   document.getElementById('timeSlider').addEventListener('input',e=>{document.getElementById('timelineProgress').style.width=e.target.value+'%';const hour=Math.round(Number(e.target.value)*.24);document.getElementById('timelineLabel').textContent=`${String(hour).padStart(2,'0')}:00 UTC`;});
   document.getElementById('playTimeline').addEventListener('click',e=>{const input=document.getElementById('timeSlider');let playing=e.currentTarget.dataset.playing==='true';playing=!playing;e.currentTarget.dataset.playing=playing;e.currentTarget.textContent=playing?'Ⅱ':'▶';if(playing){window.timelineTimer=setInterval(()=>{input.value=(Number(input.value)+1)%101;input.dispatchEvent(new Event('input'));},130);showToast('正在回放模拟态势');}else{clearInterval(window.timelineTimer);}});
   document.querySelectorAll('.range-chip').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.range-chip.active')?.classList.remove('active');b.classList.add('active');document.getElementById('timelineLabel').textContent=b.textContent==='CUSTOM'?'自定义时间范围':`近 ${b.textContent}`;}));
