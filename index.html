@@ -5,15 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#050a11" />
     <title>ORBIT // 全球态势情报系统</title>
+    <!-- Cesium 自带控件样式先加载，项目自己的 styles.css 再覆盖或补充外观。 -->
     <link rel="stylesheet" href="./assets/cesium/Widgets/widgets.css" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <!-- app-shell 是整个应用的外框，地球作为底层，面板叠在上面。 -->
     <div class="app-shell">
+      <!-- Cesium 会把三维地球绘制在这个容器里。 -->
       <div id="cesiumContainer" aria-label="可交互三维地球"></div>
+      <!-- 两层装饰只负责地图背景效果，不承载业务数据。 -->
       <div class="map-vignette"></div>
       <div class="map-grid"></div>
 
+      <!-- 顶部品牌栏和通用操作按钮。按钮行为在 app.js 中绑定。 -->
       <header class="topbar">
         <div class="brand-lockup">
           <div class="brand-mark"><span></span><span></span><span></span></div>
@@ -23,7 +28,9 @@
         <div class="header-tools"><div class="utc-clock"><b id="clockTime">--:--:--</b><span>UTC</span></div><button class="icon-button" id="searchButton" title="搜索事件">⌕</button><button class="icon-button" id="fullscreenButton" title="全屏">⛶</button></div>
       </header>
 
+      <!-- 主工作区分为左侧报告、中间地图控制和右侧详情。 -->
       <main class="dashboard">
+        <!-- 左栏展示报告数量、事件列表和重点关注区域。 -->
         <aside class="left-column">
           <section class="panel situation-panel">
             <div class="panel-heading"><div class="heading-label"><span class="section-index">01</span><h2>态势摘要</h2></div><button class="quiet-button" id="refreshButton" title="重新载入模拟态势">↻</button></div>
@@ -49,6 +56,7 @@
           </section>
         </aside>
 
+        <!-- 地图 HUD 是覆盖在 Cesium 地球上的位置、图层、图例和来源信息。 -->
         <section class="map-hud" aria-label="地球态势图层控制">
           <div class="map-location"><span class="location-cross">＋</span><div><b id="locationName">全球视图</b><small id="locationCoords">28.6° N  ·  18.4° E</small></div></div>
           <div class="map-controls"><div class="control-stack">
@@ -64,6 +72,7 @@
           <div class="map-credit">NASA GIBS · BLUE MARBLE MODIS</div>
         </section>
 
+        <!-- 右栏展示指标、当前报告详情、关联网络和综合评估。 -->
         <aside class="right-column">
           <section class="metric-grid">
             <div class="metric-tile"><span class="metric-icon">⌖</span><small>关注区域</small><strong>12</strong><em>+2 本周</em></div>
@@ -88,6 +97,7 @@
           </section>
         </aside>
 
+        <!-- 底部指标带横跨主工作区，便于快速扫读整体数字。 -->
         <section class="bottom-dock">
           <div class="dock-title"><span class="section-index">07</span><b>区域态势指标</b><small>REGIONAL OVERVIEW</small></div>
           <article class="dock-metric"><span class="dock-symbol cyan">◉</span><div><small>信息完整度</small><strong>82.6<span>%</span></strong><div class="progress"><i style="--v:82.6%"></i></div></div><em class="positive">+4.2%</em></article>
@@ -98,14 +108,18 @@
         </section>
       </main>
 
+      <!-- 时间轴是模拟控件，只更新前端显示，并不查询真实历史数据库。 -->
       <footer class="timeline-bar">
         <div class="timeline-heading"><span class="section-index">08</span><b>时间回溯</b><button id="playTimeline" title="播放时间线">▶</button><span id="timelineLabel">近 24 小时</span></div>
         <div class="timeline-track-wrap"><div class="timeline-ticks"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span></div><div class="timeline-track"><div class="timeline-progress" id="timelineProgress"></div><input id="timeSlider" type="range" min="0" max="100" value="72" aria-label="时间回溯"></div><div class="timeline-events"><i style="--x:13%"></i><i style="--x:29%"></i><i class="hot" style="--x:48%"></i><i style="--x:62%"></i><i class="hot" style="--x:73%"></i><i style="--x:91%"></i></div></div>
         <div class="timeline-range"><button class="range-chip">24H</button><button class="range-chip">7D</button><button class="range-chip">30D</button><button class="range-chip active">CUSTOM</button></div>
       </footer>
+      <!-- 短提示消息由 showToast() 填入文字并控制显示时间。 -->
       <div class="toast" id="toast"></div>
     </div>
+    <!-- 告诉 Cesium 其 Worker 和其他资源都在项目内的 assets/cesium。 -->
     <script>window.CESIUM_BASE_URL = './assets/cesium/';</script>
+    <!-- 先加载 Cesium 库，再加载使用 Cesium 的项目逻辑。顺序不能颠倒。 -->
     <script src="./assets/cesium/Cesium.js"></script>
     <script src="./app.js"></script>
   </body>
