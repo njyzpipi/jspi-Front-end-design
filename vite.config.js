@@ -1,0 +1,32 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { cpSync, copyFileSync, existsSync, mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+function copyMapAssets() {
+  return {
+    name: 'copy-local-map-assets',
+    closeBundle() {
+      const source = resolve(process.cwd(), 'assets');
+      const destination = resolve(process.cwd(), 'dist/assets');
+      if (!existsSync(source)) return;
+      mkdirSync(destination, { recursive: true });
+      cpSync(source, destination, { recursive: true, force: true });
+      copyFileSync(resolve(process.cwd(), 'app.js'), resolve(process.cwd(), 'dist/app.js'));
+    }
+  };
+}
+
+// Vite 负责开发服务器、热更新和生产构建。
+// Cesium 的本地资源路径由 index.html 中的 CESIUM_BASE_URL 指定。
+export default defineConfig({
+  plugins: [react(), copyMapAssets()],
+  server: {
+    host: '127.0.0.1',
+    port: 4173
+  },
+  preview: {
+    host: '127.0.0.1',
+    port: 4173
+  }
+});

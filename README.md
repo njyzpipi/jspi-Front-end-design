@@ -1,6 +1,6 @@
 # ORBIT 全球态势情报系统
 
-ORBIT 是一个用于课程展示和交互演示的网页项目。它把模拟事件、地图影像和国家边界放在同一张可缩放的三维地球上。页面使用 HTML、CSS、原生 JavaScript 和 CesiumJS，没有使用 React、Vue 等前端框架，也没有数据库或后端情报接口。
+ORBIT 是一个用于课程展示和交互演示的网页项目。它把模拟事件、地图影像和国家边界放在同一张可缩放的三维地球上。项目使用 React + Vite 管理界面和构建，CesiumJS 负责三维地球，地图数据和报告仍为本地资源与模拟训练数据。
 
 > 页面中的报告和指标是示例/训练数据，不代表真实世界的实时状况。
 
@@ -12,14 +12,14 @@ ORBIT 是一个用于课程展示和交互演示的网页项目。它把模拟�
 2. `styles.css` 负责决定这些内容的颜色、大小、位置和屏幕适配方式。
 3. `app.js` 负责让页面动起来，例如创建地球、填充事件、处理点击和缩放。
 
-CesiumJS 是负责三维地球和地理图形的现成工具。`server.js` 只负责把项目中的文件交给浏览器读取，它不是保存或分析情报的后端。
+CesiumJS 是负责三维地球和地理图形的现成工具。当前 Vite 负责开发服务器、热更新和构建，`server.js` 保留为旧版静态服务器备用。它们都不是保存或分析情报的后端。
 
 ### 阅读代码时常见的词
 
 - **元素**：网页上的一个内容块，例如按钮、标题或面板。HTML 定义元素，JavaScript 可以找到并更新它。
 - **`id`**：元素的唯一名字，例如 `id="reportList"`。代码用 `document.getElementById('reportList')` 找到它。
 - **`class`**：元素所属的样式类别，例如 `class="panel"`。CSS 可按类别设置外观，同一类别也可以被多个元素共用。
-- **函数**：一段可以重复调用的操作。比如 `renderList()` 专门负责生成报告列表。
+- **组件**：一块自带显示结构和交互的 React 页面区域，例如 `LeftReportPanel` 负责报告摘要、筛选和关注区域。
 - **事件**：用户或浏览器发生的动作，例如点击按钮、拖动滑块或地图相机移动。`addEventListener()` 的意思是“发生某个动作时运行这段代码”。
 - **对象**：把相关信息放在一起的一组值。单条报告就是对象，里面有标题、时间、坐标等字段。
 - **地图瓦片**：地图影像切成的小图片。屏幕只需要显示其中一部分，所以地图库会按视野和缩放级别请求对应图片。
@@ -31,16 +31,17 @@ CesiumJS 是负责三维地球和地理图形的现成工具。`server.js` 只�
 
 - Windows
 - Node.js。安装后可在 PowerShell 输入 `node --version` 查看是否可用。
+- npm。它通常随 Node.js 一起安装，可输入 `npm --version` 查看。
 - 项目文件完整保留，尤其是 `assets` 目录。里面包含 Cesium 和地图影像。
 
 ### 启动
 
-1. 双击项目根目录中的 `start-local.bat`。
-2. 等待命令窗口显示 `ORBIT is available at http://127.0.0.1:4173`。
+1. 在项目目录打开 PowerShell，第一次运行 `npm install`。
+2. 运行 `npm run dev`，或双击项目根目录中的 `start-local.bat`。
 3. 在浏览器打开 [http://127.0.0.1:4173](http://127.0.0.1:4173)。
-4. 关闭命令窗口即可停止本地服务器。
+4. 关闭命令窗口即可停止 Vite 开发服务器。
 
-也可以在项目目录打开 PowerShell，运行 `node server.js`，效果相同。项目没有 `package.json`，不需要运行 `npm install`。
+如果只想使用旧版静态服务器，也可以运行 `node server.js`。正常开发建议使用 Vite，因为它支持 React 模块和热更新。
 
 请优先使用本地地址打开，而不是直接双击 `index.html`。浏览器对 `file://` 下的脚本、图片和其他资源有额外限制，可能造成地图无法正常加载。
 
@@ -72,6 +73,16 @@ CesiumJS 是负责三维地球和地理图形的现成工具。`server.js` 只�
 | `app.js` | 主要交互逻辑、模拟报告数据、Cesium 地球初始化、地图图层和事件绑定。 |
 | `server.js` | Node.js 写成的轻量静态文件服务器，默认只监听本机 `127.0.0.1:4173`。 |
 | `start-local.bat` | Windows 启动脚本。它先切换到项目目录，再启动 `server.js`。 |
+| `package.json` | 项目名称、React/Vite 依赖和 `dev`、`build`、`preview` 命令。 |
+| `vite.config.js` | Vite 的开发服务器、预览端口和 React 插件配置。 |
+| `src/main.jsx` | React 应用入口，创建 React 根节点。 |
+| `src/App.jsx` | 页面根组件，集中管理报告选择、筛选、图层、时间轴和地图联动状态。 |
+| `src/components/TopBar.jsx` | 顶部品牌栏、UTC 时钟、搜索和全屏操作。 |
+| `src/components/LeftReportPanel.jsx` | 态势摘要、趋势线、事件筛选列表和关注区域。 |
+| `src/components/MapView.jsx` | Cesium 地球背景容器以及地图位置、图层开关、图例和状态。 |
+| `src/components/RightAnalysisPanel.jsx` | 指标、事件详情、关联网络和综合评估。 |
+| `src/components/BottomMetrics.jsx` | 底部态势指标。 |
+| `src/components/Timeline.jsx` | 时间回溯滑块、播放按钮和时间范围选择。 |
 | `.gitattributes` | Git 的文本文件和换行符设置，不参与网页运行。 |
 | `.vscode/` | VS Code 编辑器的可选设置，不参与网页运行。 |
 
@@ -104,14 +115,22 @@ CesiumJS 是负责三维地球和地理图形的现成工具。`server.js` 只�
 
 下面按程序运行时的职责介绍。函数名可以在 `app.js` 中搜索。
 
-1. **示例数据和状态**：`reports` 保存示例报告。`selectedId` 表示当前选择，`currentFilter` 表示筛选类别，`layerState` 记录图层开关。
+1. **示例数据和状态**：`reports` 保存示例报告。React 页面状态位于 `src/App.jsx`，地图过滤与图层状态保存在 `app.js`。
 2. **离线兼容**：`loadFileGlobeAssets()` 和 `useOfflineCesiumData()` 在浏览器限制本地文件请求时，协助读取已经打包的地球资源。
 3. **创建地图**：`initGlobe()` 创建 Cesium Viewer，加载全球底图、NASA 影像和城市近景图层，设置初始视角并创建地图对象。
 4. **相机和影像**：`bindWheelZoom()` 处理滚轮缩放。`updateCloseUpImagery()` 根据相机高度显示或隐藏近景影像。
 5. **国家边界**：`scheduleBoundaryLevel()` 等相机移动结束后再切换边界级别。`drainBoundaryLevels()` 排队处理切换，`buildBoundaryLevel()` 把数据变成 Cesium 折线并缓存结果。
 6. **地图上的对象**：`addCountryLabels()` 添加国家文字，`addReports()` 添加事件点和范围圈，`addFocusZones()` 添加关注区域。
-7. **页面显示**：`renderList()` 生成事件列表，`renderDetail()` 更新报告详情，`selectReport()` 更新选中报告和相机位置。
-8. **交互和辅助显示**：`setLayers()` 更新图层可见性，`bindUI()` 给按钮绑定操作，`drawSparkline()` 绘制摘要趋势小图，`showToast()` 显示短暂提示。
+7. **地图选择同步**：`selectReport()` 更新 Cesium 选中实体并派发 `orbit:select-report` 事件，React 收到后更新列表、详情和地点标题。
+8. **图层状态同步**：`window.ORBIT_MAP_API` 暴露地图初始化、选择报告、切换图层和时间过滤接口，React 通过这些接口控制 Cesium。
+
+## React + Vite 迁移进度
+
+第一阶段已完成：Vite 管理开发服务器和构建，React 已挂载，Cesium 与离线地图资源由项目本地提供。
+
+第二阶段已完成：顶部栏、左侧报告区、地图控制区、右侧详情区、底部指标和时间轴现在由 React 组件渲染。React 管理筛选、报告选择、图层开关和时间轴状态。`app.js` 只保留 Cesium 地球、地图标记、边界与影像图层，并通过 `window.ORBIT_MAP_API` 和浏览器自定义事件与 React 通信。
+
+完整分阶段目标记录在 [`PROJECT_ROADMAP.md`](./PROJECT_ROADMAP.md)。
 
 ## 想改内容时从哪里开始
 
