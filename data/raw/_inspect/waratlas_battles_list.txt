@@ -1,0 +1,431 @@
+CORE WWII battles: 325
+PRELUDE (Spain/Ethiopia/Mongolia): 36
+
+=== CORE battles (year | war | date | title | lat,lng | result) ===
+  1931 | second_sino_japanese_war         | 1931-09-18 | Japanese invasion of Manchuria                       | , | 
+  1935 | soviet_japanese_border_conflicts | 1935-01-08 | Battle of Khalkhyn Temple                            | , | 
+  1935 | soviet_japanese_border_conflicts | 1935-12-19 | Orahodoga Incident                                   | , | 
+  1936 | second_sino_japanese_war         | 1936-11-01 | Suiyuan Campaign                                     | , | 
+  1937 | second_sino_japanese_war         | 1937-01-01 | Battle of Nanking                                    | 32.013889,118.776389 | 
+  1937 | soviet_japanese_border_conflicts | 1937-06-01 | Kanchazu Island incident                             | , | 
+  1937 | second_sino_japanese_war         | 1937-07-07 | Marco Polo Bridge incident                           | 39.849167,116.213056 | 
+  1937 | second_sino_japanese_war         | 1937-08-01 | Battle of Beiping–Tianjin                            | 39.905,116.391389 | 
+  1937 | second_sino_japanese_war         | 1937-08-13 | Battle of Shanghai                                   | 31.2323,121.469 | 
+  1937 | second_sino_japanese_war         | 1937-09-01 | Battle of Taiyuan                                    | 37.85,112.55 | 
+  1937 | second_sino_japanese_war         | 1937-09-13 | Battle of Xinkou                                     | 38.0,112.0 | 
+  1937 | second_sino_japanese_war         | 1937-09-24 | Battle of Pingxingguan                               | 39.34555,113.959508 | 
+  1937 | second_sino_japanese_war         | 1937-12-12 | USS Panay incident                                   | 31.686667,118.436667 | 
+  1938 | soviet_japanese_border_conflicts | 1938-01-01 | Battle of Lake Khasan                                | 42.435906,130.611006 | 
+  1938 | second_sino_japanese_war         | 1938-02-18 | Bombing of Chongqing                                 | 29.4814,106.9382 | 
+  1938 | second_sino_japanese_war         | 1938-03-24 | Battle of Taierzhuang                                | 34.557331,117.73075 | 
+  1938 | second_sino_japanese_war         | 1938-03-24 | Battle of Xuzhou                                     | 34.2667,117.167 | 
+  1938 | second_sino_japanese_war         | 1938-10-11 | Battle of Wanjialing                                 | , | 
+  1938 | second_sino_japanese_war         | 1938-10-27 | Battle of Wuhan                                      | 30.5667,114.267 | 
+  1939 | eastern_front                    | 1939-01-01 | Baltic Sea campaigns                                 | 56.603369,19.078134 | 
+  1939 | second_sino_japanese_war         | 1939-01-01 | Battle of Changsha                                   | 28.2,112.967 | 
+  1939 | wwii                             | 1939-01-01 | Battle of Lwów                                       | 49.841889,24.0315 | 
+  1939 | winter_war                       | 1939-01-01 | Battle of Petsamo                                    | 69.25,30.566667 | 
+  1939 | second_sino_japanese_war         | 1939-05-09 | Battle of Nanchang                                   | 28.683333,115.883333 | 
+  1939 | soviet_japanese_border_conflicts | 1939-05-11 | Battles of Khalkhin Gol                              | 47.730278,118.59 | 
+  1939 | wwii                             | 1939-09-01 | 1939 Invasion of Poland                              | , | 
+  1939 | wwii                             | 1939-09-01 | Battle of Mława                                      | 53.1167,20.3667 | 
+  1939 | wwii                             | 1939-09-01 | Operation Tannenberg                                 | , | 
+  1939 | wwii                             | 1939-09-03 | Battle of the Atlantic                               | , | 
+  1939 | wwii                             | 1939-09-08 | Siege of Warsaw                                      | 52.23,21.010833 | 
+  1939 | wwii                             | 1939-09-09 | Battle of Hel                                        | 54.641667,18.781389 | 
+  1939 | wwii                             | 1939-09-14 | Battle of Brześć Litewski                            | 52.083333,23.652778 | 
+  1939 | wwii                             | 1939-09-17 | Soviet invasion of Poland                            | 52.0,23.8 | 
+  1939 | second_sino_japanese_war         | 1939-11-15 | Battle of South Guangxi                              | 23.8055,108.984 | 
+  1939 | winter_war                       | 1939-11-30 | Battle of Salla                                      | 66.833333,28.666667 | 
+  1939 | winter_war                       | 1939-12-06 | Battle of Taipale                                    | 60.507342,29.012389 | 
+  1939 | winter_war                       | 1939-12-07 | Battle of Kollaa                                     | 62.027778,32.255556 | 
+  1939 | winter_war                       | 1939-12-07 | Battle of Suomussalmi                                | 64.888333,28.888889 | 
+  1939 | winter_war                       | 1939-12-12 | Battle of Tolvajärvi                                 | 62.287976,31.488455 | 
+  1940 | wwii                             | 1940-01-01 | Battle of Britain                                    | 54.0,-2.0 | 
+  1940 | winter_war                       | 1940-01-01 | Battle of Raate Road                                 | 64.848056,29.326389 | 
+  1940 | wwii                             | 1940-01-01 | Norwegian heavy water sabotage                       | 59.871667,8.494444 | 
+  1940 | wwii                             | 1940-01-01 | Siege of Calais                                      | 50.956144,1.841361 | 
+  1940 | wwii                             | 1940-02-16 | Altmark Incident                                     | 58.316944,6.336389 | 
+  1940 | wwii                             | 1940-02-19 | Operation Wikinger                                   | 54.716667,2.766667 | 
+  1940 | winter_war                       | 1940-02-25 | Battle of Honkaniemi                                 | 60.65,28.783333 | 
+  1940 | second_sino_japanese_war         | 1940-03-01 | 1939–1940 Winter Offensive                           | , | 
+  1940 | wwii                             | 1940-04-09 | Battle of Drøbak Sound                               | 59.7009,10.5927 | 
+  1940 | wwii                             | 1940-04-09 | German invasion of Denmark                           | , | 
+  1940 | wwii                             | 1940-04-09 | German occupation of Norway                          | , | 
+  1940 | wwii                             | 1940-04-09 | Norwegian Campaign                                   | , | 
+  1940 | wwii                             | 1940-04-13 | British occupation of the Faroe Islands              | , | 
+  1940 | second_sino_japanese_war         | 1940-05-01 | Battle of Zaoyang–Yichang                            | 32.1252,112.751 | 
+  1940 | wwii                             | 1940-05-10 | Battle for The Hague                                 | 52.083333,4.316667 | 
+  1940 | wwii                             | 1940-05-10 | German invasion of Belgium                           | , | 
+  1940 | wwii                             | 1940-05-12 | Battle of Hannut                                     | 50.6667,5.0833 | 
+  1940 | wwii                             | 1940-05-12 | Battle of the Afsluitdijk                            | 53.074167,5.336944 | 
+  1940 | wwii                             | 1940-05-13 | Battle of Sedan                                      | 49.7025,4.9425 | 
+  1940 | wwii                             | 1940-05-14 | Battle of Gembloux                                   | 50.6,4.666 | 
+  1940 | wwii                             | 1940-05-14 | German invasion of the Netherlands                   | , | 
+  1940 | wwii                             | 1940-05-17 | Battle of Montcornet                                 | 49.696389,4.018056 | 
+  1940 | wwii                             | 1940-05-21 | Battle of Arras                                      | 50.25,2.7 | 
+  1940 | wwii                             | 1940-05-25 | Battle of Stonne                                     | 49.5508,4.9272 | 
+  1940 | wwii                             | 1940-05-26 | Battle of Dunkirk                                    | 51.048389,2.380889 | 
+  1940 | wwii                             | 1940-06-04 | Battle of Abbeville                                  | 50.105833,1.835833 | 
+  1940 | wwii                             | 1940-06-11 | Siege of Malta                                       | 35.8833,14.45 | 
+  1940 | wwii                             | 1940-06-28 | Soviet occupation of Bessarabia and Northern Bukovin | , | 
+  1940 | wwii                             | 1940-06-30 | German occupation of the Channel Islands             | 49.429681,-2.593152 | 
+  1940 | wwii                             | 1940-07-09 | Action off Calabria                                  | 37.666667,17.333333 | 
+  1940 | second_sino_japanese_war         | 1940-08-20 | Hundred Regiments Offensive                          | 37.45,116.3 | 
+  1940 | wwii                             | 1940-09-09 | Italian bombing of Mandatory Palestine in World War  | 31.78,35.22 | 
+  1940 | wwii                             | 1940-09-23 | Battle of Dakar                                      | 14.67862,-17.420724 | 
+  1940 | second_sino_japanese_war         | 1940-09-26 | Japanese invasion of French Indochina                | , | 
+  1940 | greco_italian_war                | 1940-10-28 | Battle of Pindus                                     | 40.0889,20.9253 | 
+  1940 | wwii                             | 1940-10-28 | World War II in the Balkans                          | , | 
+  1940 | greco_italian_war                | 1940-11-02 | Battle of Elaia–Kalamas                              | 39.5867,20.1422 | 
+  1940 | wwii                             | 1940-11-11 | Battle of Taranto                                    | 40.451111,17.2075 | 
+  1940 | wwii                             | 1940-11-12 | Battle of the Strait of Otranto                      | 40.805278,18.690278 | 
+  1940 | greco_italian_war                | 1940-11-14 | Battle of Morava–Ivan                                | 40.5833,20.6667 | 
+  1940 | greco_italian_war                | 1940-11-16 | Battle of Korytsa                                    | 40.616667,20.766667 | 
+  1940 | wwii                             | 1940-11-27 | Battle of Cape Spartivento                           | 38.4275,8.865833 | 
+  1940 | greco_italian_war                | 1940-12-13 | Battle of Himara                                     | 40.116667,19.733333 | 
+  1941 | wwii                             |            | Pearl Harbor                                         | 21.3649,-157.95 | Japanese tactical su
+  1941 | eastern_front                    | 1941-01-01 | Battle of Moscow                                     | 55.752222,37.632222 | 
+  1941 | wwii                             | 1941-01-01 | Battle of Rostov                                     | , | 
+  1941 | wwii                             | 1941-01-01 | Battle of the Caribbean                              | , | 
+  1941 | wwii                             | 1941-01-03 | Battle of Bardia                                     | 31.76,25.095 | 
+  1941 | franco_thai_war                  | 1941-01-16 | Battle of Ko Chang                                   | 12.001,102.451 | 
+  1941 | second_sino_japanese_war         | 1941-01-30 | Battle of South Henan                                | 33.8333,113.5 | 
+  1941 | wwii                             | 1941-02-05 | Battle of Keren                                      | 15.776667,38.451111 | 
+  1941 | wwii                             | 1941-03-04 | Operation Claymore                                   | 68.1525,14.2 | 
+  1941 | second_sino_japanese_war         | 1941-03-14 | Battle of Shanggao                                   | 28.1833,114.883 | 
+  1941 | wwii                             | 1941-04-01 | Axis occupation of Greece                            | , | 
+  1941 | wwii                             | 1941-04-01 | Battle of Greece                                     | 38.5,23.0 | 
+  1941 | wwii                             | 1941-04-06 | Bombing of Belgrade in 1941                          | 44.817778,20.456944 | 
+  1941 | wwii                             | 1941-04-18 | Invasion of Yugoslavia                               | , | 
+  1941 | eastern_front                    | 1941-06-01 | Defense of Brest Fortress                            | 52.083333,23.652778 | 
+  1941 | eastern_front                    | 1941-06-01 | Frontier battles of Operation Barbarossa             | , | 
+  1941 | wwii                             | 1941-06-16 | Allied occupation of Iceland                         | , | 
+  1941 | continuation_war                 | 1941-06-22 | Battle of Hanko                                      | 59.823611,22.968056 | 
+  1941 | eastern_front                    | 1941-06-22 | Operation Barbarossa                                 | , | 
+  1941 | wwii                             | 1941-06-23 | Battle of Brody                                      | 50.08314,25.147651 | 
+  1941 | eastern_front                    | 1941-06-23 | Battle of Raseiniai                                  | 55.35,23.2833 | 
+  1941 | wwii                             | 1941-06-26 | Kassa attack                                         | 48.722035,21.250464 | 
+  1941 | eastern_front                    | 1941-06-29 | Operation Silver Fox                                 | 68.966667,33.083333 | 
+  1941 | eastern_front                    | 1941-06-30 | Defense of Borisov                                   | 54.22429,28.51198 | 
+  1941 | eastern_front                    | 1941-07-02 | Operation München                                    | , | 
+  1941 | eastern_front                    | 1941-07-06 | Battle of Lepel                                      | , | 
+  1941 | eastern_front                    | 1941-07-09 | Baltic Operation                                     | , | 
+  1941 | wwii                             | 1941-07-09 | Battle of Białystok–Minsk                            | , | 
+  1941 | wwii                             | 1941-07-15 | Battle of Uman                                       | 48.583333,30.666667 | 
+  1941 | continuation_war                 | 1941-07-26 | Battle of Bengtskär                                  | 59.723056,22.498889 | 
+  1941 | continuation_war                 | 1941-07-30 | Raid on Kirkenes and Petsamo                         | , | 
+  1941 | wwii                             | 1941-08-01 | Arctic convoys of World War II                       | , | 
+  1941 | eastern_front                    | 1941-08-08 | Siege of Odesa 1941                                  | 46.47747,30.73262 | 
+  1941 | wwii                             | 1941-08-25 | Operation Gauntlet                                   | 78.246667,15.677222 | 
+  1941 | continuation_war                 | 1941-08-30 | Battle of Porlampi                                   | , | 
+  1941 | continuation_war                 | 1941-09-05 | Finnish reconquest of the Karelian Isthmus           | 60.5,29.9 | 
+  1941 | second_sino_japanese_war         | 1941-09-06 | Battle of Changsha                                   | 28.2,112.967 | 
+  1941 | eastern_front                    | 1941-09-08 | Siege of Leningrad                                   | 59.930278,30.319167 | 
+  1941 | eastern_front                    | 1941-09-26 | Battle of the Sea of Azov                            | , | 
+  1941 | eastern_front                    | 1941-10-01 | Vyazemsky operation                                  | , | 
+  1941 | eastern_front                    | 1941-10-02 | Battle of Bryansk                                    | 53.2425,34.366667 | 
+  1941 | eastern_front                    | 1941-10-18 | Crimean Campaign                                     | 44.9333,34.1 | 
+  1941 | eastern_front                    | 1941-10-20 | First Battle of Kharkov                              | 49.9925,36.231111 | 
+  1941 | eastern_front                    | 1941-10-30 | Siege of Sevastopol                                  | 44.604722,33.541111 | 
+  1941 | eastern_front                    | 1941-11-02 | Capture of Gorlovka                                  | 48.3,38.05 | 
+  1941 | wwii                             | 1941-11-10 | Tikhvin offensive                                    | 59.643889,33.510694 | 
+  1941 | continuation_war                 | 1941-12-06 | Finnish invasion of East Karelia                     | , | 
+  1941 | eastern_front                    | 1941-12-26 | Kerch-Feodosia Landing Operation                     | 45.0,34.0 | 
+  1941 | wwii                             | 1941-12-27 | Operation Anklet                                     | 67.983333,13.0 | 
+  1941 | wwii                             | 1941-12-27 | Operation Archery                                    | 61.927778,5.116667 | 
+  1942 | wwii                             |            | Guadalcanal                                          | -9.428,160.0548 | Allied victory
+  1942 | wwii                             |            | Midway                                               | 28.2072,-177.3735 | U.S. victory
+  1942 | wwii                             | 1942-01-01 | Battle of Savo Island                                | -9.133333,159.816667 | 
+  1942 | wwii                             | 1942-01-01 | Battle of Tarakan                                    | 3.35,117.566667 | 
+  1942 | wwii                             | 1942-01-01 | Battle of Voronezh                                   | , | 
+  1942 | wwii                             | 1942-01-01 | Operation Bernhard                                   | , | 
+  1942 | wwii                             | 1942-01-01 | Operation Biting                                     | 49.671128,0.161833 | 
+  1942 | eastern_front                    | 1942-01-01 | Operation Wirbelwind                                 | , | 
+  1942 | eastern_front                    | 1942-01-01 | Q4312710                                             | , | 
+  1942 | eastern_front                    | 1942-01-08 | Battles of Rzhev                                     | 56.265583,34.327569 | 
+  1942 | wwii                             | 1942-01-14 | Operation Postmaster                                 | 3.752064,8.7737 | 
+  1942 | second_sino_japanese_war         | 1942-01-15 | Battle of Changsha                                   | 28.2,112.967 | 
+  1942 | eastern_front                    | 1942-01-23 | Kholm Pocket                                         | 57.15,31.183333 | 
+  1942 | wwii                             | 1942-01-30 | Battle of Ambon                                      | -3.708889,128.091944 | 
+  1942 | eastern_front                    | 1942-01-31 | Barvenkovo–Lozovaya offensive                        | 48.9,37.016667 | 
+  1942 | wwii                             | 1942-02-01 | Battle for Australia                                 | , | 
+  1942 | wwii                             | 1942-02-04 | Battle of Makassar Strait                            | -7.5,115.5 | 
+  1942 | wwii                             | 1942-02-08 | Battle of Singapore                                  | 1.3525,103.768889 | 
+  1942 | wwii                             | 1942-02-19 | Battle of Timor                                      | -10.383333,123.633333 | 
+  1942 | wwii                             | 1942-02-25 | Battle of Los Angeles                                | , | 
+  1942 | wwii                             | 1942-02-28 | Battle of Sunda Strait                               | , | 
+  1942 | wwii                             | 1942-03-01 | Second Battle of the Java Sea                        | , | 
+  1942 | continuation_war                 | 1942-03-26 | Battle of Suursaari                                  | 60.052,26.982 | 
+  1942 | wwii                             | 1942-03-31 | Battle of Christmas Island                           | -10.49,105.63 | 
+  1942 | eastern_front                    | 1942-05-01 | Battle of the Kerch Peninsula                        | 45.0,34.0 | 
+  1942 | wwii                             | 1942-05-05 | Battle of Madagascar                                 | -12.266667,49.283333 | 
+  1942 | eastern_front                    | 1942-05-12 | Second Battle of Kharkov                             | 49.229992,37.128121 | 
+  1942 | second_sino_japanese_war         | 1942-05-15 | Zhejiang-Jiangxi Campaign                            | , | 
+  1942 | wwii                             | 1942-05-27 | Operation Anthropoid                                 | 50.117778,14.464167 | 
+  1942 | wwii                             | 1942-06-04 | Battle of Dutch Harbor                               | 53.8875,-166.542222 | 
+  1942 | wwii                             | 1942-06-08 | Attack on Sydney Harbour                             | -33.858333,151.233333 | 
+  1942 | continuation_war                 | 1942-07-08 | Battle of Someri                                     | 60.207,27.643 | 
+  1942 | eastern_front                    | 1942-07-23 | Battle of Kalach                                     | 48.709989,43.48182 | 
+  1942 | eastern_front                    | 1942-07-23 | Operation Edelweiss                                  | , | 
+  1942 | wwii                             | 1942-08-07 | Battle of Tulagi and Gavutu–Tanambogo                | -9.10722,160.14889 | 
+  1942 | eastern_front                    | 1942-08-23 | Battle of Stalingrad                                 | 48.715,44.5325 | 
+  1942 | wwii                             | 1942-08-24 | Battle of the Eastern Solomons                       | -8.385227,162.734871 | 
+  1942 | wwii                             | 1942-10-11 | Battle of Cape Esperance                             | -9.1,159.65 | 
+  1942 | eastern_front                    | 1942-10-30 | Defense of the Adzhimushkay quarry                   | 45.3812,36.5235 | 
+  1942 | wwii                             | 1942-11-16 | Operation Torch                                      | 35.085,-2.029 | 
+  1942 | wwii                             | 1942-11-19 | Battle for Velikiye Luki                             | , | 
+  1942 | eastern_front                    | 1942-11-24 | Case Blue                                            | 47.2225,39.71 | 
+  1942 | wwii                             | 1942-12-11 | Battle of El Agheila                                 | 30.2667,19.2 | 
+  1942 | wwii                             | 1942-12-31 | Battle of the Barents Sea                            | 73.25,29.0 | 
+  1943 | world_war_ii_in_albania          | 1943-01-01 | Battle of Gjorm                                      | 40.3,19.633333 | 
+  1943 | eastern_front                    | 1943-01-01 | Battle of Kiev                                       | 50.45,30.523333 | 
+  1943 | eastern_front                    | 1943-01-01 | Battle of Kursk                                      | 51.7,36.1 | 
+  1943 | eastern_front                    | 1943-01-01 | Battle of Lenino                                     | 54.4171,31.1222 | 
+  1943 | wwii                             | 1943-01-01 | Battle of Smolensk                                   | 54.7833,32.05 | 
+  1943 | eastern_front                    | 1943-01-01 | Kursk Arc                                            | , | 
+  1943 | eastern_front                    | 1943-01-13 | Ostrogozhsk–Rossosh Offensive                        | 50.7,39.416667 | 
+  1943 | eastern_front                    | 1943-01-24 | Voronezh–Kastornoye Offensive                        | 51.671667,39.210556 | 
+  1943 | wwii                             | 1943-02-04 | Malaya Zemlya                                        | 44.689,37.797 | 
+  1943 | wwii                             | 1943-02-10 | Battle of Krasny Bor                                 | 59.679722,30.669444 | 
+  1943 | eastern_front                    | 1943-02-19 | Third Battle of Kharkov                              | 49.966667,36.316667 | 
+  1943 | eastern_front                    | 1943-03-08 | Battle of Sokolovo                                   | 49.716667,36.195833 | 
+  1943 | wwii                             | 1943-04-01 | Operation I-Go                                       | , | 
+  1943 | wwii                             | 1943-05-11 | Battle of Attu                                       | 52.879075,173.156889 | 
+  1943 | second_sino_japanese_war         | 1943-05-12 | Battle of West Hubei                                 | 29.155556,112.245278 | 
+  1943 | seven_enemy_offensives           | 1943-05-15 | Battle of the Sutjeska                               | 43.346111,18.687778 | 
+  1943 | wwii                             | 1943-05-16 | Operation Chastise                                   | , | 
+  1943 | wwii                             | 1943-05-20 | Operation Cottbus                                    | , | 
+  1943 | wwii                             | 1943-06-20 | New Georgia Campaign                                 | -8.5,157.333 | 
+  1943 | wwii                             | 1943-07-09 | Allied invasion of Sicily                            | 36.883333,14.433333 | 
+  1943 | wwii                             | 1943-07-10 | Italian Campaign                                     | , | 
+  1943 | wwii                             | 1943-07-12 | Battle of Prokhorovka                                | 51.017,36.675 | 
+  1943 | eastern_front                    | 1943-07-12 | Operation Kutuzov                                    | , | 
+  1943 | eastern_front                    | 1943-07-17 | Donbass Strategic Offensive                          | , | 
+  1943 | wwii                             | 1943-08-01 | Belgorod–Kharkov offensive operation                 | , | 
+  1943 | eastern_front                    | 1943-08-03 | Battle of Belgorod                                   | 50.6,36.6 | 
+  1943 | eastern_front                    | 1943-08-03 | Operation Rail War                                   | , | 
+  1943 | wwii                             | 1943-08-06 | Battle of Vella Gulf                                 | -7.9,156.82 | 
+  1943 | wwii                             | 1943-08-15 | Operation Cottage                                    | 51.96,177.43 | 
+  1943 | wwii                             | 1943-08-17 | Schweinfurt–Regensburg mission                       | , | 
+  1943 | eastern_front                    | 1943-08-24 | Battle of the Dnieper                                | , | 
+  1943 | wwii                             | 1943-09-08 | Operation Zitronella                                 | 78.9,18.016667 | 
+  1943 | wwii                             | 1943-09-09 | Operation Avalanche                                  | 40.680556,14.759444 | 
+  1943 | wwii                             | 1943-09-17 | Allied invasion of Italy                             | 40.679,14.7566 | 
+  1943 | wwii                             | 1943-09-21 | Massacre of the Acqui Division                       | 38.25,20.59 | 
+  1943 | eastern_front                    | 1943-09-22 | Donbass Strategic Offensive (August 1943)            | , | 
+  1943 | wwii                             | 1943-09-22 | Operation Source                                     | , | 
+  1943 | eastern_front                    | 1943-10-09 | Battle of the Caucasus                               | , | 
+  1943 | wwii                             | 1943-11-01 | Battle of Empress Augusta Bay                        | -6.4,155.15 | 
+  1943 | wwii                             | 1943-11-01 | Kerch–Eltigen Operation                              | , | 
+  1943 | second_sino_japanese_war         | 1943-11-02 | Battle of Changde                                    | 29.0333,111.683 | 
+  1943 | wwii                             | 1943-11-20 | Battle of Tarawa                                     | 1.426944,172.975556 | 
+  1943 | wwii                             | 1943-11-25 | Battle of Cape St. George                            | , | 
+  1943 | eastern_front                    | 1943-12-16 | Battle of Nevel                                      | 56.033333,29.916667 | 
+  1943 | eastern_front                    | 1943-12-24 | Dnieper–Carpathian Offensive                         | , | 
+  1943 | eastern_front                    | 1943-12-24 | Zhitomir–Berdichev Offensive                         | 49.9,28.566667 | 
+  1943 | wwii                             | 1943-12-26 | Battle of Cape Gloucester                            | -5.45,148.416667 | 
+  1943 | wwii                             | 1943-12-26 | Battle of the North Cape                             | 72.5167,28.25 | 
+  1944 | wwii                             |            | Battle of the Bulge                                  | 50.25,5.67 | Allied victory
+  1944 | wwii                             |            | Normandy                                             | 49.3329,-0.606 | Allied lodgment secu
+  1944 | eastern_front                    | 1944-01-01 | Battle for Narva                                     | 59.383333,28.2 | 
+  1944 | wwii                             | 1944-01-01 | Battle of Kohima                                     | 25.668,94.103 | 
+  1944 | eastern_front                    | 1944-01-01 | Battle of Romania                                    | 46.0,25.0 | 
+  1944 | lapland_war                      | 1944-01-01 | Battle of Rovaniemi                                  | 66.50279,25.728479 | 
+  1944 | eastern_front                    | 1944-01-01 | Battle of Studzianki                                 | 51.6883,21.3261 | 
+  1944 | lapland_war                      | 1944-01-01 | Battle of Tornio                                     | 65.733635,24.563416 | 
+  1944 | wwii                             | 1944-01-01 | bombing of Bucharest in World War II                 | , | 
+  1944 | eastern_front                    | 1944-01-01 | Leningrad–Novgorod Offensive                         | , | 
+  1944 | wwii                             | 1944-01-01 | Raid on Drvar                                        | 44.380833,16.387222 | 
+  1944 | wwii                             | 1944-01-04 | Operation Tempest                                    | , | 
+  1944 | wwii                             | 1944-02-17 | Battle of Eniwetok                                   | 11.465,162.189 | 
+  1944 | wwii                             | 1944-02-17 | Operation Hailstone                                  | 7.3393,151.8846 | 
+  1944 | eastern_front                    | 1944-03-18 | Narva Offensive                                      | 59.383333,28.2 | 
+  1944 | eastern_front                    | 1944-03-26 | Ol′shanskiy amphibious landing                       | 46.948251,32.004169 | 
+  1944 | wwii                             | 1944-04-03 | Operation Tungsten                                   | 69.9353,23.0454 | 
+  1944 | eastern_front                    | 1944-04-08 | Crimean Offensive                                    | 45.0,34.0 | 
+  1944 | second_sino_japanese_war         | 1944-04-19 | Operation Ichi-Go                                    | 22.6,111.0 | 
+  1944 | wwii                             | 1944-04-28 | Exercise Tiger                                       | 50.28,-3.6475 | 
+  1944 | eastern_front                    | 1944-06-06 | First Jassy–Kishinev Offensive                       | , | 
+  1944 | continuation_war                 | 1944-06-10 | Vyborg–Petrozavodsk Offensive                        | , | 
+  1944 | wwii                             | 1944-06-13 | Battle of Villers-Bocage                             | 49.080556,-0.656111 | 
+  1944 | eastern_front                    | 1944-06-20 | Battle of Nerva Island                               | 60.267,28.283 | 
+  1944 | continuation_war                 | 1944-06-22 | Battle of Tienhaara                                  | 60.7445,28.68 | 
+  1944 | continuation_war                 | 1944-06-25 | Battle of Tali-Ihantala                              | 60.7681,28.8786 | 
+  1944 | wwii                             | 1944-07-01 | Battle of Ancona                                     | 43.611944,13.514444 | 
+  1944 | eastern_front                    | 1944-07-13 | Lvov–Sandomierz Offensive                            | , | 
+  1944 | continuation_war                 | 1944-07-15 | Battle of Nietjärvi                                  | 61.615,31.491 | 
+  1944 | wwii                             | 1944-07-19 | Battle of Verrières Ridge                            | 49.11038,-0.33236 | 
+  1944 | wwii                             | 1944-07-20 | 20 July plot                                         | 54.080556,21.496389 | 
+  1944 | wwii                             | 1944-07-25 | Operation Cobra                                      | 49.115277,-1.090277 | 
+  1944 | continuation_war                 | 1944-07-26 | Battle of Ilomantsi                                  | 62.718,31.526 | 
+  1944 | eastern_front                    | 1944-08-01 | Battle of Radzymin                                   | 52.41592,21.18415 | 
+  1944 | wwii                             | 1944-08-10 | Battle of Guam                                       | 13.402778,144.663056 | 
+  1944 | eastern_front                    | 1944-08-10 | Tartu Offensive                                      | 58.3667,26.7167 | 
+  1944 | wwii                             | 1944-08-13 | Operation Lüttich                                    | 48.6486,-0.93972 | 
+  1944 | eastern_front                    | 1944-08-19 | Operation Bagration                                  | , | 
+  1944 | eastern_front                    | 1944-08-29 | Jassy–Kishinev Offensive                             | , | 
+  1944 | wwii                             | 1944-09-01 | Operation Nordlicht                                  | , | 
+  1944 | eastern_front                    | 1944-09-08 | Battle of the Dukla Pass                             | 49.417618,21.699371 | 
+  1944 | wwii                             | 1944-09-14 | Battle of Hürtgen Forest                             | 50.708611,6.362778 | 
+  1944 | eastern_front                    | 1944-09-15 | Belgrade offensive                                   | , | 
+  1944 | wwii                             | 1944-09-15 | Operation Paravane                                   | 69.9353,23.0454 | 
+  1944 | lapland_war                      | 1944-09-15 | Operation Tanne Ost                                  | , | 
+  1944 | eastern_front                    | 1944-09-29 | Moonsund Landing Operation                           | 58.5,23.0 | 
+  1944 | lapland_war                      | 1944-09-30 | Röyttä Landing                                       | , | 
+  1944 | wwii                             | 1944-10-02 | Battle of Aachen                                     | 50.776389,6.083333 | 
+  1944 | wwii                             | 1944-10-02 | Battle of the Scheldt                                | 51.552313,4.65271 | 
+  1944 | eastern_front                    | 1944-10-05 | Battle of Memel                                      | 55.6667,21.5 | 
+  1944 | eastern_front                    | 1944-10-07 | Petsamo–Kirkenes Offensive                           | 69.427778,31.228056 | 
+  1944 | wwii                             | 1944-10-09 | Courland Pocket                                      | , | 
+  1944 | wwii                             | 1944-10-23 | Battle of Leyte Gulf                                 | 10.37,125.355 | 
+  1944 | eastern_front                    | 1944-10-29 | Battle of Debrecen                                   | 47.95,21.716667 | 
+  1944 | eastern_front                    | 1944-10-29 | Budapest offensive                                   | , | 
+  1944 | eastern_front                    | 1944-11-24 | Baltic Offensive                                     | , | 
+  1944 | wwii                             | 1944-12-03 | Dekemvriana                                          | , | 
+  1944 | wwii                             | 1944-12-16 | Operation Greif                                      | , | 
+  1944 | wwii                             | 1944-12-16 | Operation Queen                                      | , | 
+  1944 | wwii                             | 1944-12-24 | Siege of Budapest                                    | 47.498333,19.040833 | 
+  1945 | wwii                             |            | Iwo Jima                                             | 24.7506,141.2864 | U.S. victory
+  1945 | eastern_front                    | 1945-01-01 | Battle of Bautzen                                    | 51.181389,14.423889 | 
+  1945 | wwii                             | 1945-01-01 | Battle of Manila                                     | 14.583333,120.966667 | 
+  1945 | wwii                             | 1945-01-01 | Battle of Okinawa                                    | 26.5,128.0 | 
+  1945 | wwii                             | 1945-01-01 | Final operations in Slovenia                         | 46.544444,14.873664 | 
+  1945 | wwii                             | 1945-01-01 | Operation Bodenplatte                                | , | 
+  1945 | eastern_front                    | 1945-01-12 | Vistula–Oder Offensive                               | , | 
+  1945 | wwii                             | 1945-01-13 | East Prussian Offensive                              | , | 
+  1945 | eastern_front                    | 1945-01-23 | Siege of Breslau                                     | 51.10773,17.03533 | 
+  1945 | eastern_front                    | 1945-01-26 | Heiligenbeil Pocket                                  | 54.463889,19.941389 | 
+  1945 | wwii                             | 1945-01-30 | Raid at Cabanatuan                                   | 15.509444,121.044444 | 
+  1945 | eastern_front                    | 1945-02-01 | Operation Solstice                                   | 53.2,15.02 | 
+  1945 | wwii                             | 1945-02-08 | Operation Veritable                                  | 51.7,6.1 | 
+  1945 | wwii                             | 1945-02-09 | Black Friday                                         | 61.4625,5.64 | 
+  1945 | wwii                             | 1945-02-09 | Colmar Pocket                                        | 48.0806,7.36 | 
+  1945 | eastern_front                    | 1945-02-10 | East Pomeranian Offensive                            | , | 
+  1945 | wwii                             | 1945-02-24 | Lower Silesian Offensive                             | , | 
+  1945 | wwii                             | 1945-02-26 | Battle of Corregidor                                 | 14.6667,120.417 | 
+  1945 | eastern_front                    | 1945-03-10 | Moravia–Ostrava offensive                            | , | 
+  1945 | wwii                             | 1945-03-21 | Operation Carthage                                   | 55.6778,12.5617 | 
+  1945 | wwii                             | 1945-03-31 | Upper Silesian Offensive                             | , | 
+  1945 | eastern_front                    | 1945-04-01 | Battle of the Oder–Neisse                            | 52.529806,14.426083 | 
+  1945 | wwii                             | 1945-04-01 | Operation Teardrop                                   | , | 
+  1945 | eastern_front                    | 1945-04-02 | Vienna offensive                                     | , | 
+  1945 | wwii                             | 1945-04-06 | Battle of Königsberg                                 | 54.716667,20.516667 | 
+  1945 | second_sino_japanese_war         | 1945-04-06 | Battle of West Hunan                                 | , | 
+  1945 | wwii                             | 1945-04-15 | Operation Spring Awakening                           | 46.983333,18.35 | 
+  1945 | eastern_front                    | 1945-04-16 | Battle of Berlin                                     | 52.518611,13.376111 | 
+  1945 | eastern_front                    | 1945-04-16 | Battle of the Seelow Heights                         | 52.5347,14.3959 | 
+  1945 | wwii                             | 1945-04-19 | Battle of Odžak                                      | 45.0,18.26 | 
+  1945 | wwii                             | 1945-04-24 | Battle of Halbe                                      | 52.106667,13.700833 | 
+  1945 | wwii                             | 1945-04-28 | Operation Cowboy                                     | 49.560556,12.769167 | 
+  1945 | wwii                             | 1945-05-05 | Battle of Castle Itter                               | 47.470556,12.139722 | 
+  1945 | eastern_front                    | 1945-05-05 | Bratislava-Brno Offensive                            | , | 
+  1945 | wwii                             | 1945-05-06 | Prague offensive                                     | , | 
+  1945 | wwii                             | 1945-05-11 | Battle of Slivice                                    | 49.6433,14.0472 | 
+  1945 | wwii                             | 1945-07-23 | Battle of Sagami Bay                                 | 34.5,139.5 | 
+  1945 | soviet_japanese_war              | 1945-08-09 | Soviet invasion of Manchuria                         | 49.0,125.0 | 
+  1945 | soviet_japanese_war              | 1945-08-25 | Soviet invasion of South Sakhalin                    | , | 
+  1945 | soviet_japanese_war              | 1945-09-01 | Kuril Islands landing operation                      | , | 
+  1945 | wwii                             | 1945-09-12 | Operation Tiderace                                   | , | 
+
+=== PRELUDE battles ===
+  1933 | actions_in_inner_mongolia      | 1933-05-31 | defense of the Great Wall                            | 40.431389,116.564444
+  1936 | spanish_civil_war              | 1936-01-01 | Battle of Lopera                                     | 37.945,-4.215
+  1936 | spanish_civil_war              | 1936-01-01 | Siege of the Alcázar                                 | 39.8582,-4.0206
+  1936 | second_italo_ethiopian_war     | 1936-01-12 | Battle of Genale Doria                               | ,
+  1936 | second_italo_ethiopian_war     | 1936-01-20 | First Battle of Tembien                              | ,
+  1936 | second_italo_ethiopian_war     | 1936-02-10 | Battle of Amba Aradam                                | 13.331111,39.511111
+  1936 | second_italo_ethiopian_war     | 1936-02-27 | Second Battle of Tembien                             | ,
+  1936 | second_italo_ethiopian_war     | 1936-02-29 | Battle of Shire                                      | 14.1,38.2833
+  1936 | second_italo_ethiopian_war     | 1936-03-31 | Battle of Maychew                                    | 12.783333,39.533333
+  1936 | second_italo_ethiopian_war     | 1936-04-14 | Battle of the Ogaden                                 | ,
+  1936 | spanish_civil_war              | 1936-07-19 | Siege of Gijón                                       | 43.5333,-5.7
+  1936 | spanish_civil_war              | 1936-07-20 | Campaign of Gipuzkoa                                 | 43.3167,-1.98333
+  1936 | spanish_civil_war              | 1936-08-10 | Battle of Mérida                                     | 38.9,-6.33333
+  1936 | spanish_civil_war              | 1936-08-12 | Battle of Badajoz                                    | 38.866667,-6.966667
+  1936 | spanish_civil_war              | 1936-08-16 | Battle of Majorca                                    | 39.616667,2.983333
+  1936 | spanish_civil_war              | 1936-08-19 | Battle of Irún                                       | 43.333333,-1.783333
+  1936 | spanish_civil_war              | 1936-09-03 | Battle of Talavera de la Reina                       | 39.958333,-4.832778
+  1936 | spanish_civil_war              | 1936-11-08 | Siege of Madrid                                      | 40.4189,-3.69194
+  1937 | spanish_civil_war              | 1937-01-01 | Battle of Guadalajara                                | 40.6333,-3.16667
+  1937 | spanish_civil_war              | 1937-01-01 | Battle of Jarama                                     | 40.2179,-3.504033
+  1937 | spanish_civil_war              | 1937-02-03 | Battle of Málaga                                     | 36.7167,-4.41667
+  1937 | spanish_civil_war              | 1937-03-20 | North Campaign                                       | ,
+  1937 | spanish_civil_war              | 1937-04-27 | Bombing of Guernica                                  | 43.3167,-2.6667
+  1937 | spanish_civil_war              | 1937-05-03 | Barcelona May Days                                   | 41.4019,2.17139
+  1937 | spanish_civil_war              | 1937-06-13 | Battle of Bilbao                                     | 43.25,-2.916667
+  1937 | spanish_civil_war              | 1937-07-06 | Battle of Brunete                                    | 40.4,-3.98333
+  1937 | spanish_civil_war              | 1937-08-24 | Battle of Belchite                                   | 41.3,-0.75
+  1937 | spanish_civil_war              | 1937-09-01 | Asturias Offensive                                   | ,
+  1937 | spanish_civil_war              | 1937-09-06 | Battle of El Mazucu                                  | 43.382222,-4.8525
+  1937 | spanish_civil_war              | 1937-09-07 | Battle of Cape Cherchell                             | 36.906944,2.203333
+  1937 | spanish_civil_war              | 1937-09-17 | Battle of Santander                                  | 43.45,-3.8
+  1937 | spanish_civil_war              | 1937-12-15 | Battle of Teruel                                     | 40.35,-1.1
+  1938 | spanish_civil_war              | 1938-03-07 | Aragon Offensive                                     | ,
+  1938 | spanish_civil_war              | 1938-07-25 | Battle of the Ebro                                   | 41.163889,0.475
+  1938 | spanish_civil_war              | 1938-12-23 | Catalonia Offensive                                  | ,
+  1939 | spanish_civil_war              | 1939-06-15 | Battle of Bielsa pocket                              | 42.633611,0.218333
+
+=== commander entries resembling army groups/fronts/armies/fleets ===
+total commander rows: 8012, unit-like rows: 61
+  15th Army Group                                | faction=                       | - | 15th_army_group
+  16th Division                                  | faction=fatah_halab            | - | 16th_division
+  1st Baltic Front                               | faction=                       | - | 1st_baltic_front
+  1st Belorussian Front                          | faction=                       | - | 1st_belorussian_front
+  1st Polish Army                                | faction=                       | - | 1st_polish_army
+  1st Ukrainian Front                            | faction=                       | - | 1st_ukrainian_front
+  2nd Army                                       | faction=                       | - | 2nd_army
+  2nd Army commander                             | faction=                       | - | 2nd_army_commander
+  2nd Belorussian Front                          | faction=                       | - | 2nd_belorussian_front
+  32nd Army                                      | faction=                       | - | 32nd_army
+  3rd Belorussian Front                          | faction=                       | - | 3rd_belorussian_front
+  3rd Fleet                                      | faction=                       | - | 3rd_fleet
+  4th Army                                       | faction=                       | - | 4th_army
+  4th Panzer Army                                | faction=                       | - | 4th_panzer_army
+  6th Army                                       | faction=                       | - | 6th_army
+  7th Fleet                                      | faction=                       | - | 7th_fleet
+  (Abu Jabal Brigade)                            | faction=syrian_arab_republic   | - | abu_jabal_brigade
+  Admiral of the Fleet                           | faction=                       | - | admiral_of_the_fleet
+  Army Group A                                   | faction=                       | - | army_group_a
+  Army Group B                                   | faction=                       | - | army_group_b
+  Army Group Centre                              | faction=                       | - | army_group_centre
+  Army Group Don                                 | faction=                       | - | army_group_don
+  Army Group South                               | faction=                       | - | army_group_south
+  B-5 Front                                      | faction=                       | - | b_5_front
+  B2 Front                                       | faction=                       | - | b2_front
+  B3 Front                                       | faction=                       | - | b3_front
+  Bryansk Front                                  | faction=                       | - | bryansk_front
+  Central Front                                  | faction=                       | - | central_front
+  Chief of Army Staff                            | faction=                       | - | chief_of_army_staff
+  Combined Fleet                                 | faction=                       | - | combined_fleet
+  Don Front                                      | faction=                       | - | don_front
+  Eighth Army                                    | faction=                       | - | eighth_army
+  Ex.Chief of Army Staff                         | faction=                       | - | exchief_of_army_staff
+  Ex.Corps Commander                             | faction=                       | - | excorps_commander
+  Fifth Fleet                                    | faction=                       | - | fifth_fleet
+  General of Division Bernadotte                 | faction=                       | - | general_of_division_bernadotte
+  Givati Brigade                                 | faction=                       | - | givati_brigade
+  I Caucasian Corps                              | faction=                       | - | i_caucasian_corps
+  I Corps                                        | faction=                       | - | i_corps
+  II Corps                                       | faction=                       | - | ii_corps
+  III Corps                                      | faction=                       | - | iii_corps
+  IV Corps                                       | faction=                       | - | iv_corps
+  James Van Fleet                                | faction=south_korea            | 1892-1992 | james-van-fleet
+  Raqqa front                                    | faction=                       | - | raqqa_front
+  Raqqa Hawks Brigade                            | faction=                       | - | raqqa_hawks_brigade
+  Second Army                                    | faction=                       | - | second_army
+  Seventh Army                                   | faction=                       | - | seventh_army
+  Sixth Army                                     | faction=                       | - | sixth_army
+  Southwestern Front                             | faction=                       | - | southwestern_front
+  Stalingrad Front                               | faction=                       | - | stalingrad_front
+  Task Force 74                                  | faction=                       | - | task_force_74
+  Task Group 77.2                                | faction=                       | - | task_group_772
+  Tenth Army                                     | faction=                       | - | tenth_army
+  Third Panzer Army                              | faction=                       | - | third_panzer_army
+  Vardar Army                                    | faction=                       | - | vardar_army
+  VII Corps                                      | faction=                       | - | vii_corps
+  Voronezh Front                                 | faction=                       | - | voronezh_front
+  Western Front                                  | faction=                       | - | western_front
+  XIV Panzer Corps                               | faction=                       | - | xiv_panzer_corps
+  XXV Army Corps                                 | faction=                       | - | xxv_army_corps
+  XXVIII Corps                                   | faction=                       | - | xxviii_corps

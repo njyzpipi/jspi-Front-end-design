@@ -1,47 +1,83 @@
-function SummaryMetrics() {
+import { useState } from 'react';
+import { Button, Descriptions, Drawer, Tag, Tooltip } from 'antd';
+import { EllipsisOutlined } from '@ant-design/icons';
+import { regionLabels, regionOrder } from '../data/reports.js';
+
+function SummaryMetrics({ reports }) {
+  const years = new Set(reports.map(report => report.timestamp.slice(0, 4))).size;
+  const theatres = new Set(reports.map(report => report.regionId)).size;
   return (
     <section className="metric-grid">
-      <div className="metric-tile"><span className="metric-icon">⌖</span><small>关注区域</small><strong>12</strong><em>+2 本周</em></div>
-      <div className="metric-tile"><span className="metric-icon">⌁</span><small>关联报告</small><strong>36</strong><em>近 24 小时</em></div>
-      <div className="metric-tile"><span className="metric-icon">◷</span><small>评估周期</small><strong>04<span>H</span></strong><em>滚动窗口</em></div>
+      <div className="metric-tile"><span className="metric-icon">⌖</span><small>历史事件</small><strong>{reports.length}</strong><em>精选节点</em></div>
+      <div className="metric-tile"><span className="metric-icon">⌁</span><small>涉及战区</small><strong>{theatres}</strong><em>主要战场</em></div>
+      <div className="metric-tile"><span className="metric-icon">◷</span><small>覆盖年份</small><strong>{years}<span>年</span></strong><em>1937–1945</em></div>
     </section>
   );
 }
 
 function ReportDetails({ report }) {
-  const typeNames = { security: '安全态势', infrastructure: '基础设施', humanitarian: '人道动态' };
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const typeNames = { military: '军事行动', political: '政治节点', humanitarian: '平民影响' };
+  const eventColor = report.type === 'military' ? '#b84c53' : report.type === 'political' ? '#b47e37' : '#348cb2';
 
   return (
-    <section className="panel detail-panel">
-      <div className="panel-heading">
-        <div className="heading-label"><span className="section-index">04</span><h2>情报摘要</h2></div>
-        <button className="quiet-button" title="更多操作">···</button>
-      </div>
-      <div id="detailContent" className="detail-content">
-        <div className="detail-kicker"><i />{typeNames[report.type].toUpperCase()} <span>·</span> {report.tag}</div>
-        <h3>{report.title}</h3>
-        <p>{report.description}</p>
-        <div className="detail-meta">
-          <div><span>可信度评估</span><b>{report.confidence}</b></div>
-          <div><span>最近更新</span><b>{report.time}</b></div>
+    <>
+      <section className="panel detail-panel">
+        <div className="panel-heading">
+          <div className="heading-label"><span className="section-index">04</span><h2>核心情报节点</h2></div>
+          <Tooltip title="查看完整报告">
+            <Button className="quiet-button" type="text" aria-label="查看完整报告" icon={<EllipsisOutlined />} onClick={() => setDrawerOpen(true)} />
+          </Tooltip>
         </div>
-        <div className="source-line">来源：<b>{report.source}</b></div>
-      </div>
-    </section>
+        <div id="detailContent" className="detail-content">
+          <div className="detail-kicker"><i />{typeNames[report.type].toUpperCase()} <span>·</span> <Tag color={eventColor}>{report.tag}</Tag></div>
+          <h3>{report.title}</h3>
+          <p>{report.description}</p>
+          {report.impact && <p className="detail-impact">{report.impact}</p>}
+          <div className="detail-meta">
+            <div><span>事件日期</span><b>{report.time}</b></div>
+            <div><span>关联战区</span><b>{report.regionLabel}</b></div>
+          </div>
+          <div className="detail-actors"><span>关联主体</span><div>{report.actors.map(actor => <Tag key={actor}>{actor}</Tag>)}</div></div>
+          <div className="source-line">资料：<a href={report.sourceUrl} target="_blank" rel="noreferrer">{report.source}</a></div>
+        </div>
+      </section>
+      <Drawer
+        className="report-drawer"
+        title={<span><span className="section-index">04</span>　历史事件资料</span>}
+        placement="right"
+        width={460}
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        extra={<Tag color={eventColor}>{report.tag}</Tag>}
+      >
+        <div className="detail-kicker"><i />{typeNames[report.type].toUpperCase()}</div>
+        <h2 className="drawer-report-title">{report.title}</h2>
+        <p className="drawer-report-description">{report.description}</p>
+        {report.impact && <p className="drawer-report-impact">{report.impact}</p>}
+        <Descriptions className="report-descriptions" column={1} size="small" bordered>
+          <Descriptions.Item label="资料编号">{report.id}</Descriptions.Item>
+          <Descriptions.Item label="发生地点">{report.place} · {report.city}</Descriptions.Item>
+          <Descriptions.Item label="事件日期">{report.time}</Descriptions.Item>
+          <Descriptions.Item label="参战方">{report.actors.join('、')}</Descriptions.Item>
+          <Descriptions.Item label="资料出处"><a href={report.sourceUrl} target="_blank" rel="noreferrer">{report.source}</a></Descriptions.Item>
+        </Descriptions>
+      </Drawer>
+    </>
   );
 }
 
 function RelationNetwork({ onNodeSelect, onExpand }) {
   const nodes = [
-    ['区域态势', 'NR', 'node-a'], ['交通枢纽', 'TR', 'node-b'], ['民用设施', 'CI', 'node-c'],
-    ['公开报道', 'OS', 'node-d'], ['环境监测', 'WX', 'node-e'], ['时间序列', 'TS', 'node-f']
+    ['中国战场', 'CN', 'node-a'], ['东线战场', 'EF', 'node-b'], ['西线战场', 'WF', 'node-c'],
+    ['太平洋战场', 'PA', 'node-d'], ['同盟国', 'AL', 'node-e'], ['轴心国', 'AX', 'node-f']
   ];
 
   return (
     <section className="panel relation-panel">
       <div className="panel-heading">
-        <div className="heading-label"><span className="section-index">05</span><h2>关联网络</h2></div>
-        <span className="tiny-counter">LINK ANALYSIS</span>
+        <div className="heading-label"><span className="section-index">05</span><h2>主体关联图谱</h2></div>
+        <span className="tiny-counter">战区交叉</span>
       </div>
       <div className="network-graph" id="networkGraph">
         <svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -49,40 +85,44 @@ function RelationNetwork({ onNodeSelect, onExpand }) {
           <path className="soft-path" d="M66 89 Q200 15 342 39 M152 137 Q232 176 325 137" />
         </svg>
         {nodes.map(([name, initials, className]) => (
-          <button className={`network-node ${className}`} data-node={name} key={name} onClick={() => onNodeSelect(name)}>
-            <span>{initials}</span><small>{name}</small>
-          </button>
+          <Tooltip title={`查看${name}关联`} key={name}>
+            <Button type="text" className={`network-node ${className}`} data-node={name} onClick={() => onNodeSelect(name)}>
+              <span>{initials}</span><small>{name}</small>
+            </Button>
+          </Tooltip>
         ))}
       </div>
-      <div className="network-caption"><span className="live-dot" /> 6 个实体 · 8 条关联 <button id="expandNetwork" onClick={onExpand}>展开分析 ↗</button></div>
+      <div className="network-caption"><span className="live-dot" /> 战区与参战方关系 <Button id="expandNetwork" type="link" onClick={onExpand}>查看关联分析 ↗</Button></div>
     </section>
   );
 }
 
-function AssessmentPanel() {
-  const bars = [70, 46, 82, 56, 90, 62, 76];
+function AssessmentPanel({ reports, currentMonth }) {
+  const windowStart = new Date(`${currentMonth}-01T00:00:00Z`);
+  windowStart.setUTCMonth(windowStart.getUTCMonth() - 11);
+  const recentReports = reports.filter(report => new Date(report.timestamp) >= windowStart);
+  const activeRegion = regionOrder.map(regionId => ({
+    regionId,
+    count: recentReports.filter(report => report.regionId === regionId).length
+  })).sort((left, right) => right.count - left.count)[0];
   return (
     <section className="panel assessment-panel">
       <div className="panel-heading">
-        <div className="heading-label"><span className="section-index">06</span><h2>综合评估</h2></div>
-        <span className="assessment-state">持续监测</span>
+        <div className="heading-label"><span className="section-index">06</span><h2>前瞻研判</h2></div>
+        <span className="assessment-state">推断</span>
       </div>
-      <div className="assessment-meter">
-        <div className="meter-ring"><strong>64</strong><small>/100</small></div>
-        <div className="meter-copy"><b>态势关注指数</b><span>较前一周期 <i>+08</i></span><small>多源信息综合评估</small></div>
-        <div className="meter-bars">{bars.map((value, index) => <i key={index} style={{ '--v': `${value}%` }} />)}</div>
-      </div>
+      <p className="historical-method-note">以 {currentMonth} 为事件日期截止点。近 12 个月的后整理史料中，{activeRegion?.count ? `${regionLabels[activeRegion.regionId]}有 ${activeRegion.count} 个节点，可列为后续观察方向。` : '没有足够记录形成明确的关注方向。'} 这是记录频次推断演示，不代表当时可获得的情报。</p>
     </section>
   );
 }
 
-export default function RightAnalysisPanel({ report, onNodeSelect, onExpand }) {
+export default function RightAnalysisPanel({ report, reports, currentMonth, onNodeSelect, onExpand }) {
   return (
     <aside className="right-column">
-      <SummaryMetrics />
+      <SummaryMetrics reports={reports} />
       <ReportDetails report={report} />
       <RelationNetwork onNodeSelect={onNodeSelect} onExpand={onExpand} />
-      <AssessmentPanel />
+      <AssessmentPanel reports={reports} currentMonth={currentMonth} />
     </aside>
   );
 }

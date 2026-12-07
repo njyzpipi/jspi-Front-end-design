@@ -1,8 +1,12 @@
+import { Alert, Button, Spin, Tooltip } from 'antd';
+import { BorderOutlined, CompassOutlined, EyeOutlined, GlobalOutlined, HomeOutlined, PictureOutlined } from '@ant-design/icons';
+
 const layerButtons = [
-  { id: 'events', title: '事件标记', icon: '◉' },
-  { id: 'zones', title: '关注区域', icon: '◌' },
-  { id: 'borders', title: '国家边界与地名', icon: '⌗' },
-  { id: 'highResolution', title: '高清地表影像', icon: '◉' }
+  { id: 'events', title: '历史事件标记', icon: <EyeOutlined /> },
+  { id: 'zones', title: '战区关联范围示意', icon: <GlobalOutlined /> },
+  { id: 'borders', title: '当年国界与历史国名', icon: <BorderOutlined /> },
+  { id: 'graticule', title: '经纬网', icon: <CompassOutlined /> },
+  { id: 'highResolution', title: '高清地表影像', icon: <PictureOutlined /> }
 ];
 
 export function GlobeBackdrop() {
@@ -15,39 +19,55 @@ export function GlobeBackdrop() {
   );
 }
 
-export default function MapView({ locationName, locationCoords, mapStatus, layers, onToggleLayer, onReturnHome }) {
+export default function MapView({ locationName, locationCoords, currentYear, currentMonth, mapStatus, layers, onToggleLayer, onReturnHome, onRetry }) {
+  const mapFailed = /失败|不可用|超时/.test(mapStatus);
   return (
       <section className="map-hud" aria-label="地球态势图层控制">
         <div className="map-location">
           <span className="location-cross">＋</span>
-          <div><b id="locationName">{locationName}</b><small id="locationCoords">{locationCoords}</small></div>
+          <div><b id="locationName">{locationName}</b><small id="locationCoords">{locationCoords}</small><span className="map-year-label">{currentMonth} 情报态势 · {currentYear} 年历史疆域</span></div>
         </div>
         <div className="map-controls">
           <div className="control-stack">
             {layerButtons.map(button => (
-              <button
+              <Tooltip title={button.title} placement="right" key={button.id}>
+              <Button
                 className={`map-tool ${layers[button.id] ? 'active' : ''}`}
                 data-layer={button.id}
-                key={button.id}
-                title={button.title}
                 aria-pressed={layers[button.id]}
+                aria-label={button.title}
                 onClick={() => onToggleLayer(button.id)}
               >
                 <span>{button.icon}</span>
-              </button>
+              </Button>
+              </Tooltip>
             ))}
-            <button className="map-tool" id="resetCamera" title="返回全球视图" onClick={onReturnHome}><span>◎</span></button>
+            <Tooltip title="返回全球视图" placement="right">
+              <Button className="map-tool" id="resetCamera" aria-label="返回全球视图" icon={<HomeOutlined />} onClick={onReturnHome} />
+            </Tooltip>
           </div>
           <div className="tool-caption">图层控制</div>
         </div>
         <div className="map-scale"><span /> 1000 KM</div>
         <div className="map-legend">
-          <span><i className="legend-dot red" />高优先级</span>
-          <span><i className="legend-dot amber" />关注</span>
-          <span><i className="legend-dot cyan" />常规报告</span>
+          <span><i className="legend-dot red" />战事节点</span>
+          <span><i className="legend-dot amber" />外交与控制</span>
+          <span><i className="legend-dot cyan" />社会影响</span>
         </div>
-        <div className="map-attribution" id="mapStatus">{mapStatus}</div>
-        <div className="map-credit">NASA GIBS · BLUE MARBLE MODIS</div>
+        <div className={`map-attribution ${mapFailed ? 'map-status-error' : ''}`} id="mapStatus" role="status" aria-live="polite">
+          {mapStatus === '正在初始化地球' && <Spin size="small" />}
+          {mapStatus}
+        </div>
+        {mapFailed && (
+          <Alert
+            className="map-load-alert"
+            type="warning"
+            showIcon
+            message={mapStatus}
+            action={<Button size="small" onClick={onRetry}>重试</Button>}
+          />
+        )}
+        <div className="map-credit">历史坐标为事件发生地或战区的大致位置 · 国界资料 <a href="https://icr.ethz.ch/data/cshapes/" target="_blank" rel="noreferrer">CShapes 2.0</a></div>
       </section>
   );
 }

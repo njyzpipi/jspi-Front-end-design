@@ -1,35 +1,69 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { Button, Input, Modal, Segmented, Tooltip } from 'antd';
+import { BarChartOutlined, FullscreenOutlined, GlobalOutlined, SearchOutlined } from '@ant-design/icons';
 
-export default function TopBar({ onSearch, onFullscreen }) {
-  const [utcTime, setUtcTime] = useState('--:--:--');
+export default function TopBar({ activeView, currentMonth, onViewChange, onSearch, onFullscreen }) {
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState('');
 
-  useEffect(() => {
-    const updateTime = () => setUtcTime(new Date().toISOString().slice(11, 19));
-    updateTime();
-    const timer = window.setInterval(updateTime, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
+  function submitSearch() {
+    onSearch(query.trim());
+    setSearchOpen(false);
+  }
 
   return (
     <header className="topbar">
       <div className="brand-lockup">
         <div className="brand-mark"><span /><span /><span /></div>
         <div>
-          <div className="brand-name">ORBIT <span>INTELLIGENCE</span></div>
-          <div className="brand-sub">GLOBAL SITUATION AWARENESS</div>
+          <div className="brand-name">ORBIT <span>历史图谱</span></div>
+          <div className="brand-sub">历史冲突情报分析系统</div>
         </div>
       </div>
       <div className="header-center">
         <span className="live-dot" />
-        <span>GLOBAL OPERATIONS PICTURE</span>
+        <span>全球冲突监测</span>
         <i />
-        <span className="classification">SIMULATION / TRAINING DATA</span>
+        <span className="classification">历史情报 · 实体关联 · 月度态势</span>
       </div>
       <div className="header-tools">
-        <div className="utc-clock"><b>{utcTime}</b><span>UTC</span></div>
-        <button className="icon-button" onClick={onSearch} title="搜索事件">⌕</button>
-        <button className="icon-button" onClick={onFullscreen} title="全屏">⛶</button>
+        <Segmented
+          className="view-switcher"
+          size="small"
+          value={activeView}
+          onChange={onViewChange}
+          options={[
+            { label: '全球态势', value: 'situation', icon: <GlobalOutlined /> },
+            { label: '关联分析', value: 'analysis', icon: <BarChartOutlined /> }
+          ]}
+        />
+        <div className="utc-clock"><b>{currentMonth}</b><span>情报截面</span></div>
+        <Tooltip title="搜索历史事件">
+          <Button className="icon-button" aria-label="搜索历史事件" icon={<SearchOutlined />} onClick={() => setSearchOpen(true)} />
+        </Tooltip>
+        <Tooltip title="全屏">
+          <Button className="icon-button" aria-label="全屏" icon={<FullscreenOutlined />} onClick={onFullscreen} />
+        </Tooltip>
       </div>
+      <Modal
+        title="搜索历史事件"
+        open={searchOpen}
+        onCancel={() => setSearchOpen(false)}
+        onOk={submitSearch}
+        okText="搜索"
+        cancelText="取消"
+        width={420}
+        className="orbit-modal"
+      >
+        <Input
+          autoFocus
+          allowClear
+          value={query}
+          placeholder="输入地点或历史事件名称"
+          onChange={event => setQuery(event.target.value)}
+          onPressEnter={submitSearch}
+        />
+      </Modal>
     </header>
   );
 }

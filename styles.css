@@ -35,6 +35,11 @@ body {
   background:#050a11
 }
 
+.app-shell.analysis-mode {
+  width:100vw;
+  min-width:0
+}
+
 #cesiumContainer {
   position:absolute;
   inset:0;
@@ -202,6 +207,30 @@ body {
   gap:10px
 }
 
+.view-switcher.ant-segmented {
+  flex:none;
+  padding:2px;
+  background:rgba(12,25,39,.76);
+  border:1px solid rgba(105,157,199,.2);
+  border-radius:2px
+}
+
+.view-switcher .ant-segmented-item {
+  color:#91a8bb;
+  font-size:9px
+}
+
+.view-switcher .ant-segmented-item-selected {
+  background:#153449;
+  color:#73dcfa;
+  box-shadow:inset 0 0 0 1px rgba(88,217,255,.24)
+}
+
+.view-switcher .ant-segmented-item-label {
+  min-height:23px;
+  line-height:23px
+}
+
 .utc-clock {
   display:flex;
   align-items:baseline;
@@ -224,6 +253,28 @@ body {
   width:31px;
   height:30px;
   font-size:19px
+}
+
+/* Ant Design controls inherit the existing compact intelligence-console chrome. */
+.ant-btn {
+  font-family:inherit;
+  box-shadow:none
+}
+
+.icon-button.ant-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  border-radius:2px
+}
+
+.quiet-button.ant-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  color:#9ab1c5
 }
 
 .icon-button:hover,.quiet-button:hover {
@@ -422,51 +473,25 @@ body {
   margin-bottom:6px
 }
 
-.filter-button {
+.filter-select {
+  width:118px;
+  flex:none
+}
+
+.filter-select .ant-select-selector {
+  background:rgba(27,52,73,.52)!important;
+  border-color:rgba(100,153,190,.25)!important;
+  color:#a9c6dc!important;
+  border-radius:2px!important
+}
+
+.filter-select .ant-select-selection-item {
   color:#a9c6dc;
-  border:1px solid rgba(100,153,190,.25);
-  background:rgba(27,52,73,.52);
-  padding:5px 8px;
-  font-size:9px;
-  cursor:pointer
+  font-size:9px
 }
 
-.filter-button span {
-  margin-left:7px;
+.filter-select .ant-select-arrow {
   color:var(--cyan)
-}
-
-.filter-menu {
-  display:none;
-  position:absolute;
-  z-index:20;
-  right:13px;
-  top:42px;
-  width:122px;
-  background:#102235;
-  border:1px solid #315772;
-  box-shadow:0 8px 20px #0009
-}
-
-.filter-menu.open {
-  display:block
-}
-
-.filter-menu button {
-  display:block;
-  width:100%;
-  text-align:left;
-  padding:8px 10px;
-  border:0;
-  background:none;
-  color:#aec2d2;
-  font-size:10px;
-  cursor:pointer
-}
-
-.filter-menu button:hover,.filter-menu button.active {
-  background:#173b54;
-  color:#5fd4ff
 }
 
 .report-list {
@@ -509,11 +534,11 @@ body {
   box-shadow:0 0 7px currentColor
 }
 
-.report-row.sev-high .report-dot {
+.report-row.event-military .report-dot {
   background:#ff705f
 }
 
-.report-row.sev-watch .report-dot {
+.report-row.event-political .report-dot {
   background:#f7b757
 }
 
@@ -539,12 +564,21 @@ body {
   padding:3px 4px
 }
 
-.report-row.sev-high .report-tag {
+.report-tag.ant-tag {
+  margin-inline-end:0;
+  padding-inline:4px;
+  border-radius:0;
+  background:rgba(8,18,29,.34);
+  font:8px 'IBM Plex Mono',monospace;
+  line-height:15px
+}
+
+.report-row.event-military .report-tag {
   color:#ff887a;
   border-color:#713b3e
 }
 
-.report-row.sev-watch .report-tag {
+.report-row.event-political .report-tag {
   color:#f4c26c;
   border-color:#64512f
 }
@@ -596,6 +630,13 @@ body {
   text-align:left;
   gap:8px;
   cursor:pointer
+}
+
+.focus-row.ant-btn {
+  justify-content:flex-start;
+  padding:0;
+  border-radius:0;
+  color:#d7e3ed
 }
 
 .focus-row:hover {
@@ -718,6 +759,19 @@ body {
   background:rgba(12,28,44,.72);
   font-size:15px;
   cursor:pointer
+}
+
+.map-tool.ant-btn {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  border-radius:0;
+  line-height:1
+}
+
+.map-tool.ant-btn .anticon {
+  font-size:13px
 }
 
 .map-tool.active {
@@ -894,6 +948,14 @@ body {
   box-shadow:0 0 8px #ff7254
 }
 
+.detail-kicker .ant-tag {
+  margin-inline-end:0;
+  border-radius:1px;
+  padding-inline:4px;
+  font:8px 'IBM Plex Mono',monospace;
+  line-height:14px
+}
+
 .detail-content h3 {
   font-size:12px;
   line-height:1.55;
@@ -940,6 +1002,37 @@ body {
 .source-line b {
   color:#99b2c5;
   font-weight:400
+}
+
+.report-drawer .ant-drawer-header {
+  border-bottom-color:rgba(105,157,199,.2)
+}
+
+.report-drawer .ant-drawer-body {
+  color:#d9e5f1
+}
+
+.drawer-report-title {
+  margin:14px 0 8px;
+  color:#e3edf6;
+  font-size:17px;
+  line-height:1.6
+}
+
+.drawer-report-description {
+  margin-bottom:18px;
+  color:#91a6b9;
+  font-size:12px;
+  line-height:1.8
+}
+
+.report-descriptions .ant-descriptions-item-label {
+  width:100px;
+  color:#829ab0!important
+}
+
+.report-descriptions .ant-descriptions-item-content {
+  color:#d9e5f1!important
 }
 
 /* 关联网络图中的连线、节点和说明文字。 */
@@ -989,6 +1082,20 @@ body {
   box-shadow:0 0 13px rgba(44,169,222,.22);
   cursor:pointer;
   transform:translate(-50%,-50%)
+}
+
+.network-node.ant-btn {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  line-height:1;
+  border-radius:50%;
+  font-family:'IBM Plex Mono',monospace
+}
+
+.network-node.ant-btn > span {
+  display:block
 }
 
 .network-node span {
@@ -1065,6 +1172,13 @@ body {
   cursor:pointer
 }
 
+.network-caption .ant-btn-link {
+  height:auto;
+  padding:0;
+  color:#60cfff;
+  font-size:8px
+}
+
 /* 右下综合评估仪表和小型柱状图。 */
 .assessment-panel {
   height:114px;
@@ -1080,6 +1194,13 @@ body {
 .assessment-state {
   font-size:8px;
   color:#64d5ba
+}
+
+.historical-method-note {
+  margin:12px 14px;
+  color:#829ab0;
+  font-size:9px;
+  line-height:1.7
 }
 
 .assessment-meter {
@@ -1303,63 +1424,91 @@ body {
   bottom:90px;
   left:0;
   right:0;
-  height:27px;
+  height:70px;
   display:grid;
-  grid-template-columns:220px 1fr 190px;
+  grid-template-columns:190px minmax(240px,1fr) 294px;
   align-items:center;
-  padding:0 20px;
-  background:rgba(5,12,20,.9);
-  border-top:1px solid rgba(85,151,194,.2);
-  border-bottom:1px solid rgba(85,151,194,.16)
+  gap:22px;
+  padding:0 28px;
+  background:rgba(26,22,17,.94);
+  border-top:1px solid rgba(193,164,112,.45);
+  border-bottom:1px solid rgba(193,164,112,.2);
+  box-shadow:0 -12px 35px rgba(8,7,5,.24)
 }
 
 .timeline-heading {
   display:flex;
   align-items:center;
-  gap:8px
+  gap:12px
 }
 
-.timeline-heading b {
-  font-size:9px;
-  font-weight:500;
-  color:#c5d5e2
+.timeline-current {
+  display:grid;
+  gap:2px
+}
+
+.timeline-current b {
+  font:500 11px 'Noto Serif SC','Songti SC',serif;
+  color:#e3d5b7
+}
+
+.timeline-current strong {
+  font:600 17px 'Barlow Condensed','Noto Serif SC',serif;
+  letter-spacing:.8px;
+  color:#d5b982
 }
 
 .timeline-heading button {
-  width:18px;
-  height:17px;
-  border:1px solid rgba(81,170,218,.45);
-  background:#10283b;
-  color:#64d5ff;
+  width:29px;
+  height:29px;
+  border:1px solid rgba(193,164,112,.5);
+  background:#32281c;
+  color:#dfc28a;
   font-size:8px;
   cursor:pointer
 }
 
-.timeline-heading>span:last-child {
-  font:7px 'IBM Plex Mono',monospace;
-  color:#6f899e
+.timeline-heading .ant-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  border-radius:0;
+  color:#dfc28a;
+  font-size:12px
 }
 
 .timeline-track-wrap {
   position:relative;
-  height:20px;
-  padding-top:8px
+  height:28px;
+  padding-top:12px
 }
 
 .timeline-ticks {
   position:absolute;
   left:0;
   right:0;
-  top:0;
-  display:flex;
-  justify-content:space-between;
-  color:#60798f;
-  font:7px 'IBM Plex Mono',monospace
+  top:1px;
+  color:#a99572;
+  font:9px 'IBM Plex Mono',monospace
+}
+
+.timeline-ticks span {
+  position:absolute;
+  transform:translateX(-50%)
+}
+
+.timeline-ticks span:first-child {
+  transform:none
+}
+
+.timeline-ticks span:last-child {
+  transform:translateX(-100%)
 }
 
 .timeline-track {
   height:2px;
-  background:#274055;
+  background:#695840;
   position:relative
 }
 
@@ -1367,15 +1516,15 @@ body {
   position:absolute;
   inset:0 auto 0 0;
   width:var(--timeline-value,72%);
-  background:#43c8f3;
-  box-shadow:0 0 8px #3bbce9
+  background:#c59c5c;
+  box-shadow:0 0 8px rgba(197,156,92,.45)
 }
 
 .timeline-track input {
   position:absolute;
   inset:-7px 0 auto;
   width:100%;
-  height:15px;
+  height:21px;
   opacity:0;
   cursor:pointer
 }
@@ -1388,15 +1537,15 @@ body {
   width:9px;
   height:9px;
   border-radius:50%;
-  background:#c0f1ff;
-  border:2px solid #48c7f2;
-  box-shadow:0 0 9px #48c7f2;
+  background:#f1e1ba;
+  border:2px solid #c59c5c;
+  box-shadow:0 0 9px rgba(197,156,92,.55);
   pointer-events:none
 }
 
 .timeline-events {
   position:absolute;
-  inset:8px 0 auto;
+  inset:12px 0 auto;
   height:3px;
   pointer-events:none
 }
@@ -1407,28 +1556,323 @@ body {
   top:-3px;
   width:5px;
   height:5px;
-  background:#91b8d1;
+  background:#d1c29e;
   border-radius:50%;
   box-shadow:0 0 5px currentColor
 }
 
 .timeline-events i.hot {
-  background:#ff9e68
+  background:#a64c37
 }
 
 .timeline-range {
   justify-self:end;
   display:flex;
-  gap:4px
+  gap:1px
 }
 
 .range-chip {
   background:transparent;
-  color:#758da2;
+  color:#a99572;
   border:1px solid transparent;
   font:7px 'IBM Plex Mono',monospace;
-  padding:3px 5px;
+  padding:3px 4px;
   cursor:pointer
+}
+
+.timeline-range .range-chip.ant-btn {
+  height:28px;
+  padding-inline:4px;
+  border-radius:0;
+  border-color:transparent;
+  font:9px 'IBM Plex Mono',monospace
+}
+
+.timeline-range .range-chip.ant-btn-primary {
+  border-color:#a17e48;
+  background:#3b3021;
+  color:#f0d7a4;
+  box-shadow:none
+}
+
+/* 数据分析视图覆盖地图工作区，图表和指标仍沿用应用主题。 */
+.analysis-view {
+  position:absolute;
+  z-index:4;
+  inset:76px 0 0;
+  overflow:auto;
+  padding:14px 22px 20px;
+  background:rgba(5,12,21,.965)
+}
+
+.analysis-loading {
+  position:absolute;
+  z-index:4;
+  inset:76px 0 0;
+  display:grid;
+  place-items:center;
+  background:rgba(5,12,21,.965)
+}
+
+.analysis-page-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  min-height:58px;
+  margin-bottom:12px
+}
+
+.analysis-eyebrow {
+  color:#61d5bc;
+  font:8px 'IBM Plex Mono',monospace;
+  letter-spacing:.8px
+}
+
+.analysis-page-header h1 {
+  display:inline-block;
+  margin:4px 12px 0 0;
+  color:#e0edf6;
+  font-size:17px;
+  font-weight:600
+}
+
+.analysis-page-header p {
+  display:inline;
+  color:#8198ad;
+  font-size:10px
+}
+
+.analysis-filters {
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+
+.analysis-filters .ant-select {
+  min-width:116px
+}
+
+.analysis-summary {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  min-height:60px;
+  margin-bottom:12px;
+  border-block:1px solid rgba(105,157,199,.18);
+  background:linear-gradient(90deg,rgba(12,29,44,.72),rgba(7,16,27,.58))
+}
+
+.analysis-summary > div {
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  padding:10px 14px;
+  border-right:1px solid rgba(105,157,199,.14)
+}
+
+.analysis-summary > div:last-child {
+  border:0
+}
+
+.analysis-summary span {
+  color:#849aaf;
+  font-size:9px
+}
+
+.analysis-summary strong {
+  color:#e2f2fb;
+  font:600 20px 'IBM Plex Mono',monospace
+}
+
+.analysis-summary strong small {
+  margin-left:2px;
+  color:#91a8bb;
+  font-size:10px
+}
+
+.analysis-summary > div > small {
+  color:#68839b;
+  font-size:8px
+}
+
+.analysis-chart-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px
+}
+
+.analysis-chart-panel,.analysis-note-panel {
+  min-width:0;
+  overflow:hidden;
+  border:1px solid rgba(83,148,193,.27);
+  background:linear-gradient(145deg,rgba(11,23,39,.94),rgba(6,14,25,.92))
+}
+
+.analysis-chart-panel {
+  grid-column:span 1;
+  min-height:322px;
+  padding:9px 12px 7px
+}
+
+.analysis-chart-panel:first-child {
+  grid-column:span 1;
+  min-height:322px
+}
+
+.analysis-chart-heading {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  height:27px
+}
+
+.analysis-chart-heading > div {
+  min-width:0;
+  flex:1
+}
+
+.analysis-chart-heading .network-relation-filter {
+  flex:none;
+  width:112px;
+  min-width:0
+}
+
+.analysis-chart-heading h2 {
+  margin:0;
+  color:#dce8f3;
+  font-size:10px;
+  font-weight:600
+}
+
+.analysis-chart-heading p {
+  display:inline;
+  margin:0 0 0 9px;
+  color:#70899f;
+  font-size:8px
+}
+
+.analysis-chart-frame {
+  position:relative;
+  width:100%;
+  height:274px
+}
+
+.analysis-chart-panel:first-child .analysis-chart-frame {
+  height:274px
+}
+
+.analysis-chart-canvas {
+  position:absolute;
+  inset:0
+}
+
+.analysis-chart-loading {
+  position:absolute;
+  z-index:1;
+  inset:0;
+  display:grid;
+  place-items:center;
+  background:rgba(7,16,27,.56)
+}
+
+.analysis-chart-error {
+  margin-top:12px;
+  background:rgba(89,34,38,.2)
+}
+
+.analysis-empty {
+  padding-top:24px
+}
+
+.analysis-note-panel {
+  grid-column:1 / -1;
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:11px 14px;
+  color:#70cfea
+}
+
+.analysis-note-panel h2 {
+  margin:0 0 3px;
+  color:#b9ccdb;
+  font-size:9px
+}
+
+.analysis-note-panel p {
+  margin:0;
+  color:#7f95a8;
+  font-size:8px;
+  line-height:1.6
+}
+
+.app-error-screen {
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:24px;
+  background:#070d15
+}
+
+.map-status-error {
+  color:#ff9a86
+}
+
+@media(max-width:1000px) {
+  .header-center {
+    display:none
+  }
+
+  .topbar {
+    grid-template-columns:1fr auto
+  }
+
+  .analysis-view {
+    padding:12px 14px 18px
+  }
+
+  .analysis-page-header {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:8px
+  }
+
+  .analysis-filters {
+    flex-wrap:wrap
+  }
+
+  .analysis-chart-panel,
+  .analysis-chart-panel:first-child {
+    grid-column:span 1
+  }
+}
+
+@media(max-width:620px) {
+  .analysis-chart-grid {
+    grid-template-columns:minmax(0,1fr)
+  }
+
+  .analysis-summary {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+
+  .analysis-summary > div:nth-child(2) {
+    border-right:0
+  }
+
+  .analysis-summary > div:nth-child(-n+2) {
+    border-bottom:1px solid rgba(105,157,199,.14)
+  }
+
+  .analysis-page-header h1 {
+    display:block;
+    margin-right:0
+  }
+
+  .analysis-page-header p {
+    display:block;
+    margin-top:3px
+  }
 }
 
 .range-chip.active {
@@ -1723,13 +2167,132 @@ body {
   border-radius:2px
 }
 
+.focus-panel {
+  height:190px
+}
+
+.map-location .map-year-label {
+  display:block;
+  margin-top:5px;
+  color:#d1b477;
+  font:10px 'Noto Serif SC','Songti SC',serif;
+  letter-spacing:.5px
+}
+
+.map-credit a,
+.source-line a {
+  color:#d1b477;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  pointer-events:auto
+}
+
+.detail-content .detail-impact {
+  margin-top:6px;
+  padding-left:8px;
+  border-left:1px solid rgba(193,164,112,.5);
+  color:#bda77e
+}
+
+.drawer-report-impact {
+  margin:-8px 0 20px;
+  padding-left:12px;
+  border-left:2px solid #b28e58;
+  color:#c6ae80;
+  font-size:12px;
+  line-height:1.8
+}
+
+.detail-content h3,
+.drawer-report-title {
+  font-family:'Noto Serif SC','Songti SC',serif
+}
+
+.source-line a:hover,
+.map-credit a:hover {
+  color:#f0d7a4
+}
+
+.report-row.event-military .report-dot,
+.legend-dot.red {
+  background:#ff7166
+}
+
+.report-row.event-political .report-dot,
+.legend-dot.amber {
+  background:#ffc15d
+}
+
+.report-row.event-humanitarian .report-dot,
+.legend-dot.cyan {
+  background:#50bfff
+}
+
+.report-tag {
+  background:rgba(9,49,73,.7)!important;
+  border-color:rgba(68,188,238,.3)!important;
+  color:#b9e5f8!important
+}
+
+@media(max-height:820px) {
+  .focus-panel {
+    height:174px
+  }
+}
+
+
 .timeline-bar {
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0
+  grid-template-columns:165px minmax(240px,1fr) 300px;
+  background:rgba(3,11,21,.96);
+  border-top:1px solid rgba(70,179,230,.42);
+  border-bottom:1px solid rgba(70,179,230,.18);
+  box-shadow:0 -12px 35px rgba(0,0,0,.42)
+}
+
+.timeline-bar { left:0;right:0 }
+
+.timeline-current b { color:#92aeca }
+.timeline-current strong { color:#7cdefe }
+.timeline-heading button,.timeline-heading .ant-btn { color:#8cddfb }
+.timeline-track { background:#27475f }
+.timeline-progress { background:#51c9fa;box-shadow:0 0 8px rgba(81,201,250,.48) }
+.timeline-track:after { background:#d9f7ff;border-color:#51c9fa;box-shadow:0 0 9px rgba(81,201,250,.55) }
+.timeline-events i { background:#6ca7ca }
+.timeline-events i.hot { background:#ff7166 }
+.timeline-ticks { color:#87a2bc }
+.range-chip { color:#88a7c1 }
+.timeline-range .range-chip.ant-btn-primary { border-color:#3699c2;background:#13344a;color:#d9f7ff }
+
+.intel-hotspot { display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;margin:2px 0 7px;background:rgba(40,142,189,.1);border-left:2px solid #42c5f2;font-size:10px }
+.intel-hotspot span,.report-actors { color:#7894ad!important }
+.intel-hotspot b { color:#b8eaff;font-weight:500 }
+.report-row .report-actors { font-size:9px;line-height:1.4 }
+.report-row { min-height:54px }
+.focus-row > span:nth-child(2) { display:grid;gap:2px;text-align:left }
+.focus-row > span:nth-child(2) small { color:#7694ad;font-size:9px }
+.detail-actors { display:grid;gap:5px;margin-top:8px }
+.detail-actors > span { color:var(--muted);font-size:10px }
+.detail-actors .ant-tag { background:rgba(19,57,77,.65);border-color:rgba(72,179,220,.25);color:#a9d8e9;font-size:9px;margin:0 4px 4px 0 }
+
+#cesiumContainer:after {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:rgba(7,37,70,.18);
+  mix-blend-mode:color
 }
 
 .map-vignette {
-  background:radial-gradient(ellipse at 50% 49%,transparent 48%,rgba(2,7,13,.12) 76%,rgba(2,6,12,.35) 100%)
+  background:radial-gradient(ellipse at 50% 48%,transparent 28%,rgba(2,10,24,.18) 58%,rgba(1,6,16,.68) 100%)
 }
+
+.timeline-bar {
+  position:fixed;
+  bottom:0;
+  height:70px
+}
+
+.dashboard { bottom:160px }
+.bottom-dock { bottom:70px }

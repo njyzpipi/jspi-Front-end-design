@@ -1,0 +1,9 @@
+[
+  {"slug":"europe","name":"European Theater","nameZh":"欧洲战场","color":"#1a4a8a","bounds":{"north":70,"south":36,"west":-10,"east":50},"description":"西线（法国/低地/德国）、东线（苏联）、北欧、地中海与巴尔干的总体战区。"},
+  {"slug":"eastern_front","name":"Eastern Front","nameZh":"东线（苏德战场）","color":"#8a1a1a","bounds":{"north":62,"south":42,"west":18,"east":45},"description":"1941-06 至 1945-05 德苏最大陆战战场：巴巴罗萨→莫斯科→斯大林格勒→库尔斯克→巴格拉季昂→柏林。"},
+  {"slug":"western_front","name":"Western Front","nameZh":"西线","color":"#2a4a8a","bounds":{"north":53,"south":44,"west":-5,"east":14},"description":"法国战役(1940)、诺曼底(1944)与阿登反击、莱茵河与德国本土。"},
+  {"slug":"mediterranean","name":"Mediterranean & Italy","nameZh":"地中海与意大利战场","color":"#3a7a4a","bounds":{"north":47,"south":33,"west":3,"east":22},"description":"北非、西西里、意大利本土（Salerno/Anzio/卡西诺/哥特防线）。"},
+  {"slug":"pacific","name":"Pacific Theater","nameZh":"太平洋战场","color":"#1a6a6a","bounds":{"north":55,"south":-20,"west":110,"east":-120},"description":"珍珠港、中途岛、瓜岛、跳岛反攻、菲律宾、硫磺岛、冲绳。"},
+  {"slug":"china","name":"China-Burma-India","nameZh":"中国战场（中缅印）","color":"#5a6a1a","bounds":{"north":50,"south":10,"west":85,"east":130},"description":"1937 全面抗战、淞沪/南京/武汉/长沙、缅甸战役、豫湘桂。"},
+  {"slug":"atlantic","name":"Battle of the Atlantic","nameZh":"大西洋海战","color":"#3a5a8a","bounds":{"north":70,"south":20,"west":-60,"east":10},"description":"护航与 U 艇狼群之战、不列颠空战、北欧战役。"}
+]

@@ -1,0 +1,120 @@
+=== era_slug counts ===
+    99  cold_war
+    85  founding
+    75  continental_expansion
+    69  imperial
+    66  world_war
+    51  global_war_on_terror
+    36  post_cold_war
+    12  civil_war
+
+=== wars matching WWII keywords ===
+  continuation_war                              | Continuation War                                        | era=world_war            | 1941-1944
+  first_sino_japanese_war                       | First Sino-Japanese War                                 | era=imperial             | 1894-1895
+  second_sino_japanese_war                      | Second Sino-Japanese War                                | era=world_war            | 1937-1945
+  spanish_civil_war                             | Spanish Civil War                                       | era=world_war            | 1936-1939
+  winter_war                                    | Winter War                                              | era=world_war            | 1939-1940
+  world_war_ii_in_albania                       | World War II in Albania                                 | era=world_war            | 1939-1944
+  world_war_ii_in_yugoslav_macedonia            | World War II in Yugoslav Macedonia                      | era=world_war            | 1941-1944
+  wwi                                           | World War I                                             | era=world_war            | 1917-1918
+  wwii                                          | World War II                                            | era=world_war            | 1941-1945
+
+=== battles per selected war (era wwii / world-war-ii) ===
+wwii-like eras: ['world_war']
+
+wars belonging to those eras (66)
+     1  actions_in_inner_mongolia  |  Actions in Inner Mongolia  |  1933-1936
+     0  afghan_civil_war_1928_1929  |  Afghan Civil War (1928–1929)  |  1928-1929
+     0  anglo_iraqi_war  |  Anglo-Iraqi War  |  1941-1941
+     0  armenian_azerbaijani_war  |  Armenian–Azerbaijani War  |  1918-1920
+     0  austrian_civil_war  |  Austrian Civil War  |  1934-1934
+     0  castellammarese_war  |  Castellammarese War  |  1930-1931
+     6  central_plains_war  |  Central Plains War  |  1930-1930
+     5  chaco_war  |  Chaco War  |  1932-1935
+    22  chinese_civil_war  |  Chinese Civil War  |  1927-1950
+     9  cold_war  |  Cold War  |  1945-1991
+     0  colombian_peruvian_war  |  Colombian-Peruvian War  |  1932-1933
+    13  continuation_war  |  Continuation War  |  1941-1944
+    85  eastern_front  |  Eastern Front  |  1941-1945
+     1  ecuadorian_peruvian_war  |  Ecuadorian–Peruvian War  |  1941-1942
+     8  estonian_war_of_independence  |  Estonian War of Independence  |  1918-1920
+    18  finnish_civil_war  |  Finnish Civil War  |  1918-1918
+     3  franco_syrian_war  |  Franco-Syrian War  |  1920-1920
+     1  franco_thai_war  |  Franco-Thai War  |  1940-1941
+     3  franco_turkish_war  |  Franco-Turkish War  |  1918-1921
+     0  georgian_armenian_war  |  Georgian–Armenian War  |  1918-1918
+     0  georgian_ossetian_conflict_1918_1920  |  Georgian–Ossetian conflict (1918–1920)  |  1918-1920
+     5  greco_italian_war  |  Greco-Italian War  |  1940-1941
+    11  greco_turkish_war  |  Greco-Turkish War  |  1919-1922
+     0  hungarian_czechoslovak_romania_war  |  Hungarian-Czechoslovak-România War  |  1918-1919
+     0  hungarian_romanian_war  |  Hungarian–Romanian War  |  1918-1920
+     5  indonesian_national_revolution  |  Indonesian National Revolution  |  1945-1949
+     1  irish_civil_war  |  Irish Civil War  |  1922-1923
+     2  irish_war_of_independence  |  Irish War of Independence  |  1919-1921
+     0  italian_civil_war  |  Italian Civil War  |  1943-1945
+     0  jungle_movement_of_gilan  |  Jungle Movement of Gilan  |  1915-1920
+     0  klaipeda_revolt  |  Klaipėda Revolt  |  1923-1923
+     2  kuwait_nejd_border_war  |  Kuwait–Nejd Border War  |  1919-1920
+     4  lapland_war  |  Lapland War  |  1944-1945
+     0  lithuanian_soviet_war  |  Lithuanian–Soviet War  |  1918-1919
+     0  lithuanian_wars_of_independence  |  Lithuanian Wars of Independence  |  1918-1919
+     0  national_protection_war  |  National Protection War  |  1915-1919
+     1  nicaraguan_civil_war_of_1926_1927  |  Nicaraguan Civil War of 1926–1927  |  1926-1927
+     0  paraguayan_civil_war_of_1922_1923  |  Paraguayan Civil War of 1922–1923  |  1922-1923
+     1  polish_czechoslovak_war  |  Polish–Czechoslovak War  |  1919-1919
+     0  polish_lithuanian_war  |  Polish–Lithuanian War  |  1919-1920
+    29  polish_soviet_war  |  Polish–Soviet War  |  1919-1921
+     3  polish_ukrainian_war  |  Polish–Ukrainian War  |  1918-1919
+    17  russian_civil_war  |  Russian Civil War  |  1917-1922
+     0  saudi_yemeni_war  |  Saudi–Yemeni War  |  1934-1934
+     7  second_italo_ethiopian_war  |  Second Italo-Ethiopian War  |  1935-1937
+    31  second_sino_japanese_war  |  Second Sino-Japanese War  |  1937-1945
+     1  seven_enemy_offensives  |  Seven Enemy Offensives  |  1941-1944
+     0  sino_tibetan_war  |  Sino–Tibetan War  |  1930-1932
+     0  slovak_hungarian_war  |  Slovak–Hungarian War  |  1939-1939
+     0  soviet_finnish_wars  |  Soviet-Finnish wars  |  1917-1944
+     5  soviet_japanese_border_conflicts  |  Soviet–Japanese border conflicts  |  1932-1939
+     3  soviet_japanese_war  |  Soviet–Japanese War  |  1945-1945
+    28  spanish_civil_war  |  Spanish Civil War  |  1936-1939
+     0  tatarbunary_uprising  |  Tatarbunary Uprising  |  1924-1924
+     0  third_anglo_afghan_war  |  Third Anglo-Afghan War  |  1919-1919
+     4  turkish_armenian_war  |  Turkish–Armenian War  |  1920-1920
+     2  turkish_war_of_independence  |  Turkish War of Independence  |  1919-1923
+     2  ukrainian_soviet_war  |  Ukrainian–Soviet War  |  1917-1921
+     2  ukrainian_war_of_independence  |  Ukrainian War of Independence  |  1917-1921
+     0  vlora_war  |  Vlora War  |  1920-1920
+     0  war_in_southern_vietnam  |  War in southern Vietnam  |  1945-1946
+     8  winter_war  |  Winter War  |  1939-1940
+     1  world_war_ii_in_albania  |  World War II in Albania  |  1939-1944
+     0  world_war_ii_in_yugoslav_macedonia  |  World War II in Yugoslav Macedonia  |  1941-1944
+   106  wwi  |  World War I  |  1917-1918
+   168  wwii  |  World War II  |  1941-1945
+
+=== ALL wars overlapping 1936-1945 (with battle counts) ===
+   168  wwii                                               | World War II                                       | 1941-1945
+    85  eastern_front                                      | Eastern Front                                      | 1941-1945
+    31  second_sino_japanese_war                           | Second Sino-Japanese War                           | 1937-1945
+    28  spanish_civil_war                                  | Spanish Civil War                                  | 1936-1939
+    22  chinese_civil_war                                  | Chinese Civil War                                  | 1927-1950
+    13  continuation_war                                   | Continuation War                                   | 1941-1944
+     9  cold_war                                           | Cold War                                           | 1945-1991
+     8  winter_war                                         | Winter War                                         | 1939-1940
+     7  second_italo_ethiopian_war                         | Second Italo-Ethiopian War                         | 1935-1937
+     5  greco_italian_war                                  | Greco-Italian War                                  | 1940-1941
+     5  indonesian_national_revolution                     | Indonesian National Revolution                     | 1945-1949
+     5  soviet_japanese_border_conflicts                   | Soviet–Japanese border conflicts                   | 1932-1939
+     4  lapland_war                                        | Lapland War                                        | 1944-1945
+     3  french_conquest_of_morocco                         | French conquest of Morocco                         | 1907-1937
+     3  soviet_japanese_war                                | Soviet–Japanese War                                | 1945-1945
+     1  actions_in_inner_mongolia                          | Actions in Inner Mongolia                          | 1933-1936
+     1  ecuadorian_peruvian_war                            | Ecuadorian–Peruvian War                            | 1941-1942
+     1  franco_thai_war                                    | Franco-Thai War                                    | 1940-1941
+     1  seven_enemy_offensives                             | Seven Enemy Offensives                             | 1941-1944
+     1  world_war_ii_in_albania                            | World War II in Albania                            | 1939-1944
+     0  anglo_iraqi_war                                    | Anglo-Iraqi War                                    | 1941-1941
+     0  italian_civil_war                                  | Italian Civil War                                  | 1943-1945
+     0  second_thirty_years_war                            | Second Thirty Years' War                           | 1914-1945
+     0  slovak_hungarian_war                               | Slovak–Hungarian War                               | 1939-1939
+     0  soviet_finnish_wars                                | Soviet-Finnish wars                                | 1917-1944
+     0  war_in_southern_vietnam                            | War in southern Vietnam                            | 1945-1946
+     0  world_war_ii_in_yugoslav_macedonia                 | World War II in Yugoslav Macedonia                 | 1941-1944

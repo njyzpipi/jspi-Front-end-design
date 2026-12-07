@@ -1,13 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { Button, Select, Tag } from 'antd';
+import { reportTypes } from '../data/reports.js';
 
-const filters = [
-  { id: 'all', label: '全部类型' },
-  { id: 'security', label: '安全态势' },
-  { id: 'infrastructure', label: '基础设施' },
-  { id: 'humanitarian', label: '人道动态' }
-];
-
-function Sparkline() {
+function Sparkline({ reports }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -15,8 +10,15 @@ function Sparkline() {
     const context = canvas.getContext('2d');
     const width = canvas.width;
     const height = canvas.height;
-    const values = [18, 21, 17, 27, 24, 33, 30, 44, 38, 52, 43, 58, 48, 63, 54, 60, 46, 51, 37, 44, 31, 36, 23, 29];
-    const points = values.map((value, index) => [index * width / (values.length - 1), height - 4 - value * 0.55]);
+    const counts = new Map();
+    reports.forEach(report => {
+      const year = report.timestamp.slice(0, 4);
+      counts.set(year, (counts.get(year) || 0) + 1);
+    });
+    const values = [...counts.values()];
+    if (!values.length) return;
+    const maxValue = Math.max(...values, 1);
+    const points = values.map((value, index) => [values.length === 1 ? width / 2 : index * width / (values.length - 1), height - 4 - value / maxValue * (height - 12)]);
     const fill = context.createLinearGradient(0, 0, 0, height);
     fill.addColorStop(0, 'rgba(62,192,239,.24)');
     fill.addColorStop(1, 'rgba(62,192,239,0)');
@@ -34,31 +36,35 @@ function Sparkline() {
     context.strokeStyle = '#56c9ed';
     context.lineWidth = 2;
     context.stroke();
-  }, []);
+  }, [reports]);
 
   return <canvas ref={canvasRef} id="sparkline" width="440" height="70" />;
 }
 
-function SituationSummary({ reportCount, onRefresh }) {
+function SituationSummary({ reports, currentMonth }) {
+  const monthReports = reports.filter(report => report.timestamp.startsWith(currentMonth));
+  const actors = new Set(monthReports.flatMap(report => report.actors));
+  const activeTheatres = new Set(monthReports.map(report => report.regionLabel));
+  const hotspot = monthReports[0]?.regionLabel || '暂无已收录节点';
   return (
     <section className="panel situation-panel">
       <div className="panel-heading">
-        <div className="heading-label"><span className="section-index">01</span><h2>态势摘要</h2></div>
-        <button className="quiet-button" onClick={onRefresh} title="重新载入模拟态势">↻</button>
+        <div className="heading-label"><span className="section-index">01</span><h2>情报态势</h2></div>
       </div>
       <div className="summary-number">
-        <strong>{String(reportCount).padStart(2, '0')}</strong>
-        <span>ACTIVE REPORTS</span>
-        <b className="severity-badge"><i /> ELEVATED</b>
+        <strong>{String(monthReports.length).padStart(2, '0')}</strong>
+        <span>{currentMonth} · 本月节点</span>
+        <b className="severity-badge"><i /> 月度情报</b>
       </div>
+      <div className="intel-hotspot"><span>本月焦点</span><b>{hotspot}</b></div>
       <div className="summary-breakdown">
-        <div><span>已核实</span><b>05</b></div>
-        <div><span>评估中</span><b>02</b></div>
-        <div><span>待确认</span><b>01</b></div>
+        <div><span>涉及主体</span><b>{actors.size}</b></div>
+        <div><span>关联战区</span><b>{activeTheatres.size}</b></div>
+        <div><span>历年节点</span><b>{reports.length}</b></div>
       </div>
       <div className="sparkline-wrap">
-        <div className="micro-label">24H REPORT VOLUME <span>+12.4%</span></div>
-        <Sparkline />
+        <div className="micro-label">战区事件热度 <span>历史总览</span></div>
+        <Sparkline reports={reports} />
       </div>
     </section>
   );
@@ -70,16 +76,19 @@ function ReportList({ reports, selectedId, onSelect }) {
       {reports.map(report => (
         <button
           key={report.id}
-          className={`report-row sev-${report.severity} ${report.id === selectedId ? 'selected' : ''}`}
+          className={`report-row event-${report.type} ${report.id === selectedId ? 'selected' : ''}`}
           data-report={report.id}
           onClick={() => onSelect(report.id)}
         >
           <i className="report-dot" />
           <span className="report-main">
             <b>{report.title}</b>
-            <small>{report.id} · {report.time} · {report.place}</small>
+            <small>{report.time} · {report.place}</small>
+            <small className="report-actors">涉及：{report.actors.slice(0, 3).join(' / ')}{report.actors.length > 3 ? ' +' : ''}</small>
           </span>
-          <span className="report-tag">{report.tag}</span>
+          <Tag className="report-tag" color={report.type === 'military' ? '#b84c53' : report.type === 'political' ? '#b47e37' : '#348cb2'}>
+            {report.tag}
+          </Tag>
         </button>
       ))}
     </div>
@@ -87,75 +96,62 @@ function ReportList({ reports, selectedId, onSelect }) {
 }
 
 function ReportStream({ reports, selectedId, currentFilter, onFilter, onSelect }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const currentLabel = filters.find(filter => filter.id === currentFilter)?.label || filters[0].label;
-
-  function chooseFilter(filter) {
-    onFilter(filter.id);
-    setMenuOpen(false);
-  }
-
   return (
     <section className="panel reports-panel">
       <div className="panel-heading">
-        <div className="heading-label"><span className="section-index">02</span><h2>事件流</h2></div>
-        <button className="filter-button" id="filterButton" onClick={() => setMenuOpen(open => !open)}>
-          {currentLabel} <span>⌄</span>
-        </button>
-      </div>
-      <div className={`filter-menu ${menuOpen ? 'open' : ''}`} id="filterMenu">
-        {filters.map(filter => (
-          <button
-            key={filter.id}
-            className={filter.id === currentFilter ? 'active' : ''}
-            data-filter={filter.id}
-            onClick={() => chooseFilter(filter)}
-          >
-            {filter.label}
-          </button>
-        ))}
+          <div className="heading-label"><span className="section-index">02</span><h2>已知情报节点</h2></div>
+        <Select
+          className="filter-select"
+          id="filterButton"
+          aria-label="筛选事件类型"
+          size="small"
+          value={currentFilter}
+          options={reportTypes.map(filter => ({ value: filter.id, label: filter.label }))}
+          onChange={onFilter}
+        />
       </div>
       <ReportList reports={reports} selectedId={selectedId} onSelect={onSelect} />
-      <button className="panel-footer-button" onClick={() => onFilter('all')}>
+        <Button className="panel-footer-button" type="text" onClick={() => onFilter('all')}>
         查看全部事件 <span>↗</span>
-      </button>
+      </Button>
     </section>
   );
 }
 
-function FocusRegions({ onSelect }) {
+function FocusRegions({ reports, currentMonth, onSelect }) {
   const regions = [
-    { city: 'Nerava', label: '北部走廊', english: 'NERAVA REGION', status: 'HIGH', tone: 'red' },
-    { city: 'Veyra', label: '东部沿岸', english: 'VEYRA COAST', status: 'WATCH', tone: 'amber' },
-    { city: 'Sorell', label: '南方枢纽', english: 'SORELL DISTRICT', status: 'STABLE', tone: 'blue' }
+    { id: 'asia-pacific', label: '亚洲与太平洋', tone: 'red' },
+    { id: 'eastern-europe', label: '东欧战场', tone: 'amber' },
+    { id: 'western-europe', label: '西欧战场', tone: 'blue' },
+    { id: 'africa', label: '北非战场', tone: 'green' }
   ];
 
   return (
     <section className="panel focus-panel">
       <div className="panel-heading">
-        <div className="heading-label"><span className="section-index">03</span><h2>关注区域</h2></div>
-        <span className="tiny-counter">03 / 12</span>
+          <div className="heading-label"><span className="section-index">03</span><h2>战区关联网络</h2></div>
+        <span className="tiny-counter">主体交叉</span>
       </div>
       {regions.map(region => (
-        <button className="focus-row" data-city={region.city} key={region.city} onClick={() => onSelect(region.city)}>
+        <Button type="text" className="focus-row" data-city={region.id} key={region.id} onClick={() => onSelect(region.id)}>
           <span className={`focus-pin ${region.tone}`} />
-          <span><b>{region.label}</b><small>{region.english}</small></span>
-          <em className={region.tone === 'amber' ? 'amber-text' : region.tone === 'blue' ? 'blue-text' : ''}>{region.status}</em>
-        </button>
+          <span><b>{region.label}</b><small>{[...new Set(reports.filter(report => report.regionId === region.id).flatMap(report => report.actors))].slice(0, 2).join(' · ')}</small></span>
+          <em>{reports.filter(report => report.regionId === region.id && report.timestamp.slice(0, 7) <= currentMonth).length} 节点</em>
+        </Button>
       ))}
     </section>
   );
 }
 
-export default function LeftReportPanel({ reports, selectedId, currentFilter, filteredReports, onFilter, onSelect, onRefresh }) {
-  function selectCity(city) {
-    const report = reports.find(item => item.city === city);
+export default function LeftReportPanel({ reports, selectedId, currentFilter, filteredReports, currentMonth, onFilter, onSelect }) {
+  function selectRegion(regionId) {
+    const report = [...reports].reverse().find(item => item.regionId === regionId);
     if (report) onSelect(report.id, true);
   }
 
   return (
     <aside className="left-column">
-      <SituationSummary reportCount={filteredReports.length} onRefresh={onRefresh} />
+      <SituationSummary reports={filteredReports} currentMonth={currentMonth} />
       <ReportStream
         reports={filteredReports}
         selectedId={selectedId}
@@ -163,7 +159,7 @@ export default function LeftReportPanel({ reports, selectedId, currentFilter, fi
         onFilter={onFilter}
         onSelect={id => onSelect(id, true)}
       />
-      <FocusRegions onSelect={selectCity} />
+      <FocusRegions reports={filteredReports} currentMonth={currentMonth} onSelect={selectRegion} />
     </aside>
   );
 }

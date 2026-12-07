@@ -1,26 +1,63 @@
-const ticks = ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00'];
-const ranges = ['24H', '7D', '30D', 'CUSTOM'];
-const eventPositions = [13, 29, 48, 62, 73, 91];
+import { Button } from 'antd';
 
-export default function Timeline({ value, onChange, playing, onTogglePlay, range, onRangeChange, label }) {
+const firstMonth = '1937-07';
+const lastMonth = '1945-09';
+const monthIndex = month => {
+  const [year, monthNumber] = String(month).split('-').map(Number);
+  if (!Number.isFinite(monthNumber)) return year * 12;
+  return year * 12 + monthNumber - 1;
+};
+const monthAtIndex = index => `${Math.floor(index / 12)}-${String(index % 12 + 1).padStart(2, '0')}`;
+const monthCount = monthIndex(lastMonth) - monthIndex(firstMonth) + 1;
+const years = Array.from({ length: 9 }, (_, index) => 1937 + index);
+
+export default function Timeline({ value, onChange, eventCount }) {
+  const progress = `${(monthIndex(value) - monthIndex(firstMonth)) / (monthCount - 1) * 100}%`;
+
   return (
-    <footer className="timeline-bar">
+    <footer className="timeline-bar" aria-label="事件发生年月筛选">
       <div className="timeline-heading">
-        <span className="section-index">08</span>
-        <b>时间回溯</b>
-        <button id="playTimeline" title="播放时间线" aria-pressed={playing} onClick={onTogglePlay}>{playing ? 'Ⅱ' : '▶'}</button>
-        <span id="timelineLabel">{label}</span>
+        <div className="timeline-current">
+          <b>事件截止日期 · 选择年月</b>
+          <strong>{String(value).replace('-', ' / ')}</strong>
+        </div>
       </div>
       <div className="timeline-track-wrap">
-        <div className="timeline-ticks">{ticks.map(tick => <span key={tick}>{tick}</span>)}</div>
-        <div className="timeline-track" style={{ '--timeline-value': `${value}%` }}>
-          <div className="timeline-progress" id="timelineProgress" style={{ width: `${value}%` }} />
-          <input id="timeSlider" type="range" min="0" max="100" value={value} onChange={event => onChange(Number(event.target.value))} aria-label="时间回溯" />
+        <div className="timeline-ticks" aria-hidden="true">
+          {years.map((year, index) => (
+            <span key={year} style={{ left: `${((monthIndex(`${year}-01`) - monthIndex(firstMonth)) / (monthCount - 1)) * 100}%` }}>{year}</span>
+          ))}
         </div>
-        <div className="timeline-events">{eventPositions.map((position, index) => <i key={position} className={index === 2 || index === 4 ? 'hot' : ''} style={{ '--x': `${position}%` }} />)}</div>
+        <div className="timeline-track" style={{ '--timeline-value': progress }}>
+          <div className="timeline-progress" />
+          <input
+            id="timeSlider"
+            type="range"
+            min={0}
+            max={monthCount - 1}
+            step="1"
+            value={monthIndex(value) - monthIndex(firstMonth)}
+            onChange={event => onChange(monthAtIndex(monthIndex(firstMonth) + Number(event.target.value)))}
+            aria-label="选择事件截止年月"
+            aria-valuetext={`情报截止 ${String(value).replace('-', '年')}月，共 ${eventCount} 个已知节点`}
+          />
+        </div>
+        <div className="timeline-events" aria-hidden="true">
+          {years.flatMap(year => Array.from({ length: 12 }, (_, index) => `${year}-${String(index + 1).padStart(2, '0')}`)).filter(month => month >= firstMonth && month <= lastMonth).map(month => <i key={month} className={month === value ? 'hot' : ''} style={{ '--x': `${(monthIndex(month) - monthIndex(firstMonth)) / (monthCount - 1) * 100}%` }} />)}
+        </div>
       </div>
-      <div className="timeline-range">
-        {ranges.map(item => <button key={item} className={`range-chip ${range === item ? 'active' : ''}`} onClick={() => onRangeChange(item)}>{item}</button>)}
+      <div className="timeline-range" aria-label="快捷选择年份">
+        {years.map(year => (
+          <Button
+            key={year}
+            className="range-chip"
+            type={Number(String(value).slice(0, 4)) === year ? 'primary' : 'text'}
+            aria-pressed={Number(String(value).slice(0, 4)) === year}
+            onClick={() => onChange(`${year}-${year === 1937 ? '07' : year === 1945 ? '09' : '01'}`)}
+          >
+            {year}
+          </Button>
+        ))}
       </div>
     </footer>
   );

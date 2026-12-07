@@ -1,0 +1,668 @@
+{
+  "name": "cdb90",
+  "title": "CDB90 Battle Dataset",
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "Creative Commons CC0 1.0 Universal",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "maintainers": [
+    {
+      "name": "Jeffrey B. Arnold",
+      "email": "jeffrey.arnold@gmail.com"
+    }
+  ],
+  "description": "A database of over 600 battles that were fought between 1600AD and 1973AD. Descriptive data include battle name, date, and location; the strengths and losses on each side; identification of the victor; temporal duration of the battle; and selected environmental and tactical environment descriptors (such as type of fortifications, type of tactical scheme, weather conditions, width of front, etc.)\nThis dataset is a revised, cleaned, expanded and packaged version of Helmbold's CDB90 data. However, it does not add any new battles to the data.",
+  "homepage": "https://github.com/jrnold/CDB90",
+  "sources": [
+    {
+      "name": "U.S. Army Concepts Analysis Agency, \"Database of Battles-Version 1990 (Computer Diskette)\", DTIC ADM-000121, April 30, 1991.",
+      "web": "http://oai.dtic.mil/oai/oai?verb=getRecord&metadataPrefix=html&identifier=ADM000121"
+    }
+  ],
+  "profile": "tabular-data-package",
+  "version": "10.5.0",
+  "resources": [
+    {
+      "name": "battles",
+      "path": "battles.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "One row per battle (660 rows): the battle's variables, its dates and duration, coordinates, most specific Wikipedia link and per-side totals. The coded variables (`wina`, `cea`, `surpa` and others) are from the attacker's point of view: positive favors the attacker, negative the defender. Missing values are empty.",
+      "schema": {
+        "fields": [
+          {
+            "name": "isqno",
+            "type": "integer",
+            "description": "battle sequence (line or serial) number"
+          },
+          {
+            "name": "war",
+            "type": "string",
+            "description": "war in which battle/engagement was fought"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "name of battle"
+          },
+          {
+            "name": "locn",
+            "type": "string",
+            "description": "location where battle was fought"
+          },
+          {
+            "name": "campgn",
+            "type": "string",
+            "description": "campaign in which battle was fought"
+          },
+          {
+            "name": "postype",
+            "type": "integer",
+            "description": "defender's posture type descriptor"
+          },
+          {
+            "name": "post1",
+            "type": "string",
+            "description": "defender's primary defensive posture"
+          },
+          {
+            "name": "post2",
+            "type": "string",
+            "description": "defender's secondary defensive posture"
+          },
+          {
+            "name": "front",
+            "type": "integer",
+            "description": "did defender's posture change along the front?"
+          },
+          {
+            "name": "depth",
+            "type": "integer",
+            "description": "did defender's posture change with depth?"
+          },
+          {
+            "name": "time",
+            "type": "integer",
+            "description": "did defender's posture change over time?"
+          },
+          {
+            "name": "aeroa",
+            "type": "integer",
+            "description": "attacker's relative air superority in theater"
+          },
+          {
+            "name": "surpa",
+            "type": "integer",
+            "description": "attacker's relative surprise advantage"
+          },
+          {
+            "name": "cea",
+            "type": "integer",
+            "description": "attacker's relative combat effectiveness"
+          },
+          {
+            "name": "leada",
+            "type": "integer",
+            "description": "attacker's relative leadership advantage"
+          },
+          {
+            "name": "trnga",
+            "type": "integer",
+            "description": "attacker's relative training advantage"
+          },
+          {
+            "name": "morala",
+            "type": "integer",
+            "description": "attacker's relative morale advantage"
+          },
+          {
+            "name": "logsa",
+            "type": "integer",
+            "description": "attacker's relative logistics advantage"
+          },
+          {
+            "name": "momnta",
+            "type": "integer",
+            "description": "attacker's relative momentum advantage"
+          },
+          {
+            "name": "intela",
+            "type": "integer",
+            "description": "attacker's relative intelligence advantage"
+          },
+          {
+            "name": "techa",
+            "type": "integer",
+            "description": "attacker's relative technology advantage"
+          },
+          {
+            "name": "inita",
+            "type": "integer",
+            "description": "attacker's relative initiative advantage"
+          },
+          {
+            "name": "wina",
+            "type": "integer",
+            "description": "attacker's win/draw/lose"
+          },
+          {
+            "name": "kmda",
+            "type": "number",
+            "description": "distance attacker advanced/retreated, in kilometers."
+          },
+          {
+            "name": "crit",
+            "type": "integer",
+            "description": "criterion for assigning wina"
+          },
+          {
+            "name": "quala",
+            "type": "integer",
+            "description": "degree of influence of force quality"
+          },
+          {
+            "name": "resa",
+            "type": "integer",
+            "description": "degree of influence of reserves"
+          },
+          {
+            "name": "mobila",
+            "type": "integer",
+            "description": "degreee of influence of mobility"
+          },
+          {
+            "name": "aira",
+            "type": "integer",
+            "description": "degree of influence of air superiority"
+          },
+          {
+            "name": "fprepa",
+            "type": "integer",
+            "description": "degree of influence of weather"
+          },
+          {
+            "name": "wxa",
+            "type": "integer",
+            "description": "degree of influence of terrain"
+          },
+          {
+            "name": "terra",
+            "type": "integer",
+            "description": "degree of influence of terrain"
+          },
+          {
+            "name": "leadaa",
+            "type": "integer",
+            "description": "degree of influence of leadership"
+          },
+          {
+            "name": "plana",
+            "type": "integer",
+            "description": "degree of influence of planning"
+          },
+          {
+            "name": "surpaa",
+            "type": "integer",
+            "description": "degree of influence of surprise"
+          },
+          {
+            "name": "mana",
+            "type": "integer",
+            "description": "degree of influence of manueverability"
+          },
+          {
+            "name": "logsaa",
+            "type": "integer",
+            "description": "degree of influence of logistics"
+          },
+          {
+            "name": "fortsa",
+            "type": "integer",
+            "description": "degree of influence of fortifications"
+          },
+          {
+            "name": "deepa",
+            "type": "integer",
+            "description": "degree of influence of depth of position"
+          },
+          {
+            "name": "is_hero",
+            "type": "integer",
+            "description": "Battle from the original HERO data (battles 1 to 600, CAA-SR-84-6, 1984); if false, the battle was added in CDB90 (Version 1990). According to the CDB90 README.TXT the added battles (about 59) come from the Data Memory Systems report \"New Engagement Data for the Breakpoints Data Base\" (30 September 1988, DTIC AD-A201404) together with independent research by Robert McQuie of the US Army Concepts Analysis Agency. Their strength and casualty ranges are missing."
+          },
+          {
+            "name": "war2",
+            "type": "string",
+            "description": "War name as indicated in HERO (1984) data For battles 600-660, they are assigned to the wars in the HERO 1984, or use the cdb90 war."
+          },
+          {
+            "name": "war3",
+            "type": "string",
+            "description": "War, aggregating WWI, WWI, Napoleonic Wars, and the Arab-Israeli 1967 and 1973 wars"
+          },
+          {
+            "name": "war4",
+            "type": "string",
+            "description": "New war classification. Follows the wars in COW for battles after 1816, and the Wikipedia classification of wars for battles prior to that. Names are in the style of COW wars."
+          },
+          {
+            "name": "war4_theater",
+            "type": "string",
+            "description": "War theater. Only used for the larger wars."
+          },
+          {
+            "name": "cow_warno",
+            "type": "integer",
+            "description": "Correlates of War (COW) war number of the war in which the battle occured."
+          },
+          {
+            "name": "cow_warname",
+            "type": "string",
+            "description": "Correlates of War (COW) war name of the war in which the battle occured."
+          },
+          {
+            "name": "war_initiator",
+            "type": "integer",
+            "description": "Was attacker in the battle on the side of the war initiator. This uses the COW war initiator coding for battles in COW wars, and the author's coding for battles not in COW wars."
+          },
+          {
+            "name": "parent",
+            "type": "integer",
+            "description": "``isqno`` of a parent battle in the data. If not null, then the observation is a duplicated battle."
+          },
+          {
+            "name": "datetime_min",
+            "type": "datetime",
+            "description": "Battle start time (minimum)"
+          },
+          {
+            "name": "datetime_max",
+            "type": "datetime",
+            "description": "Battle end time (minimum)"
+          },
+          {
+            "name": "datetime",
+            "type": "datetime",
+            "description": "Battle date and time (mid-point). This is simply the midpoint of ``datetime_min`` and ``datetime_max``."
+          },
+          {
+            "name": "duration_days",
+            "type": "number",
+            "description": "Battle duration in days, calculated from `datetime_min` and `datetime_max` (`duration1` in the relational table `battle_durations`)."
+          },
+          {
+            "name": "duration_active_days",
+            "type": "number",
+            "description": "Battle duration in days, calculated from the durations of the battle's active periods (`duration2` in `battle_durations`)."
+          },
+          {
+            "name": "front_width_attacker",
+            "type": "number",
+            "description": "Width of the attacker's front at the start of the battle (km)."
+          },
+          {
+            "name": "front_width_defender",
+            "type": "number",
+            "description": "Width of the defender's front at the start of the battle (km)."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude (WGS 84, decimal degrees) from Wikidata; empty for 5 battles."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude (WGS 84, decimal degrees) from Wikidata; empty for 5 battles."
+          },
+          {
+            "name": "coordinate_precision",
+            "type": "string",
+            "description": "What the coordinates are: `battle` (the battle's own Wikidata item), `place` (the place where the action took place or that it is named after), `area` (a town, commune or district the HERO narrative puts the action in or beside), `campaign` (an operation or campaign it was part of), `region` (a larger area) or `war`. A campaign's point is shared by all its battles."
+          },
+          {
+            "name": "wikidata_id",
+            "type": "string",
+            "description": "Wikidata item of the most specific linked article (battle, then campaign, then war)."
+          },
+          {
+            "name": "wikipedia_title",
+            "type": "string",
+            "description": "English Wikipedia article of that item."
+          },
+          {
+            "name": "link_match",
+            "type": "string",
+            "description": "How specific that link is: `battle` (an article on this battle), `campaign` (the smallest operation or campaign that covers it) or `war`."
+          },
+          {
+            "name": "attacker_actors",
+            "type": "string",
+            "description": "Actors (states or non-states) on the attacker's side, separated by ` & `."
+          },
+          {
+            "name": "defender_actors",
+            "type": "string",
+            "description": "Actors on the defender's side, separated by ` & `."
+          },
+          {
+            "name": "attacker_str",
+            "type": "number",
+            "description": "Total personnel strength of the attacker (`str` in `belligerents`)."
+          },
+          {
+            "name": "defender_str",
+            "type": "number",
+            "description": "Total personnel strength of the defender."
+          },
+          {
+            "name": "attacker_cas",
+            "type": "number",
+            "description": "Battle casualties of the attacker (`cas` in `belligerents`)."
+          },
+          {
+            "name": "defender_cas",
+            "type": "number",
+            "description": "Battle casualties of the defender."
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": "isqno"
+      }
+    },
+    {
+      "name": "narratives",
+      "path": "narratives.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "One row per battle that has a narrative (610 rows): the narrative, its significance and its sources, parsed from the OCR text of CAA-SR-84-6 (the HERO volumes) and of the 1988 report \"New Engagement Data for the Breakpoints Data Base\". The first 600 battles of CDB90 are described in the volumes; 585 of them have a narrative in the OCR text, and so does battle 601. The 1988 report has the 24 battles 602 to 625. The other 15 of the first 600 are battles of the 1967 and 1973 Arab-Israeli wars that the volumes list only in a table of contents, and a few others; 626 to 660 have no narrative. The sources are full citations, one per line.",
+      "schema": {
+        "fields": [
+          {
+            "name": "isqno",
+            "type": "integer",
+            "description": "battle sequence (line or serial) number"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "name of battle"
+          },
+          {
+            "name": "hero_volume",
+            "type": "integer",
+            "description": "Volume of CAA-SR-84-6 (II to VI) the narrative is in; empty for the 1988 report."
+          },
+          {
+            "name": "hero_title",
+            "type": "string",
+            "description": "The heading of the narrative, with the battle's name and dates as printed."
+          },
+          {
+            "name": "narrative",
+            "type": "string",
+            "description": "The narrative, in paragraphs separated by a blank line."
+          },
+          {
+            "name": "significance",
+            "type": "string",
+            "description": "The \"Significance\" paragraph of the narrative."
+          },
+          {
+            "name": "sources",
+            "type": "string",
+            "description": "The sources of the narrative, one full citation per line. The volumes give codes such as `M.19` or `B.11.1`; each is replaced by the entry of the bibliography at the end of the volumes, and `(vol. 1)` after a citation is the volume of a multi-volume work. The 1988 report lists its sources by operation, so the engagements of an operation share one list."
+          },
+          {
+            "name": "document",
+            "type": "string",
+            "description": "The document the narrative is from: a volume of CAA-SR-84-6 or the 1988 report \"New Engagement Data for the Breakpoints Data Base\" (AD-A201404)."
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": "isqno"
+      }
+    },
+    {
+      "name": "sides",
+      "path": "sides.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "One row per battle and side (1,320 rows): the side's forces, commanders and outcome, with the battle's name, war, year and coordinates.",
+      "schema": {
+        "fields": [
+          {
+            "name": "isqno",
+            "type": "integer",
+            "description": "battle sequence number"
+          },
+          {
+            "name": "is_attacker",
+            "type": "boolean",
+            "description": "Whether the side is the attacker."
+          },
+          {
+            "name": "nam",
+            "type": "string",
+            "description": "designation of the forces"
+          },
+          {
+            "name": "co",
+            "type": "string",
+            "description": "commanders"
+          },
+          {
+            "name": "str",
+            "type": "integer",
+            "description": "total personnel strength"
+          },
+          {
+            "name": "code",
+            "type": "integer",
+            "description": "indicates interpretation of total personnel strength"
+          },
+          {
+            "name": "intst",
+            "type": "integer",
+            "description": "initial personnel strength"
+          },
+          {
+            "name": "rerp",
+            "type": "integer",
+            "description": "personnel reinf/repl during battle"
+          },
+          {
+            "name": "cas",
+            "type": "integer",
+            "description": "battle casualties"
+          },
+          {
+            "name": "finst",
+            "type": "integer",
+            "description": "personnel strength at battle's end"
+          },
+          {
+            "name": "cav",
+            "type": "integer",
+            "description": "horse cavalry strength"
+          },
+          {
+            "name": "tank",
+            "type": "integer",
+            "description": "total number of tanks"
+          },
+          {
+            "name": "lt",
+            "type": "integer",
+            "description": "number of light tanks"
+          },
+          {
+            "name": "mbt",
+            "type": "integer",
+            "description": "number of main battle tanks"
+          },
+          {
+            "name": "arty",
+            "type": "integer",
+            "description": "number of artillery tubes"
+          },
+          {
+            "name": "fly",
+            "type": "integer",
+            "description": "number of close air support sorties"
+          },
+          {
+            "name": "ctank",
+            "type": "integer",
+            "description": "armor losses"
+          },
+          {
+            "name": "carty",
+            "type": "integer",
+            "description": "artillery losses"
+          },
+          {
+            "name": "cfly",
+            "type": "integer",
+            "description": "close air support aircraft losses"
+          },
+          {
+            "name": "pri1",
+            "type": "string",
+            "description": "primary tactical scheme, part 1"
+          },
+          {
+            "name": "pri2",
+            "type": "string",
+            "description": "primary tactical scheme, part 2"
+          },
+          {
+            "name": "pri3",
+            "type": "string",
+            "description": "primary tactical scheme, part 3"
+          },
+          {
+            "name": "sec1",
+            "type": "string",
+            "description": "secondary tactical scheme, part 1"
+          },
+          {
+            "name": "sec2",
+            "type": "string",
+            "description": "secondary tactical scheme, part 2"
+          },
+          {
+            "name": "sec3",
+            "type": "string",
+            "description": "secondary tactical scheme, part 3"
+          },
+          {
+            "name": "reso1",
+            "type": "string",
+            "description": "primary resolution/outcome, part 1"
+          },
+          {
+            "name": "reso2",
+            "type": "string",
+            "description": "primary resolution/outcome, part 2"
+          },
+          {
+            "name": "reso3",
+            "type": "string",
+            "description": "primary resolution/outcome, part 3"
+          },
+          {
+            "name": "strpl",
+            "type": "integer",
+            "description": "strength error, plus percent"
+          },
+          {
+            "name": "strmi",
+            "type": "integer",
+            "description": "strength error, minus percent"
+          },
+          {
+            "name": "caspl",
+            "type": "integer",
+            "description": "casualty error, plus percent"
+          },
+          {
+            "name": "casmi",
+            "type": "integer",
+            "description": "casualty error, minus percent"
+          },
+          {
+            "name": "ach",
+            "type": "integer",
+            "description": "mission accomplishment score; on scale of 1 to 10, 1=low"
+          },
+          {
+            "name": "actors",
+            "type": "string",
+            "description": "Actor(s), state or nonstate, of the belligerent. If more than one actor, actors are separated by \" & \"."
+          },
+          {
+            "name": "commander_names",
+            "type": "string",
+            "description": "Names of the side's commanders (from `commanders`), separated by `; `. Empty for 95 sides. `co` is the commander as written in the original data."
+          },
+          {
+            "name": "outcome",
+            "type": "integer",
+            "description": "Outcome for this side: 1 win, 0 draw, -1 loss. Derived from `wina`, which is from the attacker's point of view. Empty for 4 sides (2 battles)."
+          },
+          {
+            "name": "battle_name",
+            "type": "string",
+            "description": "Name of the battle."
+          },
+          {
+            "name": "war",
+            "type": "string",
+            "description": "War in which the battle was fought."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the battle's mid-point date."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude of the battle (WGS 84, decimal degrees); see `battles`."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude of the battle (WGS 84, decimal degrees)."
+          },
+          {
+            "name": "coordinate_precision",
+            "type": "string",
+            "description": "What the coordinates are; see `battles`."
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "isqno",
+          "is_attacker"
+        ]
+      }
+    }
+  ]
+}

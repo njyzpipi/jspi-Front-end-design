@@ -1,0 +1,51 @@
+{
+ "version": "1.0",
+ "generated_by": "scripts/build_dataset.py",
+ "sources": {
+  "waratlas": {
+   "url": "https://thewaratlas.co/data",
+   "license": "CC BY 4.0"
+  },
+  "cdb90": {
+   "url": "https://doi.org/10.5281/zenodo.23928303",
+   "license": "CC0 / Public Domain"
+  },
+  "seed": {
+   "note": "手工整理 + web_search 校验"
+  }
+ },
+ "counts": {
+  "battles": 553,
+  "battles_by_source": {
+   "waratlas": 361,
+   "cdb90": 192
+  },
+  "battles_by_theater": {
+   "china": 34,
+   "europe": 58,
+   "eastern_front": 173,
+   "mediterranean": 132,
+   "western_front": 97,
+   "pacific": 58,
+   "atlantic": 1
+  },
+  "battles_by_outcome": {
+   "draw": 41,
+   "axis_victory": 159,
+   "null": 30,
+   "allied_victory": 205,
+   "soviet_victory": 93,
+   "japanese_victory": 25
+  },
+  "countries": 34,
+  "leaders": 51,
+  "theaters": 7,
+  "operations": 14,
+  "intel_events": 49,
+  "army_groups": 23,
+  "weapons": 54,
+  "timeline": 639,
+  "people": 8406,
+  "sources": 19020
+ }
+}

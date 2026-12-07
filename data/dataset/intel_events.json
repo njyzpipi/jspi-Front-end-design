@@ -1,0 +1,1147 @@
+[
+ {
+  "slug": "enigma_polish",
+  "name": "Polish Enigma Breakthrough",
+  "nameZh": "波兰破解恩尼格玛",
+  "date": "1932-12-01",
+  "category": "codebreaking",
+  "countries": [
+   "POL"
+  ],
+  "leaders": [
+   "sikorski"
+  ],
+  "recipient": "法国与英国情报机构（1939-07 移交）",
+  "estimate": "恩尼格玛加密可被数学方法还原",
+  "reality": "完全成立，为盟国破译奠定数学基础",
+  "action": "英法据此建立布莱切利园破译体系",
+  "description": "波兰密码局雷耶夫斯基等人率先用数学方法破解德军恩尼格玛机，1939-07 将成果与样机移交英法。",
+  "impact": "为英国布莱切利园破译奠基。",
+  "sources": [
+   "Rejewski, 'How Polish Mathematicians Broke the Enigma'"
+  ]
+ },
+ {
+  "slug": "ultra_begins",
+  "name": "ULTRA Begins at Bletchley Park",
+  "nameZh": "布莱切利园 ULTRA 破译启动",
+  "date": "1939-09-01",
+  "category": "codebreaking",
+  "countries": [
+   "GBR"
+  ],
+  "leaders": [
+   "menzies"
+  ],
+  "recipient": "丘吉尔（代号 ULTRA 简报直送）",
+  "estimate": "可系统性阅读德军加密通信",
+  "reality": "成立，成为盟军最重要情报来源",
+  "action": "丘吉尔亲自掌控 ULTRA 分发，指导多场战役决策",
+  "description": "英国政府密码学校迁至布莱切利园，图灵等破译恩尼格玛，产出代号 ULTRA 的情报。",
+  "impact": "盟军得以大量阅读德军加密通信，改变战争进程。",
+  "sources": [
+   "Bletchley Park Trust"
+  ]
+ },
+ {
+  "slug": "venlo_incident",
+  "name": "Venlo Incident",
+  "nameZh": "芬洛事件",
+  "date": "1939-11-09",
+  "category": "espionage",
+  "countries": [
+   "GBR",
+   "DEU"
+  ],
+  "leaders": [
+   "menzies",
+   "canaris"
+  ],
+  "recipient": "英国 SIS 高层",
+  "estimate": "可通过谈判接触德国反希特勒军官",
+  "reality": "实为党卫队保安处(SD)设下的陷阱",
+  "action": "英国欧陆情报网被重创，SIS 从此警惕性大增",
+  "description": "德国保安处(SD)在荷兰芬洛绑架英国 SIS 两名情报官，缴获大量情报。",
+  "impact": "重创英国在欧陆的情报网，SIS 长期不敢再信。",
+  "sources": [
+   "SIS history"
+  ]
+ },
+ {
+  "slug": "operation_weserubung",
+  "name": "Operation Weserübung Intelligence Warning",
+  "nameZh": "威悉演习行动情报预警",
+  "date": "1940-04-09",
+  "category": "signals_intel",
+  "countries": [
+   "GBR",
+   "NOR",
+   "DEU"
+  ],
+  "leaders": [
+   "haakon_vii"
+  ],
+  "recipient": "英国海军部 / 挪威政府",
+  "estimate": "德国即将入侵挪威",
+  "reality": "成立，德国同日入侵丹麦挪威",
+  "action": "英国虽预警但反应迟缓，挪威抵抗不足",
+  "description": "英国收到德国入侵挪威的预警但未能有效应对，德国同日入侵丹麦挪威。",
+  "impact": "北欧沦陷，丘吉尔上台契机之一。",
+  "sources": [
+   "Naval history"
+  ]
+ },
+ {
+  "slug": "hitler_barbarossa_intel",
+  "name": "Warnings of Barbarossa",
+  "nameZh": "巴巴罗萨预警与斯大林忽视",
+  "date": "1941-06-22",
+  "category": "signals_intel",
+  "countries": [
+   "SUN",
+   "DEU",
+   "GBR"
+  ],
+  "leaders": [
+   "stalin",
+   "hitler",
+   "churchill"
+  ],
+  "recipient": "斯大林",
+  "estimate": "多路情报均警告德国即将入侵",
+  "reality": "完全成立，但斯大林判为挑拨",
+  "action": "斯大林未及时动员，苏军边境遭突袭",
+  "description": "多方情报（丘吉尔、佐尔格、红军侦察）预警德国即将入侵苏联，斯大林视为挑拨未及时动员。",
+  "impact": "苏军边境遭突袭，初期损失惨重。",
+  "sources": [
+   "Richard Sorge reports",
+   "Bletchley"
+  ]
+ },
+ {
+  "slug": "sorge_japan",
+  "name": "Sorge Reports Japan Will Not Attack USSR",
+  "nameZh": "佐尔格报告：日本不会北攻苏联",
+  "date": "1941-10-01",
+  "category": "espionage",
+  "countries": [
+   "SUN",
+   "JPN"
+  ],
+  "leaders": [
+   "stalin"
+  ],
+  "recipient": "斯大林",
+  "estimate": "日本确定南下，不会北击苏联",
+  "reality": "成立，日本 1941-12 偷袭珍珠港而非远东",
+  "action": "斯大林从远东调精锐增援莫斯科",
+  "description": "佐尔格在东京确认日本南下（而非北击苏联），使斯大林得以从远东调兵增援莫斯科。",
+  "impact": "莫斯科会战苏军获得关键预备队。",
+  "sources": [
+   "Sorge espionage ring"
+  ]
+ },
+ {
+  "slug": "pearl_harbor_warning",
+  "name": "Warnings Before Pearl Harbor",
+  "nameZh": "珍珠港前的预警",
+  "date": "1941-12-07",
+  "category": "signals_intel",
+  "countries": [
+   "USA",
+   "JPN"
+  ],
+  "leaders": [
+   "roosevelt"
+  ],
+  "recipient": "罗斯福 / 美国陆海军",
+  "estimate": "MAGIC 破译表明战争将至",
+  "reality": "成立，但未判明攻击目标是珍珠港",
+  "action": "预警未能及时传递到夏威夷前线",
+  "description": "美国破译日本外交密电(MAGIC)，预判战争将至，但未料到攻击目标是珍珠港。",
+  "impact": "太平洋舰队遭重创，美国正式参战。",
+  "sources": [
+   "MAGIC decrypts"
+  ]
+ },
+ {
+  "slug": "magic_midway",
+  "name": "MAGIC Decrypts Reveal Midway",
+  "nameZh": "MAGIC 破译锁定中途岛",
+  "date": "1942-06-04",
+  "category": "codebreaking",
+  "countries": [
+   "USA",
+   "JPN"
+  ],
+  "leaders": [
+   "nimitz"
+  ],
+  "recipient": "尼米兹",
+  "estimate": "确认日本代号 'AF' = 中途岛",
+  "reality": "完全成立，美军提前设伏",
+  "action": "尼米兹集中航母伏击联合舰队",
+  "description": "美军破译 JN-25 密码，确认日本代号'AF'=中途岛，尼米兹得以伏击联合舰队。",
+  "impact": "中途岛海战美军以少胜多，扭转太平洋局势。",
+  "sources": [
+   "US Navy cryptanalysis"
+  ]
+ },
+ {
+  "slug": "yamamoto_shootdown",
+  "name": "Yamamoto Shootdown (Vengeance)",
+  "nameZh": "山本五十六被击落（复仇行动）",
+  "date": "1943-04-18",
+  "category": "signals_intel",
+  "countries": [
+   "USA",
+   "JPN"
+  ],
+  "leaders": [
+   "nimitz",
+   "roosevelt"
+  ],
+  "recipient": "尼米兹 / 罗斯福",
+  "estimate": "破译山本视察布干维尔的精确行程",
+  "reality": "完全成立，座机按预定航线飞行",
+  "action": "美军 P-38 精确截击其座机",
+  "description": "美军破译山本视察行程，P-38 战斗机在布干维尔上空截击其座机。",
+  "impact": "日本海军核心统帅阵亡。",
+  "sources": [
+   "Operation Vengeance"
+  ]
+ },
+ {
+  "slug": "operation_mincemeat",
+  "name": "Operation Mincemeat",
+  "nameZh": "肉馅行动",
+  "date": "1943-04-30",
+  "category": "deception",
+  "countries": [
+   "GBR",
+   "DEU"
+  ],
+  "leaders": [
+   "menzies"
+  ],
+  "recipient": "德国最高统帅部（被骗方）",
+  "estimate": "伪造文件让德国相信登陆目标是希腊/撒丁",
+  "reality": "欺骗成功，德国转移兵力",
+  "action": "盟军西西里登陆时德军主力被牵制",
+  "description": "将伪造文件放入'马丁少校'尸体漂到西班牙，误导德国相信盟军将登陆希腊而非西西里。",
+  "impact": "西西里登陆时德军主力被牵制在希腊/撒丁。",
+  "sources": [
+   "Operation Mincemeat"
+  ]
+ },
+ {
+  "slug": "bodyguard",
+  "name": "Operation Bodyguard",
+  "nameZh": "保镖行动",
+  "date": "1944-06-06",
+  "category": "deception",
+  "countries": [
+   "GBR",
+   "USA",
+   "DEU"
+  ],
+  "leaders": [
+   "eisenhower",
+   "menzies"
+  ],
+  "recipient": "德国西线统帅部（被骗方）",
+  "estimate": "虚构加莱为盟军主攻方向",
+  "reality": "欺骗成功，德军误判 6 周",
+  "action": "德军装甲预备队滞留加莱，诺曼底得以巩固",
+  "description": "诺曼底登陆的总欺骗计划，含坚毅行动（虚构加莱主攻）。",
+  "impact": "德军 6 周后才确信诺曼底为主攻方向。",
+  "sources": [
+   "Operation Bodyguard"
+  ]
+ },
+ {
+  "slug": "hitler_d_day_sleep",
+  "name": "Hitler's Delay on D-Day",
+  "nameZh": "D 日希特勒的犹豫",
+  "date": "1944-06-06",
+  "category": "signals_intel",
+  "countries": [
+   "DEU"
+  ],
+  "leaders": [
+   "hitler",
+   "rundstedt"
+  ],
+  "recipient": "希特勒",
+  "estimate": "怀疑诺曼底是佯攻",
+  "reality": "误判，诺曼底正是主攻",
+  "action": "迟迟不释放装甲预备队增援滩头",
+  "description": "希特勒怀疑诺曼底是佯攻，迟迟不肯释放装甲预备队增援滩头。",
+  "impact": "盟军得以巩固滩头阵地。",
+  "sources": [
+   "German command records"
+  ]
+ },
+ {
+  "slug": "manhattan_security",
+  "name": "Manhattan Project & Atomic Espionage",
+  "nameZh": "曼哈顿计划与原子间谍",
+  "date": "1945-07-16",
+  "category": "espionage",
+  "countries": [
+   "USA",
+   "SUN",
+   "GBR"
+  ],
+  "leaders": [
+   "roosevelt",
+   "truman",
+   "stalin"
+  ],
+  "recipient": "斯大林",
+  "estimate": "苏联间谍网持续向莫斯科传递原子弹资料",
+  "reality": "成立，福克斯等泄露关键设计",
+  "action": "苏联据此加速本国原子弹工程",
+  "description": "苏联通过间谍网（如克劳斯·福克斯）渗透曼哈顿计划；7-16 三位一体核试验成功。",
+  "impact": "苏联战后迅速获得原子弹技术。",
+  "sources": [
+   "Venona decrypts",
+   "Fuchs case"
+  ]
+ },
+ {
+  "slug": "venona",
+  "name": "VENONA Project",
+  "nameZh": "薇诺娜计划",
+  "date": "1943-02-01",
+  "category": "codebreaking",
+  "countries": [
+   "USA",
+   "GBR"
+  ],
+  "leaders": [
+   "truman"
+  ],
+  "recipient": "美英反间谍机构",
+  "estimate": "苏联在美存在大规模间谍网",
+  "reality": "成立，破译数百名苏联间谍身份",
+  "action": "战后据此清算苏联间谍，成冷战证据",
+  "description": "美英破译苏联情报密电，揭示苏联在美间谍网。",
+  "impact": "战后反间谍与冷战的证据基础。",
+  "sources": [
+   "NSA Venona"
+  ]
+ },
+ {
+  "slug": "stab_wolfsschanze",
+  "name": "20 July Plot (Valkyrie)",
+  "nameZh": "7·20 刺杀希特勒（女武神行动）",
+  "date": "1944-07-20",
+  "category": "espionage",
+  "countries": [
+   "DEU"
+  ],
+  "leaders": [
+   "hitler"
+  ],
+  "recipient": "德国反抗团体",
+  "estimate": "刺杀希特勒并夺权",
+  "reality": "失败，炸弹未致死",
+  "action": "未遂后纳粹大清洗，反抗被镇压",
+  "description": "施陶芬贝格在狼穴引爆炸弹刺杀希特勒，未遂，随后大清洗。",
+  "impact": "德国国内反抗被镇压，战争继续。",
+  "sources": [
+   "Operation Valkyrie"
+  ]
+ },
+ {
+  "slug": "dutch_englandspiel",
+  "name": "Englandspiel (Dutch Radio Game)",
+  "nameZh": "英格兰游戏（荷兰电台戏）",
+  "date": "1942-03-01",
+  "category": "espionage",
+  "countries": [
+   "GBR",
+   "DEU",
+   "NLD"
+  ],
+  "leaders": [
+   "menzies"
+  ],
+  "recipient": "英国 SOE（被骗方）",
+  "estimate": "荷兰抵抗电台仍在正常运作",
+  "reality": "实为德军控制电台反向欺骗",
+  "action": "SOE 空投 50 余名特工遭捕杀",
+  "description": "德军俘虏英国特工并控制其电台，反向欺骗 SOE 空投 50 余名特工遭捕杀。",
+  "impact": "英国特工行动重大灾难。",
+  "sources": [
+   "SOE history"
+  ]
+ },
+ {
+  "slug": "nordpol",
+  "name": "Nordpol Operation",
+  "nameZh": "北极行动",
+  "date": "1942-03-01",
+  "category": "espionage",
+  "countries": [
+   "DEU",
+   "GBR",
+   "NLD"
+  ],
+  "leaders": [
+   "canaris"
+  ],
+  "recipient": "德国 Abwehr",
+  "estimate": "荷兰抵抗电台已被渗透控制",
+  "reality": "成立，Abwehr 系统性反间",
+  "action": "荷兰抵抗运动被系统性摧毁",
+  "description": "德国 Abwehr 对荷兰抵抗电台的反间行动，与 Englandspiel 关联。",
+  "impact": "荷兰抵抗运动被系统性摧毁。",
+  "sources": [
+   "Abwehr records"
+  ]
+ },
+ {
+  "slug": "richard_sorge",
+  "name": "Richard Sorge Ring",
+  "nameZh": "理查德·佐尔格谍报网",
+  "date": "1941-06-01",
+  "category": "espionage",
+  "countries": [
+   "SUN",
+   "JPN",
+   "DEU"
+  ],
+  "leaders": [
+   "stalin"
+  ],
+  "recipient": "斯大林",
+  "estimate": "预警巴巴罗萨 + 确认日本南下",
+  "reality": "两条关键判断均成立",
+  "action": "莫斯科得以从远东调兵",
+  "description": "佐尔格在东京组建谍网，预警巴巴罗萨并确认日本南下战略。",
+  "impact": "为莫斯科调兵提供依据，被列为 20 世纪最成功间谍。",
+  "sources": [
+   "Sorge ring"
+  ]
+ },
+ {
+  "slug": "fuchs_case",
+  "name": "Klaus Fuchs Espionage",
+  "nameZh": "克劳斯·福克斯间谍案",
+  "date": "1943-01-01",
+  "category": "espionage",
+  "countries": [
+   "DEU",
+   "GBR",
+   "USA",
+   "SUN"
+  ],
+  "leaders": [
+   "stalin"
+  ],
+  "recipient": "苏联内务人民委员部(NKVD)",
+  "estimate": "传递曼哈顿计划原子弹核心资料",
+  "reality": "成立，福克斯为最高价值原子间谍",
+  "action": "苏联原子弹研发大幅加速",
+  "description": "德国流亡物理学家福克斯参与曼哈顿计划期间向苏联传递原子弹资料。",
+  "impact": "苏联原子弹研发大幅加速。",
+  "sources": [
+   "FBI Fuchs file"
+  ]
+ },
+ {
+  "slug": "magic_george",
+  "name": "MAGIC Intercepts",
+  "nameZh": "MAGIC 对日破译",
+  "date": "1941-01-01",
+  "category": "codebreaking",
+  "countries": [
+   "USA"
+  ],
+  "leaders": [
+   "roosevelt"
+  ],
+  "recipient": "罗斯福 / 美国陆海军",
+  "estimate": "可阅读日本外交与海军密电",
+  "reality": "成立，产出珍珠港与中途岛关键情报",
+  "action": "奠定美日情报优势",
+  "description": "美国陆军/海军对日本外交与海军密码的系统破译，代号 MAGIC。",
+  "impact": "珍珠港预警与中途岛取胜的关键。",
+  "sources": [
+   "US cryptologic history"
+  ]
+ },
+ {
+  "slug": "double_cross",
+  "name": "Double-Cross System",
+  "nameZh": "双十字系统",
+  "date": "1942-01-01",
+  "category": "deception",
+  "countries": [
+   "GBR",
+   "DEU"
+  ],
+  "leaders": [
+   "menzies"
+  ],
+  "recipient": "英国 MI5",
+  "estimate": "策反全部在英德国间谍",
+  "reality": "成立，德国间谍网被整体反向控制",
+  "action": "成为坚毅行动等欺骗的基础",
+  "description": "MI5 策反德国在英间谍，反向输送假情报。",
+  "impact": "坚毅行动等欺骗得以成功的基础。",
+  "sources": [
+   "MI5 history"
+  ]
+ },
+ {
+  "slug": "garbo",
+  "name": "Agent Garbo (Juan Pujol)",
+  "nameZh": "特工嘉宝（胡安·普霍尔）",
+  "date": "1944-06-06",
+  "category": "deception",
+  "countries": [
+   "GBR",
+   "DEU"
+  ],
+  "leaders": [
+   "menzies"
+  ],
+  "recipient": "德国军事情报局（被骗方）",
+  "estimate": "诺曼底为佯攻，主攻在加莱",
+  "reality": "反向欺骗成功",
+  "action": "德军装甲预备队迟迟不动",
+  "description": "双面间谍'嘉宝'在 D 日后向德方谎报诺曼底为佯攻，巩固德军误判。",
+  "impact": "德军装甲预备队迟迟不动，诺曼底成功关键。",
+  "sources": [
+   "Garbo papers"
+  ]
+ },
+ {
+  "slug": "titanic",
+  "name": "Operation Titanic",
+  "nameZh": "泰坦尼克行动",
+  "date": "1944-06-06",
+  "category": "deception",
+  "countries": [
+   "GBR"
+  ],
+  "leaders": [
+   "eisenhower"
+  ],
+  "recipient": "德国西线守军（被骗方）",
+  "estimate": "制造大规模纵深空降假象",
+  "reality": "假伞兵/噪声装置成功扰乱判断",
+  "action": "德军误判空降规模",
+  "description": "D 日空投假伞兵与噪声装置，制造纵深空降假象。",
+  "impact": "扰乱德军对空降规模的判断。",
+  "sources": [
+   "Operation Titanic"
+  ]
+ },
+ {
+  "slug": "ultra_d_day_order",
+  "name": "ULTRA Confirms German D-Day Reactions",
+  "nameZh": "ULTRA 确认德军 D 日反应",
+  "date": "1944-06-06",
+  "category": "signals_intel",
+  "countries": [
+   "GBR",
+   "USA",
+   "DEU"
+  ],
+  "leaders": [
+   "eisenhower",
+   "montgomery"
+  ],
+  "recipient": "艾森豪威尔 / 蒙哥马利",
+  "estimate": "实时掌握德军指挥链反应",
+  "reality": "成立，确认希特勒延迟释放装甲预备队",
+  "action": "盟军统帅部实时调整部署",
+  "description": "布莱切利园实时破译德军指挥链，确认希特勒延迟释放装甲预备队。",
+  "impact": "盟军统帅部实时掌握敌情。",
+  "sources": [
+   "Bletchley Park"
+  ]
+ },
+ {
+  "slug": "kiska_alaska",
+  "name": "Aleutian Islands Campaign",
+  "nameZh": "阿留申群岛战役（基斯卡/阿图）",
+  "date": "1942-06-03",
+  "category": "signals_intel",
+  "countries": [
+   "USA",
+   "JPN"
+  ],
+  "leaders": [
+   "roosevelt"
+  ],
+  "recipient": "罗斯福 / 美军",
+  "estimate": "破译日军将佯攻阿留申",
+  "reality": "成立，但美军仍被牵制",
+  "action": "派兵防御阿留申，牵制兵力",
+  "description": "日军佯攻阿留申群岛，美军破译后仍派兵防御。",
+  "impact": "牵制美军兵力，但日本战略失败。",
+  "sources": [
+   "Aleutian campaign"
+  ]
+ },
+ {
+  "slug": "ghost_army",
+  "name": "Ghost Army (23rd HQ Special Troops)",
+  "nameZh": "幽灵部队（第 23 特种部队）",
+  "date": "1944-06-01",
+  "category": "deception",
+  "countries": [
+   "USA"
+  ],
+  "leaders": [
+   "bradley"
+  ],
+  "recipient": "布拉德利（第 12 集团军群）",
+  "estimate": "用充气坦克/假无线电欺骗德军",
+  "reality": "成立，多次误导德军判断",
+  "action": "掩护真实部队调动",
+  "description": "用充气坦克、假无线电、声光装置欺骗德军的美军战术欺骗部队。",
+  "impact": "在西线多次误导德军判断主攻方向。",
+  "sources": [
+   "Ghost Army history"
+  ]
+ },
+ {
+  "slug": "chinese_codebreak",
+  "name": "SACO & Chinese Intelligence",
+  "nameZh": "中美合作所与密码破译",
+  "date": "1943-04-01",
+  "category": "codebreaking",
+  "countries": [
+   "USA",
+   "CHN"
+  ],
+  "leaders": [
+   "chiang"
+  ],
+  "recipient": "蒋介石 / 美军",
+  "estimate": "建立对日破译与特种作战合作",
+  "reality": "部分成立，支撑中国战场情报",
+  "action": "中美联合对日情报与游击战",
+  "description": "中美合作所(SACO)合作对日情报与游击战，重庆方面建立对日破译体系。",
+  "impact": "支撑中国战场情报与特种作战。",
+  "sources": [
+   "SACO history"
+  ]
+ },
+ {
+  "slug": "bombing_of_coventry",
+  "name": "Coventry Raid Dilemma",
+  "nameZh": "考文垂空袭困境",
+  "date": "1940-11-14",
+  "category": "signals_intel",
+  "countries": [
+   "GBR",
+   "DEU"
+  ],
+  "leaders": [
+   "churchill"
+  ],
+  "recipient": "丘吉尔",
+  "estimate": "已破译德空袭考文垂情报",
+  "reality": "史界有争议，是否提前预警存疑",
+  "action": "据称未疏散以保护 ULTRA 保密性",
+  "description": "丘吉尔据称事先破译德空袭考文垂的情报，但为保护 ULTRA 未疏散（史界有争议）。",
+  "impact": "考文垂遭重创，ULTRA 保密性得以维持。",
+  "sources": [
+   "contested historical account"
+  ]
+ },
+ {
+  "slug": "operation_anthropoid",
+  "name": "Operation Anthropoid (Heydrich Assassination)",
+  "nameZh": "类人猿行动（刺杀海德里希）",
+  "date": "1942-05-27",
+  "category": "espionage",
+  "countries": [
+   "GBR",
+   "DEU"
+  ],
+  "leaders": [
+   "menzies"
+  ],
+  "recipient": "英国 SOE",
+  "estimate": "刺杀纳粹高官海德里希可行",
+  "reality": "成功，海德里希伤重身亡",
+  "action": "引发利迪策大屠杀，削弱纳粹情报系统",
+  "description": "捷克流亡特工在英国训练后空降，刺杀纳粹党卫军高官海德里希。",
+  "impact": "引发利迪策大屠杀，削弱纳粹情报系统。",
+  "sources": [
+   "Operation Anthropoid"
+  ]
+ },
+ {
+  "slug": "nsa_origin",
+  "name": "Predecessors of US SIGINT",
+  "nameZh": "美国信号情报前身（SIS/OP-20-G）",
+  "date": "1939-01-01",
+  "category": "codebreaking",
+  "countries": [
+   "USA"
+  ],
+  "leaders": [
+   "roosevelt"
+  ],
+  "recipient": "美国陆海军",
+  "estimate": "建立对日破译体系",
+  "reality": "成立，奠定 MAGIC 技术基础",
+  "action": "支撑太平洋战争情报优势",
+  "description": "陆军信号情报处(SIS)与海军 OP-20-G 开展对日破译，后合并为 NSA。",
+  "impact": "MAGIC 体系的技术源头。",
+  "sources": [
+   "NSA history"
+  ]
+ },
+ {
+  "slug": "fallschirm_jager",
+  "name": "Eben-Emael Glider Intelligence",
+  "nameZh": "埃本-埃马尔要塞滑翔突击情报",
+  "date": "1940-05-10",
+  "category": "recon",
+  "countries": [
+   "DEU",
+   "BEL"
+  ],
+  "leaders": [
+   "hitler"
+  ],
+  "recipient": "德国空降兵指挥部",
+  "estimate": "滑翔机奇袭可攻破'欧洲最强要塞'",
+  "reality": "成立，数小时攻陷",
+  "action": "打通法国战役北翼",
+  "description": "德军空降突击队奇袭比利时埃本-埃马尔要塞，事前充分侦察演练。",
+  "impact": "数小时内攻破'欧洲最强要塞'，打通法国战役北翼。",
+  "sources": [
+   "Eben-Emael operation"
+  ]
+ },
+ {
+  "slug": "battle_of_britain_intel",
+  "name": "RAF Chain Home Radar",
+  "nameZh": "英国本土雷达链（Chain Home）",
+  "date": "1940-07-10",
+  "category": "recon",
+  "countries": [
+   "GBR",
+   "DEU"
+  ],
+  "leaders": [
+   "churchill"
+  ],
+  "recipient": "皇家空军战斗机司令部",
+  "estimate": "雷达可提前预警德军空袭",
+  "reality": "成立，成为制空关键",
+  "action": "皇家空军得以以少胜多",
+  "description": "英国本土雷达链+指挥体系，使皇家空军能提前拦截德军空袭。",
+  "impact": "不列颠空战英国以少胜多的技术关键。",
+  "sources": [
+   "RAF Fighter Command"
+  ]
+ },
+ {
+  "slug": "swordfish_taranto",
+  "name": "Taranto Raid Intelligence",
+  "nameZh": "塔兰托突袭",
+  "date": "1940-11-11",
+  "category": "recon",
+  "countries": [
+   "GBR",
+   "ITA"
+  ],
+  "leaders": [
+   "churchill"
+  ],
+  "recipient": "英国皇家海军",
+  "estimate": "鱼雷机夜袭可重创意舰队",
+  "reality": "成立，重创 3 艘战列舰",
+  "action": "日本据此研究珍珠港",
+  "description": "英国剑鱼鱼雷机夜袭塔兰托港意大利舰队。",
+  "impact": "意大利主力舰重创，日本据此研究珍珠港。",
+  "sources": [
+   "Taranto raid"
+  ]
+ },
+ {
+  "slug": "rote_kapelle",
+  "name": "Red Orchestra (Rote Kapelle)",
+  "nameZh": "红色乐队",
+  "date": "1941-06-01",
+  "category": "espionage",
+  "countries": [
+   "SUN",
+   "DEU"
+  ],
+  "leaders": [
+   "stalin"
+  ],
+  "recipient": "莫斯科（苏联军事情报总局 GRU / NKVD）",
+  "estimate": "欧洲反纳粹谍网预警巴巴罗萨与德军意图",
+  "reality": "多份预警成立，但斯大林未充分采信",
+  "action": "为苏联提供德国军事部署关键情报",
+  "description": "活跃于西欧的苏联间谍网'红色乐队'，成员包括舒尔策-博伊森等，向莫斯科传递德军作战计划。",
+  "impact": "预警巴巴罗萨，库尔斯克前亦提供德军装甲集结情报。",
+  "sources": [
+   "GRU records",
+   "Abwehr counterintel"
+  ]
+ },
+ {
+  "slug": "lucy_ring",
+  "name": "Lucy Spy Ring (Rössler)",
+  "nameZh": "露西谍报网（罗塞勒）",
+  "date": "1943-07-01",
+  "category": "espionage",
+  "countries": [
+   "SUN",
+   "CHE",
+   "DEU"
+  ],
+  "leaders": [
+   "stalin"
+  ],
+  "recipient": "莫斯科（经瑞士中转）",
+  "estimate": "代号'韦尔特'的源头提供德国最高层决策",
+  "reality": "来源至今成谜，但情报高度准确",
+  "action": "库尔斯克会战前提供德军'堡垒行动'细节",
+  "description": "流亡瑞士的罗塞勒经营'露西'谍网，向苏联传递德国最高统帅部机密（可能来自德军内部反希特勒分子）。",
+  "impact": "库尔斯克会战苏军得以提前设防，情报价值极高。",
+  "sources": [
+   "Rudolf Rössler files"
+  ]
+ },
+ {
+  "slug": "b_dienst",
+  "name": "German Naval Codebreaking (B-Dienst)",
+  "nameZh": "德国海军密码破译（B-Dienst）",
+  "date": "1942-01-01",
+  "category": "codebreaking",
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "leaders": [
+   "canaris"
+  ],
+  "recipient": "德国海军（邓尼茨）",
+  "estimate": "破译英国海军护航密码",
+  "reality": "成立，长期阅读盟军护航队路线",
+  "action": "引导 U 艇狼群伏击大西洋护航队",
+  "description": "德国海军密码破译处 B-Dienst 破译英国海军部密码，使邓尼茨掌握盟军护航队航线。",
+  "impact": "大西洋海战前期德国 U 艇占据主动。",
+  "sources": [
+   "German naval signals history"
+  ]
+ },
+ {
+  "slug": "operation_pastorius",
+  "name": "Operation Pastorius",
+  "nameZh": "帕斯托里乌斯行动（美国本土破坏）",
+  "date": "1942-06-13",
+  "category": "espionage",
+  "countries": [
+   "DEU",
+   "USA"
+  ],
+  "leaders": [
+   "roosevelt"
+  ],
+  "recipient": "美国联邦调查局 FBI",
+  "estimate": "德国特工登陆美国实施破坏",
+  "reality": "失败，一名成员自首告发",
+  "action": "FBI 8 名特工全部落网，军事法庭审判",
+  "description": "德国 Abwehr 派 8 名破坏特工乘潜艇登陆美国长岛与佛罗里达，计划破坏工厂铁路，因内讧告发而失败。",
+  "impact": "美国本土首次挫败德国破坏行动。",
+  "sources": [
+   "FBI Pastorius case"
+  ]
+ },
+ {
+  "slug": "duquesne_ring",
+  "name": "Duquesne Spy Ring",
+  "nameZh": "杜克斯尼间谍网",
+  "date": "1941-06-28",
+  "category": "espionage",
+  "countries": [
+   "DEU",
+   "USA"
+  ],
+  "leaders": [
+   "roosevelt"
+  ],
+  "recipient": "美国联邦调查局 FBI",
+  "estimate": "德国在美大规模间谍网",
+  "reality": "成立，FBI 一举逮捕 33 人",
+  "action": "美国最大规模间谍案判决，瓦解德国在美情报网",
+  "description": "FBI 破获以弗里茨·杜克斯尼为首的德国间谍网，成员渗透军火、航运等关键行业。",
+  "impact": "珍珠港前重创德国在美情报能力。",
+  "sources": [
+   "FBI Duquesne case"
+  ]
+ },
+ {
+  "slug": "bulge_intel_failure",
+  "name": "Ardennes Offensive Intelligence Failure",
+  "nameZh": "阿登反击的情报失误",
+  "date": "1944-12-16",
+  "category": "signals_intel",
+  "countries": [
+   "USA",
+   "GBR",
+   "DEU"
+  ],
+  "leaders": [
+   "eisenhower",
+   "bradley"
+  ],
+  "recipient": "艾森豪威尔 / 布拉德利",
+  "estimate": "德军无力发动大规模反攻",
+  "reality": "误判，德军秘密集结 25 个师突袭",
+  "action": "盟军被打个措手不及，突出部危机",
+  "description": "盟军情报部门未察觉德军在阿登森林的秘密集结，导致突出部战役初期的重大被动。",
+  "impact": "西线盟军最大一次情报失误，突出部战役损失惨重。",
+  "sources": [
+   "Allied intel post-mortem"
+  ]
+ },
+ {
+  "slug": "operation_eiche",
+  "name": "Operation Eiche (Mussolini Rescue)",
+  "nameZh": "橡树行动（营救墨索里尼）",
+  "date": "1943-09-12",
+  "category": "recon",
+  "countries": [
+   "DEU",
+   "ITA"
+  ],
+  "leaders": [
+   "hitler"
+  ],
+  "recipient": "德国最高统帅部 / 斯科尔兹内",
+  "estimate": "墨索里尼被关押在格兰萨索山顶旅馆",
+  "reality": "成立，滑翔机突袭成功营救",
+  "action": "建立意大利社会共和国傀儡政权",
+  "description": "党卫军斯科尔兹内率滑翔机突击队突袭格兰萨索，营救被囚的墨索里尼。",
+  "impact": "墨索里尼复出，意大利北部继续依附德国作战。",
+  "sources": [
+   "Operation Eiche"
+  ]
+ },
+ {
+  "slug": "operation_zeppelin",
+  "name": "Operation Zeppelin",
+  "nameZh": "齐柏林行动（对苏渗透）",
+  "date": "1942-01-01",
+  "category": "espionage",
+  "countries": [
+   "DEU",
+   "SUN"
+  ],
+  "leaders": [
+   "canaris"
+  ],
+  "recipient": "德国 Abwehr",
+  "estimate": "向苏联后方渗透破坏与策反",
+  "reality": "成效有限，多数被苏反间谍破获",
+  "action": "苏联后方反间谍压力加大",
+  "description": "德国 Abwehr 向苏联腹地空投特工与破坏小组，企图策动反苏势力。",
+  "impact": "大部分被苏联内务部门识破，战果有限。",
+  "sources": [
+   "Abwehr records"
+  ]
+ },
+ {
+  "slug": "canaris_double",
+  "name": "Canaris's Double Game",
+  "nameZh": "卡纳里斯的双面博弈",
+  "date": "1941-01-01",
+  "category": "espionage",
+  "countries": [
+   "DEU"
+  ],
+  "leaders": [
+   "canaris"
+  ],
+  "recipient": "德国军事情报局局长（内部）",
+  "estimate": "Abwehr 内部存在反希特勒力量",
+  "reality": "卡纳里斯本人长期暗中阻挠纳粹",
+  "action": "部分德军情报泄露给盟国，削弱纳粹",
+  "description": "德国军事情报局局长卡纳里斯暗中同情抵抗运动，Abwehr 部分行动被其有意削弱或泄露。",
+  "impact": "德国情报体系内部矛盾，战后卡纳里斯因参与 7·20 阴谋被处决。",
+  "sources": [
+   "Abwehr history"
+  ]
+ },
+ {
+  "slug": "d_day_weather",
+  "name": "D-Day Weather Forecast",
+  "nameZh": "D 日气象预报（斯泰格）",
+  "date": "1944-06-05",
+  "category": "signals_intel",
+  "countries": [
+   "USA",
+   "GBR"
+  ],
+  "leaders": [
+   "eisenhower"
+  ],
+  "recipient": "艾森豪威尔",
+  "estimate": "6 月 6 日有一段可登陆的气象窗口",
+  "reality": "成立，德军气象学家误判无窗口",
+  "action": "艾森豪威尔拍板 6 月 6 日登陆",
+  "description": "盟军首席气象官斯泰格准确预判 6 月 6 日短暂放晴窗口，而德军以为风暴持续、放松戒备。",
+  "impact": "诺曼底登陆得以抓住唯一窗口，德军措手不及。",
+  "sources": [
+   "Stagg forecast records"
+  ]
+ },
+ {
+  "slug": "operation_copperhead",
+  "name": "Operation Copperhead (Montgomery Double)",
+  "nameZh": "铜头蛇行动（蒙哥马利替身）",
+  "date": "1944-05-25",
+  "category": "deception",
+  "countries": [
+   "GBR",
+   "DEU"
+  ],
+  "leaders": [
+   "eisenhower"
+  ],
+  "recipient": "德国情报（被骗方）",
+  "estimate": "让德国误以为蒙哥马利在直布罗陀",
+  "reality": "替身演员克莱夫顿·詹姆斯成功误导",
+  "action": "强化'主攻不在诺曼底'的误判",
+  "description": "蒙哥马利替身赴直布罗陀亮相，配合保镖行动制造盟军将在地中海行动的假象。",
+  "impact": "巩固德军对诺曼底登陆方向的误判。",
+  "sources": [
+   "Operation Copperhead"
+  ]
+ },
+ {
+  "slug": "dieppe_intel",
+  "name": "Dieppe Raid (Jubilee) Intelligence",
+  "nameZh": "迪耶普突袭（庆典行动）",
+  "date": "1942-08-19",
+  "category": "recon",
+  "countries": [
+   "GBR",
+   "CAN",
+   "DEU"
+  ],
+  "leaders": [
+   "montgomery"
+  ],
+  "recipient": "盟军联合参谋部",
+  "estimate": "试探德军海防并夺取恩尼格玛材料",
+  "reality": "惨败，加军伤亡惨重，但获得教训",
+  "action": "为诺曼底登陆提供海防攻坚经验",
+  "description": "盟军 1942 年突袭迪耶普港，伤亡惨重，但（部分目的）验证了大规模登陆的困难。",
+  "impact": "为 1944 年诺曼底登陆积累关键教训。",
+  "sources": [
+   "Operation Jubilee"
+  ]
+ },
+ {
+  "slug": "operation_corona",
+  "name": "Operation Corona (Radio Spoofing)",
+  "nameZh": "日冕行动（无线电欺骗）",
+  "date": "1943-01-01",
+  "category": "signals_intel",
+  "countries": [
+   "GBR",
+   "DEU"
+  ],
+  "leaders": [
+   "menzies"
+  ],
+  "recipient": "皇家空军（对德广播）",
+  "estimate": "用德语播音员扰乱德军夜间战斗机指挥",
+  "reality": "成立，成功干扰德军空战指挥",
+  "action": "减轻盟军夜间轰炸损失",
+  "description": "盟军招募德语流利者冒充德国地面指挥，向德军夜间战斗机发布虚假指令。",
+  "impact": "扰乱德国夜间防空，降低盟军轰炸机损失。",
+  "sources": [
+   "RAF Corona"
+  ]
+ },
+ {
+  "slug": "soviet_partisan_intel",
+  "name": "Soviet Partisan Intelligence",
+  "nameZh": "苏联游击队情报网",
+  "date": "1943-01-01",
+  "category": "recon",
+  "countries": [
+   "SUN",
+   "DEU"
+  ],
+  "leaders": [
+   "stalin"
+  ],
+  "recipient": "苏军总参谋部",
+  "estimate": "敌后游击队可提供德军铁路调动情报",
+  "reality": "成立，配合'铁路战争'行动",
+  "action": "巴格拉季昂前大规模破坏德军后勤",
+  "description": "苏联游击队深入敌后，侦察德军兵力调动并破坏铁路桥梁，为正规军提供情报。",
+  "impact": "巴格拉季昂前夕'铁路战争'瘫痪德军补给线。",
+  "sources": [
+   "Soviet partisan archives"
+  ]
+ },
+ {
+  "slug": "central_bureau_frumel",
+  "name": "Central Bureau & FRUMEL (Pacific SIGINT)",
+  "nameZh": "中央局与 FRUMEL（太平洋信号情报）",
+  "date": "1942-01-01",
+  "category": "codebreaking",
+  "countries": [
+   "AUS",
+   "USA",
+   "GBR"
+  ],
+  "leaders": [
+   "macarthur"
+  ],
+  "recipient": "麦克阿瑟（西南太平洋战区）",
+  "estimate": "破译日本陆军/海军作战密码",
+  "reality": "成立，为西南太平洋反攻提供情报",
+  "action": "支撑新几内亚、菲律宾等战役",
+  "description": "澳美联合的中央局(Central Bureau)与 FRUMEL 破译日本通信，为麦克阿瑟西南太平洋反攻提供情报。",
+  "impact": "西南太平洋战区情报优势的关键。",
+  "sources": [
+   "Australian signals history"
+  ]
+ },
+ {
+  "slug": "colossus_lorenz",
+  "name": "Colossus & Lorenz Cipher",
+  "nameZh": "巨人机与洛伦兹密码",
+  "date": "1944-02-01",
+  "category": "codebreaking",
+  "countries": [
+   "GBR",
+   "DEU"
+  ],
+  "leaders": [
+   "menzies"
+  ],
+  "recipient": "布莱切利园（纽曼/弗劳尔斯）",
+  "estimate": "可用电子计算机破译德军最高统帅部洛伦兹密码",
+  "reality": "成立，世界首台可编程电子计算机",
+  "action": "阅读希特勒与元帅间的最高级通信",
+  "description": "布莱切利园为破译德军洛伦兹电传密码，研制出世界首台电子计算机'巨人机'。",
+  "impact": "盟军得以阅读德军最高统帅部机密，为现代计算机奠基。",
+  "sources": [
+   "Bletchley Park Colossus"
+  ]
+ }
+]

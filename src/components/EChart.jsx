@@ -1,0 +1,80 @@
+import { useEffect, useRef, useState } from 'react';
+import * as echarts from 'echarts/core';
+import { GraphChart, HeatmapChart, ScatterChart, TreeChart } from 'echarts/charts';
+import { GridComponent, LegendComponent, TooltipComponent, VisualMapComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
+import { Alert, Spin } from 'antd';
+
+echarts.use([
+  GraphChart,
+  HeatmapChart,
+  ScatterChart,
+  TreeChart,
+  GridComponent,
+  LegendComponent,
+  TooltipComponent,
+  VisualMapComponent,
+  CanvasRenderer
+]);
+
+export default function EChart({ option, label, onPointClick }) {
+  const containerRef = useRef(null);
+  const chartRef = useRef(null);
+  const clickHandlerRef = useRef(onPointClick);
+  const [ready, setReady] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    clickHandlerRef.current = onPointClick;
+  }, [onPointClick]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return undefined;
+
+    let chart;
+    const handleResize = () => chart?.resize();
+    const handleClick = params => clickHandlerRef.current?.(params);
+    const handleFinished = () => setReady(true);
+
+    try {
+      chart = echarts.init(container, null, { renderer: 'canvas' });
+      chartRef.current = chart;
+      chart.on('click', handleClick);
+      chart.on('finished', handleFinished);
+      window.addEventListener('resize', handleResize);
+      setError('');
+    } catch (initializationError) {
+      setError(initializationError.message || '图表初始化失败');
+    }
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      chart?.off('click', handleClick);
+      chart?.off('finished', handleFinished);
+      chart?.dispose();
+      chartRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!chartRef.current || error) return;
+    try {
+      chartRef.current.setOption(option, { notMerge: true, lazyUpdate: true });
+      chartRef.current.resize();
+    } catch (renderError) {
+      setError(renderError.message || '图表渲染失败');
+    }
+  }, [option, error]);
+
+  if (error) {
+    return <Alert className="analysis-chart-error" type="error" showIcon message="图表暂时无法显示" description={error} />;
+  }
+
+  return (
+    <div className="analysis-chart-frame" aria-label={label} role="img">
+      {!ready && <div className="analysis-chart-loading"><Spin size="small" /></div>}
+      <div className="analysis-chart-canvas" ref={containerRef} />
+    </div>
+  );
+}

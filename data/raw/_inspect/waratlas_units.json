@@ -1,0 +1,587 @@
+[
+ {
+  "slug": "15th_army_group",
+  "name": "15th Army Group",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/15th_army_group"
+ },
+ {
+  "slug": "16th_division",
+  "name": "16th Division",
+  "primary_faction_slug": "fatah_halab",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "Q25242044",
+  "url": "https://thewaratlas.co/commanders/16th_division"
+ },
+ {
+  "slug": "1st_baltic_front",
+  "name": "1st Baltic Front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/1st_baltic_front"
+ },
+ {
+  "slug": "1st_belorussian_front",
+  "name": "1st Belorussian Front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/1st_belorussian_front"
+ },
+ {
+  "slug": "1st_polish_army",
+  "name": "1st Polish Army",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/1st_polish_army"
+ },
+ {
+  "slug": "1st_ukrainian_front",
+  "name": "1st Ukrainian Front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/1st_ukrainian_front"
+ },
+ {
+  "slug": "2nd_army",
+  "name": "2nd Army",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/2nd_army"
+ },
+ {
+  "slug": "2nd_army_commander",
+  "name": "2nd Army commander",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/2nd_army_commander"
+ },
+ {
+  "slug": "2nd_belorussian_front",
+  "name": "2nd Belorussian Front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/2nd_belorussian_front"
+ },
+ {
+  "slug": "32nd_army",
+  "name": "32nd Army",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/32nd_army"
+ },
+ {
+  "slug": "3rd_belorussian_front",
+  "name": "3rd Belorussian Front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/3rd_belorussian_front"
+ },
+ {
+  "slug": "3rd_fleet",
+  "name": "3rd Fleet",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/3rd_fleet"
+ },
+ {
+  "slug": "4th_army",
+  "name": "4th Army",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/4th_army"
+ },
+ {
+  "slug": "4th_panzer_army",
+  "name": "4th Panzer Army",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/4th_panzer_army"
+ },
+ {
+  "slug": "6th_army",
+  "name": "6th Army",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/6th_army"
+ },
+ {
+  "slug": "7th_fleet",
+  "name": "7th Fleet",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/7th_fleet"
+ },
+ {
+  "slug": "abu_jabal_brigade",
+  "name": "(Abu Jabal Brigade)",
+  "primary_faction_slug": "syrian_arab_republic",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/abu_jabal_brigade"
+ },
+ {
+  "slug": "admiral_of_the_fleet",
+  "name": "Admiral of the Fleet",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/admiral_of_the_fleet"
+ },
+ {
+  "slug": "army_group_a",
+  "name": "Army Group A",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/army_group_a"
+ },
+ {
+  "slug": "army_group_b",
+  "name": "Army Group B",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/army_group_b"
+ },
+ {
+  "slug": "army_group_centre",
+  "name": "Army Group Centre",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/army_group_centre"
+ },
+ {
+  "slug": "army_group_don",
+  "name": "Army Group Don",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/army_group_don"
+ },
+ {
+  "slug": "army_group_south",
+  "name": "Army Group South",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/army_group_south"
+ },
+ {
+  "slug": "b_5_front",
+  "name": "B-5 Front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/b_5_front"
+ },
+ {
+  "slug": "b2_front",
+  "name": "B2 Front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/b2_front"
+ },
+ {
+  "slug": "b3_front",
+  "name": "B3 Front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/b3_front"
+ },
+ {
+  "slug": "bill_garrison",
+  "name": "Bill Garrison",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/bill_garrison"
+ },
+ {
+  "slug": "bryansk_front",
+  "name": "Bryansk Front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/bryansk_front"
+ },
+ {
+  "slug": "central_front",
+  "name": "Central Front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/central_front"
+ },
+ {
+  "slug": "chief_of_army_staff",
+  "name": "Chief of Army Staff",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/chief_of_army_staff"
+ },
+ {
+  "slug": "combined_fleet",
+  "name": "Combined Fleet",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/combined_fleet"
+ },
+ {
+  "slug": "don_front",
+  "name": "Don Front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/don_front"
+ },
+ {
+  "slug": "eighth_army",
+  "name": "Eighth Army",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/eighth_army"
+ },
+ {
+  "slug": "exchief_of_army_staff",
+  "name": "Ex.Chief of Army Staff",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/exchief_of_army_staff"
+ },
+ {
+  "slug": "excorps_commander",
+  "name": "Ex.Corps Commander",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/excorps_commander"
+ },
+ {
+  "slug": "fifth_fleet",
+  "name": "Fifth Fleet",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/fifth_fleet"
+ },
+ {
+  "slug": "general_of_division_bernadotte",
+  "name": "General of Division Bernadotte",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/general_of_division_bernadotte"
+ },
+ {
+  "slug": "givati_brigade",
+  "name": "Givati Brigade",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/givati_brigade"
+ },
+ {
+  "slug": "i_caucasian_corps",
+  "name": "I Caucasian Corps",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/i_caucasian_corps"
+ },
+ {
+  "slug": "i_corps",
+  "name": "I Corps",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/i_corps"
+ },
+ {
+  "slug": "ii_corps",
+  "name": "II Corps",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/ii_corps"
+ },
+ {
+  "slug": "iii_corps",
+  "name": "III Corps",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/iii_corps"
+ },
+ {
+  "slug": "iv_corps",
+  "name": "IV Corps",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/iv_corps"
+ },
+ {
+  "slug": "james-van-fleet",
+  "name": "James Van Fleet",
+  "primary_faction_slug": "south_korea",
+  "birth_year": "1892",
+  "death_year": "1992",
+  "wikidata_qid": "Q490171",
+  "url": "https://thewaratlas.co/commanders/james-van-fleet"
+ },
+ {
+  "slug": "northern_sun_battalion",
+  "name": "Northern Sun Battalion",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/northern_sun_battalion"
+ },
+ {
+  "slug": "raqqa_front",
+  "name": "Raqqa front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/raqqa_front"
+ },
+ {
+  "slug": "raqqa_hawks_brigade",
+  "name": "Raqqa Hawks Brigade",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/raqqa_hawks_brigade"
+ },
+ {
+  "slug": "second_army",
+  "name": "Second Army",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/second_army"
+ },
+ {
+  "slug": "seventh_army",
+  "name": "Seventh Army",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/seventh_army"
+ },
+ {
+  "slug": "sixth_army",
+  "name": "Sixth Army",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/sixth_army"
+ },
+ {
+  "slug": "southwestern_front",
+  "name": "Southwestern Front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/southwestern_front"
+ },
+ {
+  "slug": "squadron",
+  "name": "Squadron",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "Q955920",
+  "url": "https://thewaratlas.co/commanders/squadron"
+ },
+ {
+  "slug": "stalingrad_front",
+  "name": "Stalingrad Front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/stalingrad_front"
+ },
+ {
+  "slug": "task_force_74",
+  "name": "Task Force 74",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/task_force_74"
+ },
+ {
+  "slug": "tenth_army",
+  "name": "Tenth Army",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/tenth_army"
+ },
+ {
+  "slug": "third_panzer_army",
+  "name": "Third Panzer Army",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/third_panzer_army"
+ },
+ {
+  "slug": "vardar_army",
+  "name": "Vardar Army",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "Q7369909",
+  "url": "https://thewaratlas.co/commanders/vardar_army"
+ },
+ {
+  "slug": "vii_corps",
+  "name": "VII Corps",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "Q7907012",
+  "url": "https://thewaratlas.co/commanders/vii_corps"
+ },
+ {
+  "slug": "voronezh_front",
+  "name": "Voronezh Front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/voronezh_front"
+ },
+ {
+  "slug": "western_front",
+  "name": "Western Front",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/western_front"
+ },
+ {
+  "slug": "william_f_garrison",
+  "name": "William F. Garrison",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/william_f_garrison"
+ },
+ {
+  "slug": "william_wing_loring",
+  "name": "William Wing Loring",
+  "primary_faction_slug": "",
+  "birth_year": "1818",
+  "death_year": "1886",
+  "wikidata_qid": "Q4356926",
+  "url": "https://thewaratlas.co/commanders/william_wing_loring"
+ },
+ {
+  "slug": "xiv_panzer_corps",
+  "name": "XIV Panzer Corps",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/xiv_panzer_corps"
+ },
+ {
+  "slug": "xxv_army_corps",
+  "name": "XXV Army Corps",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/xxv_army_corps"
+ },
+ {
+  "slug": "xxviii_corps",
+  "name": "XXVIII Corps",
+  "primary_faction_slug": "",
+  "birth_year": "",
+  "death_year": "",
+  "wikidata_qid": "",
+  "url": "https://thewaratlas.co/commanders/xxviii_corps"
+ }
+]

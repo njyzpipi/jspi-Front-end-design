@@ -1,0 +1,138 @@
+===== wars.csv  (493 data rows) =====
+COLS: ['slug', 'title', 'era_slug', 'period', 'start_year', 'end_year', 'status', 'wikidata_qid', 'url']
+   ['1860_civil_conflict_in_mount_lebanon_and_damascus', '1860 civil conflict in Mount Lebanon and Damascus', 'continental_expansion', '1860', '1860', '1860', 'scaffolded', 'Q3772246', 'https://thewaratlas.co/wars/1860_civil_conflict_in_mount_lebanon_and_damascus']
+   ['1893_franco_siamese_crisis', '1893 Franco-Siamese crisis', 'imperial', '1893', '1893', '1893', 'scaffolded', 'Q1359846', 'https://thewaratlas.co/wars/1893_franco_siamese_crisis']
+   ['1947_1948_civil_war_in_mandatory_palestine', '1947–1948 Civil War in Mandatory Palestine', 'cold_war', '1947-1948', '1947', '1948', 'scaffolded', 'Q2379101', 'https://thewaratlas.co/wars/1947_1948_civil_war_in_mandatory_palestine']
+   ['1948_arab_israeli_war', '1948 Arab–Israeli War', 'cold_war', '1948-1949', '1948', '1949', 'scaffolded', 'Q49092', 'https://thewaratlas.co/wars/1948_arab_israeli_war']
+===== factions.csv  (425 data rows) =====
+COLS: ['slug', 'name', 'wikidata_qid', 'url']
+   ['17th_lancers', '17th Lancers', 'Q4553634', 'https://thewaratlas.co/factions/17th_lancers']
+   ['afghan_government', 'Afghan government', 'Q30747910', 'https://thewaratlas.co/factions/afghan_government']
+   ['afghan-mujahideen', 'Afghan Mujahideen', 'Q21000730', 'https://thewaratlas.co/factions/afghan-mujahideen']
+   ['afghanistan', 'Afghanistan', 'Q889', 'https://thewaratlas.co/factions/afghanistan']
+   ['afghans', 'Afghans', 'Q2556103', 'https://thewaratlas.co/factions/afghans']
+   ['al_qaeda', 'Al-Qaeda', 'Q34490', 'https://thewaratlas.co/factions/al_qaeda']
+===== battles.csv  (3010 data rows) =====
+COLS: ['slug', 'title', 'war_slug', 'campaign_slug', 'year', 'date_iso', 'date_display', 'location', 'lat', 'lng', 'coord_precision', 'coord_source', 'result', 'intensity', 'confidence_level', 'is_indexable', 'wikidata_qid', 'wikipedia_url', 'url']
+   ['1842_retreat_from_kabul_b', '1842 retreat from Kabul', 'first_anglo_afghan_war', '', '1842', '1842-01-01', 'January 1, 1842', '', '34.289167', '70.038333', 'exact', 'battle_p625', '', '0', '', 'True', 'Q908888', 'https://en.wikipedia.org/wiki/1842_retreat_from_Kabul', 'https://thewaratlas.co/battles/1842_retreat_from_kabul_b']
+   ['1871_battle_of_the_col_des_beni_aicha_b', '1871 Battle of the Col des Beni Aïcha', 'mokrani_revolt', '', '1871', '1871-04-19', 'April 19, 1871', '', '36.734799', '3.57957', 'exact', 'battle_p625', '', '26', '', 'True', 'Q104830263', 'https://en.wikipedia.org/wiki/1871_Battle_of_the_Col_des_Beni_Aïcha', 'https://thewaratlas.co/battles/1871_battle_of_the_col_des_beni_aicha_b']
+   ['1939_1940_winter_offensive_b', '1939–1940 Winter Offensive', 'second_sino_japanese_war', '', '1940', '1940-03-01', 'March 1, 1940', '', '', '', '', '', '', '79', '', 'True', 'Q705319', 'https://en.wikipedia.org/wiki/1939–1940_Winter_Offensive', 'https://thewaratlas.co/battles/1939_1940_winter_offensive_b']
+   ['1939_invasion_of_poland_b', '1939 Invasion of Poland', 'wwii', '', '1939', '1939-09-01', 'September 1, 1939', '', '', '', '', '', '', '99', '', 'True', 'Q150812', 'https://en.wikipedia.org/wiki/1939_Invasion_of_Poland', 'https://thewaratlas.co/battles/1939_invasion_of_poland_b']
+===== battle_forces.csv  (3905 data rows) =====
+COLS: ['battle_slug', 'side', 'strength_low', 'strength_high', 'confidence', 'source_slug']
+   ['1842_retreat_from_kabul_b', "Émirat d'Afghanistan", '4000', '10000', 'medium', '']
+   ['1871_battle_of_the_col_des_beni_aicha_b', 'France', '2300', '2300', 'medium', '']
+   ['1871_battle_of_the_col_des_beni_aicha_b', 'Kingdom of Ait Abbas', '2000', '2000', 'medium', '']
+   ['1939_1940_winter_offensive_b', 'Empire of Japan', '850000', '850000', 'medium', '']
+===== battle_casualties.csv  (2713 data rows) =====
+COLS: ['battle_slug', 'side', 'casualties_low', 'casualties_high', 'confidence', 'source_slug']
+   ['1842_retreat_from_kabul_b', 'Empire britannique', '16600', '16600', 'medium', '']
+   ['1939_1940_winter_offensive_b', 'Empire of Japan', '20000', '20000', 'medium', '']
+   ['1939_1940_winter_offensive_b', 'Republic of China', '64432', '64432', 'medium', '']
+   ['1939_invasion_of_poland_b', 'Germany', '59000', '59000', 'medium', '']
+===== commanders.csv  (8012 data rows) =====
+COLS: ['slug', 'name', 'primary_faction_slug', 'birth_year', 'death_year', 'wikidata_qid', 'url']
+   ['15th_army_group', '15th Army Group', '', '', '', '', 'https://thewaratlas.co/commanders/15th_army_group']
+   ['16th_division', '16th Division', 'fatah_halab', '', '', 'Q25242044', 'https://thewaratlas.co/commanders/16th_division']
+   ['1st_baltic_front', '1st Baltic Front', '', '', '', '', 'https://thewaratlas.co/commanders/1st_baltic_front']
+   ['1st_belorussian_front', '1st Belorussian Front', '', '', '', '', 'https://thewaratlas.co/commanders/1st_belorussian_front']
+
+===== manifest.json =====
+{
+  "name": "The War Atlas — Open Dataset",
+  "description": "Structured facts from The War Atlas battles catalogue: battles with dates, coordinates (with precision provenance), results, source-cited force-strength and casualty ranges, wars, commanders, factions, and source references. Contains structured data only — harvested Wikipedia prose (CC BY-SA) is deliberately excluded so the compilation can be licensed CC BY 4.0.",
+  "version": "2026-07-03",
+  "generated_at": "2026-07-03T02:24:58.862887+00:00",
+  "site": "https://thewaratlas.co",
+  "dataset_page": "https://thewaratlas.co/data",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "The War Atlas — thewaratlas.co",
+    "attribution_url": "https://thewaratlas.co",
+    "notes": "Free to share and adapt with attribution. Please credit 'The War Atlas — thewaratlas.co' and link to https://thewaratlas.co. Underlying facts are largely derived from Wikidata (CC0); the compilation, selection, and curation are licensed CC BY 4.0."
+  },
+  "citation": "The War Atlas (2026). The War Atlas Open Dataset (version 2026-07-03). https://thewaratlas.co/data",
+  "files": {
+    "battles.csv": {
+      "rows": 3010
+    },
+    "battle_forces.csv": {
+      "rows": 3905
+    },
+    "battle_casualties.csv": {
+      "rows": 2713
+    },
+    "wars.csv": {
+      "rows": 493
+    },
+    "commanders.csv": {
+      "rows": 8012
+    },
+    "factions.csv": {
+      "rows": 425
+    },
+    "sourc
+
+===== battles.json first item =====
+type: list len: 3010
+{
+  "slug": "1842_retreat_from_kabul_b",
+  "title": "1842 retreat from Kabul",
+  "war_slug": "first_anglo_afghan_war",
+  "campaign_slug": "",
+  "year": 1842,
+  "date_iso": "1842-01-01",
+  "date_display": "January 1, 1842",
+  "location": "",
+  "lat": 34.289167,
+  "lng": 70.038333,
+  "coord_precision": "exact",
+  "coord_source": "battle_p625",
+  "result": "",
+  "intensity": 0,
+  "confidence_level": "",
+  "is_indexable": true,
+  "wikidata_qid": "Q908888",
+  "wikipedia_url": "https://en.wikipedia.org/wiki/1842_retreat_from_Kabul",
+  "url": "https://thewaratlas.co/battles/1842_retreat_from_kabul_b",
+  "forces": [
+    {
+      "side": "Émirat d'Afghanistan",
+      "strength_low": 4000,
+      "strength_high": 10000,
+      "confidence": "medium",
+      "source_slug": ""
+    }
+  ],
+  "casualties": [
+    {
+      "side": "Empire britannique",
+      "casualties_low": 16600,
+      "casualties_high": 16600,
+      "confidence": "medium",
+      "source_slug": ""
+    }
+  ],
+  "commanders": [
+    {
+      "slug": "mohammad_akbar_khan",
+      "name": "Mohammad Akbar Khan",
+      "side": "Emirate of Kabul",
+      "rank": ""
+    }
+  ],
+  "source_slugs": [
+    "isbn-0333418379",
+    "isbn-9781789140101",
+    "isbn-0060505087",
+    "isbn-9780712665285",
+    "isbn-3882218533",
+    "isbn-0333456726",
+    "isbn-0850452759",
+    "isbn-9781599211770",
+    "isbn-9781408818305",
+    "isbn-0192827995",
+    "the-north-american-review-c-1-v-55-english-in-afghanistan-1842"
+  ]
+}

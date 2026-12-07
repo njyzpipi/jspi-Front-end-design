@@ -1,32 +1,26 @@
-// 演示报告数据。coords 的顺序是 [经度, 纬度]，不是 [纬度, 经度]。
-const reports = [
-  {id:'RPT-0428',title:'北部走廊出现多源交通中断报告',place:'NERAVA · NORTH CORRIDOR',time:'14:26Z',type:'security',tag:'HIGH',severity:'high',city:'Nerava',coords:[31.4,35.2],description:'多个公开信息源报告北部交通走廊通行受限。当前信息仍在交叉核验，建议持续关注后续更新。',confidence:'72%',source:'公开通报 · 3 个来源'},
-  {id:'RPT-0425',title:'维拉沿岸通信服务间歇异常',place:'VEYRA · EASTERN COAST',time:'13:58Z',type:'infrastructure',tag:'WATCH',severity:'watch',city:'Veyra',coords:[39.1,27.3],description:'沿岸通信服务出现间歇性中断报告，影响范围尚未确认。相关基础设施状态仍在评估。',confidence:'64%',source:'基础设施监测 · 2 个来源'},
-  {id:'RPT-0421',title:'索雷尔城区临时安置点启用',place:'SORELL · SOUTH DISTRICT',time:'13:12Z',type:'humanitarian',tag:'INFO',severity:'normal',city:'Sorell',coords:[24.4,31.2],description:'地方机构公告新增临时安置能力，服务范围和开放时段以当地公开信息为准。',confidence:'88%',source:'地方公告 · 4 个来源'},
-  {id:'RPT-0419',title:'沿海港区作业效率下降',place:'VEYRA · PORT ZONE',time:'12:45Z',type:'infrastructure',tag:'WATCH',severity:'watch',city:'Veyra',coords:[36.7,28.6],description:'港口公开运营指标较周平均值有所下降，可能与天气和物流拥堵相关。因果关系未确认。',confidence:'59%',source:'公开运营数据 · 2 个来源'},
-  {id:'RPT-0416',title:'区域边境口岸排队时间增加',place:'NERAVA · BORDER GATE',time:'11:32Z',type:'security',tag:'INFO',severity:'normal',city:'Nerava',coords:[33.8,37.7],description:'口岸公开信息显示等待时间上升。数据为模拟训练样例，不代表真实地点或实时状态。',confidence:'81%',source:'公开公告 · 3 个来源'},
-  {id:'RPT-0412',title:'南部区域强风天气预警发布',place:'SORELL · SOUTH DISTRICT',time:'10:54Z',type:'humanitarian',tag:'WATCH',severity:'watch',city:'Sorell',coords:[22.8,29.4],description:'气象机构发布强风预警，可能影响道路、航空及户外活动。请以官方预报为准。',confidence:'91%',source:'环境监测 · 5 个来源'},
-  {id:'RPT-0408',title:'跨区能源供应波动报告',place:'CENTRAL · GRID 04',time:'09:38Z',type:'infrastructure',tag:'INFO',severity:'normal',city:'Nerava',coords:[29.6,32.3],description:'模拟能源运行数据出现短时波动，正在与需求变化和天气数据进行关联分析。',confidence:'68%',source:'模拟遥测 · 2 个来源'},
-  {id:'RPT-0404',title:'区域医疗物资需求上升',place:'SORELL · CENTRAL CLINIC',time:'08:16Z',type:'humanitarian',tag:'INFO',severity:'normal',city:'Sorell',coords:[25.8,30.5],description:'模拟公共服务数据提示部分医疗物资需求增加，当前供给状态待进一步核实。',confidence:'76%',source:'公共服务简报 · 2 个来源'}
-];
-window.ORBIT_REPORTS = reports;
+// React supplies the shared report records before Cesium creates its entities.
+let reports = [];
 
 // 保存地图和页面当前状态。let 表示后续会改值，const 表示变量本身不重新赋值。
 let viewer;
 let currentFilter = 'all';
+let timeCutoff = Number.POSITIVE_INFINITY;
 const entities = new Map();
-const layerState = {events:true,zones:true,borders:true,highResolution:true};
-const countryBorderLayers = [];
-const boundaryLayerCache = new Map();
+const layerState = {events:true,zones:true,borders:true,graticule:true,highResolution:true};
+let historicalBoundaryLayers=[];
+let historicalBoundaryData;
+let historicalDataRequest;
+let historicalBuildSequence=0;
+let historicalLabels=[];
 let borderSuppressedByZoom=false;
 let highResolutionLayer;
 let closeUpImageryLayer;
-let activeBoundaryLevel='';
-let requestedBoundaryLevel='';
-let loadingBoundaryLevel=false;
 let globeInitialization;
+let graticuleLayer;
+let currentHistoryYear=1945;
+let currentHistorySnapshot='';
 const globalView = {longitude:23,latitude:24,height:21300000};
-const colors = {high:'#ff705f',watch:'#f3b856',normal:'#57c8f2'};
+const colors = {military:'#b84c53',political:'#b47e37',humanitarian:'#348cb2'};
 
 // file:// 模式下有些浏览器不允许 Cesium 用网络请求读取本地文件。
 // 这里临时加载一个普通脚本，让它把打包好的离线资源交给页面。
@@ -114,8 +108,9 @@ async function initGlobeOnce(){
     });
   // 第一层是全球底图，后面再叠加更清晰的影像图层。
   const baseLayer=new Cesium.ImageryLayer(baseImagery);
-  baseLayer.brightness=.94;
-  baseLayer.contrast=1.08;
+  baseLayer.brightness=.78;
+  baseLayer.contrast=1.14;
+  baseLayer.saturation=.78;
   try{
     if(offlineAssets)useOfflineCesiumData(offlineAssets.json);
     viewer = new Cesium.Viewer('cesiumContainer',{
@@ -142,9 +137,10 @@ async function initGlobeOnce(){
   viewer.scene.globe.baseColor=Cesium.Color.fromCssColorString('#0a1724');
   viewer.scene.globe.showGroundAtmosphere=true;
   viewer.scene.skyAtmosphere.show=true;
+  if(viewer.scene.skyBox)viewer.scene.skyBox.show=true;
   viewer.scene.fog.enabled=true;
   viewer.scene.fog.density=0.00008;
-  viewer.scene.backgroundColor=Cesium.Color.fromCssColorString('#03070d');
+  viewer.scene.backgroundColor=Cesium.Color.fromCssColorString('#040b16');
   viewer.scene.screenSpaceCameraController.minimumZoomDistance=1800;
   viewer.scene.screenSpaceCameraController.maximumZoomDistance=29000000;
   viewer.scene.screenSpaceCameraController.inertiaZoom=.35;
@@ -153,7 +149,10 @@ async function initGlobeOnce(){
   bindWheelZoom();
   // NASA 影像覆盖全球中近景。瓦片缺失时 Cesium 仍可显示下面的 8K 底图。
   highResolutionLayer=new Cesium.ImageryLayer(highResolutionProvider);
-  highResolutionLayer.alpha=1;
+  highResolutionLayer.alpha=.78;
+  highResolutionLayer.brightness=.72;
+  highResolutionLayer.contrast=1.18;
+  highResolutionLayer.saturation=.58;
   viewer.imageryLayers.add(highResolutionLayer);
   highResolutionLayer.show=layerState.highResolution;
   let imageryErrors=0;
@@ -187,12 +186,31 @@ async function initGlobeOnce(){
   viewer.camera.changed.addEventListener(scheduleBoundaryLevel);
   viewer.camera.changed.addEventListener(updateCloseUpImagery);
   updateCloseUpImagery();
-  addCountryLabels();addReports();addFocusZones();
+  addGraticule();addReports();addFocusZones();
   scheduleBoundaryLevel();
+  void updateHistoricalBoundaries(currentHistoryYear);
   viewer.screenSpaceEventHandler.setInputAction((movement)=>{
     const picked=viewer.scene.pick(movement.position);
     if(picked&&picked.id&&picked.id.properties&&picked.id.properties.reportId){selectReport(picked.id.properties.reportId.getValue());}
   },Cesium.ScreenSpaceEventType.LEFT_CLICK);
+}
+// 绘制地理坐标经纬网，让历史地图保持可读的空间参照。
+function addGraticule(){
+  const collection=new Cesium.PolylineCollection();
+  const color=Cesium.Color.fromCssColorString('#d1b477').withAlpha(.2);
+  const material=Cesium.Material.fromType(Cesium.Material.ColorType,{color});
+  for(let longitude=-180;longitude<=180;longitude+=15){
+    const positions=[];
+    for(let latitude=-87;latitude<=87;latitude+=3)positions.push(longitude,latitude);
+    collection.add({positions:Cesium.Cartesian3.fromDegreesArray(positions),width:.8,material});
+  }
+  for(let latitude=-75;latitude<=75;latitude+=15){
+    const positions=[];
+    for(let longitude=-180;longitude<=180;longitude+=3)positions.push(longitude,latitude);
+    collection.add({positions:Cesium.Cartesian3.fromDegreesArray(positions),width:.8,material});
+  }
+  viewer.scene.primitives.add(collection);
+  graticuleLayer=collection;
 }
 // 相机越靠近地面，在线高清图层越有用；城市近景暂时隐藏全球边界线。
 function updateCloseUpImagery(){
@@ -221,147 +239,180 @@ function bindWheelZoom(){
     }
   },Cesium.ScreenSpaceEventType.WHEEL);
 }
-// 相机高度越低，使用的国家边界数据越精细；最靠近地面时不画全球边界。
-const boundaryLevels=[
-  {id:'world',label:'全球概览',maximumHeight:12000000,file:'./assets/world/ne_10m_admin_0_countries_lod_world.js'},
-  {id:'regional',label:'区域细节',maximumHeight:3500000,file:'./assets/world/ne_10m_admin_0_countries_lod_region.js'},
-  {id:'detailed',label:'完整精度',maximumHeight:0,file:'./assets/world/ne_10m_admin_0_countries_lod_detail.js'}
-];
-const closeBoundaryLevel={id:'none',label:'城市近景',maximumHeight:-1,file:''};
-// primitive 被 Cesium 销毁后不能再设置属性，这个检查用于跳过失效对象。
+const majorHistoricalStates=new Set([
+  'China','Japan','Germany (Prussia)','Russia (Soviet Union)','United States of America',
+  'United Kingdom','France','Italy/Sardinia','Poland','India','Netherlands','Austria',
+  'Czechoslovakia','Finland','Yugoslavia','Romania','Egypt','Australia','Canada'
+]);
+const chineseHistoricalNames={
+  'Afghanistan':'阿富汗王国','Albania':'阿尔巴尼亚王国','Algeria':'法属阿尔及利亚','Argentina':'阿根廷','Australia':'澳大利亚联邦',
+  'Austria':'奥地利共和国','Belgium':'比利时王国','Bolivia':'玻利维亚','Brazil':'巴西合众国','Bulgaria':'保加利亚王国',
+  'Cambodia (Kampuchea)':'柬埔寨','Canada':'加拿大','Chile':'智利','China':'中华民国','Colombia':'哥伦比亚',
+  'Congo':'比属刚果','Congo, Democratic Republic of (Zaire)':'刚果','Costa Rica':'哥斯达黎加','Cuba':'古巴',
+  'Czechoslovakia':'捷克斯洛伐克','Danzig':'但泽自由市','Denmark':'丹麦王国','Dominican Republic':'多米尼加共和国',
+  'Egypt':'埃及王国','Ecuador':'厄瓜多尔','Estonia':'爱沙尼亚共和国','Ethiopia':'埃塞俄比亚帝国','Finland':'芬兰共和国',
+  'France':'法兰西共和国','Germany (Prussia)':'德意志国（纳粹德国）','Greece':'希腊王国','Hungary':'匈牙利王国',
+  'Iceland':'冰岛王国','India':'英属印度','Indonesia':'荷属东印度','Iran (Persia)':'伊朗王国','Iraq':'伊拉克王国',
+  'Ireland':'爱尔兰','Italy/Sardinia':'意大利王国','Japan':'大日本帝国','Jordan':'外约旦酋长国','Korea':'日本统治下朝鲜',
+  'Latvia':'拉脱维亚共和国','Lebanon':'法属黎巴嫩','Libya':'意属利比亚','Lithuania':'立陶宛共和国','Luxembourg':'卢森堡大公国',
+  'Mexico':'墨西哥','Mongolia':'蒙古人民共和国','Morocco':'摩洛哥','Myanmar (Burma)':'缅甸','Nepal':'尼泊尔王国',
+  'Netherlands':'荷兰王国','New Zealand':'新西兰','Nicaragua':'尼加拉瓜','Norway':'挪威王国','Oman':'马斯喀特苏丹国',
+  'Palestine':'巴勒斯坦托管地','Panama':'巴拿马','Paraguay':'巴拉圭','Peru':'秘鲁','Philippines':'菲律宾联邦',
+  'Poland':'波兰共和国','Portugal':'葡萄牙','Puerto Rico':'波多黎各','Rumania':'罗马尼亚王国',
+  'Russia (Soviet Union)':'苏维埃社会主义共和国联盟','Saudi Arabia':'沙特阿拉伯王国','South Africa':'南非联邦',
+  'Spain':'西班牙','Sudan':'英埃共管苏丹','Sweden':'瑞典','Switzerland':'瑞士','Syria':'法属叙利亚',
+  'Taiwan':'日本统治下台湾','Thailand':'泰王国','Tibet':'西藏地方政府','Turkey (Ottoman Empire)':'土耳其共和国',
+  'United Kingdom':'大不列颠及北爱尔兰联合王国','United States of America':'美利坚合众国',
+  'Uruguay':'乌拉圭','Venezuela':'委内瑞拉','Vietnam (Annam/Cochin China/Tonkin)':'法属印度支那','Yemen (Arab Republic of Yemen)':'也门王国',
+  'Yugoslavia':'南斯拉夫王国','Alaska':'阿拉斯加（美国）','Hawaii':'夏威夷（美国）',
+  'Aden':'亚丁殖民地','Bahamas':'巴哈马群岛','Barbados':'巴巴多斯','Belize':'英属洪都拉斯','Bhutan':'不丹王国',
+  'British Cameroons':'英属喀麦隆','British Somaliland (Somaliland Republic)':'英属索马里兰','British Togoland':'英属多哥兰',
+  'Brunei':'文莱','Cape Verde':'佛得角','Central African Republic':'乌班吉沙立','Chad':'乍得','Cyprus':'塞浦路斯',
+  'Djibouti':'法属索马里','East Aden Protectorate':'东亚丁保护地','East Timor':'葡属帝汶','Eritrea':'意属厄立特里亚',
+  'Equatorial Guinea':'西属几内亚','Federated Malay States':'马来联邦','Fiji':'斐济','French Guyana':'法属圭亚那',
+  'French Polynesia':'法属波利尼西亚','Gabon':'法属加蓬','Gambia':'英属冈比亚','Guadeloupe':'瓜德罗普',
+  'Guatemala':'危地马拉','Guinea':'法属几内亚','Guinea-Bissau':'葡属几内亚','Guyana':'英属圭亚那','Haiti':'海地',
+  'Honduras':'洪都拉斯','Italian Somaliland':'意属索马里','Jamaica':'英属牙买加','Kenya':'英属肯尼亚',
+  'Laos':'法属老挝','Madagascar (Malagasy)':'法属马达加斯加','Malta':'马耳他','Martinique':'马提尼克',
+  'Mauritania':'法属毛里塔尼亚','Mauritius':'毛里求斯','Mozambique':'葡属莫桑比克','Namibia':'西南非洲',
+  'New Caledonia and Dependencies':'新喀里多尼亚','Newfoundland':'纽芬兰自治领','Niger':'法属尼日尔','Nigeria':'英属尼日利亚',
+  'Papua':'澳属巴布亚','Qatar':'卡塔尔','Reunion':'留尼汪','Rwanda-Urundi':'卢旺达-乌隆迪','Sabah (North Borneo)':'英属北婆罗洲',
+  'Sarawak':'砂拉越','Senegal':'法属塞内加尔','Sierra Leone':'英属塞拉利昂','Solomon Islands':'所罗门群岛保护领',
+  'Southern Sakhalin Island':'日本统治下南桦太','Straits Settlements':'海峡殖民地','Surinam':'荷属苏里南',
+  'Togo':'法属多哥','Trinidad and Tobago':'英属特立尼达','Tunisia':'法属突尼斯','Uganda':'英属乌干达',
+  'Zanzibar':'桑给巴尔苏丹国','Angola':'葡属安哥拉','Benin':'法属达荷美','Botswana':'贝专纳保护地',
+  'Cameroon':'喀麦隆托管地',"Cote D'Ivoire":'法属科特迪瓦','El Salvador':'萨尔瓦多共和国','Ghana':'英属黄金海岸',
+  'Inini':'法属圭亚那内地领地','Lesotho':'巴苏陀兰保护地','Liberia':'利比里亚共和国','Malawi':'尼亚萨兰保护地',
+  'Maldives':'马尔代夫苏丹国','Mali':'法属苏丹','New Guinea (German New Guinea) (Kaiser Wilhelmsland)':'德属新几内亚',
+  'Spanish Morocco':'西属摩洛哥','Spanish West Africa':'西属西非','Sri Lanka (Ceylon)':'英属锡兰',
+  'Swaziland (Eswatini)':'斯威士兰保护地','Tanzania (Tanganyika)':'坦噶尼喀托管地',
+  'Unfederated Malay States':'马来属邦','United Arab Emirates':'特鲁西尔诸酋长国','Zambia':'北罗得西亚',
+  'Zimbabwe (Rhodesia)':'南罗得西亚','German Democratic Republic':'德意志民主共和国',
+  'German Federal Republic':'德意志联邦共和国','Korea, People\'s Republic of':'朝鲜人民共和国',
+  'Korea, Republic of':'大韩民国'
+};
+// 国家名称随年度状态数据切换；高空只显示主要国家，放大后逐步增加标签。
+function countryNameInChinese(name,year){
+  if(name==='France')return year>=1940&&year<=1943?'维希法国／被占领区':'法兰西共和国';
+  if(name==='Germany (Prussia)')return year===1945?'德国（盟军占领区）':'德意志国（纳粹德国）';
+  if(name==='Austria')return year>=1938&&year<=1944?'德意志国（合并奥地利）':'奥地利共和国';
+  if(name==='Poland')return year===1939?'波兰（德苏占领）':year>=1940&&year<=1944?'波兰流亡政府':'波兰共和国';
+  if(name==='Netherlands'&&year>=1940&&year<=1944)return '荷兰（德国占领区）';
+  if(name==='Italy/Sardinia'&&year>=1943&&year<=1944)return '意大利王国／意大利社会共和国';
+  return chineseHistoricalNames[name]||'';
+}
 function liveBoundaryLayer(layer){
   return layer&&(!layer.isDestroyed||!layer.isDestroyed());
 }
-// 相机移动时会连续触发事件，所以等短暂停稳后再决定要切到哪一级。
+async function loadHistoricalBoundaryData(){
+  if(historicalBoundaryData)return historicalBoundaryData;
+  if(historicalDataRequest)return historicalDataRequest;
+  historicalDataRequest=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='./assets/world/historical/cshapes_wwii.js?v=land-borders';
+    script.onload=()=>{
+      historicalBoundaryData=window.ORBIT_HISTORICAL_BOUNDARIES;
+      delete window.ORBIT_HISTORICAL_BOUNDARIES;
+      script.remove();
+      if(historicalBoundaryData)resolve(historicalBoundaryData);
+      else reject(new Error('CShapes historical boundary data did not initialize.'));
+    };
+    script.onerror=()=>{script.remove();reject(new Error('Could not load the local CShapes historical boundaries.'));};
+    document.head.append(script);
+  }).catch(error=>{
+    historicalDataRequest=null;
+    throw error;
+  });
+  return historicalDataRequest;
+}
 function scheduleBoundaryLevel(){
   if(!viewer)return;
   clearTimeout(scheduleBoundaryLevel.timer);
   scheduleBoundaryLevel.timer=setTimeout(()=>{
-    const height=viewer.camera.positionCartographic.height;
-    const level=height<650000
-      ? closeBoundaryLevel
-      : boundaryLevels.find(item=>height>item.maximumHeight)||boundaryLevels.at(-1);
-    if(level.id===activeBoundaryLevel){
-      requestedBoundaryLevel='';
-      return;
-    }
-    if(level.id===requestedBoundaryLevel)return;
-    requestedBoundaryLevel=level.id;
-    void drainBoundaryLevels();
-  },420);
+    borderSuppressedByZoom=viewer.camera.positionCartographic.height<450000;
+    historicalBoundaryLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=layerState.borders&&!borderSuppressedByZoom;});
+    updateCountryNameLabels();
+    viewer.scene.requestRender();
+  },220);
 }
-// 串行处理边界切换请求，避免快速缩放时多个异步加载互相覆盖。
-async function drainBoundaryLevels(){
-  if(loadingBoundaryLevel)return;
-  loadingBoundaryLevel=true;
-  while(requestedBoundaryLevel){
-    const level=requestedBoundaryLevel==='none'
-      ? closeBoundaryLevel
-      : boundaryLevels.find(item=>item.id===requestedBoundaryLevel);
-    requestedBoundaryLevel='';
-    if(!level)continue;
-    if(level.id===activeBoundaryLevel)continue;
-    try{
-      const nextLayers=await buildBoundaryLevel(level);
-      if(requestedBoundaryLevel){
-        nextLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=false;});
-        continue;
-      }
-      countryBorderLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=false;});
-      const validLayers=nextLayers.filter(liveBoundaryLayer);
-      countryBorderLayers.splice(0,countryBorderLayers.length,...validLayers);
-      countryBorderLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=layerState.borders&&!borderSuppressedByZoom;});
-      activeBoundaryLevel=level.id;
-      updateMapStatus(`NASA 500m 影像 · Natural Earth ${level.label}`);
-      viewer.scene.requestRender();
-    }catch(error){
-      console.error(`Local ${level.id} country boundaries could not be loaded.`,error);
-      updateMapStatus('8K 本地影像 · 国界加载失败');
-      requestedBoundaryLevel='';
-    }
-  }
-  loadingBoundaryLevel=false;
-}
-// 读取某一级边界文件，把经纬度折线分批交给 Cesium，并保存以便复用。
-async function buildBoundaryLevel(level){
-  if(level.id==='none')return [];
-  const cachedLayers=boundaryLayerCache.get(level.id);
-  if(cachedLayers)return cachedLayers;
-  const script=document.createElement('script');
-  script.src=level.file;
-  let features;
-  try{
-    await new Promise((resolve,reject)=>{
-      script.onload=resolve;
-      script.onerror=()=>reject(new Error(`Could not load ${level.file}`));
-      document.head.append(script);
-    });
-    features=window.ORBIT_COUNTRY_BOUNDARIES.features;
-  }finally{
-    delete window.ORBIT_COUNTRY_BOUNDARIES;
-    script.remove();
-  }
+async function updateHistoricalBoundaries(year,snapshotDate=`${year}1231`){
+  currentHistoryYear=year;
+  currentHistorySnapshot=snapshotDate;
+  const requestId=++historicalBuildSequence;
   const nextLayers=[];
-  const batchSize=8;
-  const boundaryStyle={
-    world:{width:1.1,alpha:.34},
-    regional:{width:1.35,alpha:.52},
-    detailed:{width:1.7,alpha:.78}
-  }[level.id]||{width:1.2,alpha:.45};
-  const boundaryColor=Cesium.Color.fromCssColorString('#79d8ed').withAlpha(boundaryStyle.alpha);
+  const nextLabels=[];
   try{
-    for(let start=0;start<features.length;start+=batchSize){
-      const collection=new Cesium.PolylineCollection();
-      features.slice(start,start+batchSize).forEach(feature=>{
-      countryLines(feature.geometry).forEach(line=>{
-          collection.add({
-          positions:Cesium.Cartesian3.fromDegreesArray(line.flat()),
-            width:boundaryStyle.width,
-            material:Cesium.Material.fromType(Cesium.Material.ColorType,{
-              color:boundaryColor
-            })
-          });
-        });
-      });
-      collection.show=false;
-      viewer.scene.primitives.add(collection);
-      nextLayers.push(collection);
+    if(!viewer)await initGlobe();
+    if(!viewer||requestId!==historicalBuildSequence)return;
+    const data=await loadHistoricalBoundaryData();
+    if(requestId!==historicalBuildSequence)return;
+    const features=data.features.filter(feature=>feature.from<=snapshotDate&&feature.to>=snapshotDate);
+    const landBorders=data.landBordersByYear[year];
+    const borderColor=Cesium.Color.fromCssColorString('#48c8ff').withAlpha(.78);
+
+    for(let start=0;start<features.length;start+=8){
+      if(requestId!==historicalBuildSequence){
+        nextLabels.forEach(label=>viewer.entities.remove(label));
+        return;
+      }
+      for(const feature of features.slice(start,start+8)){
+        const labelName=countryNameInChinese(feature.name,year);
+        const [longitude,latitude]=feature.capital;
+        if(labelName&&Number.isFinite(longitude)&&Number.isFinite(latitude)&&Math.abs(latitude)<90){
+          const label=viewer.entities.add({id:`historical-country-${year}-${feature.code}-${feature.name}`,position:Cesium.Cartesian3.fromDegrees(longitude,latitude,1200),show:false,properties:{historicalCountry:true,countryName:feature.name,displayName:labelName,majorState:majorHistoricalStates.has(feature.name)},label:{text:labelName,font:'600 13px "Noto Serif SC", "Songti SC", serif',fillColor:Cesium.Color.fromCssColorString('#f0dfbd').withAlpha(.92),outlineColor:Cesium.Color.fromCssColorString('#211a10'),outlineWidth:3,style:Cesium.LabelStyle.FILL_AND_OUTLINE,verticalOrigin:Cesium.VerticalOrigin.CENTER,distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0,23000000),scaleByDistance:new Cesium.NearFarScalar(500000,1,15000000,.72)}});
+          nextLabels.push(label);
+        }
+      }
       await new Promise(resolve=>setTimeout(resolve,0));
     }
-  }catch(error){
-    nextLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=false;});
-    throw error;
-  }
-  const validLayers=nextLayers.filter(liveBoundaryLayer);
-  boundaryLayerCache.set(level.id,validLayers);
-  return validLayers;
-}
-// 清理线段中重复的相邻点，避免 Cesium 绘制零长度线段。
-function countryLines(geometry){
-  const lines=geometry.type==='LineString'
-    ? [geometry.coordinates]
-    : geometry.type==='MultiLineString'
-      ? geometry.coordinates
-      : [];
-  return lines.map(line=>{
-    const clean=[];
-    line.forEach(([longitude,latitude])=>{
-      const point=[Math.abs(latitude)>=89.999999999?0:longitude,latitude];
-      const previous=clean[clean.length-1];
-      if(!previous||previous[0]!==point[0]||previous[1]!==point[1])clean.push(point);
+
+    if(requestId!==historicalBuildSequence){
+      nextLabels.forEach(label=>viewer.entities.remove(label));
+      return;
+    }
+    const color=Cesium.ColorGeometryInstanceAttribute.fromColor(borderColor);
+    const borders=new Cesium.GroundPolylinePrimitive({
+      geometryInstances:landBorders.map(line=>new Cesium.GeometryInstance({
+        geometry:new Cesium.GroundPolylineGeometry({
+          positions:Cesium.Cartesian3.fromDegreesArray(line),
+          width:1.25,
+        }),
+        attributes:{color},
+      })),
+      appearance:new Cesium.PolylineColorAppearance(),
+      classificationType:Cesium.ClassificationType.TERRAIN,
+      allowPicking:false,
     });
-    return clean;
-  }).filter(line=>line.length>=2);
+    viewer.scene.groundPrimitives.add(borders);
+    nextLayers.push(borders);
+    historicalBoundaryLayers.filter(liveBoundaryLayer).forEach(layer=>viewer.scene.groundPrimitives.remove(layer));
+    historicalLabels.forEach(label=>viewer.entities.remove(label));
+    historicalBoundaryLayers=nextLayers;
+    historicalLabels=nextLabels;
+    nextLayers.forEach(layer=>{layer.show=layerState.borders&&!borderSuppressedByZoom;});
+    updateCountryNameLabels();
+    updateMapStatus(`CShapes 2.0 · ${year}年历史国界`);
+    viewer.scene.requestRender();
+  }catch(error){
+    console.error('Historical CShapes boundaries could not be loaded.',error?.stack||error);
+    nextLayers.filter(liveBoundaryLayer).forEach(layer=>viewer.scene.groundPrimitives.remove(layer));
+    nextLabels.forEach(label=>viewer.entities.remove(label));
+    updateMapStatus(`本地历史国界加载失败：${error?.message||'未知错误'}`);
+  }
 }
-// 在地球上放置少量国家名称，远离全球视角时自动隐藏。
-function addCountryLabels(){
-  const labels=[['CANADA',-103,58],['UNITED STATES',-100,39],['MEXICO',-102,22],['BRAZIL',-52,-11],['ARGENTINA',-65,-37],['UNITED KINGDOM',-3,54],['FRANCE',2,47],['GERMANY',10,51],['SPAIN',-4,40],['RUSSIA',93,60],['EGYPT',30,27],['INDIA',79,23],['CHINA',104,36],['JAPAN',138,37],['AUSTRALIA',134,-25]];
-  labels.forEach(([name,longitude,latitude])=>viewer.entities.add({id:`country-label-${name}`,position:Cesium.Cartesian3.fromDegrees(longitude,latitude,2000),label:{text:name,font:'11px IBM Plex Mono, monospace',fillColor:Cesium.Color.fromCssColorString('#d7eaf2').withAlpha(.82),outlineColor:Cesium.Color.fromCssColorString('#06111b'),outlineWidth:3,style:Cesium.LabelStyle.FILL_AND_OUTLINE,verticalOrigin:Cesium.VerticalOrigin.CENTER,distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0,15500000),disableDepthTestDistance:Number.POSITIVE_INFINITY}}));
+function updateCountryNameLabels(){
+  if(!viewer)return;
+  const height=viewer.camera.positionCartographic.height;
+  historicalLabels.forEach(label=>{
+    const major=label.properties.majorState.getValue();
+    const name=label.properties.displayName.getValue();
+    label.show=layerState.borders&&!borderSuppressedByZoom&&(height>11000000?major:height>7000000?major||name.length<8:true);
+  });
 }
 // 把报告的经纬度变成地球上的点、城市标签和影响范围圈。
 function addReports(){
   reports.forEach((report,index)=>{
-    const color=Cesium.Color.fromCssColorString(colors[report.severity]);
+    const color=Cesium.Color.fromCssColorString(colors[report.type]);
     const position=Cesium.Cartesian3.fromDegrees(report.coords[0],report.coords[1],0);
     const entity=viewer.entities.add({id:`report-${report.id}`,position,properties:{reportId:report.id},point:{pixelSize:12,outlineWidth:2,outlineColor:color.withAlpha(.55),color:color.withAlpha(.93),disableDepthTestDistance:Number.POSITIVE_INFINITY},label:{text:report.city.toUpperCase(),font:'10px IBM Plex Mono',fillColor:Cesium.Color.WHITE,outlineColor:Cesium.Color.BLACK,outlineWidth:3,style:Cesium.LabelStyle.FILL_AND_OUTLINE,verticalOrigin:Cesium.VerticalOrigin.BOTTOM,pixelOffset:new Cesium.Cartesian2(0,-10),distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0,8500000),disableDepthTestDistance:Number.POSITIVE_INFINITY},ellipse:{semiMajorAxis:85000+index*8500,semiMinorAxis:85000+index*8500,height:50,material:color.withAlpha(.08),outline:true,outlineColor:color.withAlpha(.33),outlineWidth:1}});
     entities.set(report.id,entity);
@@ -369,28 +420,43 @@ function addReports(){
 }
 // 创建三块示例关注区域，用椭圆标出大致范围。
 function addFocusZones(){
-  const zones=[{name:'NERAVA',lon:31.4,lat:35.2,r:180000,color:'#ff705f'},{name:'VEYRA',lon:38,lat:28,r:220000,color:'#f3b856'},{name:'SORELL',lon:24.5,lat:30.3,r:190000,color:'#53bff0'}];
+  const zones=[
+    {name:'EASTERN EUROPE THEATRE · SCHEMATIC',lon:30,lat:52,r:1100000,color:'#ff705f'},
+    {name:'WESTERN EUROPE THEATRE · SCHEMATIC',lon:2,lat:50,r:650000,color:'#f3b856'},
+    {name:'ASIA-PACIFIC THEATRE · SCHEMATIC',lon:145,lat:19,r:2100000,color:'#53bff0'}
+  ];
   zones.forEach(z=>viewer.entities.add({name:z.name,position:Cesium.Cartesian3.fromDegrees(z.lon,z.lat),ellipse:{semiMajorAxis:z.r,semiMinorAxis:z.r*.72,height:50,material:Cesium.Color.fromCssColorString(z.color).withAlpha(.075),outline:true,outlineColor:Cesium.Color.fromCssColorString(z.color).withAlpha(.43),outlineWidth:1}}));
 }
 // 根据当前类别筛选报告，并重新生成左侧可点击的列表。
 // 更新选中报告；fly 为 true 时，让相机飞到该报告附近。
 function selectReport(id,fly=false){
   const report=reports.find(r=>r.id===id);if(!report)return;
-  if(viewer){const entity=entities.get(id);viewer.selectedEntity=entity;if(fly)viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(report.coords[0],report.coords[1],1700000),orientation:{heading:0,pitch:Cesium.Math.toRadians(-48),roll:0},duration:2.1});}
+  if(viewer){
+    const entity=entities.get(id);
+    viewer.selectedEntity=entity;
+    if(fly){
+      const focus=Cesium.BoundingSphere.fromPoints([Cesium.Cartesian3.fromDegrees(report.coords[0],report.coords[1],0)]);
+      viewer.camera.flyToBoundingSphere(focus,{duration:2.1,offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-90),640000)});
+    }
+  }
   window.dispatchEvent(new CustomEvent('orbit:select-report',{detail:report}));
 }
 // 将界面上的开关状态同步到 Cesium 图层，并请求地图重绘。
 function setLayers(){
   if(!viewer)return;
   reports.forEach(report=>{
-    const visible=layerState.events&&(currentFilter==='all'||report.type===currentFilter);
+    const visible=layerState.events
+      &&(currentFilter==='all'||report.type===currentFilter)
+      &&Date.parse(report.timestamp)<=timeCutoff;
     const entity=entities.get(report.id);
     if(entity)entity.show=visible;
   });
   viewer.entities.values.forEach(entity=>{
     if(entity.ellipse&&!entity.properties?.reportId)entity.show=layerState.zones;
   });
-  countryBorderLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=layerState.borders&&!borderSuppressedByZoom;});
+  historicalBoundaryLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=layerState.borders&&!borderSuppressedByZoom;});
+  updateCountryNameLabels();
+  if(graticuleLayer)graticuleLayer.show=layerState.graticule!==false;
   if(highResolutionLayer)highResolutionLayer.show=layerState.highResolution;
   if(closeUpImageryLayer)closeUpImageryLayer.show=layerState.highResolution&&viewer.camera.positionCartographic.height<5000000;
   viewer.scene.requestRender();
@@ -400,10 +466,22 @@ function updateMapStatus(message){
 }
 // 将 Cesium 的操作封装成接口，由 React 组件通过这些方法控制地图。
 window.ORBIT_MAP_API={
-  init:()=>initGlobe(),
+  init:(reportData)=>{
+    reports=reportData;
+    return initGlobe();
+  },
   selectReport:(id,fly=false)=>selectReport(id,fly),
   setLayer:(name,visible)=>{layerState[name]=visible;setLayers();},
   setFilter:(filter)=>{currentFilter=filter;setLayers();},
+  setTimeCutoff:(timestamp)=>{
+    timeCutoff=Date.parse(timestamp);
+    const year=Number(String(timestamp).slice(0,4));
+    const month=Number(String(timestamp).slice(5,7));
+    const lastDay=new Date(Date.UTC(year,month,0)).getUTCDate();
+    const snapshotDate=`${year}${String(month).padStart(2,'0')}${String(lastDay).padStart(2,'0')}`;
+    if(Number.isFinite(year)&&year>=1937&&year<=1945&&snapshotDate!==currentHistorySnapshot)void updateHistoricalBoundaries(year,snapshotDate);
+    setLayers();
+  },
   returnHome:()=>{
     if(viewer)viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(globalView.longitude,globalView.latitude,globalView.height),orientation:{heading:0,pitch:Cesium.Math.toRadians(-90),roll:0},duration:2});
   },

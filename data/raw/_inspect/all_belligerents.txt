@@ -1,0 +1,1405 @@
+=== War Atlas force/casualty SIDES (908) ===
+   
+   14 e Infanterie indigène du Bengale (500 mutins Cipaye)
+   AFDL
+   ALN
+   AMISOM
+   AQAP
+   AQIM
+   AQMI
+   Abkhazia
+   Afghan Mujahideen
+   Afghanistan
+   Afghans
+   Ait Atta
+   Al Rashid
+   Al-Qaeda
+   Al-Qaeda in Iraq
+   Al-Qaïda
+   Al-Shabaab
+   Alabama
+   Alemania Nazi
+   Algeria
+   Algérie
+   Allemagne
+   Alliance du Nord
+   Alliance nationale
+   Alliance nationale somalienne
+   Allied Powers
+   Allies
+   Amérindiens
+   Ankara Government
+   Ansar
+   Ansar Dine
+   Ansar al-Sharia
+   Anti-Gaddafi forces
+   Arab Higher Committee
+   Arab League
+   Arab Liberation Army
+   Argentina
+   Argentine
+   Argentine Confederation
+   Armenia
+   Armenian National Council
+   Armenian Revolutionary Federation
+   Army of Conquest
+   Armée de la conquête
+   Armée de libération nationale
+   Armée des Andes
+   Armée des émigrés
+   Armée du Mahdi
+   Armée française
+   Armée islamique en Irak
+   Armée nationale irlandaise
+   Armée populaire yougoslave
+   Armée unitaire
+   Artsakh
+   Ashanti Empire
+   Australia
+   Austria
+   Austria-Hungary
+   Austrian Empire
+   Autonomous Administration of North and East Syria
+   Autorités lyonnaises insurgées
+   Avar Khanate
+   Axis
+   Azawad
+   Azerbaijan
+   Azerbaïdjan
+   Ba'athist Iraq
+   Ba'athist Syria
+   Baden
+   Baku Commune
+   Bakufu
+   Balli Kombëtar
+   Balmaceda Government
+   Baltische Landeswehr
+   Banda Oriental
+   Bangladesh
+   Barakzais
+   Batavian Commonwealth
+   Batavian Republic
+   Bavaria
+   Beiyang government
+   Belgium
+   Bharatpur State
+   Black Brunswickers
+   Black Flag Army
+   Blancos
+   Bolivia
+   Bolsheviks
+   Bosnia and Herzegovina
+   Bourbon Spain
+   British Army
+   British Empire
+   British and New Zealand colonial forces
+   Brûlés
+   Bulgaria
+   Burkina Faso
+   Burma
+   Burmese Empire
+   CJTF–OIR
+   CMU
+   CNDP
+   CSA (Confederacy)
+   CSP-DPA
+   Cabinet of Yemen
+   Camp nationaliste
+   Canada
+   Canada-Uni
+   Carlistas
+   Carlists
+   Carrancistas
+   Carrerinos
+   Cartel de Sinaloa
+   Catholic and Royal Armies
+   Catholic and Royal Army
+   Caucasian Imamate
+   Central African Republic
+   Central Powers
+   Centralist Republic of Mexico
+   Centro-caspian Dictatorship
+   Cerrito Government
+   Chad
+   Chadian National Army
+   Chambre des représentants
+   Chechen Republic of Ichkeria
+   Cherokee
+   Cheyenne
+   Chile
+   Chilean patriots
+   Chili
+   China
+   Chinese Communist Party
+   Chinese Red Army
+   Chinese Soviet Republic
+   Chouans
+   Christinos
+   Circassia
+   Circassie
+   Coalition
+   Coalition of the willing
+   Coeur D' Alenes
+   Colombian government
+   Colonie de Virginie
+   Colons allemands
+   Colorados
+   Comanche
+   Comanches
+   Communist Party of India (Maoist)
+   Compagnie anglaise des Indes orientales
+   Company
+   Confederación Argentina
+   Confederación Perú-Boliviana
+   Confederate States
+   Confederate States (Confederacy)
+   Confederate States of America
+   Confederated Cities of the Cauca Valley. Supreme Junta of Santafé
+   Confrérie Chin
+   Confédération suisse (« Confédération des XIII cantons »)
+   Congo River Alliance
+   Congresistas
+   Congress Poland
+   Congressionist Junta
+   Congressist Rebels
+   Conseil administratif d'État
+   Conseil de transition du Sud
+   Conseil national de transition
+   Conseil provisoire
+   Conservatives
+   Constitutionalists
+   Conventionists
+   Corée du Nord
+   Corée du Sud
+   Couronne d'Espagne
+   Croatia
+   Croatie
+   Cuba
+   Cuban rebels
+   Cuban separatists
+   Curdistão iraquiano
+   Czechoslovak Legion
+   Czechoslovakia
+   DFNS
+   DR Congo
+   Dahomey
+   Defense Government
+   Democratic Republic of East Timor
+   Democratic Republic of Vietnam
+   Democratic Republic of the Congo
+   Denmark
+   Denmark–Norway
+   Dinastia Qajar
+   Directorate of Ukraine
+   Domaine de Hirosaki
+   Domaine de Satsuma
+   Dominican Republic
+   Duchy of Schleswig
+   Duchy of Warsaw
+   Duché de Varsovie
+   Durranis
+   Dutch East India Company
+   Dutch East Indies
+   Dutch Republic
+   Dynastie Qing
+   Dänemark
+   EAM
+   ENDF
+   EPLF
+   East India Co.
+   East India Company
+   Ecuador
+   Egypt
+   Egypt Eyalet
+   Ejército Federal
+   Ejército Mambí
+   Ejército Unitario
+   Ejército de Sri Lanka
+   Emirate of Afghanistan
+   Emirate of Bukhara
+   Emirate of Diriyah
+   Emirate of Ha'il
+   Emirate of Jabal Shammar
+   Emirate of Nejd and Hasa
+   Emirate of Riyadh
+   Empire allemand
+   Empire austro-hongrois
+   Empire britannique
+   Empire d'Autriche
+   Empire de Chine
+   Empire du Brésil
+   Empire du Japon
+   Empire espagnol
+   Empire français
+   Empire of Brazil
+   Empire of Japan
+   Empire ottoman
+   Empire russe
+   Espagne
+   España
+   España carlista
+   Estados Unidos
+   Estonia
+   Estonie
+   Etat libre d'Orange
+   Ethiopia
+   Ethiopian Empire
+   Expedición Libertadora del Perú
+   Ezo Republic
+   FACT
+   FAN
+   FLN
+   FR Joegoslavië
+   FR Yugoslavia
+   FROLINAT
+   FUC
+   Fatah Halab
+   Federal
+   Federal League
+   Federal Republic of Yugoslavia
+   Federalist
+   Federalists
+   Federals
+   Fenians
+   Fifteenth Air Force
+   Filibusteros
+   Finland
+   Finlande
+   Finlandia
+   Finnish Reds
+   Finnish Whites
+   First French Empire
+   First French Republic
+   First Hellenic Republic
+   First Philippine Republic
+   France
+   Francia
+   Frankreich
+   Free Province of Guayaquil
+   Free Syrian Army
+   French Consulate
+   French Directory
+   French Empire
+   French First Republic
+   French Republic
+   French Royalists
+   French Union
+   French royalists
+   Front al-Nosra
+   Gaddafi loyalists
+   Georgia
+   Georgie
+   German Empire
+   Germany
+   Giappone
+   Gouvernement centraliste de Buenos Aires
+   Gouvernement militaire mongol
+   Government
+   Government of India
+   Government of National Accord
+   Government of National Defence
+   Government of Peace and Unity
+   Gran Colombia
+   Grand Army
+   Grand-duché de Bade
+   Grand-duché de Hesse
+   Grand-duché de Lituanie
+   Grande Colombie
+   Great Britain
+   Grecia
+   Greece
+   Greek Revolutionaries
+   Greek rebels
+   Greek revolutionaries
+   Green armies
+   Groupe de soutien à l'islam et aux musulmans
+   Guinée
+   Géorgie
+   Habsburg Austria
+   Habsburg Empire
+   Habsburg Monarchy
+   Habsburg Realm
+   Habsburg monarchy
+   Haganah
+   Haiti
+   Haitian rebels
+   Hamas
+   Hanover
+   Haqqani network
+   Harakat al-Chabab al-Moudjahidin
+   Harakat al-Shabaab Mujahideen
+   Haïti
+   Herero
+   Hesse
+   Hesse-Kassel
+   Hezb-e Islami Gulbuddin
+   Hezb-e Islami Khalid
+   Hezbollah
+   Hibists
+   Holy Roman Empire
+   Hongrie
+   House of Representatives
+   Houthi government
+   Houthis
+   Hungarian Revolutionary Army
+   Hungary
+   Hunkpapa
+   I Cesarstwo Francuskie
+   ICU
+   ISAF
+   Imperial Court
+   Imperial Russia
+   Imperial Russian Navy
+   Impériaux
+   In Afghanistan
+   Inde
+   Independent State of Croatia
+   India
+   Indian Army
+   Indios Modoc
+   Indonesia
+   Indore State
+   Indépendantistes vénézuéliens
+   Insurgents
+   Insurgés arméniens
+   Insurgés rifains
+   Irak
+   Iran
+   Iraq
+   Irish Republican Army
+   Iroquois
+   Islamic Courts Union
+   Islamic Emirate of Afghanistan
+   Islamic Republic of Afghanistan
+   Islamic State
+   Islamic State of Afghanistan
+   Islamic State of Iraq and the Levant
+   Islamist
+   Israel
+   Israel Defense Forces
+   Israël
+   Italia
+   Italy
+   Izrael
+   Jama'at al-Tawhid wal-Jihad
+   Jamahiriya arabe libyenne
+   Japan
+   Japon
+   Javanese rebels
+   Javanese rebels Local villagers
+   Jordan
+   Jordanie
+   KDP
+   Kartli-Kakheti
+   Kasiots
+   Katipunan
+   Kenya
+   Khedivate of Egypt
+   Khédivat d'Égypte
+   Kingdom of Ait Abbas
+   Kingdom of Bavaria
+   Kingdom of Bulgaria
+   Kingdom of Burma
+   Kingdom of France
+   Kingdom of Greece
+   Kingdom of Italy
+   Kingdom of Naples
+   Kingdom of Poland
+   Kingdom of Portugal
+   Kingdom of Prussia
+   Kingdom of Romania
+   Kingdom of Sardinia
+   Kingdom of Saxony
+   Kingdom of Serbia
+   Kingdom of Sicily
+   Kingdom of Spain
+   Kingdom of Sweden
+   Kingdom of Westphalia
+   Kingdom of the French
+   Konbaung Dynasty
+   Kosovo Liberation Army
+   Koweït
+   Kurdistan Region
+   Kuva-i Milliye
+   Kuva-yi Milliye
+   Kuwait
+   Lakota
+   Lakota Sioux
+   Lakotas
+   Latvian Socialist Soviet Republic
+   Lebanese Front
+   Lebanese National Movement
+   Liban
+   Liberal
+   Liberal Party
+   Liberal Rebels
+   Liberales
+   Liberals
+   Liberals ( Isabelinos or Cristinos )
+   Liberating Expedition
+   Liberation Tigers of Tamil Eelam
+   Libya
+   Libyan Arab Jamahiriya
+   Libyan Government
+   Libyan National Army
+   Libyan Opposition
+   Libyan opposition
+   Liga de los Pueblos Libres
+   Loyalistes
+   Loyalists
+   MAA
+   MNLA
+   MOJWA
+   MUJAO
+   Maderistas
+   Mahdi Army
+   Mahdist State
+   Mahdist Sudan
+   Mahdistes
+   Mali
+   Malian Army
+   Maltese insurgents
+   Maniot Forces
+   Maratha Confederacy
+   Maratha Empire
+   Marine irakienne
+   Marine pakistanaise
+   Maroc
+   Massachusetts Bay
+   Mauritania
+   Mauritanie
+   Mexican Insurgents
+   Mexican Rebels
+   Mexico
+   Mexique
+   Miguelistes
+   Miguelites
+   Milicias Orientales
+   Military of Sri Lanka
+   Mojahedin-e-Khalq
+   Monarchie de Habsbourg
+   Monarchists
+   Mongolia
+   Montagnard
+   Montenegro
+   Morocco
+   Mthwakazi
+   Mughal Empire
+   Myanmar
+   Mysore
+   NATO
+   Nagorno-Karabakh
+   Nana Sahib
+   Naples
+   National Revolutionary Army
+   National Transitional Council
+   Nationalist China
+   Nationalist Spain
+   Nationalist government
+   Nationalist rebels
+   Nationalists
+   Nejd and Hasa
+   Netherlands
+   New England Colonies
+   New Granada
+   Nez-Percés
+   Nord Viêt Nam
+   North Carolina
+   North German Confederation
+   North Korea
+   North Vietnam
+   Northern Alliance
+   Northwestern Confederacy
+   Norvège
+   Norway
+   Norwegia
+   Nouvelle-Grenade
+   Opposition syrienne
+   Orange Free State
+   Orbegoso government
+   Orozquistas
+   Ossétie du Sud
+   Ottoman Empire
+   Oudh
+   Ouganda
+   PLO
+   PUK
+   PYD
+   Pacte de Varsovie
+   Pakistan
+   Palestine Liberation Organization
+   Palestinian Joint Operations Room
+   Panama
+   Papal States
+   Paraguay
+   Partisans yougoslaves
+   Pashalik of Yanina
+   Patriotas chilenos
+   Patriotes
+   Patriots
+   Pays-Bas
+   Paysans
+   People's Liberation Army
+   People's Republic of China
+   Persia
+   Peru
+   Peru–Bolivian Confederation
+   Perú
+   Peshwa
+   Philippine Republic
+   Philippines
+   Piedmont-Sardinia
+   Piratini Republic
+   Poland
+   Poland-Lithuania
+   Poland–Lithuania
+   Polish National Government
+   Polish self-defense
+   Polish–Lithuanian Commonwealth
+   Pologne
+   Polska
+   Portugal
+   Powstańcy Farrapos
+   Première République
+   Preußen
+   Primer Imperio francés
+   Primera República Filipina
+   Principality of Serbia
+   Province Libre de Guayaquil
+   Provinces of the Río de la Plata
+   Provinces-Unies
+   Provinces-Unies du Río de la Plata
+   Provincias Unidas del Río de la Plata
+   Provisional Democratic Government
+   Provisional Government
+   Provisional Government of Bangladesh
+   Prussia
+   Pérou
+   Qajar Iran
+   Qajar Persia
+   Qing
+   Qing China
+   Qing Dynasty
+   Qing Empire
+   Qing dynasty
+   RASD
+   Rebelles libyens
+   Rebelles texans
+   Rebels
+   Red Stick
+   Red Sticks
+   Regno di Gran Bretagna
+   Reich allemand
+   Reino Unido
+   Repubblica Francese
+   Republic of Bolivia
+   Republic of China
+   Republic of China (Taiwan)
+   Republic of China Army
+   Republic of Formosa
+   Republic of Iraq
+   Republic of Paraguay
+   Republic of Serbian Krajina
+   Republican Army of the North
+   Republican France
+   Republican Spain
+   Republicans
+   Republika Rio-Grandense
+   Republika Srpska
+   República Popular de Mongolia
+   República del Paraguay
+   Revolutionary Committee
+   Riek Machar
+   Riffian
+   Riffian Republic
+   Rojava
+   Romania
+   Royalist
+   Royalistes
+   Royalists
+   Royaume d'Espagne
+   Royaume d'Italie
+   Royaume d'Égypte
+   Royaume de Bavière
+   Royaume de Bulgarie
+   Royaume de France
+   Royaume de Grande-Bretagne
+   Royaume de Grèce
+   Royaume de Hongrie
+   Royaume de Naples
+   Royaume de Pologne
+   Royaume de Portugal
+   Royaume de Prusse
+   Royaume de Sardaigne
+   Royaume de Suède
+   Royaume de Westphalie
+   Royaume de Wurtemberg
+   Royaume de Yougoslavie
+   Royaume du Danemark
+   Royaume zoulou
+   Royaume-Uni
+   Royaume-Uni 24 e régiment d'infanterie (285 hommes) Le bataillon de police de Miller (150 hommes) Cavalerie de police (60 sabres) Moolantee Mounted Levie (250 sabres) Compagnie du capitaine Cookes, ar
+   Royaume-Uni de Grande-Bretagne et d'Irlande
+   Royaume-Uni de Portugal, du Brésil et des Algarves
+   Russia
+   Russian Empire
+   Russian Federation
+   Russian SFSR
+   Russie
+   Russie impériale
+   Régence d'Alger
+   Républicains
+   République arabe syrienne
+   République des Deux Nations
+   République du Rif
+   République du Texas
+   République du Yémen
+   République démocratique d'Azerbaïdjan
+   République espagnole
+   République française
+   République hellénique
+   République mexicaine
+   République nationale ukrainienne
+   République populaire de Chine
+   République socialiste fédérative soviétique de Russie
+   République sud-africaine du Transvaal
+   République tchétchène d'Itchkérie
+   Réseau Haqqani
+   Révolutionnaires grecs
+   SFR Yugoslavia
+   SWAPO
+   Sahrawi Arab Democratic Republic
+   Saint-Empire
+   Santee Sioux
+   Sardinia
+   Satsuma
+   Satsuma Domain
+   Saudi Arabia
+   Sauks
+   Saxony
+   Schleswig-Holstein
+   Second French Empire
+   Second Polish Republic
+   Second Spanish Republic
+   Secrétariat à la Sécurité et à la Protection citoyenne du Mexique
+   Serbia
+   Serbian Krajina
+   Sheikh Mansur movement
+   Shogunat Tokugawa
+   Shogunate
+   Shura Council of Benghazi Revolutionaries
+   Shura Council of Mujahideen in Derna
+   Sikh Empire
+   Sioux
+   Somali National Alliance
+   Somalia
+   Somalie
+   South African Republic
+   South Korea
+   South Vietnam
+   Soviet Russia
+   Soviet Union
+   Soviet republics
+   Spain
+   Spain; Venezuelan Royalists
+   Spanish Empire
+   Spanish Republic
+   Spanish State
+   Sri Lanka
+   Sri Lankan Government
+   State Administration Council
+   State of Buenos Aires
+   Sud-Viêt Nam
+   Sudanese government
+   Sudáfrica
+   Sultanate of Banjar
+   Sultanate of Darfur
+   Sultanate of Mysore
+   Supreme Political Council
+   Suède
+   Suécia
+   Sweden
+   Swedish Navy
+   Switzerland
+   Syria
+   Syrian Arab Republic
+   Syrian Democratic Forces
+   Syrian Government
+   Syrian Opposition
+   Syrian opposition
+   Syrie
+   Séléka
+   TTP
+   Taiping Heavenly Kingdom
+   Taliban
+   Talibans
+   Tanzania
+   Taïwan
+   Tchad
+   Tehrik-e-Taliban Pakistan
+   Teton and Santee Sioux
+   Thailand
+   Thaïlande
+   Three Brotherhood Alliance
+   Tokugawa shogunate
+   Transitional Federal Government
+   Transitional Federal Republic of Somalia
+   Transjordan
+   Transjordanie
+   Transvaal
+   Treize colonies
+   Trigarante Army
+   Triple-Alliance
+   Triple-Entente
+   Tripolitania
+   Troupes gouvernementales
+   Troupes orientales fédéralistes
+   Tsardom of Bulgaria
+   Tuareg
+   Tunisia
+   Turkey
+   Turkish National Movement
+   Tyrolean
+   Tyroleans
+   UFDD
+   UFR
+   UNOSOM II
+   Uganda
+   Ukraine
+   Ukrainian People's Republic
+   Ukrainian State
+   Unia Trybunałów Islamskich
+   Union
+   Union française
+   Union soviétique
+   Unitarian
+   Unitarians
+   United Colonies
+   United Kingdom
+   United Kingdom of Portugal, Brazil and the Algarves
+   United Nations
+   United Provinces
+   United Provinces of Venezuela
+   United Provinces of the Rio de la Plata
+   United States
+   United States Navy
+   United States of America
+   Uruguay
+   Vendean Royalists
+   Vendeans
+   Vendée Royalist
+   Vendéens
+   Venezuela
+   Venezuelan
+   Viceroyalty of Peru
+   Vichy France
+   Viet Cong
+   Vietnam
+   Villistas
+   Virginia
+   Viêt Minh
+   Việt Minh
+   Waffen-SS
+   West Ukrainian People’s Republic
+   White Army
+   White Movement
+   Württemberg
+   YPG
+   Yemen
+   Yugoslav Partisans
+   Yugoslavia
+   Zaian Confederation
+   Zayanes
+   Zaïre
+   Zulu Kingdom
+   carliste
+   gouvernementale républicaine
+   hongrois
+   side 0
+   side 1
+   texians
+   Ägypten
+   Égypte
+   Émirat d'Afghanistan
+   Émirat islamique d'Afghanistan
+   État de Quito
+   État français
+   État islamique
+   État islamique dans le Grand Sahara
+   État libre d'Orange
+   États confédérés
+   États-Unis
+   Étudiants Miliciens
+   Österreich
+   égyptiennes
+   Ōuetsu Reppan Dōmei
+   Австрийская империя
+   Австро-Венгрия
+   Азербайджан
+   Аргентина
+   Аргентинская конфедерация
+   Армения
+   Армия Пакистана
+   Бразильская империя
+   Британская Империя
+   Британская Ост-Индская компания
+   Британская империя
+   Бухарский эмират
+   Великобритания
+   Великое герцогство Тосканское
+   Великое национальное собрание Турции
+   Вооружённые силы Перу
+   Германия
+   Греция
+   Дания
+   Израиль
+   Индия
+   Индонезия
+   Иракские повстанцы
+   Испанская республика
+   Италия
+   Йемен
+   Конвенционисты (вильисты) Конституционалисты (каррансисты)
+   Королевство Греция
+   Королевство Испания
+   Королевство Норвегия
+   Королевство Швеция
+   Красные
+   Куба
+   ЛНА
+   Ливанские силы
+   Ливийская национальная армия
+   НФОЭ
+   Национальная гвардия Никарагуа
+   Освободительная армия
+   Османская империя
+   Пакистан
+   Парагвай
+   Первая французская республика
+   Повстанцы Ауда
+   Пограничники 12-й российской погранзаставы в Таджикистане
+   Польша
+   РСФСР
+   Речь Посполитая
+   Российская империя
+   Россия
+   СР Югославия
+   СССР
+   США
+   Санта-Фе
+   Северная дивизия (конституционалисты, вильисты) Федеральная армия (уэртисты)
+   Северо-Кавказский имамат
+   Сербия
+   Сербское княжество
+   Сирийская Арабская Республика
+   Соединенные провинции
+   Соединённые провинции Южной Америки
+   Третий рейх
+   Федералисты
+   Франция
+   Французская империя
+   Хорватия
+   Цинская империя
+   Черногория
+   Чехословакия
+   Швеция
+   Эмират Афганистан
+   Эфиопия
+   Югославия
+   мадеристы
+
+=== War Atlas FACTIONS (425) ===
+   17th Lancers
+   Afghan Mujahideen
+   Afghan government
+   Afghanistan
+   Afghans
+   Al Rashid
+   Al-Qaeda
+   Al-Qaeda in Iraq
+   Allied Powers
+   Anarchists
+   Ankara Government
+   Anti-Gaddafi forces
+   Apache
+   Argentina
+   Argentine Confederation
+   Armed forces of the Libyan Arab Jamahiriya
+   Armenia
+   Austria
+   Austrian Empire
+   Avar Khanate
+   Axis Powers
+   Ba'athist Syria
+   Baden
+   Bakufu
+   Balmaceda Government
+   Baltische Landeswehr
+   Banda Oriental
+   Bangladesh
+   Barakzais
+   Batavian Commonwealth
+   Batavian Republic
+   Bavaria
+   Bharatpur State
+   Black Brunswickers
+   Black Flag Army
+   Blancos
+   Boers from Cape Colony
+   Bolsheviks
+   Bourbon Spain
+   British East India Company
+   British Empire
+   British South Africa Company
+   Bulgaria
+   Canada
+   Carlists
+   Carrancistas
+   Carreristas
+   Catholic and Royal Armies
+   Catholic and Royal Army
+   Caucasian Imamate
+   Central Powers
+   Centralist Republic of Mexico
+   Cerrito Government
+   Cherokee
+   Cheyenne
+   Chile
+   Chilean
+   Chilean patriots
+   China
+   Chouan
+   Christinos
+   Circassia
+   Coalition forces
+   Coalition partners
+   Col. of New Zealand
+   Colombian government
+   Colorados
+   Comanche
+   Company
+   Confederate States
+   Confederated Cities of the Cauca Valley. Supreme Junta of Santafé
+   Congo Free State
+   Congress Poland
+   Congressionist Junta
+   Congressist Rebels
+   Conservatives
+   Constitutionalists
+   Crow scouts
+   Cuban rebels
+   Cuban revolutionaries
+   Cuban separatists
+   Czechoslovak Legion
+   Czechoslovakia
+   Dahomey
+   Dakota (Santee Sioux)
+   Defense Government
+   Denmark
+   Denmark-Norway
+   Denmark–Norway
+   Directorate of Ukraine
+   Dominican Republic
+   Duchy of Schleswig
+   Duchy of Warsaw
+   Durranis
+   Dutch East India Company
+   Dutch Republic
+   East India Co.
+   East India Company
+   Egypt
+   Egypt Eyalet
+   Ejército Mambí
+   Emirate of Afghanistan
+   Emirate of Diriyah
+   Emirate of Ha'il
+   Emirate of Jabal Shammar
+   Emirate of Kabul
+   Emirate of Nejd and Hasa
+   Emirate of Riyadh
+   Empire of Brazil
+   Empire of Japan
+   Estonia
+   Ethiopia
+   Ethiopian Empire
+   Eyalet of Tripolitania
+   Ezo Republic
+   Fatah Halab
+   Federal
+   Federal League
+   Federales
+   Federalist
+   Federalists
+   Federals
+   Fenian Brotherhood
+   Filipino revolutionaries
+   Finland
+   Finnish Reds
+   Finnish Whites
+   First French Empire
+   First French Republic
+   First Hellenic Republic
+   First Philippine Republic
+   France
+   Free Province of Guayaquil
+   Free Syrian Army
+   French Consulate
+   French Directory
+   French Empire
+   French First Republic
+   French Republic
+   French Royalists
+   Gaddafi loyalists
+   German Confederation
+   German Empire
+   Germany
+   Government
+   Government of National Defence
+   Government of National Stability
+   Government of National Unity
+   Gran Colombia
+   Grand Army
+   Great Britain
+   Greece
+   Greek rebels
+   Greek revolutionaries
+   Greek revolutionaries Diakos' contingent
+   Habsburg Austria
+   Habsburg Empire
+   Habsburg monarchy
+   Haiti
+   Hamas
+   Hanover
+   Herero
+   Hibists
+   Holy Roman Empire
+   Hungarian Revolutionary Army
+   Hunkpapa
+   Imperial Court
+   Imperial Russia
+   Imperial Russian Navy
+   Independence movements
+   India
+   Indigenous confederacies
+   Indore State
+   Insurgent groups
+   Iran
+   Iraq
+   Iraqi Ba'athist state
+   Iraqi government forces
+   Irish Republican Army
+   Islamic State
+   Islamic State of Afghanistan
+   Israel
+   Italy
+   Kartli-Kakheti
+   Kasiots
+   Katipunan
+   Khedivate of Egypt
+   Kingdom of Ait Abbas
+   Kingdom of Bavaria
+   Kingdom of Bulgaria
+   Kingdom of France
+   Kingdom of Italy
+   Kingdom of Mysore
+   Kingdom of Naples
+   Kingdom of Nepal
+   Kingdom of Poland
+   Kingdom of Portugal
+   Kingdom of Prussia
+   Kingdom of Sardinia
+   Kingdom of Saxony
+   Kingdom of Serbia
+   Kingdom of Siam
+   Kingdom of Sicily
+   Kingdom of Spain
+   Kingdom of Sweden
+   Kingdom of Westphalia
+   Konbaung Dynasty
+   Kuva-i Milliye
+   Kuwait
+   Lakota
+   Lakota Sioux
+   Landgraviate of Hesse-Kassel
+   Latvian Socialist Soviet Republic
+   Liberal
+   Liberal Party
+   Liberal rebels
+   Liberals
+   Liberals ( Isabelinos or Cristinos )
+   Liberating Expedition
+   Libya
+   Libyan Arab Jamahiriya
+   Libyan Government
+   Libyan Opposition
+   Loyalists
+   Luma tribe
+   Maderistas
+   Mahdi Army
+   Mahdist State
+   Mahdist Sudan
+   Maniot Forces
+   Maratha Confederacy
+   Maratha Empire
+   Mexican Insurgents
+   Mexican Rebels
+   Mexico
+   Miguelites
+   Miniconjou Lakota
+   Misiones
+   Misiones Province
+   Modoc
+   Montagnard
+   Montenegro
+   Morocco
+   Mthwakazi
+   Mughal Empire
+   Muhammad Ahmad (the Mahdi)
+   Mysore
+   NATO/coalition partners
+   Naples
+   National Transitional Council
+   Nationalist Spain
+   Nationalist rebels
+   Nationalists
+   Nazi Germany
+   Nejd and Hasa
+   New Granada
+   Nez Perce
+   North German Confederation
+   North Korea
+   North Vietnam
+   Northern Cheyenne
+   Northwestern Confederacy
+   Norway
+   O'Higginistas
+   Ohio Country
+   Orange Free State
+   Orbegoso government
+   Orozquistas
+   Ottoman Egypt
+   Ottoman Empire
+   Oudh
+   Pakistan
+   Palestinian Joint Operations Room
+   Papal States
+   Paraguay
+   Pashalik of Yanina
+   Patriotas
+   Patriots
+   People's Republic of China
+   Persia
+   Peru
+   Peru–Bolivian Confederation
+   Peshwa
+   Philippine Republic
+   Philippines
+   Piedmont-Sardinia
+   Piratini Republic
+   Poland
+   Poland-Lithuania
+   Poland–Lithuania
+   Polish National Government
+   Polish self-defense
+   Polish–Lithuanian Commonwealth
+   Portugal
+   Principality of Serbia
+   Province of Canada
+   Province of Massachusetts Bay
+   Provinces of the Río de la Plata
+   Prussia
+   Qajar Iran
+   Qajar Persia
+   Qatar
+   Qing
+   Qing China
+   Qing Dynasty
+   Qing Empire
+   Ragamuffin rebels
+   Rebel Māori
+   Red Finland
+   Red Stick
+   Red Sticks
+   Regency of Algiers
+   Republic of Armenia
+   Republic of China
+   Republic of Formosa
+   Republic of Texas
+   Republican Army of the North
+   Republican France
+   Republican Spain
+   Republicans
+   Riffian tribes
+   Rojava
+   Royalist
+   Royalists
+   Russia
+   Russian Empire
+   Russian SFSR
+   Sacred Band
+   Santee Sioux
+   Sardinia
+   Satsuma
+   Satsuma Domain
+   Saudi Arabia
+   Sauk
+   Saxony
+   Schleswig-Holstein
+   Second French Empire
+   Second Polish Republic
+   Second Republic of Venezuela
+   Second Spanish Republic
+   Seminole
+   Serbia
+   Shawnee
+   Shogunate
+   Sicangu
+   Sikh Empire
+   Sioux
+   South Africa
+   South African Republic
+   South Korea
+   South Vietnam
+   Soviet Russia
+   Soviet Union
+   Spain
+   Spain; Venezuelan Royalists
+   Spanish Empire
+   Spanish Monarchy
+   Spanish Republic
+   State of Buenos Aires
+   Sultanate of Mysore
+   Sweden
+   Swedish Navy
+   Switzerland
+   Syria
+   Syrian Arab Republic
+   Syrian Democratic Forces
+   Syrian Government
+   Taiping Heavenly Kingdom
+   Taliban
+   Tecumseh's Confederacy
+   Teton and Santee Sioux
+   Texas Rangers
+   Texian
+   Texian Army
+   Texian Militia
+   Texian Rebels
+   Third Republic of Venezuela
+   Tokugawa shogunate
+   Trigarante Army
+   Tripolitania
+   Tsardom of Bulgaria
+   Turkey
+   Turkish National Movement
+   Tyroleans
+   Ukraine
+   Ukrainian People's Republic
+   Ukrainian State
+   Unitarian
+   Unitarians
+   United Kingdom
+   United Kingdom of Great Britain and Ireland
+   United Kingdom of Portugal, Brazil and the Algarves
+   United Nations Command
+   United Provinces
+   United Provinces of Venezuela
+   United Provinces of the Rio de la Plata
+   United States
+   United States Army
+   United States of America
+   Uruguay
+   Uzbekistan
+   Vendean Royalists
+   Vendeans
+   Vendée Royalist
+   Vendéens
+   Venezuela
+   Venezuelan
+   Venezuelan Patriots
+   Viceroyalty of Peru
+   Viceroyalty of the Río de la Plata
+   Viet Cong
+   Vietnam
+   Villistas
+   Virginia
+   West Ukraine
+   West Ukrainian People’s Republic
+   White movement
+   Württemberg
+   YPG
+   Yemen
+   Zaian Confederation
+   Zulu Kingdom
+   sepoys
+   side 0
+   side 1
+
+=== CDB90 ACTORS (67) ===
+   Austria
+   Bavaria
+   Bengal
+   Bohemia
+   Bulgaria
+   Conde Rebels
+   Confederacy
+   Denmark
+   Dutch Republic
+   Egypt
+   England
+   England & Holy Roman Empire
+   English Parliament
+   English Rebels
+   Ethiopia
+   Finland
+   France
+   France & Austria
+   France & Bavaria
+   Germany
+   Germany & Austria
+   Germany & Italy
+   Great Britain
+   Great Britain & France
+   Great Britain & Prussia
+   Great Britain & Spain
+   Habsburg Empire
+   Hanover
+   Holy Roman Empire
+   Holy Roman Empire & Saxony
+   Holy Roman Empire & Spain
+   Independentalists
+   Iraq
+   Israel
+   Italy
+   Jacobites
+   Japan
+   Jordan
+   Mahdists
+   Mexico
+   North Korea
+   North Vietnam
+   Ottoman Empire
+   Palestine
+   Parliamentarian
+   Poland
+   Protestant Union
+   Prussia
+   Prussia & Russia
+   Royalist
+   Russia
+   Russia & Prussia
+   Savoy
+   Saxony
+   Scottish Royalist
+   Serbia
+   South African Republic
+   South Vietnam
+   Spain
+   Spain & Holy Roman Empire
+   Spanish Republic
+   Sweden
+   Syria
+   Texas
+   USA
+   USSR
+   Zulu

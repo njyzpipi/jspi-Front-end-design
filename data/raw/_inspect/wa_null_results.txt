@@ -1,0 +1,355 @@
+japanese_invasion_of_manchuria_b  |  1931  |  second_sino_japanese_war     | Japanese invasion of Manchuria
+defense_of_the_great_wall_b  |  1933  |  actions_in_inner_mongolia    | defense of the Great Wall
+battle_of_khalkhyn_temple_b  |  1935  |  soviet_japanese_border_conflicts | Battle of Khalkhyn Temple
+orahodoga_incident_b  |  1935  |  soviet_japanese_border_conflicts | Orahodoga Incident
+battle_of_amba_aradam_b  |  1936  |  second_italo_ethiopian_war   | Battle of Amba Aradam
+battle_of_genale_doria_b  |  1936  |  second_italo_ethiopian_war   | Battle of Genale Doria
+battle_of_maychew_b  |  1936  |  second_italo_ethiopian_war   | Battle of Maychew
+battle_of_shire_b  |  1936  |  second_italo_ethiopian_war   | Battle of Shire
+battle_of_the_ogaden_b  |  1936  |  second_italo_ethiopian_war   | Battle of the Ogaden
+first_battle_of_tembien_b  |  1936  |  second_italo_ethiopian_war   | First Battle of Tembien
+second_battle_of_tembien_b  |  1936  |  second_italo_ethiopian_war   | Second Battle of Tembien
+suiyuan_campaign_b  |  1936  |  second_sino_japanese_war     | Suiyuan Campaign
+battle_of_badajoz_b  |  1936  |  spanish_civil_war            | Battle of Badajoz
+battle_of_irun_1936_b  |  1936  |  spanish_civil_war            | Battle of Irún
+battle_of_lopera_b  |  1936  |  spanish_civil_war            | Battle of Lopera
+battle_of_majorca_b  |  1936  |  spanish_civil_war            | Battle of Majorca
+battle_of_merida_b  |  1936  |  spanish_civil_war            | Battle of Mérida
+battle_of_talavera_de_la_reina_b  |  1936  |  spanish_civil_war            | Battle of Talavera de la Reina
+campaign_of_gipuzkoa_b  |  1936  |  spanish_civil_war            | Campaign of Gipuzkoa
+siege_of_gijon_b  |  1936  |  spanish_civil_war            | Siege of Gijón
+siege_of_madrid_b  |  1936  |  spanish_civil_war            | Siege of Madrid
+siege_of_the_alcazar_b  |  1936  |  spanish_civil_war            | Siege of the Alcázar
+battle_of_beiping_tianjin_b  |  1937  |  second_sino_japanese_war     | Battle of Beiping–Tianjin
+battle_of_nanking_b  |  1937  |  second_sino_japanese_war     | Battle of Nanking
+battle_of_pingxingguan_b  |  1937  |  second_sino_japanese_war     | Battle of Pingxingguan
+battle_of_shanghai_b  |  1937  |  second_sino_japanese_war     | Battle of Shanghai
+battle_of_taiyuan_b  |  1937  |  second_sino_japanese_war     | Battle of Taiyuan
+battle_of_xinkou_b  |  1937  |  second_sino_japanese_war     | Battle of Xinkou
+marco_polo_bridge_incident_b  |  1937  |  second_sino_japanese_war     | Marco Polo Bridge incident
+uss_panay_incident_b  |  1937  |  second_sino_japanese_war     | USS Panay incident
+kanchazu_island_incident_b  |  1937  |  soviet_japanese_border_conflicts | Kanchazu Island incident
+asturias_offensive_b  |  1937  |  spanish_civil_war            | Asturias Offensive
+barcelona_may_days_b  |  1937  |  spanish_civil_war            | Barcelona May Days
+battle_of_belchite_b  |  1937  |  spanish_civil_war            | Battle of Belchite
+battle_of_bilbao_b  |  1937  |  spanish_civil_war            | Battle of Bilbao
+battle_of_brunete_b  |  1937  |  spanish_civil_war            | Battle of Brunete
+battle_of_cape_cherchell_b  |  1937  |  spanish_civil_war            | Battle of Cape Cherchell
+battle_of_el_mazucu_b  |  1937  |  spanish_civil_war            | Battle of El Mazucu
+battle_of_guadalajara_b  |  1937  |  spanish_civil_war            | Battle of Guadalajara
+battle_of_jarama_b  |  1937  |  spanish_civil_war            | Battle of Jarama
+battle_of_malaga_b  |  1937  |  spanish_civil_war            | Battle of Málaga
+battle_of_santander_b  |  1937  |  spanish_civil_war            | Battle of Santander
+battle_of_teruel_b  |  1937  |  spanish_civil_war            | Battle of Teruel
+bombing_of_guernica_b  |  1937  |  spanish_civil_war            | Bombing of Guernica
+north_campaign_b  |  1937  |  spanish_civil_war            | North Campaign
+battle_of_taierzhuang_b  |  1938  |  second_sino_japanese_war     | Battle of Taierzhuang
+battle_of_wanjialing_b  |  1938  |  second_sino_japanese_war     | Battle of Wanjialing
+battle_of_wuhan_b  |  1938  |  second_sino_japanese_war     | Battle of Wuhan
+battle_of_xuzhou_b  |  1938  |  second_sino_japanese_war     | Battle of Xuzhou
+bombing_of_chongqing_b  |  1938  |  second_sino_japanese_war     | Bombing of Chongqing
+battle_of_lake_khasan_b  |  1938  |  soviet_japanese_border_conflicts | Battle of Lake Khasan
+aragon_offensive_b  |  1938  |  spanish_civil_war            | Aragon Offensive
+battle_of_the_ebro_b  |  1938  |  spanish_civil_war            | Battle of the Ebro
+catalonia_offensive_b  |  1938  |  spanish_civil_war            | Catalonia Offensive
+baltic_sea_campaigns_b  |  1939  |  eastern_front                | Baltic Sea campaigns
+battle_of_changsha_b  |  1939  |  second_sino_japanese_war     | Battle of Changsha
+battle_of_nanchang_b  |  1939  |  second_sino_japanese_war     | Battle of Nanchang
+battle_of_south_guangxi_b  |  1939  |  second_sino_japanese_war     | Battle of South Guangxi
+battles_of_khalkhin_gol_b  |  1939  |  soviet_japanese_border_conflicts | Battles of Khalkhin Gol
+battle_of_bielsa_pocket_b  |  1939  |  spanish_civil_war            | Battle of Bielsa pocket
+battle_of_kollaa_b  |  1939  |  winter_war                   | Battle of Kollaa
+battle_of_petsamo_b  |  1939  |  winter_war                   | Battle of Petsamo
+battle_of_salla_b  |  1939  |  winter_war                   | Battle of Salla
+battle_of_suomussalmi_b  |  1939  |  winter_war                   | Battle of Suomussalmi
+battle_of_taipale_b  |  1939  |  winter_war                   | Battle of Taipale
+battle_of_tolvajarvi_b  |  1939  |  winter_war                   | Battle of Tolvajärvi
+1939_invasion_of_poland_b  |  1939  |  wwii                         | 1939 Invasion of Poland
+battle_of_brzesc_litewski_b  |  1939  |  wwii                         | Battle of Brześć Litewski
+battle_of_hel_b  |  1939  |  wwii                         | Battle of Hel
+battle_of_lwow_1939_b  |  1939  |  wwii                         | Battle of Lwów
+battle_of_mawa_b  |  1939  |  wwii                         | Battle of Mława
+battle_of_the_atlantic_b  |  1939  |  wwii                         | Battle of the Atlantic
+operation_tannenberg_b  |  1939  |  wwii                         | Operation Tannenberg
+siege_of_warsaw_b  |  1939  |  wwii                         | Siege of Warsaw
+soviet_invasion_of_poland_b  |  1939  |  wwii                         | Soviet invasion of Poland
+battle_of_elaia_kalamas_b  |  1940  |  greco_italian_war            | Battle of Elaia–Kalamas
+battle_of_himara_b  |  1940  |  greco_italian_war            | Battle of Himara
+battle_of_korytsa_b  |  1940  |  greco_italian_war            | Battle of Korytsa
+battle_of_morava_ivan_b  |  1940  |  greco_italian_war            | Battle of Morava–Ivan
+battle_of_pindus_b  |  1940  |  greco_italian_war            | Battle of Pindus
+1939_1940_winter_offensive_b  |  1940  |  second_sino_japanese_war     | 1939–1940 Winter Offensive
+battle_of_zaoyang_yichang_b  |  1940  |  second_sino_japanese_war     | Battle of Zaoyang–Yichang
+hundred_regiments_offensive_b  |  1940  |  second_sino_japanese_war     | Hundred Regiments Offensive
+japanese_invasion_of_french_indochina_b  |  1940  |  second_sino_japanese_war     | Japanese invasion of French Indochina
+battle_of_honkaniemi_b  |  1940  |  winter_war                   | Battle of Honkaniemi
+battle_of_raate_road_b  |  1940  |  winter_war                   | Battle of Raate Road
+action_off_calabria_b  |  1940  |  wwii                         | Action off Calabria
+altmark_incident_b  |  1940  |  wwii                         | Altmark Incident
+battle_for_the_hague_b  |  1940  |  wwii                         | Battle for The Hague
+battle_of_abbeville_b  |  1940  |  wwii                         | Battle of Abbeville
+battle_of_arras_1940_b  |  1940  |  wwii                         | Battle of Arras
+battle_of_britain_b  |  1940  |  wwii                         | Battle of Britain
+battle_of_cape_spartivento_b  |  1940  |  wwii                         | Battle of Cape Spartivento
+battle_of_dakar_b  |  1940  |  wwii                         | Battle of Dakar
+battle_of_drbak_sound_b  |  1940  |  wwii                         | Battle of Drøbak Sound
+battle_of_dunkirk_b  |  1940  |  wwii                         | Battle of Dunkirk
+battle_of_gembloux_b  |  1940  |  wwii                         | Battle of Gembloux
+battle_of_hannut_b  |  1940  |  wwii                         | Battle of Hannut
+battle_of_montcornet_b  |  1940  |  wwii                         | Battle of Montcornet
+battle_of_sedan_1940_b  |  1940  |  wwii                         | Battle of Sedan
+battle_of_stonne_b  |  1940  |  wwii                         | Battle of Stonne
+battle_of_taranto_b  |  1940  |  wwii                         | Battle of Taranto
+battle_of_the_afsluitdijk_b  |  1940  |  wwii                         | Battle of the Afsluitdijk
+battle_of_the_strait_of_otranto_1940_b  |  1940  |  wwii                         | Battle of the Strait of Otranto
+british_occupation_of_the_faroe_islands_b  |  1940  |  wwii                         | British occupation of the Faroe Islands
+german_invasion_of_belgium_b  |  1940  |  wwii                         | German invasion of Belgium
+german_invasion_of_denmark_b  |  1940  |  wwii                         | German invasion of Denmark
+german_invasion_of_the_netherlands_b  |  1940  |  wwii                         | German invasion of the Netherlands
+german_occupation_of_norway_b  |  1940  |  wwii                         | German occupation of Norway
+german_occupation_of_the_channel_islands_b  |  1940  |  wwii                         | German occupation of the Channel Islands
+italian_bombing_of_mandatory_palestine_in_world_war_ii_b  |  1940  |  wwii                         | Italian bombing of Mandatory Palestine in World War II
+norwegian_campaign_b  |  1940  |  wwii                         | Norwegian Campaign
+norwegian_heavy_water_sabotage_b  |  1940  |  wwii                         | Norwegian heavy water sabotage
+operation_wikinger_b  |  1940  |  wwii                         | Operation Wikinger
+siege_of_calais_b  |  1940  |  wwii                         | Siege of Calais
+siege_of_malta_1940_b  |  1940  |  wwii                         | Siege of Malta
+soviet_occupation_of_bessarabia_and_northern_bukovina_b  |  1940  |  wwii                         | Soviet occupation of Bessarabia and Northern Bukovina
+world_war_ii_in_the_balkans_b  |  1940  |  wwii                         | World War II in the Balkans
+battle_of_bengtskar_b  |  1941  |  continuation_war             | Battle of Bengtskär
+battle_of_hanko_b  |  1941  |  continuation_war             | Battle of Hanko
+battle_of_porlampi_b  |  1941  |  continuation_war             | Battle of Porlampi
+finnish_invasion_of_east_karelia_b  |  1941  |  continuation_war             | Finnish invasion of East Karelia
+finnish_reconquest_of_the_karelian_isthmus_b  |  1941  |  continuation_war             | Finnish reconquest of the Karelian Isthmus
+raid_on_kirkenes_and_petsamo_b  |  1941  |  continuation_war             | Raid on Kirkenes and Petsamo
+baltic_operation_b  |  1941  |  eastern_front                | Baltic Operation
+battle_of_bryansk_b  |  1941  |  eastern_front                | Battle of Bryansk
+battle_of_lepel_b  |  1941  |  eastern_front                | Battle of Lepel
+battle_of_moscow_b  |  1941  |  eastern_front                | Battle of Moscow
+battle_of_raseiniai_b  |  1941  |  eastern_front                | Battle of Raseiniai
+battle_of_the_sea_of_azov_b  |  1941  |  eastern_front                | Battle of the Sea of Azov
+capture_of_gorlovka_b  |  1941  |  eastern_front                | Capture of Gorlovka
+crimean_campaign_b  |  1941  |  eastern_front                | Crimean Campaign
+defense_of_borisov_b  |  1941  |  eastern_front                | Defense of Borisov
+defense_of_brest_fortress_b  |  1941  |  eastern_front                | Defense of Brest Fortress
+first_battle_of_kharkov_b  |  1941  |  eastern_front                | First Battle of Kharkov
+frontier_battles_of_operation_barbarossa_b  |  1941  |  eastern_front                | Frontier battles of Operation Barbarossa
+kerch_feodosia_landing_operation_b  |  1941  |  eastern_front                | Kerch-Feodosia Landing Operation
+operation_barbarossa_b  |  1941  |  eastern_front                | Operation Barbarossa
+operation_munchen_b  |  1941  |  eastern_front                | Operation München
+operation_silver_fox_b  |  1941  |  eastern_front                | Operation Silver Fox
+siege_of_leningrad_b  |  1941  |  eastern_front                | Siege of Leningrad
+siege_of_odesa_1941_b  |  1941  |  eastern_front                | Siege of Odesa 1941
+siege_of_sevastopol_1941_b  |  1941  |  eastern_front                | Siege of Sevastopol
+vyazemsky_operation_b  |  1941  |  eastern_front                | Vyazemsky operation
+battle_of_ko_chang_b  |  1941  |  franco_thai_war              | Battle of Ko Chang
+battle_of_changsha_1941_b  |  1941  |  second_sino_japanese_war     | Battle of Changsha
+battle_of_shanggao_b  |  1941  |  second_sino_japanese_war     | Battle of Shanggao
+battle_of_south_henan_b  |  1941  |  second_sino_japanese_war     | Battle of South Henan
+allied_occupation_of_iceland_b  |  1941  |  wwii                         | Allied occupation of Iceland
+arctic_convoys_of_world_war_ii_b  |  1941  |  wwii                         | Arctic convoys of World War II
+axis_occupation_of_greece_b  |  1941  |  wwii                         | Axis occupation of Greece
+battle_of_bardia_b  |  1941  |  wwii                         | Battle of Bardia
+battle_of_biaystok_minsk_b  |  1941  |  wwii                         | Battle of Białystok–Minsk
+battle_of_brody_b  |  1941  |  wwii                         | Battle of Brody
+battle_of_greece_b  |  1941  |  wwii                         | Battle of Greece
+battle_of_keren_b  |  1941  |  wwii                         | Battle of Keren
+battle_of_rostov_b  |  1941  |  wwii                         | Battle of Rostov
+battle_of_the_caribbean_b  |  1941  |  wwii                         | Battle of the Caribbean
+battle_of_uman_b  |  1941  |  wwii                         | Battle of Uman
+bombing_of_belgrade_in_1941_b  |  1941  |  wwii                         | Bombing of Belgrade in 1941
+invasion_of_yugoslavia_b  |  1941  |  wwii                         | Invasion of Yugoslavia
+kassa_attack_b  |  1941  |  wwii                         | Kassa attack
+operation_anklet_b  |  1941  |  wwii                         | Operation Anklet
+operation_archery_b  |  1941  |  wwii                         | Operation Archery
+operation_claymore_b  |  1941  |  wwii                         | Operation Claymore
+operation_gauntlet_b  |  1941  |  wwii                         | Operation Gauntlet
+tikhvin_offensive_b  |  1941  |  wwii                         | Tikhvin offensive
+battle_of_someri_b  |  1942  |  continuation_war             | Battle of Someri
+battle_of_suursaari_b  |  1942  |  continuation_war             | Battle of Suursaari
+barvenkovo_lozovaya_offensive_b  |  1942  |  eastern_front                | Barvenkovo–Lozovaya offensive
+battle_of_kalach_b  |  1942  |  eastern_front                | Battle of Kalach
+battle_of_stalingrad_b  |  1942  |  eastern_front                | Battle of Stalingrad
+battle_of_the_kerch_peninsula_b  |  1942  |  eastern_front                | Battle of the Kerch Peninsula
+battles_of_rzhev_b  |  1942  |  eastern_front                | Battles of Rzhev
+case_blue_b  |  1942  |  eastern_front                | Case Blue
+defense_of_the_adzhimushkay_quarry_b  |  1942  |  eastern_front                | Defense of the Adzhimushkay quarry
+kholm_pocket_b  |  1942  |  eastern_front                | Kholm Pocket
+operation_edelweiss_b  |  1942  |  eastern_front                | Operation Edelweiss
+operation_wirbelwind_b  |  1942  |  eastern_front                | Operation Wirbelwind
+q4312710_b  |  1942  |  eastern_front                | Q4312710
+second_battle_of_kharkov_b  |  1942  |  eastern_front                | Second Battle of Kharkov
+battle_of_changsha_1942_b  |  1942  |  second_sino_japanese_war     | Battle of Changsha
+zhejiang_jiangxi_campaign_b  |  1942  |  second_sino_japanese_war     | Zhejiang-Jiangxi Campaign
+attack_on_sydney_harbour_b  |  1942  |  wwii                         | Attack on Sydney Harbour
+battle_for_australia_b  |  1942  |  wwii                         | Battle for Australia
+battle_for_velikiye_luki_b  |  1942  |  wwii                         | Battle for Velikiye Luki
+battle_of_ambon_b  |  1942  |  wwii                         | Battle of Ambon
+battle_of_cape_esperance_b  |  1942  |  wwii                         | Battle of Cape Esperance
+battle_of_christmas_island_b  |  1942  |  wwii                         | Battle of Christmas Island
+battle_of_dutch_harbor_b  |  1942  |  wwii                         | Battle of Dutch Harbor
+battle_of_el_agheila_b  |  1942  |  wwii                         | Battle of El Agheila
+battle_of_los_angeles_b  |  1942  |  wwii                         | Battle of Los Angeles
+battle_of_madagascar_b  |  1942  |  wwii                         | Battle of Madagascar
+battle_of_makassar_strait_b  |  1942  |  wwii                         | Battle of Makassar Strait
+battle_of_savo_island_b  |  1942  |  wwii                         | Battle of Savo Island
+battle_of_singapore_b  |  1942  |  wwii                         | Battle of Singapore
+battle_of_sunda_strait_b  |  1942  |  wwii                         | Battle of Sunda Strait
+battle_of_tarakan_b  |  1942  |  wwii                         | Battle of Tarakan
+battle_of_the_barents_sea_b  |  1942  |  wwii                         | Battle of the Barents Sea
+battle_of_the_eastern_solomons_b  |  1942  |  wwii                         | Battle of the Eastern Solomons
+battle_of_timor_b  |  1942  |  wwii                         | Battle of Timor
+battle_of_tulagi_and_gavutu_tanambogo_b  |  1942  |  wwii                         | Battle of Tulagi and Gavutu–Tanambogo
+battle_of_voronezh_b  |  1942  |  wwii                         | Battle of Voronezh
+operation_anthropoid_b  |  1942  |  wwii                         | Operation Anthropoid
+operation_bernhard_b  |  1942  |  wwii                         | Operation Bernhard
+operation_biting_b  |  1942  |  wwii                         | Operation Biting
+operation_postmaster_b  |  1942  |  wwii                         | Operation Postmaster
+operation_torch_b  |  1942  |  wwii                         | Operation Torch
+second_battle_of_the_java_sea_b  |  1942  |  wwii                         | Second Battle of the Java Sea
+battle_of_belgorod_b  |  1943  |  eastern_front                | Battle of Belgorod
+battle_of_kiev_b  |  1943  |  eastern_front                | Battle of Kiev
+battle_of_kursk_b  |  1943  |  eastern_front                | Battle of Kursk
+battle_of_lenino_b  |  1943  |  eastern_front                | Battle of Lenino
+battle_of_nevel_b  |  1943  |  eastern_front                | Battle of Nevel
+battle_of_sokolovo_b  |  1943  |  eastern_front                | Battle of Sokolovo
+battle_of_the_caucasus_b  |  1943  |  eastern_front                | Battle of the Caucasus
+battle_of_the_dnieper_b  |  1943  |  eastern_front                | Battle of the Dnieper
+dnieper_carpathian_offensive_b  |  1943  |  eastern_front                | Dnieper–Carpathian Offensive
+donbass_strategic_offensive_august_1943_b  |  1943  |  eastern_front                | Donbass Strategic Offensive (August 1943)
+donbass_strategic_offensive_b  |  1943  |  eastern_front                | Donbass Strategic Offensive
+kursk_arc_b  |  1943  |  eastern_front                | Kursk Arc
+operation_kutuzov_b  |  1943  |  eastern_front                | Operation Kutuzov
+operation_rail_war_b  |  1943  |  eastern_front                | Operation Rail War
+ostrogozhsk_rossosh_offensive_b  |  1943  |  eastern_front                | Ostrogozhsk–Rossosh Offensive
+third_battle_of_kharkov_b  |  1943  |  eastern_front                | Third Battle of Kharkov
+voronezh_kastornoye_offensive_b  |  1943  |  eastern_front                | Voronezh–Kastornoye Offensive
+zhitomir_berdichev_offensive_b  |  1943  |  eastern_front                | Zhitomir–Berdichev Offensive
+battle_of_changde_b  |  1943  |  second_sino_japanese_war     | Battle of Changde
+battle_of_west_hubei_b  |  1943  |  second_sino_japanese_war     | Battle of West Hubei
+battle_of_the_sutjeska_b  |  1943  |  seven_enemy_offensives       | Battle of the Sutjeska
+battle_of_gjorm_b  |  1943  |  world_war_ii_in_albania      | Battle of Gjorm
+allied_invasion_of_italy_b  |  1943  |  wwii                         | Allied invasion of Italy
+allied_invasion_of_sicily_b  |  1943  |  wwii                         | Allied invasion of Sicily
+battle_of_attu_b  |  1943  |  wwii                         | Battle of Attu
+battle_of_cape_gloucester_b  |  1943  |  wwii                         | Battle of Cape Gloucester
+battle_of_cape_st_george_b  |  1943  |  wwii                         | Battle of Cape St. George
+battle_of_empress_augusta_bay_b  |  1943  |  wwii                         | Battle of Empress Augusta Bay
+battle_of_krasny_bor_b  |  1943  |  wwii                         | Battle of Krasny Bor
+battle_of_prokhorovka_b  |  1943  |  wwii                         | Battle of Prokhorovka
+battle_of_smolensk_1943_b  |  1943  |  wwii                         | Battle of Smolensk
+battle_of_tarawa_b  |  1943  |  wwii                         | Battle of Tarawa
+battle_of_the_north_cape_b  |  1943  |  wwii                         | Battle of the North Cape
+battle_of_vella_gulf_b  |  1943  |  wwii                         | Battle of Vella Gulf
+belgorod_kharkov_offensive_operation_b  |  1943  |  wwii                         | Belgorod–Kharkov offensive operation
+italian_campaign_b  |  1943  |  wwii                         | Italian Campaign
+kerch_eltigen_operation_b  |  1943  |  wwii                         | Kerch–Eltigen Operation
+malaya_zemlya_b  |  1943  |  wwii                         | Malaya Zemlya
+massacre_of_the_acqui_division_b  |  1943  |  wwii                         | Massacre of the Acqui Division
+new_georgia_campaign_b  |  1943  |  wwii                         | New Georgia Campaign
+operation_avalanche_b  |  1943  |  wwii                         | Operation Avalanche
+operation_chastise_b  |  1943  |  wwii                         | Operation Chastise
+operation_cottage_b  |  1943  |  wwii                         | Operation Cottage
+operation_cottbus_b  |  1943  |  wwii                         | Operation Cottbus
+operation_i_go_b  |  1943  |  wwii                         | Operation I-Go
+operation_source_b  |  1943  |  wwii                         | Operation Source
+operation_zitronella_b  |  1943  |  wwii                         | Operation Zitronella
+schweinfurt_regensburg_mission_b  |  1943  |  wwii                         | Schweinfurt–Regensburg mission
+battle_of_ilomantsi_b  |  1944  |  continuation_war             | Battle of Ilomantsi
+battle_of_nietjarvi_b  |  1944  |  continuation_war             | Battle of Nietjärvi
+battle_of_tali_ihantala_b  |  1944  |  continuation_war             | Battle of Tali-Ihantala
+battle_of_tienhaara_b  |  1944  |  continuation_war             | Battle of Tienhaara
+vyborg_petrozavodsk_offensive_b  |  1944  |  continuation_war             | Vyborg–Petrozavodsk Offensive
+baltic_offensive_b  |  1944  |  eastern_front                | Baltic Offensive
+battle_for_narva_b  |  1944  |  eastern_front                | Battle for Narva
+battle_of_debrecen_b  |  1944  |  eastern_front                | Battle of Debrecen
+battle_of_memel_b  |  1944  |  eastern_front                | Battle of Memel
+battle_of_nerva_island_b  |  1944  |  eastern_front                | Battle of Nerva Island
+battle_of_radzymin_1944_b  |  1944  |  eastern_front                | Battle of Radzymin
+battle_of_romania_b  |  1944  |  eastern_front                | Battle of Romania
+battle_of_studzianki_b  |  1944  |  eastern_front                | Battle of Studzianki
+battle_of_the_dukla_pass_b  |  1944  |  eastern_front                | Battle of the Dukla Pass
+belgrade_offensive_b  |  1944  |  eastern_front                | Belgrade offensive
+budapest_offensive_b  |  1944  |  eastern_front                | Budapest offensive
+crimean_offensive_b  |  1944  |  eastern_front                | Crimean Offensive
+first_jassy_kishinev_offensive_b  |  1944  |  eastern_front                | First Jassy–Kishinev Offensive
+jassy_kishinev_offensive_b  |  1944  |  eastern_front                | Jassy–Kishinev Offensive
+leningrad_novgorod_offensive_b  |  1944  |  eastern_front                | Leningrad–Novgorod Offensive
+lvov_sandomierz_offensive_b  |  1944  |  eastern_front                | Lvov–Sandomierz Offensive
+moonsund_landing_operation_b  |  1944  |  eastern_front                | Moonsund Landing Operation
+narva_offensive_b  |  1944  |  eastern_front                | Narva Offensive
+olshanskiy_amphibious_landing_b  |  1944  |  eastern_front                | Ol′shanskiy amphibious landing
+operation_bagration_b  |  1944  |  eastern_front                | Operation Bagration
+petsamo_kirkenes_offensive_b  |  1944  |  eastern_front                | Petsamo–Kirkenes Offensive
+tartu_offensive_b  |  1944  |  eastern_front                | Tartu Offensive
+battle_of_rovaniemi_b  |  1944  |  lapland_war                  | Battle of Rovaniemi
+battle_of_tornio_1944_b  |  1944  |  lapland_war                  | Battle of Tornio
+operation_tanne_ost_b  |  1944  |  lapland_war                  | Operation Tanne Ost
+roytta_landing_b  |  1944  |  lapland_war                  | Röyttä Landing
+operation_ichi_go_b  |  1944  |  second_sino_japanese_war     | Operation Ichi-Go
+20_july_plot_b  |  1944  |  wwii                         | 20 July plot
+battle_of_aachen_b  |  1944  |  wwii                         | Battle of Aachen
+battle_of_ancona_b  |  1944  |  wwii                         | Battle of Ancona
+battle_of_eniwetok_b  |  1944  |  wwii                         | Battle of Eniwetok
+battle_of_guam_b  |  1944  |  wwii                         | Battle of Guam
+battle_of_hurtgen_forest_b  |  1944  |  wwii                         | Battle of Hürtgen Forest
+battle_of_kohima_b  |  1944  |  wwii                         | Battle of Kohima
+battle_of_leyte_gulf_b  |  1944  |  wwii                         | Battle of Leyte Gulf
+battle_of_the_scheldt_b  |  1944  |  wwii                         | Battle of the Scheldt
+battle_of_verrieres_ridge_b  |  1944  |  wwii                         | Battle of Verrières Ridge
+battle_of_villers_bocage_b  |  1944  |  wwii                         | Battle of Villers-Bocage
+bombing_of_bucharest_in_world_war_ii_b  |  1944  |  wwii                         | bombing of Bucharest in World War II
+courland_pocket_b  |  1944  |  wwii                         | Courland Pocket
+dekemvriana_b  |  1944  |  wwii                         | Dekemvriana
+exercise_tiger_b  |  1944  |  wwii                         | Exercise Tiger
+operation_cobra_b  |  1944  |  wwii                         | Operation Cobra
+operation_greif_b  |  1944  |  wwii                         | Operation Greif
+operation_hailstone_b  |  1944  |  wwii                         | Operation Hailstone
+operation_luttich_b  |  1944  |  wwii                         | Operation Lüttich
+operation_nordlicht_b  |  1944  |  wwii                         | Operation Nordlicht
+operation_paravane_b  |  1944  |  wwii                         | Operation Paravane
+operation_queen_b  |  1944  |  wwii                         | Operation Queen
+operation_tempest_b  |  1944  |  wwii                         | Operation Tempest
+operation_tungsten_b  |  1944  |  wwii                         | Operation Tungsten
+raid_on_drvar_b  |  1944  |  wwii                         | Raid on Drvar
+siege_of_budapest_b  |  1944  |  wwii                         | Siege of Budapest
+battle_of_bautzen_1945_b  |  1945  |  eastern_front                | Battle of Bautzen
+battle_of_berlin_b  |  1945  |  eastern_front                | Battle of Berlin
+battle_of_the_oder_neisse_b  |  1945  |  eastern_front                | Battle of the Oder–Neisse
+battle_of_the_seelow_heights_b  |  1945  |  eastern_front                | Battle of the Seelow Heights
+bratislava_brno_offensive_b  |  1945  |  eastern_front                | Bratislava-Brno Offensive
+east_pomeranian_offensive_b  |  1945  |  eastern_front                | East Pomeranian Offensive
+heiligenbeil_pocket_b  |  1945  |  eastern_front                | Heiligenbeil Pocket
+moravia_ostrava_offensive_b  |  1945  |  eastern_front                | Moravia–Ostrava offensive
+operation_solstice_b  |  1945  |  eastern_front                | Operation Solstice
+siege_of_breslau_b  |  1945  |  eastern_front                | Siege of Breslau
+vienna_offensive_b  |  1945  |  eastern_front                | Vienna offensive
+vistula_oder_offensive_b  |  1945  |  eastern_front                | Vistula–Oder Offensive
+battle_of_west_hunan_b  |  1945  |  second_sino_japanese_war     | Battle of West Hunan
+kuril_islands_landing_operation_b  |  1945  |  soviet_japanese_war          | Kuril Islands landing operation
+soviet_invasion_of_manchuria_b  |  1945  |  soviet_japanese_war          | Soviet invasion of Manchuria
+soviet_invasion_of_south_sakhalin_b  |  1945  |  soviet_japanese_war          | Soviet invasion of South Sakhalin
+battle_of_castle_itter_b  |  1945  |  wwii                         | Battle of Castle Itter
+battle_of_corregidor_b  |  1945  |  wwii                         | Battle of Corregidor
+battle_of_halbe_b  |  1945  |  wwii                         | Battle of Halbe
+battle_of_konigsberg_b  |  1945  |  wwii                         | Battle of Königsberg
+battle_of_manila_1945_b  |  1945  |  wwii                         | Battle of Manila
+battle_of_odzak_b  |  1945  |  wwii                         | Battle of Odžak
+battle_of_okinawa_b  |  1945  |  wwii                         | Battle of Okinawa
+battle_of_sagami_bay_b  |  1945  |  wwii                         | Battle of Sagami Bay
+battle_of_slivice_b  |  1945  |  wwii                         | Battle of Slivice
+black_friday_b  |  1945  |  wwii                         | Black Friday
+colmar_pocket_b  |  1945  |  wwii                         | Colmar Pocket
+east_prussian_offensive_b  |  1945  |  wwii                         | East Prussian Offensive
+final_operations_in_slovenia_b  |  1945  |  wwii                         | Final operations in Slovenia
+lower_silesian_offensive_b  |  1945  |  wwii                         | Lower Silesian Offensive
+operation_bodenplatte_b  |  1945  |  wwii                         | Operation Bodenplatte
+operation_carthage_b  |  1945  |  wwii                         | Operation Carthage
+operation_cowboy_b  |  1945  |  wwii                         | Operation Cowboy
+operation_spring_awakening_b  |  1945  |  wwii                         | Operation Spring Awakening
+operation_teardrop_b  |  1945  |  wwii                         | Operation Teardrop
+operation_tiderace_b  |  1945  |  wwii                         | Operation Tiderace
+operation_veritable_b  |  1945  |  wwii                         | Operation Veritable
+prague_offensive_b  |  1945  |  wwii                         | Prague offensive
+raid_at_cabanatuan_b  |  1945  |  wwii                         | Raid at Cabanatuan
+upper_silesian_offensive_b  |  1945  |  wwii                         | Upper Silesian Offensive
