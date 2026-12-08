@@ -1,12 +1,50 @@
 import { Button, Select } from 'antd';
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { firstMonth, lastMonth, monthNumber, monthAt } from '../data/orbit.js';
 
-const EChart = lazy(() => import('./EChart.jsx'));
 const first = monthNumber(firstMonth);
 const last = monthNumber(lastMonth);
 const months = Array.from({ length: last - first + 1 }, (_, index) => monthAt(first + index));
 const years = [...new Set(months.map(month => month.slice(0, 4)))].map(year => ({ value: year, label: year + ' 年' }));
+
+// 时间轴密度条用原生 canvas 绘制，避免首屏为一张辅助图表加载完整 ECharts。
+function TimelineDensity({ counts, onChange }) {
+  const canvasRef = useRef(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+    const draw = () => {
+      const { width, height } = canvas.getBoundingClientRect();
+      if (!width || !height) return;
+      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      const context = canvas.getContext('2d');
+      context.scale(ratio, ratio);
+      context.clearRect(0, 0, width, height);
+      const peak = Math.max(1, ...counts);
+      const step = width / counts.length;
+      context.fillStyle = '#4da6cb';
+      counts.forEach((count, index) => {
+        const bar = Math.max(1, count / peak * (height - 1));
+        context.fillRect(index * step, height - bar, Math.max(1, step - 0.6), bar);
+      });
+    };
+    draw();
+    const observer = new ResizeObserver(draw);
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, [counts]);
+
+  function jump(event) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const index = Math.floor((event.clientX - rect.left) / rect.width * counts.length);
+    if (index >= 0 && index < months.length) onChange(months[index]);
+  }
+
+  return <canvas ref={canvasRef} className="orbit-density-canvas" onClick={jump}
+    role="img" aria-label="各月新发生事件数，点击跳转月份" />;
+}
 
 export default function Timeline({ value, onChange, events, eventCount }) {
   const [playing, setPlaying] = useState(false);
@@ -20,16 +58,10 @@ export default function Timeline({ value, onChange, events, eventCount }) {
     return () => clearTimeout(timer);
   }, [playing, position, onChange]);
 
-  const option = useMemo(() => {
-    const counts = Array(months.length).fill(0);
-    for (const event of events) counts[monthNumber(event.time) - first]++;
-    return {
-      animation: false, grid: { top: 0, bottom: 0, left: 0, right: 0 },
-      tooltip: { trigger: 'axis' },
-      xAxis: { type: 'category', data: months, show: false },
-      yAxis: { type: 'value', show: false },
-      series: [{ name: '新发生事件', type: 'bar', data: counts, itemStyle: { color: '#4da6cb' } }]
-    };
+  const counts = useMemo(() => {
+    const result = Array(months.length).fill(0);
+    for (const event of events) result[monthNumber(event.time) - first]++;
+    return result;
   }, [events]);
 
   return (
@@ -43,7 +75,7 @@ export default function Timeline({ value, onChange, events, eventCount }) {
       </div>
       <div className="timeline-track-wrap">
         <div className="orbit-density">
-          <Suspense fallback={null}><EChart option={option} label="各月新发生事件数" onPointClick={params => onChange(params.name)} /></Suspense>
+          <TimelineDensity counts={counts} onChange={onChange} />
         </div>
         <div className="timeline-track" style={{ '--timeline-value': (position - first) / (last - first) * 100 + '%' }}>
           <div className="timeline-progress" />

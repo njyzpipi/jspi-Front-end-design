@@ -78,9 +78,13 @@ export default function App() {
   }, [map, mapReady, selected, activeView]);
 
   useEffect(() => {
-    if (!mapReady) return;
-    map?.setReplay({ cutoff, frontlines: frontlines.data ?? [], tracks: tracks.data ?? [], theater: filter.theater, faction: filter.faction });
-    setInspection(null);
+    if (!mapReady) return undefined;
+    // 拖动时间轴时合并连续更新，避免每个月都重建整批 Cesium 实体。
+    const timer = setTimeout(() => {
+      map?.setReplay({ cutoff, frontlines: frontlines.data ?? [], tracks: tracks.data ?? [], theater: filter.theater, faction: filter.faction });
+      setInspection(null);
+    }, 90);
+    return () => clearTimeout(timer);
   }, [map, mapReady, cutoff, frontlines.data, tracks.data, filter.theater, filter.faction]);
 
   function selectEvent(id, jump = false) {

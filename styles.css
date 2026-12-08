@@ -2368,6 +2368,7 @@ body {
 .orbit-dossier h4, .orbit-flow h4 { font-size: 14px; margin: 10px 0 4px }
 .orbit-dossier p, .orbit-flow p { line-height: 1.65; overflow-wrap: anywhere }
 .orbit-dossier-kicker { color: #82c5df; font-size: 11px }
+.orbit-dossier-loading { display: flex; align-items: center; gap: 8px; padding: 8px 0 }
 .orbit-dossier .ant-tabs-content { min-width: 0 }
 .orbit-reference-list { padding-left: 18px; overflow-wrap: anywhere }
 .orbit-reference-list li { margin-block: 6px }
@@ -2383,6 +2384,7 @@ body {
 .orbit-timeline { display: grid; grid-template-columns: 132px minmax(0,1fr) 100px; gap: 12px; align-items: center }
 .orbit-timeline-date { display: flex; gap: 7px; align-items: center; color: #a9ddf3; font-variant-numeric: tabular-nums }
 .orbit-density .analysis-chart-frame { height: 26px; border: 0; background: transparent; overflow: visible }
+.orbit-density-canvas { display: block; width: 100%; height: 26px; cursor: pointer; opacity: .9 }
 .orbit-timeline .timeline-track-wrap { padding: 0 }
 .orbit-map-inspection, .orbit-layer-error { position: absolute; z-index: 4; left: 45px; bottom: 65px; width: min(230px, calc(100% - 60px)); padding: 9px; pointer-events: auto }
 .orbit-map-inspection button { float: right }
@@ -2399,7 +2401,7 @@ body {
 .orbit-analysis-panel { padding: 14px; min-width: 0 }
 .orbit-analysis-panel .analysis-chart-frame { height: 240px; margin: 10px 0 }
 .orbit-flow-picker { max-height: 172px; display: grid; overflow: auto; margin: 8px 0 }
-.orbit-flow-picker .ant-btn { width: 100%; text-align: left; white-space: normal; height: auto; min-height: 30px }
+.orbit-flow-picker .ant-btn { width: 100%; justify-content: flex-start; text-align: left; white-space: normal; height: auto; min-height: 30px }
 .orbit-flow { margin: 10px 0; border-top: 1px solid rgba(112,187,220,.25); padding-top: 9px }
 .orbit-flow .ant-descriptions { margin-top: 7px }
 .orbit-flow .ant-btn-link { padding-inline: 0; margin-right: 9px; white-space: normal; height: auto; text-align: left }

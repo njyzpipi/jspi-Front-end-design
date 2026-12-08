@@ -23,6 +23,18 @@ const aliases = new Map(Object.entries({
   'WWII-1945-03': 'wa-battle_of_berlin_b'
 }));
 const canonical = id => aliases.get(id) ?? id;
+// 部分整理条目使用中文战役名，先按稳定 ID 对齐，无法确定归属的保持未关联。
+const battleNameAliases = new Map(Object.entries({
+  '布列斯特要塞': 'wa-defense_of_brest_fortress_b',
+  '比亚韦斯托克-明斯克会战': 'wa-battle_of_biaystok_minsk_b',
+  '维斯瓦河-奥得河攻势': 'wa-vistula_oder_offensive_b',
+  '东普鲁士战役': 'wa-east_prussian_offensive_b',
+  '巴迪亚战役': 'wa-battle_of_bardia_b',
+  '萨勒诺登陆': 'wa-operation_avalanche_b',
+  '雪崩行动': 'wa-operation_avalanche_b',
+  '安齐奥登陆': 'cdb-444',
+  '鹅卵石行动': 'cdb-444'
+}));
 const regionAliases = { 'western-europe': 'western_front', 'eastern-europe': 'eastern_front', 'asia-pacific': 'pacific', africa: 'mediterranean' };
 const tags = { battle: '战役', operation: '行动', intel: '情报', featured: '精选事件' };
 
@@ -33,7 +45,8 @@ export function buildOrbitData() {
   const intel = by(read('intel_events'), 'slug');
   const countries = by(read('countries'), 'code');
   const theaters = by(read('theaters'), 'slug');
-  const sources = by(read('sources'), 'slug');
+  const sourceRows = read('sources');
+  const sources = by(sourceRows, 'slug');
   const people = by([...read('people'), ...read('leaders')], 'slug');
   const weapons = by(read('weapons'), 'slug');
   const timeline = by(read('timeline'), 'id');
@@ -48,6 +61,25 @@ export function buildOrbitData() {
   for (const process of battleProcesses.values()) {
     battleNames.push({ id: process.battle_id, names: [process.name, process.nameZh] });
   }
+  // sources.json 用原始战役 slug（如 midway_b）反向引用战役；建立到稳定 ID 的索引。
+  const battleIdBySourceName = new Map();
+  for (const battle of battles.values()) {
+    battleIdBySourceName.set(battle.id, battle.id);
+    battleIdBySourceName.set(battle.id.replace(/^wa-/, ''), battle.id);
+    for (const alias of battle.aliases ?? []) battleIdBySourceName.set(alias, battle.id);
+  }
+  for (const [id, target] of aliases) if (battles.has(target)) battleIdBySourceName.set(id, target);
+  const sourcesByBattle = new Map();
+  for (const source of sourceRows) {
+    for (const rawId of source.battles ?? []) {
+      const battleId = battleIdBySourceName.get(rawId) ?? (battles.has(rawId) ? rawId : null);
+      if (!battleId) continue;
+      sourcesByBattle.set(battleId, [...(sourcesByBattle.get(battleId) ?? []), source]);
+    }
+  }
+  for (const [name, id] of battleNameAliases) {
+    if (!battles.has(id)) throw new Error('Unresolved battle name alias ' + name + ' → ' + id);
+  }
   const featured = new Map(reports.map(report => [canonical(report.id), report]));
   const flow = read('intel_flow').map(row => ({
     ...row,
@@ -58,15 +90,38 @@ export function buildOrbitData() {
   const events = [];
 
   function sourcesForBattles(ids) {
-    const refs = ids.flatMap(id => battles.get(canonical(id))?.sourceRefs ?? []);
-    return [...new Map(refs.map(ref => {
-      const source = sources.get(ref);
-      return source ? [ref, { title: source.title, url: source.url, sourceType: source.sourceType }] : null;
-    }).filter(Boolean)).values()];
+    const found = new Map();
+    const add = (key, value) => {
+      if (key && value?.title && !found.has(key)) found.set(key, value);
+    };
+    for (const id of ids) {
+      const battle = battles.get(canonical(id));
+      if (!battle) continue;
+      // 正向引用：战役条目直接声明的 sourceRefs。
+      for (const ref of battle.sourceRefs ?? []) {
+        const source = sources.get(ref);
+        if (source) add(ref, { title: source.title, url: source.url, sourceType: source.sourceType });
+      }
+      // 反向引用：sources.json 中 battles 数组指向该战役的史料。
+      for (const source of sourcesByBattle.get(battle.id) ?? []) {
+        add(source.slug, { title: source.title, url: source.url, sourceType: source.sourceType });
+      }
+      // 条目内嵌的引用文本与外部链接。
+      for (const citation of battle.sources ?? []) {
+        if (typeof citation === 'string' && citation.trim()) add('citation:' + citation, { title: citation });
+      }
+      const title = battle.title ?? battle.nameZh ?? battle.id;
+      if (battle.links?.wikipedia) add('wikipedia:' + battle.id, { title: title + ' · Wikipedia', url: battle.links.wikipedia });
+      if (battle.links?.url) add('atlas:' + battle.id, { title: title + ' · The War Atlas', url: battle.links.url });
+    }
+    // 同一本书可能同时被正向和反向引用，按标题去重。
+    return [...new Map([...found.values()].map(source => [source.title, source])).values()];
   }
 
   function resolveBattleNames(names) {
     return unique(names.flatMap(rawName => {
+      const alias = battleNameAliases.get(String(rawName).replaceAll('*', '').trim());
+      if (alias) return battles.has(alias) ? [alias] : [];
       const name = normalizeBattleName(String(rawName).replaceAll('*', ''));
       if (!name) return [];
       const exact = battleNames.filter(item => item.names.some(candidate => normalizeBattleName(candidate) === name));
@@ -138,10 +193,14 @@ export function buildOrbitData() {
     if (canonical(report.id) === report.id) add({ id: report.id, title: report.title, date: report.time }, {}, 'featured', {});
   }
   files.set('intelligence.json', { flow, intel: [...intel.values()] });
+  const unmatchedKeyBattles = new Set();
   files.set('frontlines.json', read('frontlines').map(front => ({
     ...front,
     segments: front.segments.map(segment => {
-      const battleIds = resolveBattleNames(segment.keyBattles ?? []);
+      const names = segment.keyBattles ?? [];
+      const battleIds = resolveBattleNames(names);
+      // 保留原始名称，构建时暴露无法自动关联的整理条目。
+      if (names.length && !battleIds.length) names.forEach(name => unmatchedKeyBattles.add(name));
       return {
         ...segment,
         battleIds,
@@ -152,6 +211,9 @@ export function buildOrbitData() {
       };
     })
   })));
+  if (unmatchedKeyBattles.size) {
+    console.warn('[orbit-data] 未关联到战役条目的战线名称：' + [...unmatchedKeyBattles].join('、'));
+  }
   files.set('tracks.json', [...read('army_groups'), ...read('units')].map(unit => ({
     slug: unit.slug,
     name: unit.nameZh ?? unit.name,

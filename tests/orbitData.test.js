@@ -56,5 +56,13 @@ test('front replay distinguishes sourced anchors from monthly interpolation and 
   assert.match(curated.evidence, /历史战线节点/);
   assert.ok(citedCurated);
   assert.match(interpolated.evidence, /插值/);
-  assert.equal(files.get('tracks.json').filter(unit => unit.sources.length > 0).length, 46);
+  // 正向 sourceRefs 与 sources.json 反向引用合并后，所有可解析战役名都应带史料。
+  for (const segment of segments.filter(item => item.source === 'curated' && item.battleIds.length)) {
+    assert.ok(segment.sources.length, segment.name ?? segment.keyBattles?.join('、'));
+  }
+  const sourcedTracks = files.get('tracks.json').filter(unit => unit.sources.length > 0);
+  assert.equal(sourcedTracks.length, 58);
+  for (const unit of sourcedTracks) {
+    assert.ok(unit.sources.every(source => source.title), unit.slug);
+  }
 });

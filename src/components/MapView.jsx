@@ -70,7 +70,7 @@ export default function MapView({ locationName, locationCoords, currentMonth, ma
           <span><i className="legend-dot amber" />外交与控制</span>
           <span><i className="legend-dot cyan" />社会影响</span>
           {layers.borders && <span><i className="legend-occupation" />历史主权边界</span>}
-          {layers.frontlines && <><span><i className="orbit-line-solid" />人工战线</span><span><i className="orbit-line-dash" />插值战线</span><span><i className="orbit-control-band" />战线缓冲估算</span><span><i className="orbit-change-area" />近期推进区域</span></>}
+          {layers.frontlines && <><span><i className="orbit-line-solid" />人工战线</span><span><i className="orbit-line-dash" />插值战线</span><span><i className="orbit-control-band" />战线缓冲估算</span><span><i className="orbit-change-area" />近期变化区域</span></>}
           {layers.tracks && <span><i className="orbit-line-track" />部队运动方向</span>}
         </div>
         <div className={`map-attribution ${mapFailed ? 'map-status-error' : ''}`} id="mapStatus" role="status" aria-live="polite">

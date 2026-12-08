@@ -1,20 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import * as echarts from 'echarts/core';
-import { BarChart, GraphChart, HeatmapChart, ScatterChart, TreeChart } from 'echarts/charts';
-import { GridComponent, LegendComponent, TooltipComponent, VisualMapComponent } from 'echarts/components';
+import { BarChart, GraphChart } from 'echarts/charts';
+import { GridComponent, LegendComponent, TooltipComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
 import { Alert, Spin } from 'antd';
 
 echarts.use([
   BarChart,
   GraphChart,
-  HeatmapChart,
-  ScatterChart,
-  TreeChart,
   GridComponent,
   LegendComponent,
   TooltipComponent,
-  VisualMapComponent,
   CanvasRenderer
 ]);
 

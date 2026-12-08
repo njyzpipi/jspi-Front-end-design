@@ -1,4 +1,5 @@
-import { atlasLabelData, atlasOccupations, atlasTexture } from './assets/world/historical/atlas-style.js';
+import { atlasLabelData, atlasOccupations, atlasShortNames, atlasTexture, atlasYearLabel } from './assets/world/historical/atlas-style.js';
+import { averageFrontlineShift, crossesDateLine, frontlinePointDistance, offsetFrontline, resampleFrontline } from './src/map/frontlineGeometry.js';
 
 // React supplies the shared report records before Cesium creates its entities.
 let reports = [];
@@ -11,11 +12,14 @@ let markers;
 let markerDetail;
 const replayEntities = [];
 const entities = new Map();
-const layerState = {frontlines:false,tracks:false,events:true,zones:false,borders:true,graticule:false,highResolution:true};
+const layerState = {frontlines:true,tracks:false,events:true,zones:false,borders:true,graticule:false,highResolution:true};
 let historicalBoundaryLayers=[];
 let historicalBoundaryData;
 let historicalDataRequest;
 let historicalBuildSequence=0;
+// 月份回放会反复经过同一截面；缓存最近绘制的地图纹理，避免重复栅格化 4096×2048 画布。
+const historicalTextureCache=new Map();
+const historicalTextureCacheLimit=12;
 let historicalLabels=[];
 let historicalNames;
 let historicalTint;
@@ -31,39 +35,6 @@ let currentHistorySnapshot='';
 const globalView = {longitude:25,latitude:43,height:19500000};
 const openingView = {longitude:18,latitude:51,height:7200000};
 const colors = {military:'#b84c53',political:'#b47e37',humanitarian:'#348cb2'};
-
-// file:// 模式下有些浏览器不允许 Cesium 用网络请求读取本地文件。
-// 这里临时加载一个普通脚本，让它把打包好的离线资源交给页面。
-async function loadFileGlobeAssets(){
-  // Classic scripts can load from file URLs even when the browser blocks XHR.
-  const script=document.createElement('script');
-  script.src='./assets/world/offline_globe_assets.js';
-  try{
-    await new Promise((resolve,reject)=>{
-      script.onload=resolve;
-      script.onerror=()=>reject(new Error('Could not read the offline globe assets.'));
-      document.head.append(script);
-    });
-    return window.ORBIT_OFFLINE_GLOBE_ASSETS;
-  }finally{
-    delete window.ORBIT_OFFLINE_GLOBE_ASSETS;
-    script.remove();
-  }
-}
-
-// 把 Cesium 对离线 JSON 文件的读取改为从已打包的数据对象中查找。
-function useOfflineCesiumData(data){
-  // The vendored build also starts its bundled worker directly for file URLs.
-  const assetsUrl=new URL('./assets/cesium/Assets/',document.baseURI).href;
-  const fetchJson=Cesium.Resource.prototype.fetchJson;
-  Cesium.Resource.prototype.fetchJson=function(){
-    if(this.url.startsWith(assetsUrl)){
-      const asset=this.url.slice(assetsUrl.length);
-      if(Object.hasOwn(data,asset))return Promise.resolve(data[asset]);
-    }
-    return fetchJson.call(this);
-  };
-}
 
 // 创建 Cesium 地球，并一次性准备好底图、影像、相机和地图上的对象。
 function initGlobe(){
@@ -83,47 +54,29 @@ async function initGlobeOnce(){
   highResolutionTilingScheme.getNumberOfXTilesAtLevel=level=>tileMatrixWidths[level];
   highResolutionTilingScheme.getNumberOfYTilesAtLevel=level=>tileMatrixHeights[level];
   let baseImagery;
-  let offlineAssets;
   try{
-    if(location.protocol==='file:')offlineAssets=await loadFileGlobeAssets();
     baseImagery=await Cesium.SingleTileImageryProvider.fromUrl('./assets/world/atlas-relief.jpg')
-      .catch(()=>Cesium.SingleTileImageryProvider.fromUrl(offlineAssets?.earth??'./assets/world/earth_daymap_8k.jpg'));
+      .catch(()=>Cesium.SingleTileImageryProvider.fromUrl('./assets/world/earth_daymap_8k.jpg'));
   }catch(error){
     console.error('Local Earth imagery could not be loaded.',error);
     updateMapStatus('8K 本地影像加载失败');
     return;
   }
-  // 本地服务器优先读已下载的瓦片；直接以文件打开时使用 NASA 在线服务。
-  const isLocalTileServer=location.protocol!=='file:';
-  const highResolutionProvider=isLocalTileServer
-    ? new Cesium.UrlTemplateImageryProvider({
-      url:'./assets/world/blue-marble/500m/{z}/{y}/{x}.jpg',
-      tilingScheme:highResolutionTilingScheme,
-      tileWidth:512,
-      tileHeight:512,
-      minimumLevel:3,
-      maximumLevel:7,
-      credit:'NASA GIBS · Blue Marble (MODIS)'
-    })
-    : new Cesium.WebMapTileServiceImageryProvider({
-      url:'https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/BlueMarble_NextGeneration/default/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg',
-      layer:'BlueMarble_NextGeneration',
-      style:'default',
-      format:'image/jpeg',
-      tileMatrixSetID:'500m',
-      tileMatrixLabels:Array.from({length:8},(_,level)=>String(level)),
-      tilingScheme:highResolutionTilingScheme,
-      minimumLevel:3,
-      maximumLevel:7,
-      credit:'NASA GIBS · Blue Marble (MODIS)'
-    });
+  // 本地瓦片覆盖 0–5 级；更近的细节由在线 Esri 影像补足。
+  const highResolutionProvider=new Cesium.UrlTemplateImageryProvider({
+    url:'./assets/world/blue-marble/500m/{z}/{y}/{x}.jpg',
+    tilingScheme:highResolutionTilingScheme,
+    tileWidth:512,
+    tileHeight:512,
+    minimumLevel:3,
+    maximumLevel:5,
+    credit:'NASA GIBS · Blue Marble (MODIS)'
+  });
   // 第一层是全球底图，后面再叠加更清晰的影像图层。
   const baseLayer=new Cesium.ImageryLayer(baseImagery);
   try{
-    if(offlineAssets)useOfflineCesiumData(offlineAssets.json);
     viewer = new Cesium.Viewer('cesiumContainer',{
       baseLayer,
-      skyBox:offlineAssets?new Cesium.SkyBox({sources:offlineAssets.sky}):undefined,
       terrainProvider:new Cesium.EllipsoidTerrainProvider(),
       baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,
       navigationHelpButton:false,animation:false,timeline:false,fullscreenButton:false,
@@ -166,9 +119,7 @@ async function initGlobeOnce(){
   highResolutionProvider.errorEvent.addEventListener((error)=>{
     error.retry=false;
     imageryErrors++;
-    if(imageryErrors===1)updateMapStatus(isLocalTileServer
-      ? '高清本地瓦片尚未齐全 · 缺失区域以 8K 地表补齐'
-      : '高清影像服务暂不可用 · 显示 8K 地表');
+    if(imageryErrors===1)updateMapStatus('高清本地瓦片尚未齐全 · 缺失区域以 8K 地表补齐');
   });
   // Esri 提供更近距离的在线卫星影像，只在相机靠近地面时显示。
   const closeUpProvider=new Cesium.UrlTemplateImageryProvider({
@@ -308,15 +259,11 @@ const chineseHistoricalNames={
   'German Federal Republic':'德意志联邦共和国','Korea, People\'s Republic of':'朝鲜人民共和国',
   'Korea, Republic of':'大韩民国'
 };
-// 国家名称随年度状态数据切换；高空只显示主要国家，放大后逐步增加标签。
-function countryNameInChinese(name,year){
-  if(name==='France')return year>=1940&&year<=1943?'维希法国／被占领区':'法兰西共和国';
-  if(name==='Germany (Prussia)')return year===1945?'德国（盟军占领区）':'德意志国（纳粹德国）';
-  if(name==='Austria')return year>=1938&&year<=1944?'德意志国（合并奥地利）':'奥地利共和国';
-  if(name==='Poland')return year===1939?'波兰（德苏占领）':year>=1940&&year<=1944?'波兰流亡政府':'波兰共和国';
-  if(name==='Netherlands'&&year>=1940&&year<=1944)return '荷兰（德国占领区）';
-  if(name==='Italy/Sardinia'&&year>=1943&&year<=1944)return '意大利王国／意大利社会共和国';
-  return chineseHistoricalNames[name]||'';
+// 地图标签随历史截面切换；只保留短名称，避免长国名挤占画面或被碰撞规则隐藏。
+function countryLabelInChinese(name,year,month=12){
+  const historicalLabel=atlasYearLabel(name,year,month);
+  if(historicalLabel!==undefined)return historicalLabel;
+  return atlasShortNames[name] ?? chineseHistoricalNames[name] ?? '';
 }
 function liveBoundaryLayer(layer){
   return layer&&(!layer.isDestroyed||!layer.isDestroyed());
@@ -352,10 +299,8 @@ async function updateHistoricalBoundaries(year,snapshotDate=String(year)+'1231')
     const data=await loadHistoricalBoundaryData();
     if(requestId!==historicalBuildSequence)return;
     const features=data.features.filter(feature=>feature.from<=snapshotDate&&feature.to>=snapshotDate);
-    const occupationNames=Object.keys(atlasOccupations).filter(name=>{
-      const [from,to]=atlasOccupations[name];
-      return from<=snapshotDate&&snapshotDate<=to;
-    });
+    const occupationNames=Object.keys(atlasOccupations).filter(name=>
+      atlasOccupations[name].some(([from,to])=>from<=snapshotDate&&snapshotDate<=to));
     const snapshotIndex=data.snapshots[snapshotDate.slice(0,6)];
     if (snapshotIndex == null) {
       historicalBoundaryLayers.filter(liveBoundaryLayer).forEach(layer => viewer.scene.groundPrimitives.remove(layer));
@@ -372,7 +317,14 @@ async function updateHistoricalBoundaries(year,snapshotDate=String(year)+'1231')
     const renderKey=JSON.stringify([year,snapshotIndex,occupationNames]);
     if(renderKey===historicalRenderKey)return;
     const landBorders=data.landBorders[snapshotIndex];
-    const blob=await atlasTexture(features,snapshotDate,landBorders);
+    let blob=historicalTextureCache.get(snapshotDate);
+    if(!blob){
+      blob=await atlasTexture(features,snapshotDate,landBorders);
+      historicalTextureCache.set(snapshotDate,blob);
+      if(historicalTextureCache.size>historicalTextureCacheLimit){
+        historicalTextureCache.delete(historicalTextureCache.keys().next().value);
+      }
+    }
     if(requestId!==historicalBuildSequence)return;
     const url=URL.createObjectURL(blob);
     let provider;
@@ -383,7 +335,8 @@ async function updateHistoricalBoundaries(year,snapshotDate=String(year)+'1231')
     }
     if(requestId!==historicalBuildSequence)return;
 
-    const labels=features.map(feature=>atlasLabelData(feature,year,countryNameInChinese)).filter(Boolean);
+    const snapshotMonth=Number(snapshotDate.slice(4,6));
+    const labels=features.map(feature=>atlasLabelData(feature,year,countryLabelInChinese,snapshotMonth)).filter(Boolean);
     labels.sort((a,b)=>a.tier-b.tier||b.width-a.width);
     const color=Cesium.Color.fromCssColorString('#18151a').withAlpha(.85);
     const borders=new Cesium.GroundPolylinePrimitive({
@@ -651,9 +604,9 @@ function setReplay({ cutoff, frontlines, tracks, theater, faction }) {
           ...inspection,
           name: front.nameZh + ' · 前线变化区估算',
           date: previous.date + ' → ' + segment.date,
-          note: `相邻时间截面的前线平均位移约 ${Math.round(movementKm)} 公里。`,
+          note: `该时间窗内的前线平均位移约 ${Math.round(movementKm)} 公里。`,
           source: inferred || previous.source === 'interpolated' ? '含插值估算' : '相邻人工节点间的变化示意',
-          evidence: '连接两期战线位置得到的示意面，不表示精确占领范围',
+          evidence: '连接所示时间窗前后两期战线得到的示意面，不表示精确占领范围',
           sources: [...(previous.sources ?? []), ...(segment.sources ?? [])]
         };
         replayEntities.push(viewer.entities.add({
@@ -674,7 +627,7 @@ function setReplay({ cutoff, frontlines, tracks, theater, faction }) {
         for (let index = 2; index < previousLine.length; index += 5) {
           if (frontlinePointDistance(previousLine[index], currentLine[index]) < 10) continue;
           replayEntities.push(viewer.entities.add({
-            name: front.nameZh + ' · 推进方向',
+            name: front.nameZh + ' · 战线变化方向',
             properties: { inspection: movedInspection },
             polyline: {
               positions: Cesium.Cartesian3.fromDegreesArray([
@@ -777,68 +730,9 @@ function setReplay({ cutoff, frontlines, tracks, theater, faction }) {
   }
   viewer.scene.requestRender();
 }
-function offsetFrontline(points, distanceKm) {
-  return points.map(([latitude, longitude], index) => {
-    const before = points[Math.max(0, index - 1)];
-    const after = points[Math.min(points.length - 1, index + 1)];
-    const cosine = Math.max(0.2, Math.cos(Cesium.Math.toRadians(latitude)));
-    const east = longitudeDelta(after[1], before[1]) * cosine;
-    const north = after[0] - before[0];
-    const length = Math.hypot(east, north) || 1;
-    return [
-      latitude + east / length * distanceKm / 111.32,
-      normalizeLongitude(longitude - north / length * distanceKm / (111.32 * cosine))
-    ];
-  });
-}
 function factionColor(faction) {
   const colors = { axis: '#f08367', allies: '#6ebce5', comintern: '#dd645c', neutral: '#d4b66f' };
   return Cesium.Color.fromCssColorString(colors[faction] ?? '#a8c6d8');
-}
-function resampleFrontline(points, count) {
-  const meanLatitude = points.reduce((sum, point) => sum + point[0], 0) / points.length;
-  const longitudeScale = Math.max(0.2, Math.cos(Cesium.Math.toRadians(meanLatitude)));
-  const distances = [0];
-  for (let index = 1; index < points.length; index += 1) {
-    const [previousLatitude, previousLongitude] = points[index - 1];
-    const [latitude, longitude] = points[index];
-    distances.push(distances[index - 1] + Math.hypot(
-      (latitude - previousLatitude) * 111.32,
-      (longitude - previousLongitude) * longitudeScale * 111.32
-    ));
-  }
-  const totalDistance = distances.at(-1);
-  if (!totalDistance) return Array.from({ length: count }, () => points[0]);
-  return Array.from({ length: count }, (_, index) => {
-    const target = totalDistance * index / (count - 1);
-    let segment = 0;
-    while (segment < distances.length - 2 && distances[segment + 1] < target) segment += 1;
-    const segmentLength = distances[segment + 1] - distances[segment];
-    const progress = segmentLength ? (target - distances[segment]) / segmentLength : 0;
-    return [
-      points[segment][0] + (points[segment + 1][0] - points[segment][0]) * progress,
-      points[segment][1] + (points[segment + 1][1] - points[segment][1]) * progress
-    ];
-  });
-}
-function frontlinePointDistance(left, right) {
-  const meanLatitude = Cesium.Math.toRadians((left[0] + right[0]) / 2);
-  return Math.hypot(
-    (right[0] - left[0]) * 111.32,
-    longitudeDelta(right[1], left[1]) * Math.cos(meanLatitude) * 111.32
-  );
-}
-function averageFrontlineShift(previous, current) {
-  return previous.reduce((sum, point, index) => sum + frontlinePointDistance(point, current[index]), 0) / previous.length;
-}
-function crossesDateLine(points) {
-  return points.some((point, index) => index > 0 && Math.abs(point[1] - points[index - 1][1]) > 180);
-}
-function longitudeDelta(value, origin) {
-  return ((value - origin + 540) % 360) - 180;
-}
-function normalizeLongitude(value) {
-  return ((value + 540) % 360) - 180;
 }
 function updateMapStatus(message){
   window.dispatchEvent(new CustomEvent('orbit:map-status',{detail:message}));

@@ -1,6 +1,6 @@
 # ORBIT 全球态势情报系统
 
-ORBIT 是一个用于课程展示的二战历史地图。它将 1937–1945 年的逐年疆域、44 个精选事件和历史国家名称放在可缩放的三维地球上，并提供独立的数据分析视图。项目使用 React + Vite、Ant Design、ECharts 和 CesiumJS。事件条目提供背景、经过、影响和资料链接。
+ORBIT 是一个用于课程展示的二战历史地图。它将 1937–1945 年的逐月疆域、1931–1945 年的 725 条历史事件（其中 44 条为精选事件）和历史国家名称放在可缩放的三维地球上，并提供独立的情报分析视图。项目使用 React + Vite、Ant Design、ECharts 和 CesiumJS。事件条目提供背景、经过、影响和资料链接。
 
 > 当前数据是精选事件索引，不是完整战史数据库。坐标表示事件地点或相关战区的大致位置，不能表示完整战线或控制范围。
 
@@ -55,11 +55,11 @@ CesiumJS 是负责三维地球和地理图形的现成工具。Vite 负责开发
 - 使用鼠标滚轮，可以缩放地球。
 - 点击地图上的历史节点或左侧事件，可以查看对应史料摘要。
 - 点击左侧类别菜单，可以筛选军事行动、政治节点和平民影响事件。
-- 拖动底部时间轴可逐年回放 1937–1945 年的历史国界、国家名称和相关事件。
+- 拖动底部时间轴可逐月回放 1931–1945 年的历史国界、占领状态、战线变化、国家名称和相关事件。
 - 地图旁的按钮可以开关历史事件、战区示意范围、国家边界和高清影像。
 - 点击返回地球图标，可以回到全球视角。
 - 搜索按钮可按地点或历史事件标题查找节点。
-- 顶部切换到“分析”视图，可查看环形层级分类、战区年代热力、多层参战方关系网络和多轨历史时间轴。
+- 顶部切换到“分析”视图，可按战区和决策者筛选情报研判记录，查看情报与战役的关联网络及各战区已发生战役数。
 
 ## 文件和目录说明
 
@@ -78,17 +78,23 @@ CesiumJS 是负责三维地球和地理图形的现成工具。Vite 负责开发
 | `src/components/TopBar.jsx` | 顶部品牌栏、历史年份、搜索和全屏操作。 |
 | `src/components/LeftReportPanel.jsx` | 历史节点摘要、年度趋势、事件筛选列表和战区入口。 |
 | `src/components/MapView.jsx` | Cesium 地球背景容器以及地图位置、图层开关、图例和状态。 |
-| `src/components/RightAnalysisPanel.jsx` | 历史事件详情、战区索引和资料口径。 |
-| `src/components/BottomMetrics.jsx` | 当前历史节点统计。 |
-| `src/components/Timeline.jsx` | 按真实事件日期排列的回放滑块和播放按钮。 |
-| `src/components/AnalysisDashboard.jsx` | 分析页、统计摘要、筛选条件和 ECharts 视图。 |
-| `src/components/EChart.jsx` | 图表初始化、更新、尺寸变化、点击和加载/错误状态。 |
+| `src/components/Dossier.jsx` | 历史事件档案、阶段对比和关联史料。 |
+| `src/components/Intelligence.jsx` | 情报研判视图、关联网络和战区战役统计。 |
+| `src/components/Timeline.jsx` | 逐月回放滑块、播放按钮和原生 canvas 事件密度条。 |
+| `src/components/EChart.jsx` | 按需注册 ECharts 图表，并处理尺寸变化、点击和加载/错误状态。 |
 | `src/components/AppErrorBoundary.jsx` | React 界面错误捕获和恢复入口。 |
-| `src/analytics/reportAnalytics.js` | 按年份、类别和战区计算图表数据。 |
-| `src/data/reports.js` | 二战关键节点、日期、坐标、战区和参考资料。 |
-| `assets/world/historical/cshapes_wwii.js` | 从 CShapes 2.0 整理的离线历史边界数据，包含九个年末快照。 |
+| `src/data/orbit.js` | 读取 Vite 虚拟模块生成的统一事件索引并提供月份工具函数。 |
+| `src/data/useOrbitData.js` | 按需加载 `orbit-data/` 下的战线、部队轨迹和情报数据。 |
+| `src/map/frontlineGeometry.js` | 战线重采样、平移、位移和跨日期变更线的纯几何函数。 |
+| `src/data/reports.js` | 44 条精选事件的日期、坐标、战区和参考资料，供构建脚本合并。 |
+| `scripts/orbit-data.js` | 合并原始数据集、生成事件索引和 `orbit-data/` 资源，并校验战役与史料关联。 |
+| `assets/world/historical/cshapes_wwii.js` | 从 CShapes 2.0 整理的 1937–1945 年逐月历史边界、陆地国界和标签锚点。 |
+| `assets/world/historical/atlas-style.js` | 历史地图着色、占领状态、国名标签与年份规则。 |
 | `scripts/build_historical_boundaries.py` | 使用 Python 标准库将 CShapes 2.0 压缩包整理为项目使用的离线边界文件。 |
-| `tests/reportAnalytics.test.js` | Node 内置测试，检查历史年份筛选和图表统计口径。 |
+| `tests/orbitData.test.js` | 检查事件、档案、战线、部队轨迹与史料关联。 |
+| `tests/atlasLabels.test.js` | 检查国名和占领状态随历史月份切换。 |
+| `tests/frontlineGeometry.test.js` | 检查战线重采样、平移、位移与跨日期变更线计算。 |
+| `.github/workflows/ci.yml` | 在 GitHub Actions 中运行安装、测试和生产构建。 |
 | `ARCHITECTURE.md` | 项目模块关系和数据流架构图。 |
 | `.gitattributes` | Git 的文本文件和换行符设置，不参与网页运行。 |
 | `.vscode/` | VS Code 编辑器的可选设置，不参与网页运行。 |
@@ -99,15 +105,9 @@ CesiumJS 是负责三维地球和地理图形的现成工具。Vite 负责开发
 | --- | --- |
 | `atlas-relief.jpg` | 历史地图的离线底图，将本地卫星影像与 Mapzen Terrain Tiles 的 Terrarium 高程瓦片合成为地形阴影。高程数据来源及署名见 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)。 |
 | `earth_daymap_8k.jpg` | 地形底图加载失败时使用的本地全球贴图。 |
-| `blue-marble/500m/` | NASA Blue Marble 500 米影像瓦片，按级别、行、列分目录。缩放时地图只请求视野附近的瓦片。最高级别数据约 175 MB，因此这个目录占用空间较大。 |
-| `ne_10m_admin_0_countries.geojson` | 原始 Natural Earth 国家多边形数据。GeoJSON 是一种常见的地图数据格式，可以表示点、线和面。 |
-| `ne_10m_admin_0_countries.txt` | 原始数据的文本副本，内容采用 GeoJSON 结构。 |
-| `ne_10m_admin_0_countries.js` | 原始数据的 JavaScript 包装版本，可由浏览器脚本加载。 |
-| `ne_10m_admin_0_countries_lod_world.js` | 全球视角使用的简化国家边界。 |
-| `ne_10m_admin_0_countries_lod_region.js` | 区域视角使用的中等精度国家边界。 |
-| `ne_10m_admin_0_countries_lod_detail.js` | 放大视角使用的高精度国家边界。 |
-| `historical/cshapes_wwii.js` | 当前历史地图使用的 CShapes 2.0 年份边界和国家名称数据。 |
-| `offline_globe_assets.js` | 将离线地球贴图、天空盒和 Cesium 部分 JSON 数据打包，供受限的本地文件模式读取。 |
+| `blue-marble/500m/` | NASA Blue Marble 500 米影像瓦片，按级别、行、列分目录。保留 0–5 级（约 24 MB）；城市级细节由在线 Esri 影像补足。 |
+| `historical/cshapes_wwii.js` | 当前历史地图使用的 CShapes 2.0 逐月边界、陆地国界和标签锚点。 |
+| `historical/atlas-style.js` | 历史政区着色、占领斜线和随年份变化的短国名。 |
 
 ### Cesium 资源 `assets/cesium`
 
@@ -124,11 +124,11 @@ CesiumJS 是负责三维地球和地理图形的现成工具。Vite 负责开发
 
 下面按程序运行时的职责介绍。Cesium 函数可以在 `app.js` 中搜索，报告记录位于 `src/data/reports.js`。
 
-1. **历史数据和状态**：`src/data/reports.js` 保存按日期排序的二战节点、坐标、战区和参考资料。React 页面状态位于 `src/App.jsx`，地图类别和日期过滤由 `app.js` 执行。
-2. **离线兼容**：`loadFileGlobeAssets()` 和 `useOfflineCesiumData()` 在浏览器限制本地文件请求时，协助读取已经打包的地球资源。
-3. **创建地图**：`initGlobe()` 创建 Cesium Viewer，加载全球底图、NASA 影像和城市近景图层，设置初始视角并创建地图对象。React 将同一份报告数据传给地图适配接口。
-4. **相机和影像**：`bindWheelZoom()` 处理滚轮缩放。`updateCloseUpImagery()` 根据相机高度显示或隐藏近景影像。
-5. **历史国家边界**：`updateHistoricalBoundaries()` 按所选年份筛选 CShapes 2.0 数据并创建 Cesium 折线。历史国家名称随年份变化，相机缩放会调整标签密度。
+1. **历史数据和状态**：`scripts/orbit-data.js` 在构建时合并原始数据集，`src/data/orbit.js` 读取生成的事件索引。React 页面状态位于 `src/App.jsx`，地图类别和日期过滤由 `app.js` 执行。
+2. **创建地图**：`initGlobe()` 创建 Cesium Viewer，加载全球底图、NASA 影像和城市近景图层，设置初始视角并创建地图对象。React 将同一份报告数据传给地图适配接口。
+3. **相机和影像**：`bindWheelZoom()` 处理滚轮缩放。`updateCloseUpImagery()` 根据相机高度显示或隐藏近景影像。
+4. **历史国家边界**：`updateHistoricalBoundaries()` 按所选月份筛选 CShapes 2.0 数据，绘制陆地国界、政区着色、占领斜线和历史国名。纹理按月份做小容量缓存，回放时避免重复栅格化。
+5. **战线与部队回放**：`setReplay()` 根据当前月份绘制战线、控制带估算和部队轨迹；回放更新在 React 侧合并，避免拖动时间轴时重复重建实体。
 6. **地图上的对象**：`addGraticule()` 添加经纬网，`addReports()` 添加事件点和范围圈，`addFocusZones()` 添加可选的战区示意范围。
 7. **地图选择同步**：`selectReport()` 更新 Cesium 选中实体并派发 `orbit:select-report` 事件，React 收到后更新列表、详情和地点标题。
 8. **图层状态同步**：`window.ORBIT_MAP_API` 暴露地图初始化、选择报告、切换图层和时间过滤接口，React 通过这些接口控制 Cesium。
@@ -141,15 +141,17 @@ CesiumJS 是负责三维地球和地理图形的现成工具。Vite 负责开发
 
 第三阶段已完成：筛选使用 Ant Design Select，报告优先级使用 Tag，完整报告使用 Drawer，顶部搜索使用 Modal，操作按钮和图层提示使用 Ant Design Button 与 Tooltip。主题 token 保留 ORBIT 的深色背景和青色主色。
 
-第四阶段已完成：分析视图提供环形层级分类、战区年代热力、多层主体关系网络和多轨历史时间轴。类型与历史年份筛选共同作用于节点，点击事件或热力格可跳转到对应地图位置。ECharts 仅在切换到分析视图时加载。
+第四阶段已完成：分析视图提供情报研判筛选、情报与战役关系网络和各战区战役统计。时间截面会同步限制分析记录。ECharts 改为按需注册柱状图和关系图，并且只在打开档案或分析视图时加载。
 
-第五阶段已完成：报告数据结构统一，增加视图切换、地图和图表加载/错误/空数据状态，补充统计单元测试与架构说明。详情见 [`ARCHITECTURE.md`](./ARCHITECTURE.md)。运行 `npm test` 可验证筛选和图表统计口径。
+第五阶段已完成：统一事件索引与按需资源、增加视图切换、地图和图表加载/错误/空数据状态，补充数据关联与国名单元测试，更新架构说明。详情见 [`ARCHITECTURE.md`](./ARCHITECTURE.md)。运行 `npm test` 可验证数据关联和年份标签规则。
 
 完整分阶段目标记录在 [`PROJECT_ROADMAP.md`](./PROJECT_ROADMAP.md)。
 
 ## 想改内容时从哪里开始
 
-- 改事件标题、地点、描述、坐标或参考资料：编辑 `src/data/reports.js` 中的历史节点。坐标顺序是 `[经度, 纬度]`，例如 `[116.23, 39.84]`。回放顺序由 `timestamp` 决定，年份范围筛选在 `src/analytics/reportAnalytics.js` 中。
+- 改精选事件标题、地点、描述、坐标或参考资料：编辑 `src/data/reports.js`。坐标顺序是 `[经度, 纬度]`，例如 `[116.23, 39.84]`。全量事件由 `scripts/orbit-data.js` 合并 `data/dataset/` 后生成。
+- 改历史国名或占领状态：编辑 `assets/world/historical/atlas-style.js` 中的 `atlasYearLabels` 和 `atlasOccupations`。
+- 改战线或部队轨迹：编辑 `data/dataset/frontlines.json`、`army_groups.json` 和 `units.json`，重新构建后生效。
 - 改初始地球视角：查找 `globalView`，其中 `height` 是相机离地高度。
 - 改图层开关或显隐：查看 `layerState`、`updateCloseUpImagery()` 和 `setLayers()`。
 - 改面板文案或增加静态页面元素：编辑 `index.html`。
@@ -176,4 +178,4 @@ CesiumJS 是负责三维地球和地理图形的现成工具。Vite 负责开发
 
 ## 数据与使用边界
 
-历史边界来自 Schvitz、Rüegger、Girardin、Cederman、Weidmann 和 Gleditsch 发布的 ETH Zurich CShapes 2.0，并按官方署名要求标注。CShapes 使用 CC BY-NC-SA 4.0 许可，允许非商业使用，改编后的边界文件也须按相同许可分享。现代基础地理数据来自 Natural Earth，影像来自 NASA Blue Marble 和 Esri World Imagery。CShapes 数据与许可说明见 [ETH Zurich 官方页面](https://icr.ethz.ch/data/cshapes/)，Cesium 的许可文本位于 `assets/cesium/LICENSE.md`。
+历史边界来自 Schvitz、Rüegger、Girardin、Cederman、Weidmann 和 Gleditsch 发布的 ETH Zurich CShapes 2.0，并按官方署名要求标注。CShapes 使用 CC BY-NC-SA 4.0 许可，允许非商业使用，改编后的边界文件也须按相同许可分享。影像来自 NASA Blue Marble 和 Esri World Imagery。战线与部队轨迹是项目整理的示意数据，不表示精确控制范围；未关联到战役条目的战线名称会在构建时输出警告。CShapes 数据与许可说明见 [ETH Zurich 官方页面](https://icr.ethz.ch/data/cshapes/)，Cesium 的许可文本位于 `assets/cesium/LICENSE.md`。

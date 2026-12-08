@@ -104,6 +104,6 @@ export default function Dossier({ event, cutoff, onSelect }) {
     <h2>{event.title}</h2>
     <small>{event.time}{event.end !== event.time && ' – ' + event.end}</small>
     {error ? <Alert type="error" message="档案加载失败" action={<Button onClick={retry}>重试</Button>} /> :
-      data ? <Tabs size="small" items={tabs} /> : <p><Spin size="small" /> 正在加载档案</p>}
+      data ? <Tabs size="small" items={tabs} /> : <div className="orbit-dossier-loading"><Spin size="small" /> 正在加载档案</div>}
   </article>;
 }
