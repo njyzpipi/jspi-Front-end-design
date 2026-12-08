@@ -7,6 +7,7 @@ import math
 import struct
 import sys
 import zipfile
+from calendar import monthrange
 from collections import defaultdict
 from pathlib import Path
 
@@ -106,6 +107,35 @@ def join_border_edges(edges):
             yield line
 
 
+def territory_label(rings):
+    # Find a long interior line with clearance above and below for the name.
+    ring = max(rings, key=lambda points: abs(sum(
+        x * next_y - next_x * y for (x, y), (next_x, next_y) in zip(points, points[1:])
+    )))
+    latitude = (min(y for _, y in ring) + max(y for _, y in ring)) / 2
+    aspect = max(0.25, math.cos(math.radians(latitude)))
+    best = None
+    best_score = 0
+    for angle in (0, -20, 20, -40, 40, -60, 60):
+        radians = math.radians(angle)
+        cosine, sine = math.cos(radians), math.sin(radians)
+        points = [(x * aspect * cosine + y * sine, y * cosine - x * aspect * sine) for x, y in ring]
+        low, high = min(y for _, y in points), max(y for _, y in points)
+        for step in range(3, 18):
+            y = low + (high - low) * step / 20
+            cuts = sorted(x1 + (y - y1) / (y2 - y1) * (x2 - x1)
+                          for (x1, y1), (x2, y2) in zip(points, points[1:])
+                          if (y1 > y) != (y2 > y))
+            for left, right in zip(cuts[::2], cuts[1::2]):
+                width = right - left
+                score = min(width, 5 * min(y - low, high - y)) * (1 - abs(angle) / 240)
+                if score > best_score:
+                    x = (left + right) / 2
+                    best_score = score
+                    best = [(x * cosine - y * sine) / aspect, x * sine + y * cosine, width, angle]
+    return [round(value, 4) for value in best] if best else None
+
+
 def land_borders(features, date):
     edge_owners = defaultdict(lambda: (set(), set()))
     for feature, rings in features:
@@ -172,6 +202,22 @@ def read_shapefile_records(data: bytes):
         offset = content_start + content_length
 
 
+def build_border_snapshots(features):
+    borders = []
+    snapshots = {}
+    indexes = {}
+    for year in YEARS:
+        for month in range(1, 13):
+            date = f"{year}{month:02}{monthrange(year, month)[1]:02}"
+            active = tuple(index for index, (feature, _) in enumerate(features)
+                           if feature["from"] <= date <= feature["to"])
+            if active not in indexes:
+                indexes[active] = len(borders)
+                borders.append(land_borders(features, date))
+            snapshots[date[:6]] = indexes[active]
+    return borders, snapshots
+
+
 def build_archive(source_archive: Path, output_file: Path) -> None:
     with zipfile.ZipFile(source_archive) as archive:
         dbf_name = next(name for name in archive.namelist() if name.lower().endswith(".dbf"))
@@ -199,15 +245,22 @@ def build_archive(source_archive: Path, output_file: Path) -> None:
             "capitalName": row["capname"],
         }, rings))
 
+    borders, snapshots = build_border_snapshots(features)
+    map_features = []
+    for feature, rings in features:
+        simplified = [simplify_open_line(ring, 0.045) for ring in rings]
+        map_features.append(dict(feature, label=territory_label(simplified), rings=[
+            [round(value, 4) for point in ring for value in point] for ring in simplified
+        ]))
     output = {
         "source": SOURCE_CITATION,
         "sourceUrl": SOURCE_URL,
         "license": SOURCE_LICENSE,
         "licenseUrl": SOURCE_LICENSE_URL,
         "years": list(YEARS),
-        "snapshotDate": "12-31",
-        "features": [feature for feature, _rings in features],
-        "landBordersByYear": {year: land_borders(features, f"{year}1231") for year in YEARS},
+        "features": map_features,
+        "landBorders": borders,
+        "snapshots": snapshots,
     }
     output_file.parent.mkdir(parents=True, exist_ok=True)
     output_file.write_text(

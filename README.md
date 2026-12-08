@@ -97,7 +97,8 @@ CesiumJS 是负责三维地球和地理图形的现成工具。Vite 负责开发
 
 | 文件或目录 | 用途 |
 | --- | --- |
-| `earth_daymap_8k.jpg` | 本地全球基础贴图。全球视角使用它，其他高清影像不可用时也能看到地球。 |
+| `atlas-relief.jpg` | 历史地图的离线底图，将本地卫星影像与 Mapzen Terrain Tiles 的 Terrarium 高程瓦片合成为地形阴影。高程数据来源及署名见 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)。 |
+| `earth_daymap_8k.jpg` | 地形底图加载失败时使用的本地全球贴图。 |
 | `blue-marble/500m/` | NASA Blue Marble 500 米影像瓦片，按级别、行、列分目录。缩放时地图只请求视野附近的瓦片。最高级别数据约 175 MB，因此这个目录占用空间较大。 |
 | `ne_10m_admin_0_countries.geojson` | 原始 Natural Earth 国家多边形数据。GeoJSON 是一种常见的地图数据格式，可以表示点、线和面。 |
 | `ne_10m_admin_0_countries.txt` | 原始数据的文本副本，内容采用 GeoJSON 结构。 |

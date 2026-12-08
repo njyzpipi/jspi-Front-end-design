@@ -1,25 +1,35 @@
+import { atlasLabelData, atlasOccupations, atlasTexture } from './assets/world/historical/atlas-style.js';
+
 // React supplies the shared report records before Cesium creates its entities.
 let reports = [];
 
 // 保存地图和页面当前状态。let 表示后续会改值，const 表示变量本身不重新赋值。
 let viewer;
-let currentFilter = 'all';
-let timeCutoff = Number.POSITIVE_INFINITY;
+let visibleReports = new Set();
+const featuredIds = new Set();
+let markers;
+let markerDetail;
+const replayEntities = [];
 const entities = new Map();
-const layerState = {events:true,zones:true,borders:true,graticule:true,highResolution:true};
+const layerState = {frontlines:false,tracks:false,events:true,zones:false,borders:true,graticule:false,highResolution:true};
 let historicalBoundaryLayers=[];
 let historicalBoundaryData;
 let historicalDataRequest;
 let historicalBuildSequence=0;
 let historicalLabels=[];
-let borderSuppressedByZoom=false;
+let historicalNames;
+let historicalTint;
+let historicalRenderKey;
+let reportHighlight;
+let selectedMapReport;
 let highResolutionLayer;
 let closeUpImageryLayer;
 let globeInitialization;
 let graticuleLayer;
 let currentHistoryYear=1945;
 let currentHistorySnapshot='';
-const globalView = {longitude:23,latitude:24,height:21300000};
+const globalView = {longitude:25,latitude:43,height:19500000};
+const openingView = {longitude:18,latitude:51,height:7200000};
 const colors = {military:'#b84c53',political:'#b47e37',humanitarian:'#348cb2'};
 
 // file:// 模式下有些浏览器不允许 Cesium 用网络请求读取本地文件。
@@ -57,8 +67,8 @@ function useOfflineCesiumData(data){
 
 // 创建 Cesium 地球，并一次性准备好底图、影像、相机和地图上的对象。
 function initGlobe(){
-  if(viewer)return Promise.resolve(viewer);
   if(globeInitialization)return globeInitialization;
+  if(viewer)return Promise.resolve(viewer);
   globeInitialization=initGlobeOnce().finally(()=>{globeInitialization=null;});
   return globeInitialization;
 }
@@ -76,7 +86,8 @@ async function initGlobeOnce(){
   let offlineAssets;
   try{
     if(location.protocol==='file:')offlineAssets=await loadFileGlobeAssets();
-    baseImagery=await Cesium.SingleTileImageryProvider.fromUrl(offlineAssets?.earth??'./assets/world/earth_daymap_8k.jpg');
+    baseImagery=await Cesium.SingleTileImageryProvider.fromUrl('./assets/world/atlas-relief.jpg')
+      .catch(()=>Cesium.SingleTileImageryProvider.fromUrl(offlineAssets?.earth??'./assets/world/earth_daymap_8k.jpg'));
   }catch(error){
     console.error('Local Earth imagery could not be loaded.',error);
     updateMapStatus('8K 本地影像加载失败');
@@ -108,9 +119,6 @@ async function initGlobeOnce(){
     });
   // 第一层是全球底图，后面再叠加更清晰的影像图层。
   const baseLayer=new Cesium.ImageryLayer(baseImagery);
-  baseLayer.brightness=.78;
-  baseLayer.contrast=1.14;
-  baseLayer.saturation=.78;
   try{
     if(offlineAssets)useOfflineCesiumData(offlineAssets.json);
     viewer = new Cesium.Viewer('cesiumContainer',{
@@ -135,12 +143,12 @@ async function initGlobeOnce(){
   viewer.resolutionScale=1;
   viewer.scene.moon.show=false;
   viewer.scene.globe.baseColor=Cesium.Color.fromCssColorString('#0a1724');
-  viewer.scene.globe.showGroundAtmosphere=true;
-  viewer.scene.skyAtmosphere.show=true;
-  if(viewer.scene.skyBox)viewer.scene.skyBox.show=true;
+  viewer.scene.globe.showGroundAtmosphere=false;
+  viewer.scene.skyAtmosphere.show=false;
+  if(viewer.scene.skyBox)viewer.scene.skyBox.show=false;
   viewer.scene.fog.enabled=true;
   viewer.scene.fog.density=0.00008;
-  viewer.scene.backgroundColor=Cesium.Color.fromCssColorString('#040b16');
+  viewer.scene.backgroundColor=Cesium.Color.fromCssColorString('#111923');
   viewer.scene.screenSpaceCameraController.minimumZoomDistance=1800;
   viewer.scene.screenSpaceCameraController.maximumZoomDistance=29000000;
   viewer.scene.screenSpaceCameraController.inertiaZoom=.35;
@@ -149,10 +157,9 @@ async function initGlobeOnce(){
   bindWheelZoom();
   // NASA 影像覆盖全球中近景。瓦片缺失时 Cesium 仍可显示下面的 8K 底图。
   highResolutionLayer=new Cesium.ImageryLayer(highResolutionProvider);
-  highResolutionLayer.alpha=.78;
-  highResolutionLayer.brightness=.72;
-  highResolutionLayer.contrast=1.18;
-  highResolutionLayer.saturation=.58;
+  highResolutionLayer.brightness=.70;
+  highResolutionLayer.contrast=1.2;
+  highResolutionLayer.saturation=.35;
   viewer.imageryLayers.add(highResolutionLayer);
   highResolutionLayer.show=layerState.highResolution;
   let imageryErrors=0;
@@ -174,6 +181,10 @@ async function initGlobeOnce(){
     credit:'Esri · World Imagery'
   });
   closeUpImageryLayer=new Cesium.ImageryLayer(closeUpProvider);
+  closeUpImageryLayer.alpha=.56;
+  closeUpImageryLayer.brightness=.72;
+  closeUpImageryLayer.contrast=1.15;
+  closeUpImageryLayer.saturation=.35;
   closeUpImageryLayer.show=false;
   viewer.imageryLayers.add(closeUpImageryLayer);
   closeUpProvider.errorEvent.addEventListener(error=>{
@@ -181,17 +192,27 @@ async function initGlobeOnce(){
     updateMapStatus('在线高清影像不可用 · 显示本地地表影像');
   });
   // 设置初始全球视角，注册相机变化监听，再创建标记和国家名称。
-  viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(globalView.longitude,globalView.latitude,globalView.height),orientation:{heading:0,pitch:Cesium.Math.toRadians(-90),roll:0}});
-  viewer.camera.percentageChanged=.08;
-  viewer.camera.changed.addEventListener(scheduleBoundaryLevel);
+  viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(openingView.longitude,openingView.latitude,openingView.height),orientation:{heading:0,pitch:Cesium.Math.toRadians(-90),roll:0}});
+  historicalNames = viewer.scene.primitives.add(new Cesium.BillboardCollection({scene:viewer.scene}));
+  viewer.camera.percentageChanged=.012;
   viewer.camera.changed.addEventListener(updateCloseUpImagery);
+  viewer.scene.postRender.addEventListener(updateCountryNameLabels);
+  viewer.scene.postRender.addEventListener(() => {
+    if (markerDetail !== (viewer.camera.positionCartographic.height < 3900000)) updateReportMarkers();
+  });
   updateCloseUpImagery();
-  addGraticule();addReports();addFocusZones();
-  scheduleBoundaryLevel();
-  void updateHistoricalBoundaries(currentHistoryYear);
+  addGraticule();await addReports();addFocusZones();
+  setLayers();
+  if(!currentHistorySnapshot)void updateHistoricalBoundaries(currentHistoryYear);
   viewer.screenSpaceEventHandler.setInputAction((movement)=>{
     const picked=viewer.scene.pick(movement.position);
-    if(picked&&picked.id&&picked.id.properties&&picked.id.properties.reportId){selectReport(picked.id.properties.reportId.getValue());}
+    const hit = picked?.id;
+    if (Array.isArray(hit)) {
+      viewer.camera.flyToBoundingSphere(Cesium.BoundingSphere.fromPoints(hit.map(entity => entity.position.getValue(viewer.clock.currentTime))), {
+        duration: 1.1, offset: new Cesium.HeadingPitchRange(0, -Math.PI / 2, Math.min(2800000, viewer.camera.positionCartographic.height / 2))
+      });
+    } else if (hit?.properties?.reportId) selectReport(hit.properties.reportId.getValue());
+    else if (hit?.properties?.inspection) window.dispatchEvent(new CustomEvent('orbit:inspect-layer', { detail: hit.properties.inspection.getValue() }));
   },Cesium.ScreenSpaceEventType.LEFT_CLICK);
 }
 // 绘制地理坐标经纬网，让历史地图保持可读的空间参照。
@@ -216,9 +237,10 @@ function addGraticule(){
 function updateCloseUpImagery(){
   if(!viewer||!closeUpImageryLayer)return;
   const height=viewer.camera.positionCartographic.height;
-  closeUpImageryLayer.show=layerState.highResolution&&height<5000000;
-  borderSuppressedByZoom=height<650000;
-  setLayers();
+  const transition=Cesium.Math.clamp((height-1400000)/2800000,0,1);
+  highResolutionLayer.alpha=.62*(1-transition*transition*(3-2*transition));
+  highResolutionLayer.show=layerState.highResolution&&highResolutionLayer.alpha>0;
+  closeUpImageryLayer.show=layerState.highResolution&&height<1100000;
   viewer.scene.requestRender();
 }
 // 用指数比例缩放相机，避免滚轮每格固定移动相同距离造成手感突兀。
@@ -239,11 +261,6 @@ function bindWheelZoom(){
     }
   },Cesium.ScreenSpaceEventType.WHEEL);
 }
-const majorHistoricalStates=new Set([
-  'China','Japan','Germany (Prussia)','Russia (Soviet Union)','United States of America',
-  'United Kingdom','France','Italy/Sardinia','Poland','India','Netherlands','Austria',
-  'Czechoslovakia','Finland','Yugoslavia','Romania','Egypt','Australia','Canada'
-]);
 const chineseHistoricalNames={
   'Afghanistan':'阿富汗王国','Albania':'阿尔巴尼亚王国','Algeria':'法属阿尔及利亚','Argentina':'阿根廷','Australia':'澳大利亚联邦',
   'Austria':'奥地利共和国','Belgium':'比利时王国','Bolivia':'玻利维亚','Brazil':'巴西合众国','Bulgaria':'保加利亚王国',
@@ -309,7 +326,7 @@ async function loadHistoricalBoundaryData(){
   if(historicalDataRequest)return historicalDataRequest;
   historicalDataRequest=new Promise((resolve,reject)=>{
     const script=document.createElement('script');
-    script.src='./assets/world/historical/cshapes_wwii.js?v=land-borders';
+    script.src='./assets/world/historical/cshapes_wwii.js?v=territory-atlas-1';
     script.onload=()=>{
       historicalBoundaryData=window.ORBIT_HISTORICAL_BOUNDARIES;
       delete window.ORBIT_HISTORICAL_BOUNDARIES;
@@ -325,98 +342,222 @@ async function loadHistoricalBoundaryData(){
   });
   return historicalDataRequest;
 }
-function scheduleBoundaryLevel(){
-  if(!viewer)return;
-  clearTimeout(scheduleBoundaryLevel.timer);
-  scheduleBoundaryLevel.timer=setTimeout(()=>{
-    borderSuppressedByZoom=viewer.camera.positionCartographic.height<450000;
-    historicalBoundaryLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=layerState.borders&&!borderSuppressedByZoom;});
-    updateCountryNameLabels();
-    viewer.scene.requestRender();
-  },220);
-}
-async function updateHistoricalBoundaries(year,snapshotDate=`${year}1231`){
+async function updateHistoricalBoundaries(year,snapshotDate=String(year)+'1231'){
   currentHistoryYear=year;
   currentHistorySnapshot=snapshotDate;
   const requestId=++historicalBuildSequence;
-  const nextLayers=[];
-  const nextLabels=[];
   try{
     if(!viewer)await initGlobe();
     if(!viewer||requestId!==historicalBuildSequence)return;
     const data=await loadHistoricalBoundaryData();
     if(requestId!==historicalBuildSequence)return;
     const features=data.features.filter(feature=>feature.from<=snapshotDate&&feature.to>=snapshotDate);
-    const landBorders=data.landBordersByYear[year];
-    const borderColor=Cesium.Color.fromCssColorString('#48c8ff').withAlpha(.78);
-
-    for(let start=0;start<features.length;start+=8){
-      if(requestId!==historicalBuildSequence){
-        nextLabels.forEach(label=>viewer.entities.remove(label));
-        return;
-      }
-      for(const feature of features.slice(start,start+8)){
-        const labelName=countryNameInChinese(feature.name,year);
-        const [longitude,latitude]=feature.capital;
-        if(labelName&&Number.isFinite(longitude)&&Number.isFinite(latitude)&&Math.abs(latitude)<90){
-          const label=viewer.entities.add({id:`historical-country-${year}-${feature.code}-${feature.name}`,position:Cesium.Cartesian3.fromDegrees(longitude,latitude,1200),show:false,properties:{historicalCountry:true,countryName:feature.name,displayName:labelName,majorState:majorHistoricalStates.has(feature.name)},label:{text:labelName,font:'600 13px "Noto Serif SC", "Songti SC", serif',fillColor:Cesium.Color.fromCssColorString('#f0dfbd').withAlpha(.92),outlineColor:Cesium.Color.fromCssColorString('#211a10'),outlineWidth:3,style:Cesium.LabelStyle.FILL_AND_OUTLINE,verticalOrigin:Cesium.VerticalOrigin.CENTER,distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0,23000000),scaleByDistance:new Cesium.NearFarScalar(500000,1,15000000,.72)}});
-          nextLabels.push(label);
-        }
-      }
-      await new Promise(resolve=>setTimeout(resolve,0));
-    }
-
-    if(requestId!==historicalBuildSequence){
-      nextLabels.forEach(label=>viewer.entities.remove(label));
+    const occupationNames=Object.keys(atlasOccupations).filter(name=>{
+      const [from,to]=atlasOccupations[name];
+      return from<=snapshotDate&&snapshotDate<=to;
+    });
+    const snapshotIndex=data.snapshots[snapshotDate.slice(0,6)];
+    if (snapshotIndex == null) {
+      historicalBoundaryLayers.filter(liveBoundaryLayer).forEach(layer => viewer.scene.groundPrimitives.remove(layer));
+      historicalBoundaryLayers = [];
+      if (historicalTint) viewer.imageryLayers.remove(historicalTint);
+      historicalTint = undefined;
+      historicalNames.removeAll();
+      historicalLabels = [];
+      historicalRenderKey = undefined;
+      updateMapStatus(year + ' 年历史国界资料暂缺');
+      viewer.scene.requestRender();
       return;
     }
-    const color=Cesium.ColorGeometryInstanceAttribute.fromColor(borderColor);
+    const renderKey=JSON.stringify([year,snapshotIndex,occupationNames]);
+    if(renderKey===historicalRenderKey)return;
+    const landBorders=data.landBorders[snapshotIndex];
+    const blob=await atlasTexture(features,snapshotDate,landBorders);
+    if(requestId!==historicalBuildSequence)return;
+    const url=URL.createObjectURL(blob);
+    let provider;
+    try{
+      provider=await Cesium.SingleTileImageryProvider.fromUrl(url);
+    }finally{
+      URL.revokeObjectURL(url);
+    }
+    if(requestId!==historicalBuildSequence)return;
+
+    const labels=features.map(feature=>atlasLabelData(feature,year,countryNameInChinese)).filter(Boolean);
+    labels.sort((a,b)=>a.tier-b.tier||b.width-a.width);
+    const color=Cesium.Color.fromCssColorString('#18151a').withAlpha(.85);
     const borders=new Cesium.GroundPolylinePrimitive({
       geometryInstances:landBorders.map(line=>new Cesium.GeometryInstance({
         geometry:new Cesium.GroundPolylineGeometry({
           positions:Cesium.Cartesian3.fromDegreesArray(line),
-          width:1.25,
+          width:1.3,
         }),
-        attributes:{color},
+        attributes:{color:Cesium.ColorGeometryInstanceAttribute.fromColor(color)},
       })),
       appearance:new Cesium.PolylineColorAppearance(),
       classificationType:Cesium.ClassificationType.TERRAIN,
       allowPicking:false,
     });
-    viewer.scene.groundPrimitives.add(borders);
-    nextLayers.push(borders);
+    const tint=viewer.imageryLayers.addImageryProvider(provider);
     historicalBoundaryLayers.filter(liveBoundaryLayer).forEach(layer=>viewer.scene.groundPrimitives.remove(layer));
-    historicalLabels.forEach(label=>viewer.entities.remove(label));
-    historicalBoundaryLayers=nextLayers;
-    historicalLabels=nextLabels;
-    nextLayers.forEach(layer=>{layer.show=layerState.borders&&!borderSuppressedByZoom;});
-    updateCountryNameLabels();
-    updateMapStatus(`CShapes 2.0 · ${year}年历史国界`);
-    viewer.scene.requestRender();
+    if(historicalTint)viewer.imageryLayers.remove(historicalTint);
+    historicalTint=tint;
+    historicalBoundaryLayers=[viewer.scene.groundPrimitives.add(borders)];
+    for(const label of historicalLabels)historicalNames.remove(label.billboard);
+    historicalLabels=labels;
+    for(const label of historicalLabels){
+      label.billboard=historicalNames.add({image:label.image,position:label.anchors[0].position,show:false});
+    }
+    historicalRenderKey=renderKey;
+    setLayers();
+    updateMapStatus('CShapes 2.0 · '+year+'年历史疆域');
   }catch(error){
-    console.error('Historical CShapes boundaries could not be loaded.',error?.stack||error);
-    nextLayers.filter(liveBoundaryLayer).forEach(layer=>viewer.scene.groundPrimitives.remove(layer));
-    nextLabels.forEach(label=>viewer.entities.remove(label));
-    updateMapStatus(`本地历史国界加载失败：${error?.message||'未知错误'}`);
+    if(requestId!==historicalBuildSequence)return;
+    console.error('Historical CShapes boundaries could not be loaded.',error);
+    updateMapStatus('本地历史国界加载失败：'+(error?.message||'未知错误'));
   }
 }
-function updateCountryNameLabels(){
-  if(!viewer)return;
+
+const labelPoint=window.Cesium && new Cesium.Cartesian2();
+const labelAxis=window.Cesium && new Cesium.Cartesian2();
+const labelNormal=window.Cesium && new Cesium.Cartesian3();
+const labelToCamera=window.Cesium && new Cesium.Cartesian3();
+const countryLabelRules=[
+  {farthest:Infinity, preferred:.52, minimum:.38, growth:.29, minimumGrowth:.22, padding:4},
+  {farthest:23500000, preferred:.34, minimum:.25, growth:.21, minimumGrowth:.14, padding:5},
+  {farthest:5400000, preferred:.23, minimum:.18, growth:.15, minimumGrowth:.10, padding:7},
+];
+const countryLabelSize=.92;
+let labelViewportNodes;
+
+function updateCountryNameLabels(scene){
+  if(!layerState.borders||!historicalLabels.length)return;
   const height=viewer.camera.positionCartographic.height;
-  historicalLabels.forEach(label=>{
-    const major=label.properties.majorState.getValue();
-    const name=label.properties.displayName.getValue();
-    label.show=layerState.borders&&!borderSuppressedByZoom&&(height>11000000?major:height>7000000?major||name.length<8:true);
+  const camera=viewer.camera.positionWC;
+  const zoom=Cesium.Math.clamp(Math.log2(21000000/Math.max(height,1))/5,0,1);
+  const hud=document.querySelector('.map-hud');
+  if(!hud)return;
+  if(labelViewportNodes?.hud!==hud){
+    labelViewportNodes={hud,overlays:[...hud.querySelectorAll('.map-location,.map-controls,.map-legend')]};
+  }
+  const canvas=scene.canvas.getBoundingClientRect();
+  const map=hud.getBoundingClientRect();
+  const viewport={
+    left:Math.max(0,map.left-canvas.left),
+    right:Math.min(canvas.width,map.right-canvas.left),
+    top:Math.max(0,map.top-canvas.top),
+    bottom:Math.min(canvas.height,map.bottom-canvas.top),
+  };
+  const bounds=labelViewportNodes.overlays.map(node=>{
+    const box=node.getBoundingClientRect();
+    return {left:box.left-canvas.left,right:box.right-canvas.left,top:box.top-canvas.top,bottom:box.bottom-canvas.top};
   });
+  let changed=false;
+  for(const label of historicalLabels){
+    const placement=placeCountryLabel(label,scene,camera,viewport,bounds,height,zoom);
+    const {billboard}=label;
+    if(placement){
+      const {anchor,scale,rotation,box}=placement;
+      bounds.push(box);
+      if(label.activeAnchor!==anchor){label.activeAnchor=anchor;billboard.position=anchor.position;changed=true;}
+      changed ||= Math.abs(billboard.scale-scale)>.001||Math.abs(billboard.rotation-rotation)>.002;
+      billboard.scale=scale;
+      billboard.rotation=rotation;
+    }
+    const show=Boolean(placement);
+    if(billboard.show!==show){billboard.show=show;changed=true;}
+  }
+  if(changed)scene.requestRender();
 }
+
+function placeCountryLabel(label,scene,camera,viewport,bounds,height,zoom){
+  const rule=countryLabelRules[label.tier];
+  if(height>rule.farthest)return;
+  const minimum=(rule.minimum+rule.minimumGrowth*zoom)*countryLabelSize;
+  const desired=rule.preferred+rule.growth*zoom;
+  for(const anchor of label.anchors){
+    const {position,axis,width,step}=anchor;
+    const facing=Cesium.Cartesian3.dot(
+      Cesium.Ellipsoid.WGS84.geodeticSurfaceNormal(position,labelNormal),
+      Cesium.Cartesian3.subtract(camera,position,labelToCamera),
+    )>0;
+    const point=facing&&Cesium.SceneTransforms.worldToWindowCoordinates(scene,position,labelPoint);
+    if(!point||point.x<viewport.left||point.x>viewport.right||point.y<viewport.top||point.y>viewport.bottom)continue;
+    const direction=Cesium.SceneTransforms.worldToWindowCoordinates(scene,axis,labelAxis);
+    if(!direction)continue;
+    const {image}=label;
+    const dx=direction.x-point.x;
+    const dy=direction.y-point.y;
+    const span=Math.hypot(dx,dy)*width/step;
+    const scale=Math.min(desired,span*.92/(image.width-12))*countryLabelSize;
+    if(scale<minimum)continue;
+    const rotation=dx<0?Math.atan2(dy,-dx):Math.atan2(-dy,dx);
+    const cosine=Math.abs(Math.cos(rotation));
+    const sine=Math.abs(Math.sin(rotation));
+    const halfWidth=((image.width-8)*cosine+46*sine)/2;
+    const halfHeight=(46*cosine+(image.width-8)*sine)/2;
+    for(const size of [scale,minimum]){
+      const x=halfWidth*size+rule.padding;
+      const y=halfHeight*size+rule.padding;
+      const box={left:point.x-x,right:point.x+x,top:point.y-y,bottom:point.y+y};
+      if(box.left<viewport.left||box.right>viewport.right||box.top<viewport.top||box.bottom>viewport.bottom)continue;
+      if(!bounds.some(other=>box.left<other.right&&box.right>other.left&&box.top<other.bottom&&box.bottom>other.top)){
+        return {anchor,scale:size,rotation,box};
+      }
+    }
+  }
+}
+
 // 把报告的经纬度变成地球上的点、城市标签和影响范围圈。
-function addReports(){
-  reports.forEach((report,index)=>{
-    const color=Cesium.Color.fromCssColorString(colors[report.type]);
-    const position=Cesium.Cartesian3.fromDegrees(report.coords[0],report.coords[1],0);
-    const entity=viewer.entities.add({id:`report-${report.id}`,position,properties:{reportId:report.id},point:{pixelSize:12,outlineWidth:2,outlineColor:color.withAlpha(.55),color:color.withAlpha(.93),disableDepthTestDistance:Number.POSITIVE_INFINITY},label:{text:report.city.toUpperCase(),font:'10px IBM Plex Mono',fillColor:Cesium.Color.WHITE,outlineColor:Cesium.Color.BLACK,outlineWidth:3,style:Cesium.LabelStyle.FILL_AND_OUTLINE,verticalOrigin:Cesium.VerticalOrigin.BOTTOM,pixelOffset:new Cesium.Cartesian2(0,-10),distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0,8500000),disableDepthTestDistance:Number.POSITIVE_INFINITY},ellipse:{semiMajorAxis:85000+index*8500,semiMinorAxis:85000+index*8500,height:50,material:color.withAlpha(.08),outline:true,outlineColor:color.withAlpha(.33),outlineWidth:1}});
-    entities.set(report.id,entity);
+async function addReports(){
+  markers = new Cesium.CustomDataSource('历史事件');
+  markers.clustering.pixelRange = 24;
+  markers.clustering.minimumClusterSize = 2;
+  markers.clustering.clusterEvent.addEventListener((group, cluster) => {
+    cluster.point.show = true;
+    cluster.point.pixelSize = 20;
+    cluster.point.color = Cesium.Color.fromCssColorString('#163746');
+    cluster.point.outlineWidth = 2;
+    cluster.point.outlineColor = Cesium.Color.fromCssColorString('#6eb8d9');
+    cluster.point.id = group;
+    cluster.label.show = true;
+    cluster.label.id = group;
+    cluster.label.text = String(group.length);
+    cluster.label.font = '12px sans-serif';
+    cluster.label.verticalOrigin = Cesium.VerticalOrigin.CENTER;
+    cluster.label.pixelOffset = Cesium.Cartesian2.ZERO;
+    cluster.billboard.show = false;
   });
+  await viewer.dataSources.add(markers);
+  for (const report of reports) {
+    if (!report.coords) continue;
+    const color = Cesium.Color.fromCssColorString(colors[report.type]);
+    const entity = markers.entities.add({
+      id: 'report-' + report.id,
+      show: false,
+      position: Cesium.Cartesian3.fromDegrees(...report.coords),
+      properties: { reportId: report.id },
+      point: { pixelSize: report.featured ? 9 : 6, color, outlineColor: Cesium.Color.BLACK, outlineWidth: 1 },
+      label: { text: report.city, show: false, font: '12px Microsoft YaHei', fillColor: Cesium.Color.WHITE,
+        outlineColor: Cesium.Color.BLACK, outlineWidth: 3, style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+        pixelOffset: new Cesium.Cartesian2(0, -13) }
+    });
+    entities.set(report.id, entity);
+  }
+  updateReportMarkers();
+}
+
+function updateReportMarkers(){
+  if (!markers) return;
+  const detail = viewer.camera.positionCartographic.height < 3900000;
+  markers.clustering.enabled = !detail;
+  markerDetail = detail;
+  for (const [id, entity] of entities) {
+    entity.show = layerState.events && visibleReports.has(id) && selectedMapReport !== id;
+    const showLabel = detail && featuredIds.has(id);
+    if (entity.label.show.getValue() !== showLabel) entity.label.show = showLabel;
+  }
+  viewer.scene.requestRender();
 }
 // 创建三块示例关注区域，用椭圆标出大致范围。
 function addFocusZones(){
@@ -429,37 +570,275 @@ function addFocusZones(){
 }
 // 根据当前类别筛选报告，并重新生成左侧可点击的列表。
 // 更新选中报告；fly 为 true 时，让相机飞到该报告附近。
-function selectReport(id,fly=false){
-  const report=reports.find(r=>r.id===id);if(!report)return;
-  if(viewer){
-    const entity=entities.get(id);
-    viewer.selectedEntity=entity;
-    if(fly){
-      const focus=Cesium.BoundingSphere.fromPoints([Cesium.Cartesian3.fromDegrees(report.coords[0],report.coords[1],0)]);
-      viewer.camera.flyToBoundingSphere(focus,{duration:2.1,offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-90),640000)});
+function selectReport(id,fly=false,notify=true){
+  selectedMapReport = id;
+  const report = reports.find(item => item.id === id);
+  if (viewer) {
+    clearReportHighlight();
+    if (layerState.events && report?.coords && visibleReports.has(id)) highlightReport(report);
+    updateReportMarkers();
+    if (fly && report?.coords) {
+      const focus = Cesium.BoundingSphere.fromPoints([Cesium.Cartesian3.fromDegrees(...report.coords)]);
+      viewer.camera.flyToBoundingSphere(focus, {
+        duration: 1.6,
+        offset: new Cesium.HeadingPitchRange(0, -Math.PI / 2, 1050000)
+      });
     }
   }
-  window.dispatchEvent(new CustomEvent('orbit:select-report',{detail:report}));
+  if (notify && report) window.dispatchEvent(new CustomEvent('orbit:select-report', { detail: report }));
+}
+function clearReportHighlight(){
+  if (reportHighlight) viewer.entities.remove(reportHighlight);
+  reportHighlight = undefined;
+}
+function highlightReport(report){
+  const color = Cesium.Color.fromCssColorString('#f0c183');
+  reportHighlight = viewer.entities.add({
+    position: Cesium.Cartesian3.fromDegrees(...report.coords),
+    properties: { reportId: report.id },
+    point: { pixelSize: 16, color: color.withAlpha(.25), outlineColor: color, outlineWidth: 2 },
+    label: { text: report.city, font: '13px Microsoft YaHei', fillColor: Cesium.Color.WHITE,
+      outlineColor: Cesium.Color.BLACK, outlineWidth: 3, style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+      pixelOffset: new Cesium.Cartesian2(0, -17) }
+  });
 }
 // 将界面上的开关状态同步到 Cesium 图层，并请求地图重绘。
 function setLayers(){
   if(!viewer)return;
-  reports.forEach(report=>{
-    const visible=layerState.events
-      &&(currentFilter==='all'||report.type===currentFilter)
-      &&Date.parse(report.timestamp)<=timeCutoff;
-    const entity=entities.get(report.id);
-    if(entity)entity.show=visible;
-  });
+  updateReportMarkers();
   viewer.entities.values.forEach(entity=>{
-    if(entity.ellipse&&!entity.properties?.reportId)entity.show=layerState.zones;
+    if(entity.ellipse)entity.show=layerState.zones;
   });
-  historicalBoundaryLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=layerState.borders&&!borderSuppressedByZoom;});
-  updateCountryNameLabels();
+  historicalBoundaryLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=layerState.borders;});
+  if(historicalNames)historicalNames.show=layerState.borders;
+  if(historicalTint)historicalTint.show=layerState.borders;
+  if (!layerState.events || !visibleReports.has(selectedMapReport)) clearReportHighlight();
+  else if (!reportHighlight) highlightReport(reports.find(report => report.id === selectedMapReport));
   if(graticuleLayer)graticuleLayer.show=layerState.graticule!==false;
-  if(highResolutionLayer)highResolutionLayer.show=layerState.highResolution;
-  if(closeUpImageryLayer)closeUpImageryLayer.show=layerState.highResolution&&viewer.camera.positionCartographic.height<5000000;
+  updateCloseUpImagery();
   viewer.scene.requestRender();
+}
+function setReplay({ cutoff, frontlines, tracks, theater, faction }) {
+  if (!viewer) return;
+  for (const entity of replayEntities) viewer.entities.remove(entity);
+  replayEntities.length = 0;
+  const month = cutoff.slice(0, 7);
+  for (const front of frontlines) {
+    if (theater && front.theater !== theater) continue;
+    if (faction && !front.belligerents.some(side => side.faction === faction)) continue;
+    if (front.period.start.slice(0, 7) > month || front.period.end.slice(0, 7) < month) continue;
+    const history = front.segments
+      .filter(item => item.date.slice(0, 7) <= month)
+      .sort((left, right) => left.date.localeCompare(right.date));
+    const segment = history.filter(item => item.date.slice(0, 7) === month).at(-1) ?? history.at(-1);
+    if (!segment || segment.points.length < 2) continue;
+    const inferred = segment.source === 'interpolated';
+    const color = Cesium.Color.fromCssColorString('#ee765e');
+    const inspection = {
+      name: front.nameZh,
+      date: segment.date,
+      note: segment.note,
+      source: inferred ? '插值估算' : '人工整理的历史节点',
+      evidence: segment.evidence,
+      sources: segment.sources ?? []
+    };
+    const previous = history.at(-4) ?? history.at(-2);
+    if (previous?.points?.length > 1 && !crossesDateLine(previous.points) && !crossesDateLine(segment.points)) {
+      const [previousLine, currentLine] = [previous.points, segment.points].map(points => resampleFrontline(points, 24));
+      const movementKm = averageFrontlineShift(previousLine, currentLine);
+      if (movementKm > 1) {
+        const movedInspection = {
+          ...inspection,
+          name: front.nameZh + ' · 前线变化区估算',
+          date: previous.date + ' → ' + segment.date,
+          note: `相邻时间截面的前线平均位移约 ${Math.round(movementKm)} 公里。`,
+          source: inferred || previous.source === 'interpolated' ? '含插值估算' : '相邻人工节点间的变化示意',
+          evidence: '连接两期战线位置得到的示意面，不表示精确占领范围',
+          sources: [...(previous.sources ?? []), ...(segment.sources ?? [])]
+        };
+        replayEntities.push(viewer.entities.add({
+          name: movedInspection.name,
+          properties: { inspection: movedInspection },
+          polygon: {
+            hierarchy: Cesium.Cartesian3.fromDegreesArray([
+              ...previousLine.flatMap(([lat, lng]) => [lng, lat]),
+              ...currentLine.slice().reverse().flatMap(([lat, lng]) => [lng, lat])
+            ]),
+            heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+            classificationType: Cesium.ClassificationType.TERRAIN,
+            material: Cesium.Color.fromCssColorString('#e2ac61').withAlpha(inferred ? 0.16 : 0.22),
+            outline: true,
+            outlineColor: Cesium.Color.fromCssColorString('#e2ac61').withAlpha(0.5)
+          }
+        }));
+        for (let index = 2; index < previousLine.length; index += 5) {
+          if (frontlinePointDistance(previousLine[index], currentLine[index]) < 10) continue;
+          replayEntities.push(viewer.entities.add({
+            name: front.nameZh + ' · 推进方向',
+            properties: { inspection: movedInspection },
+            polyline: {
+              positions: Cesium.Cartesian3.fromDegreesArray([
+                previousLine[index][1], previousLine[index][0],
+                currentLine[index][1], currentLine[index][0]
+              ]),
+              clampToGround: true,
+              width: 3,
+              material: new Cesium.PolylineArrowMaterialProperty(Cesium.Color.fromCssColorString('#f1c46f').withAlpha(0.9))
+            }
+          }));
+        }
+      }
+    }
+    if (!crossesDateLine(segment.points)) {
+      const leftEdge = offsetFrontline(segment.points, 120);
+      const rightEdge = offsetFrontline(segment.points, -120);
+      replayEntities.push(viewer.entities.add({
+        name: front.nameZh + ' · 控制带估算',
+        properties: { inspection: { ...inspection, name: front.nameZh + ' · 战线控制带', source: inspection.source + ' · 两侧约 120 公里示意' } },
+        polygon: {
+          hierarchy: Cesium.Cartesian3.fromDegreesArray([
+            ...leftEdge.flatMap(([lat, lng]) => [lng, lat]),
+            ...rightEdge.slice().reverse().flatMap(([lat, lng]) => [lng, lat])
+          ]),
+          heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+          classificationType: Cesium.ClassificationType.TERRAIN,
+          material: color.withAlpha(inferred ? 0.18 : 0.24),
+          outline: true,
+          outlineColor: color.withAlpha(0.55)
+        }
+      }));
+    }
+
+    for (const [index, past] of history.slice(-5, -1).entries()) {
+      if (past.points.length < 2) continue;
+      const age = history.slice(-5, -1).length - index;
+      const trailColor = color.withAlpha(0.08 + (4 - age) * 0.025);
+      replayEntities.push(viewer.entities.add({
+        name: front.nameZh + ' · ' + past.date,
+        properties: { inspection: { ...inspection, date: past.date, note: past.note, name: front.nameZh + ' · 前线回放' } },
+        polyline: {
+          positions: Cesium.Cartesian3.fromDegreesArray(past.points.flatMap(([lat, lng]) => [lng, lat])),
+          clampToGround: true,
+          width: 2,
+          material: past.source === 'interpolated' ? new Cesium.PolylineDashMaterialProperty({ color: trailColor }) : trailColor
+        }
+      }));
+    }
+
+    replayEntities.push(viewer.entities.add({
+      name: front.nameZh + ' · ' + segment.date,
+      properties: { inspection },
+      polyline: {
+        positions: Cesium.Cartesian3.fromDegreesArray(segment.points.flatMap(([lat, lng]) => [lng, lat])),
+        clampToGround: true,
+        width: 4,
+        material: inferred ? new Cesium.PolylineDashMaterialProperty({ color }) : color
+      }
+    }));
+  }
+  for (const unit of tracks) {
+    if (faction && unit.faction !== faction) continue;
+    if (unit.period?.start?.slice(0, 7) > month || unit.period?.end?.slice(0, 7) < month) continue;
+    if (theater && !unit.theaters.includes(theater)) continue;
+    const path = unit.path?.filter(point => point.date <= cutoff && Number.isFinite(point.lng) && Number.isFinite(point.lat)).sort((a, b) => a.date.localeCompare(b.date)) ?? [];
+    if (!path.length) continue;
+    const last = path.at(-1);
+    const color = factionColor(unit.faction);
+    const inspection = {
+      name: unit.name,
+      date: last.date,
+      note: last.note ?? '',
+      source: '部队轨迹记录',
+      evidence: '路线点随日期显示，位置与史料详略因单位而异',
+      sources: unit.sources ?? []
+    };
+    replayEntities.push(viewer.entities.add({
+      name: unit.name,
+      position: Cesium.Cartesian3.fromDegrees(last.lng, last.lat),
+      point: { pixelSize: 7, color, outlineColor: Cesium.Color.WHITE.withAlpha(0.8), outlineWidth: 1 },
+      label: {
+        text: unit.name,
+        show: false,
+        font: '12px "Microsoft YaHei", sans-serif',
+        fillColor: color,
+        outlineColor: Cesium.Color.BLACK,
+        outlineWidth: 3,
+        style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+        verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+        pixelOffset: new Cesium.Cartesian2(0, -9),
+        distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 8000000)
+      },
+      properties: { inspection },
+      polyline: path.length > 1 ? {
+        positions: Cesium.Cartesian3.fromDegreesArray(path.flatMap(point => [point.lng, point.lat])),
+        width: 3, material: new Cesium.PolylineArrowMaterialProperty(color.withAlpha(0.85)), clampToGround: true
+      } : undefined
+    }));
+  }
+  viewer.scene.requestRender();
+}
+function offsetFrontline(points, distanceKm) {
+  return points.map(([latitude, longitude], index) => {
+    const before = points[Math.max(0, index - 1)];
+    const after = points[Math.min(points.length - 1, index + 1)];
+    const cosine = Math.max(0.2, Math.cos(Cesium.Math.toRadians(latitude)));
+    const east = longitudeDelta(after[1], before[1]) * cosine;
+    const north = after[0] - before[0];
+    const length = Math.hypot(east, north) || 1;
+    return [
+      latitude + east / length * distanceKm / 111.32,
+      normalizeLongitude(longitude - north / length * distanceKm / (111.32 * cosine))
+    ];
+  });
+}
+function factionColor(faction) {
+  const colors = { axis: '#f08367', allies: '#6ebce5', comintern: '#dd645c', neutral: '#d4b66f' };
+  return Cesium.Color.fromCssColorString(colors[faction] ?? '#a8c6d8');
+}
+function resampleFrontline(points, count) {
+  const meanLatitude = points.reduce((sum, point) => sum + point[0], 0) / points.length;
+  const longitudeScale = Math.max(0.2, Math.cos(Cesium.Math.toRadians(meanLatitude)));
+  const distances = [0];
+  for (let index = 1; index < points.length; index += 1) {
+    const [previousLatitude, previousLongitude] = points[index - 1];
+    const [latitude, longitude] = points[index];
+    distances.push(distances[index - 1] + Math.hypot(
+      (latitude - previousLatitude) * 111.32,
+      (longitude - previousLongitude) * longitudeScale * 111.32
+    ));
+  }
+  const totalDistance = distances.at(-1);
+  if (!totalDistance) return Array.from({ length: count }, () => points[0]);
+  return Array.from({ length: count }, (_, index) => {
+    const target = totalDistance * index / (count - 1);
+    let segment = 0;
+    while (segment < distances.length - 2 && distances[segment + 1] < target) segment += 1;
+    const segmentLength = distances[segment + 1] - distances[segment];
+    const progress = segmentLength ? (target - distances[segment]) / segmentLength : 0;
+    return [
+      points[segment][0] + (points[segment + 1][0] - points[segment][0]) * progress,
+      points[segment][1] + (points[segment + 1][1] - points[segment][1]) * progress
+    ];
+  });
+}
+function frontlinePointDistance(left, right) {
+  const meanLatitude = Cesium.Math.toRadians((left[0] + right[0]) / 2);
+  return Math.hypot(
+    (right[0] - left[0]) * 111.32,
+    longitudeDelta(right[1], left[1]) * Math.cos(meanLatitude) * 111.32
+  );
+}
+function averageFrontlineShift(previous, current) {
+  return previous.reduce((sum, point, index) => sum + frontlinePointDistance(point, current[index]), 0) / previous.length;
+}
+function crossesDateLine(points) {
+  return points.some((point, index) => index > 0 && Math.abs(point[1] - points[index - 1][1]) > 180);
+}
+function longitudeDelta(value, origin) {
+  return ((value - origin + 540) % 360) - 180;
+}
+function normalizeLongitude(value) {
+  return ((value + 540) % 360) - 180;
 }
 function updateMapStatus(message){
   window.dispatchEvent(new CustomEvent('orbit:map-status',{detail:message}));
@@ -468,22 +847,25 @@ function updateMapStatus(message){
 window.ORBIT_MAP_API={
   init:(reportData)=>{
     reports=reportData;
+    for (const report of reports) if (report.featured) featuredIds.add(report.id);
     return initGlobe();
   },
-  selectReport:(id,fly=false)=>selectReport(id,fly),
+  selectReport:(id,fly=false,notify=true)=>selectReport(id,fly,notify),
   setLayer:(name,visible)=>{layerState[name]=visible;setLayers();},
-  setFilter:(filter)=>{currentFilter=filter;setLayers();},
+  setVisibleReports: ids => { visibleReports = new Set(ids); setLayers(); },
+  setReplay,
   setTimeCutoff:(timestamp)=>{
-    timeCutoff=Date.parse(timestamp);
     const year=Number(String(timestamp).slice(0,4));
     const month=Number(String(timestamp).slice(5,7));
     const lastDay=new Date(Date.UTC(year,month,0)).getUTCDate();
     const snapshotDate=`${year}${String(month).padStart(2,'0')}${String(lastDay).padStart(2,'0')}`;
-    if(Number.isFinite(year)&&year>=1937&&year<=1945&&snapshotDate!==currentHistorySnapshot)void updateHistoricalBoundaries(year,snapshotDate);
+    if(Number.isFinite(year)&&snapshotDate!==currentHistorySnapshot)void updateHistoricalBoundaries(year,snapshotDate);
     setLayers();
   },
   returnHome:()=>{
-    if(viewer)viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(globalView.longitude,globalView.latitude,globalView.height),orientation:{heading:0,pitch:Cesium.Math.toRadians(-90),roll:0},duration:2});
+    if(!viewer)return;
+    viewer.selectedEntity=undefined;
+    viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(globalView.longitude,globalView.latitude,globalView.height),orientation:{heading:0,pitch:Cesium.Math.toRadians(-90),roll:0},duration:2});
   },
   initialLayers:()=>({...layerState})
 };

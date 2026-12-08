@@ -1,0 +1,1612 @@
+[
+ {
+  "id": "flow-001",
+  "date": "1939-11-09",
+  "leader": {
+   "slug": "menzies",
+   "name": "斯图尔特·孟席斯"
+  },
+  "country": "GBR",
+  "source": {
+   "type": "espionage",
+   "name": "芬洛事件",
+   "entity_slug": "venlo_incident"
+  },
+  "channel": "荷兰芬洛（现场绑架）→ SIS",
+  "intel": "英国 SIS 以为可与德国反希特勒军官接触谈判",
+  "assessment": "SIS 高层信以为真，派出两名情报官",
+  "decision": "赴芬洛会谈",
+  "outcome": "两名情报官被党卫队绑架，欧陆情报网重创，SIS 从此警惕性大增",
+  "confidence": "low",
+  "verified": false,
+  "relatedIntel": [
+   "venlo_incident"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "SIS history"
+  ]
+ },
+ {
+  "id": "flow-002",
+  "date": "1940-04-08",
+  "leader": {
+   "slug": "churchill",
+   "name": "温斯顿·丘吉尔"
+  },
+  "country": "GBR",
+  "source": {
+   "type": "sigint",
+   "name": "威悉演习预警",
+   "entity_slug": "operation_weserubung"
+  },
+  "channel": "英国海军部 → 战时内阁",
+  "intel": "德国即将入侵挪威，舰队已出动",
+  "assessment": "预警成立，但判断德军规模有限",
+  "decision": "英国海军反应迟缓，未及时增援挪威",
+  "outcome": "德国同日入侵丹麦挪威，北欧沦陷",
+  "confidence": "medium",
+  "verified": true,
+  "relatedIntel": [
+   "operation_weserubung"
+  ],
+  "relatedBattles": [
+   "wa-german_invasion_of_the_netherlands_b"
+  ],
+  "sources": [
+   "Naval history"
+  ]
+ },
+ {
+  "id": "flow-003",
+  "date": "1940-05-09",
+  "leader": {
+   "slug": "hitler",
+   "name": "阿道夫·希特勒"
+  },
+  "country": "DEU",
+  "source": {
+   "type": "recon",
+   "name": "埃本-埃马尔要塞侦察",
+   "entity_slug": "fallschirm_jager"
+  },
+  "channel": "空降兵指挥部 → 最高统帅部",
+  "intel": "比利时埃本-埃马尔要塞可用滑翔机奇袭攻破",
+  "assessment": "采信，批准滑翔机突击方案",
+  "decision": "5 月 10 日实施滑翔机突袭",
+  "outcome": "数小时攻陷'欧洲最强要塞'，打通法国战役北翼",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "fallschirm_jager"
+  ],
+  "relatedBattles": [
+   "wa-battle_of_hannut_b"
+  ],
+  "sources": [
+   "Eben-Emael operation"
+  ]
+ },
+ {
+  "id": "flow-004",
+  "date": "1940-07-10",
+  "leader": {
+   "slug": "churchill",
+   "name": "温斯顿·丘吉尔"
+  },
+  "country": "GBR",
+  "source": {
+   "type": "recon",
+   "name": "本土雷达链（Chain Home）",
+   "entity_slug": "battle_of_britain_intel"
+  },
+  "channel": "战斗机司令部 → 战时内阁",
+  "intel": "雷达+指挥体系可提前预警德军空袭",
+  "assessment": "采信，倾力保障雷达网运转",
+  "decision": "依托雷达引导战斗机拦截",
+  "outcome": "不列颠空战英国以少胜多",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "battle_of_britain_intel"
+  ],
+  "relatedBattles": [
+   "bob-001",
+   "bob-003"
+  ],
+  "sources": [
+   "RAF Fighter Command"
+  ]
+ },
+ {
+  "id": "flow-005",
+  "date": "1940-11-14",
+  "leader": {
+   "slug": "churchill",
+   "name": "温斯顿·丘吉尔"
+  },
+  "country": "GBR",
+  "source": {
+   "type": "sigint",
+   "name": "ULTRA 破译考文垂空袭",
+   "entity_slug": "bombing_of_coventry"
+  },
+  "channel": "布莱切利园 → 丘吉尔",
+  "intel": "德国将大规模空袭考文垂",
+  "assessment": "史界有争议，是否提前预警存疑",
+  "decision": "据称未疏散以保护 ULTRA 保密性",
+  "outcome": "考文垂遭重创，ULTRA 保密性得以维持",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "bombing_of_coventry"
+  ],
+  "relatedBattles": [
+   "bob-006"
+  ],
+  "sources": [
+   "contested historical account"
+  ]
+ },
+ {
+  "id": "flow-006",
+  "date": "1940-11-11",
+  "leader": {
+   "slug": "churchill",
+   "name": "温斯顿·丘吉尔"
+  },
+  "country": "GBR",
+  "source": {
+   "type": "recon",
+   "name": "塔兰托突袭侦察",
+   "entity_slug": "swordfish_taranto"
+  },
+  "channel": "皇家海军 → 海军部",
+  "intel": "鱼雷机夜袭可重创意大利舰队",
+  "assessment": "采信，批准夜袭塔兰托",
+  "decision": "剑鱼鱼雷机夜袭塔兰托港",
+  "outcome": "重创意 3 艘战列舰，日本据此研究珍珠港",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "swordfish_taranto"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Taranto raid"
+  ]
+ },
+ {
+  "id": "flow-007",
+  "date": "1941-06-18",
+  "leader": {
+   "slug": "stalin",
+   "name": "约瑟夫·斯大林"
+  },
+  "country": "SUN",
+  "source": {
+   "type": "spy_network",
+   "name": "佐尔格谍报网",
+   "entity_slug": "richard_sorge"
+  },
+  "channel": "佐尔格（东京）→ 莫斯科",
+  "intel": "德军约 190 个师将于 6 月 22 日分三路入侵苏联",
+  "assessment": "斯大林判定为英国离间计，拒绝采信",
+  "decision": "未下令边境军区进入一级战备",
+  "outcome": "巴巴罗萨首日苏军边境瘫痪，前两周损失惨重",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "hitler_barbarossa_intel",
+   "richard_sorge"
+  ],
+  "relatedBattles": [
+   "wa-battle_of_bialystok_minsk_b"
+  ],
+  "sources": [
+   "Sorge reports",
+   "Bletchley"
+  ]
+ },
+ {
+  "id": "flow-008",
+  "date": "1941-06-20",
+  "leader": {
+   "slug": "stalin",
+   "name": "约瑟夫·斯大林"
+  },
+  "country": "SUN",
+  "source": {
+   "type": "defector",
+   "name": "德军逃兵预警",
+   "entity_slug": "hitler_barbarossa_intel"
+  },
+  "channel": "前线逃兵 → 边防军 → 莫斯科",
+  "intel": "一名德军士兵逃到苏方，供出 6 月 22 日进攻时间",
+  "assessment": "斯大林怀疑是德军挑衅",
+  "decision": "仅作一般通报，未全面动员",
+  "outcome": "苏军仍处平时状态，遭突袭",
+  "confidence": "medium",
+  "verified": true,
+  "relatedIntel": [
+   "hitler_barbarossa_intel"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "front-line reports"
+  ]
+ },
+ {
+  "id": "flow-009",
+  "date": "1941-10-01",
+  "leader": {
+   "slug": "stalin",
+   "name": "约瑟夫·斯大林"
+  },
+  "country": "SUN",
+  "source": {
+   "type": "spy_network",
+   "name": "佐尔格确认日本南下",
+   "entity_slug": "sorge_japan"
+  },
+  "channel": "佐尔格（东京）→ 莫斯科",
+  "intel": "日本确定南下，不会北击苏联远东",
+  "assessment": "斯大林采信",
+  "decision": "从远东抽调精锐西调增援莫斯科",
+  "outcome": "莫斯科会战苏军获得关键预备队，守住首都",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "sorge_japan",
+   "richard_sorge"
+  ],
+  "relatedBattles": [
+   "wa-battle_of_moscow_b"
+  ],
+  "sources": [
+   "Sorge espionage ring"
+  ]
+ },
+ {
+  "id": "flow-010",
+  "date": "1941-12-06",
+  "leader": {
+   "slug": "roosevelt",
+   "name": "富兰克林·罗斯福"
+  },
+  "country": "USA",
+  "source": {
+   "type": "sigint",
+   "name": "MAGIC 对日破译",
+   "entity_slug": "magic_george"
+  },
+  "channel": "陆军/海军破译部门 → 白宫",
+  "intel": "日本战争将至，最后通牒已发出",
+  "assessment": "判断战争爆发，但未判明攻击目标为珍珠港",
+  "decision": "预警传往太平洋各基地，但传递迟缓",
+  "outcome": "珍珠港遭突袭，太平洋舰队重创，美国参战",
+  "confidence": "medium",
+  "verified": true,
+  "relatedIntel": [
+   "pearl_harbor_warning",
+   "magic_george"
+  ],
+  "relatedBattles": [
+   "pac-001"
+  ],
+  "sources": [
+   "MAGIC decrypts"
+  ]
+ },
+ {
+  "id": "flow-011",
+  "date": "1941-12-07",
+  "leader": {
+   "slug": "tojo",
+   "name": "东条英机"
+  },
+  "country": "JPN",
+  "source": {
+   "type": "deception",
+   "name": "日本自认密码安全",
+   "entity_slug": "magic_george"
+  },
+  "channel": "日本海军军令部 → 大本营",
+  "intel": "日本外交/海军密码绝对安全，美军未破译",
+  "assessment": "大本营自信密码无虞",
+  "decision": "按计划偷袭珍珠港",
+  "outcome": "珍珠港偷袭成功，但密码实际已被 MAGIC 破译",
+  "confidence": "low",
+  "verified": false,
+  "relatedIntel": [
+   "magic_george"
+  ],
+  "relatedBattles": [
+   "pac-001"
+  ],
+  "sources": [
+   "Japanese command records"
+  ]
+ },
+ {
+  "id": "flow-012",
+  "date": "1942-01-01",
+  "leader": {
+   "slug": "canaris",
+   "name": "威廉·卡纳里斯"
+  },
+  "country": "DEU",
+  "source": {
+   "type": "sigint",
+   "name": "德国海军密码破译（B-Dienst）",
+   "entity_slug": "b_dienst"
+  },
+  "channel": "B-Dienst → 邓尼茨 → 最高统帅部",
+  "intel": "破译英国海军护航密码，掌握盟军护航队航线",
+  "assessment": "采信，引导 U 艇狼群",
+  "decision": "U 艇按破译航线伏击大西洋护航队",
+  "outcome": "大西洋海战前期德国 U 艇占据主动",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "b_dienst"
+  ],
+  "relatedBattles": [
+   "atl-006",
+   "atl-007"
+  ],
+  "sources": [
+   "German naval signals history"
+  ]
+ },
+ {
+  "id": "flow-013",
+  "date": "1942-06-01",
+  "leader": {
+   "slug": "nimitz",
+   "name": "切斯特·尼米兹"
+  },
+  "country": "USA",
+  "source": {
+   "type": "codebreaking",
+   "name": "MAGIC 破译 JN-25",
+   "entity_slug": "magic_midway"
+  },
+  "channel": "夏威夷密码破译站 → 太平洋舰队司令部",
+  "intel": "确认日本代号 'AF' = 中途岛，联合舰队将倾巢而出",
+  "assessment": "采信，集中航母设伏",
+  "decision": "3 艘航母埋伏中途岛东北",
+  "outcome": "中途岛海战美军以少胜多，击沉 4 艘日本航母",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "magic_midway"
+  ],
+  "relatedBattles": [
+   "pac-006"
+  ],
+  "sources": [
+   "US Navy cryptanalysis"
+  ]
+ },
+ {
+  "id": "flow-014",
+  "date": "1942-06-04",
+  "leader": {
+   "slug": "yamamoto",
+   "name": "山本五十六"
+  },
+  "country": "JPN",
+  "source": {
+   "type": "deception",
+   "name": "日本误判美军航母位置",
+   "entity_slug": "magic_midway"
+  },
+  "channel": "南云机动部队 → 联合舰队",
+  "intel": "美军航母未在中途岛附近，可先攻击岛屿",
+  "assessment": "南云误判，未料到美军已设伏",
+  "decision": "先攻击中途岛，后准备换装鱼雷攻击舰船",
+  "outcome": "换装鱼雷的 5 分钟内遭美军俯冲轰炸，4 航母全毁",
+  "confidence": "low",
+  "verified": false,
+  "relatedIntel": [
+   "magic_midway"
+  ],
+  "relatedBattles": [
+   "pac-006"
+  ],
+  "sources": [
+   "Japanese battle reports"
+  ]
+ },
+ {
+  "id": "flow-015",
+  "date": "1942-08-19",
+  "leader": {
+   "slug": "montgomery",
+   "name": "伯纳德·蒙哥马利"
+  },
+  "country": "GBR",
+  "source": {
+   "type": "recon",
+   "name": "迪耶普突袭侦察",
+   "entity_slug": "dieppe_intel"
+  },
+  "channel": "联合参谋部 → 蒙哥马利",
+  "intel": "试探德军海防并获取登陆经验",
+  "assessment": "采信，组织突袭",
+  "decision": "实施迪耶普突袭（庆典行动）",
+  "outcome": "突袭惨败，但为诺曼底登陆积累海防攻坚教训",
+  "confidence": "medium",
+  "verified": true,
+  "relatedIntel": [
+   "dieppe_intel"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Operation Jubilee"
+  ]
+ },
+ {
+  "id": "flow-016",
+  "date": "1943-04-14",
+  "leader": {
+   "slug": "hitler",
+   "name": "阿道夫·希特勒"
+  },
+  "country": "DEU",
+  "source": {
+   "type": "deception",
+   "name": "肉馅行动（被骗方）",
+   "entity_slug": "operation_mincemeat"
+  },
+  "channel": "西班牙 → 德国情报局 → 最高统帅部",
+  "intel": "缴获文件显示盟军将登陆希腊/撒丁而非西西里",
+  "assessment": "希特勒采信，转移兵力",
+  "decision": "增兵希腊与撒丁，削弱西西里防务",
+  "outcome": "西西里登陆时德军主力被牵制",
+  "confidence": "medium",
+  "verified": false,
+  "relatedIntel": [
+   "operation_mincemeat"
+  ],
+  "relatedBattles": [
+   "wa-allied_invasion_of_sicily_b"
+  ],
+  "sources": [
+   "Operation Mincemeat"
+  ]
+ },
+ {
+  "id": "flow-017",
+  "date": "1943-04-17",
+  "leader": {
+   "slug": "nimitz",
+   "name": "切斯特·尼米兹"
+  },
+  "country": "USA",
+  "source": {
+   "type": "sigint",
+   "name": "破译山本行程",
+   "entity_slug": "yamamoto_shootdown"
+  },
+  "channel": "破译站 → 太平洋舰队司令部 → 白宫",
+  "intel": "山本五十六将乘机视察布干维尔，行程精确到分钟",
+  "assessment": "采信，罗斯福批准截击",
+  "decision": "派 P-38 在预定航线精确截击",
+  "outcome": "山本座机被击落，日本海军核心统帅阵亡",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "yamamoto_shootdown"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Operation Vengeance"
+  ]
+ },
+ {
+  "id": "flow-018",
+  "date": "1943-07-03",
+  "leader": {
+   "slug": "stalin",
+   "name": "约瑟夫·斯大林"
+  },
+  "country": "SUN",
+  "source": {
+   "type": "spy_network",
+   "name": "露西谍报网",
+   "entity_slug": "lucy_ring"
+  },
+  "channel": "罗塞勒（瑞士）→ 莫斯科",
+  "intel": "德国'堡垒行动'（库尔斯克）部署细节，含主攻方向与日期",
+  "assessment": "斯大林采信，下令修筑纵深防御",
+  "decision": "库尔斯克突出部提前设防，预备队就位",
+  "outcome": "库尔斯克会战苏军以逸待劳，德军攻势被挫",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "lucy_ring"
+  ],
+  "relatedBattles": [
+   "wa-battle_of_kursk_b"
+  ],
+  "sources": [
+   "Rudolf Rössler files"
+  ]
+ },
+ {
+  "id": "flow-019",
+  "date": "1943-09-12",
+  "leader": {
+   "slug": "hitler",
+   "name": "阿道夫·希特勒"
+  },
+  "country": "DEU",
+  "source": {
+   "type": "recon",
+   "name": "营救墨索里尼侦察",
+   "entity_slug": "operation_eiche"
+  },
+  "channel": "斯科尔兹内 → 最高统帅部",
+  "intel": "墨索里尼被关押在格兰萨索山顶旅馆，可滑翔机突袭",
+  "assessment": "采信，批准行动",
+  "decision": "党卫军滑翔机突袭格兰萨索",
+  "outcome": "墨索里尼被营救，建立意大利社会共和国傀儡政权",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "operation_eiche"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Operation Eiche"
+  ]
+ },
+ {
+  "id": "flow-020",
+  "date": "1944-02-01",
+  "leader": {
+   "slug": "menzies",
+   "name": "斯图尔特·孟席斯"
+  },
+  "country": "GBR",
+  "source": {
+   "type": "codebreaking",
+   "name": "巨人机破译洛伦兹密码",
+   "entity_slug": "colossus_lorenz"
+  },
+  "channel": "布莱切利园（纽曼/弗劳尔斯）→ SIS",
+  "intel": "世界首台电子计算机可破译德军最高统帅部洛伦兹密码",
+  "assessment": "采信，投入运行",
+  "decision": "巨人机用于阅读希特勒与元帅间最高级通信",
+  "outcome": "盟军得以阅读德军最高统帅部机密",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "colossus_lorenz"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Bletchley Park Colossus"
+  ]
+ },
+ {
+  "id": "flow-021",
+  "date": "1944-05-25",
+  "leader": {
+   "slug": "eisenhower",
+   "name": "德怀特·艾森豪威尔"
+  },
+  "country": "USA",
+  "source": {
+   "type": "deception",
+   "name": "铜头蛇行动",
+   "entity_slug": "operation_copperhead"
+  },
+  "channel": "盟军欺骗部门 → 最高统帅部",
+  "intel": "蒙哥马利替身赴直布罗陀，制造地中海行动假象",
+  "assessment": "采信，作为保镖行动一部分",
+  "decision": "替身亮相误导德国",
+  "outcome": "巩固德军对诺曼底登陆方向的误判",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "operation_copperhead",
+   "bodyguard"
+  ],
+  "relatedBattles": [
+   "wa-normandy_b"
+  ],
+  "sources": [
+   "Operation Copperhead"
+  ]
+ },
+ {
+  "id": "flow-022",
+  "date": "1944-06-05",
+  "leader": {
+   "slug": "eisenhower",
+   "name": "德怀特·艾森豪威尔"
+  },
+  "country": "USA",
+  "source": {
+   "type": "sigint",
+   "name": "D 日气象预报（斯泰格）",
+   "entity_slug": "d_day_weather"
+  },
+  "channel": "盟军气象官斯泰格 → 最高统帅部",
+  "intel": "6 月 6 日有一段可登陆的气象窗口",
+  "assessment": "采信，德军气象学家误判无窗口",
+  "decision": "艾森豪威尔拍板 6 月 6 日登陆",
+  "outcome": "诺曼底登陆抓住唯一窗口，德军措手不及",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "d_day_weather"
+  ],
+  "relatedBattles": [
+   "wa-normandy_b"
+  ],
+  "sources": [
+   "Stagg forecast records"
+  ]
+ },
+ {
+  "id": "flow-023",
+  "date": "1944-06-06",
+  "leader": {
+   "slug": "hitler",
+   "name": "阿道夫·希特勒"
+  },
+  "country": "DEU",
+  "source": {
+   "type": "deception",
+   "name": "保镖行动/坚毅行动（被骗方）",
+   "entity_slug": "bodyguard"
+  },
+  "channel": "德国情报 → 西线统帅部 → 最高统帅部",
+  "intel": "诺曼底为佯攻，盟军主攻在加莱",
+  "assessment": "希特勒采信，误判持续 6 周",
+  "decision": "装甲预备队滞留加莱，不增援诺曼底",
+  "outcome": "盟军得以巩固滩头阵地",
+  "confidence": "low",
+  "verified": false,
+  "relatedIntel": [
+   "bodyguard",
+   "garbo",
+   "hitler_d_day_sleep"
+  ],
+  "relatedBattles": [
+   "wa-normandy_b"
+  ],
+  "sources": [
+   "Operation Bodyguard"
+  ]
+ },
+ {
+  "id": "flow-024",
+  "date": "1944-06-06",
+  "leader": {
+   "slug": "eisenhower",
+   "name": "德怀特·艾森豪威尔"
+  },
+  "country": "USA",
+  "source": {
+   "type": "sigint",
+   "name": "ULTRA 确认德军反应",
+   "entity_slug": "ultra_d_day_order"
+  },
+  "channel": "布莱切利园 → 最高统帅部",
+  "intel": "实时破译德军指挥链，确认希特勒延迟释放装甲预备队",
+  "assessment": "采信，实时调整部署",
+  "decision": "盟军统帅部按敌情实时调度",
+  "outcome": "滩头阵地得以巩固",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "ultra_d_day_order"
+  ],
+  "relatedBattles": [
+   "wa-normandy_b"
+  ],
+  "sources": [
+   "Bletchley Park"
+  ]
+ },
+ {
+  "id": "flow-025",
+  "date": "1944-07-20",
+  "leader": {
+   "slug": "hitler",
+   "name": "阿道夫·希特勒"
+  },
+  "country": "DEU",
+  "source": {
+   "type": "espionage",
+   "name": "7·20 刺杀（女武神行动）",
+   "entity_slug": "stab_wolfsschanze"
+  },
+  "channel": "施陶芬贝格 → 狼穴",
+  "intel": "反抗团体策划刺杀希特勒并夺权",
+  "assessment": "炸弹未致死，希特勒幸存",
+  "decision": "随即大清洗，镇压反抗",
+  "outcome": "德国国内反抗被镇压，战争继续",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "stab_wolfsschanze"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Operation Valkyrie"
+  ]
+ },
+ {
+  "id": "flow-026",
+  "date": "1944-12-15",
+  "leader": {
+   "slug": "eisenhower",
+   "name": "德怀特·艾森豪威尔"
+  },
+  "country": "USA",
+  "source": {
+   "type": "sigint",
+   "name": "阿登反击情报失误",
+   "entity_slug": "bulge_intel_failure"
+  },
+  "channel": "盟军情报部门 → 最高统帅部",
+  "intel": "德军无力发动大规模反攻",
+  "assessment": "误判，未察觉德军在阿登秘密集结 25 个师",
+  "decision": "阿登地区仅留弱兵防守",
+  "outcome": "德军突袭得手，突出部战役初期盟军被动",
+  "confidence": "low",
+  "verified": false,
+  "relatedIntel": [
+   "bulge_intel_failure"
+  ],
+  "relatedBattles": [
+   "wa-bulge_b"
+  ],
+  "sources": [
+   "Allied intel post-mortem"
+  ]
+ },
+ {
+  "id": "flow-027",
+  "date": "1945-07-16",
+  "leader": {
+   "slug": "truman",
+   "name": "哈里·杜鲁门"
+  },
+  "country": "USA",
+  "source": {
+   "type": "espionage",
+   "name": "曼哈顿计划与原子间谍",
+   "entity_slug": "manhattan_security"
+  },
+  "channel": "曼哈顿工程 → 白宫",
+  "intel": "三位一体核试验成功，原子弹可用",
+  "assessment": "采信，批准对日使用",
+  "decision": "8 月对广岛长崎投掷原子弹",
+  "outcome": "日本投降，但苏联间谍网已窃取原子弹技术",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "manhattan_security",
+   "fuchs_case"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Manhattan Project records"
+  ]
+ },
+ {
+  "id": "flow-028",
+  "date": "1945-08-06",
+  "leader": {
+   "slug": "stalin",
+   "name": "约瑟夫·斯大林"
+  },
+  "country": "SUN",
+  "source": {
+   "type": "espionage",
+   "name": "克劳斯·福克斯间谍案",
+   "entity_slug": "fuchs_case"
+  },
+  "channel": "福克斯 → 苏联内务部 → 斯大林",
+  "intel": "曼哈顿计划原子弹核心设计资料",
+  "assessment": "采信，加速本国原子弹工程",
+  "decision": "苏联原子弹研发大幅加速",
+  "outcome": "1949 年苏联成功试爆原子弹",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "fuchs_case",
+   "manhattan_security"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "FBI Fuchs file"
+  ]
+ },
+ {
+  "id": "flow-029",
+  "date": "1941-06-01",
+  "leader": {
+   "slug": "stalin",
+   "name": "约瑟夫·斯大林"
+  },
+  "country": "SUN",
+  "source": {
+   "type": "spy_network",
+   "name": "红色乐队",
+   "entity_slug": "rote_kapelle"
+  },
+  "channel": "西欧谍网 → 苏联军事情报总局 GRU → 斯大林",
+  "intel": "欧洲反纳粹谍网预警巴巴罗萨与德军部署",
+  "assessment": "多份预警成立，但斯大林未充分采信",
+  "decision": "仅部分采纳，未全面动员",
+  "outcome": "为苏联提供德国军事部署关键情报",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "rote_kapelle"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "GRU records"
+  ]
+ },
+ {
+  "id": "flow-030",
+  "date": "1943-01-01",
+  "leader": {
+   "slug": "stalin",
+   "name": "约瑟夫·斯大林"
+  },
+  "country": "SUN",
+  "source": {
+   "type": "recon",
+   "name": "苏联游击队情报网",
+   "entity_slug": "soviet_partisan_intel"
+  },
+  "channel": "敌后游击队 → 苏军总参谋部 → 斯大林",
+  "intel": "敌后可侦察德军铁路调动并破坏后勤",
+  "assessment": "采信，配合'铁路战争'行动",
+  "decision": "巴格拉季昂前大规模破坏德军后勤",
+  "outcome": "'铁路战争'瘫痪德军补给线，配合巴格拉季昂",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "soviet_partisan_intel"
+  ],
+  "relatedBattles": [
+   "wa-operation_bagration_b"
+  ],
+  "sources": [
+   "Soviet partisan archives"
+  ]
+ },
+ {
+  "id": "flow-031",
+  "date": "1941-06-28",
+  "leader": {
+   "slug": "roosevelt",
+   "name": "富兰克林·罗斯福"
+  },
+  "country": "USA",
+  "source": {
+   "type": "espionage",
+   "name": "杜克斯尼间谍网",
+   "entity_slug": "duquesne_ring"
+  },
+  "channel": "FBI → 白宫",
+  "intel": "德国在美大规模间谍网，渗透军火航运等关键行业",
+  "assessment": "采信，批准收网",
+  "decision": "FBI 一举逮捕 33 人",
+  "outcome": "珍珠港前重创德国在美情报能力",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "duquesne_ring"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "FBI Duquesne case"
+  ]
+ },
+ {
+  "id": "flow-032",
+  "date": "1942-06-13",
+  "leader": {
+   "slug": "roosevelt",
+   "name": "富兰克林·罗斯福"
+  },
+  "country": "USA",
+  "source": {
+   "type": "espionage",
+   "name": "帕斯托里乌斯行动",
+   "entity_slug": "operation_pastorius"
+  },
+  "channel": "FBI → 白宫",
+  "intel": "德国特工乘潜艇登陆美国，计划破坏工厂铁路",
+  "assessment": "采信，FBI 迅速行动",
+  "decision": "因内讧告发，8 名特工全部落网",
+  "outcome": "美国本土首次挫败德国破坏行动",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "operation_pastorius"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "FBI Pastorius case"
+  ]
+ },
+ {
+  "id": "flow-033",
+  "date": "1943-02-01",
+  "leader": {
+   "slug": "truman",
+   "name": "哈里·杜鲁门"
+  },
+  "country": "USA",
+  "source": {
+   "type": "codebreaking",
+   "name": "薇诺娜计划",
+   "entity_slug": "venona"
+  },
+  "channel": "美英破译部门 → 反间谍机构 → 白宫",
+  "intel": "苏联在美存在大规模间谍网",
+  "assessment": "采信，破译数百名苏联间谍身份",
+  "decision": "战后据此清算苏联间谍",
+  "outcome": "成冷战反间谍证据基础",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "venona"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "NSA Venona"
+  ]
+ },
+ {
+  "id": "flow-034",
+  "date": "1943-04-01",
+  "leader": {
+   "slug": "chiang",
+   "name": "蒋介石"
+  },
+  "country": "CHN",
+  "source": {
+   "type": "codebreaking",
+   "name": "中美合作所与密码破译",
+   "entity_slug": "chinese_codebreak"
+  },
+  "channel": "重庆密码破译机构 → 国民政府",
+  "intel": "建立对日破译与特种作战合作",
+  "assessment": "采信，与美方合作",
+  "decision": "中美联合对日情报与游击战",
+  "outcome": "支撑中国战场情报与特种作战",
+  "confidence": "medium",
+  "verified": true,
+  "relatedIntel": [
+   "chinese_codebreak"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "SACO history"
+  ]
+ },
+ {
+  "id": "flow-035",
+  "date": "1942-01-01",
+  "leader": {
+   "slug": "macarthur",
+   "name": "道格拉斯·麦克阿瑟"
+  },
+  "country": "USA",
+  "source": {
+   "type": "codebreaking",
+   "name": "中央局与 FRUMEL",
+   "entity_slug": "central_bureau_frumel"
+  },
+  "channel": "澳美联合破译机构 → 西南太平洋战区司令部",
+  "intel": "破译日本陆军/海军作战密码",
+  "assessment": "采信，用于西南太平洋反攻",
+  "decision": "支撑新几内亚、菲律宾等战役",
+  "outcome": "西南太平洋战区情报优势的关键",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "central_bureau_frumel"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Australian signals history"
+  ]
+ },
+ {
+  "id": "flow-036",
+  "date": "1941-12-07",
+  "leader": {
+   "slug": "tojo",
+   "name": "东条英机"
+  },
+  "country": "JPN",
+  "source": {
+   "type": "recon",
+   "name": "塔兰托突袭借鉴",
+   "entity_slug": "swordfish_taranto"
+  },
+  "channel": "日本海军武官 → 军令部",
+  "intel": "英国塔兰托鱼雷机夜袭成功，可借鉴用于珍珠港",
+  "assessment": "采信，制定浅水鱼雷攻击方案",
+  "decision": "珍珠港使用改良浅水鱼雷",
+  "outcome": "珍珠港偷袭成功，美军战列舰遭重创",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "swordfish_taranto"
+  ],
+  "relatedBattles": [
+   "pac-001"
+  ],
+  "sources": [
+   "Japanese naval attaché reports"
+  ]
+ },
+ {
+  "id": "flow-037",
+  "date": "1941-12-07",
+  "leader": {
+   "slug": "roosevelt",
+   "name": "富兰克林·罗斯福"
+  },
+  "country": "USA",
+  "source": {
+   "type": "deception",
+   "name": "珍珠港预警传递延误",
+   "entity_slug": "pearl_harbor_warning"
+  },
+  "channel": "华盛顿 → 夏威夷（电报线路）",
+  "intel": "战争警报本应 12 月 7 日清晨送达珍珠港",
+  "assessment": "电报经商业线路传递，迟到数小时",
+  "decision": "警报在攻击后才送达金梅尔",
+  "outcome": "夏威夷守军毫无防备",
+  "confidence": "medium",
+  "verified": true,
+  "relatedIntel": [
+   "pearl_harbor_warning"
+  ],
+  "relatedBattles": [
+   "pac-001"
+  ],
+  "sources": [
+   "congressional investigation"
+  ]
+ },
+ {
+  "id": "flow-038",
+  "date": "1942-06-03",
+  "leader": {
+   "slug": "roosevelt",
+   "name": "富兰克林·罗斯福"
+  },
+  "country": "USA",
+  "source": {
+   "type": "sigint",
+   "name": "阿留申战役破译",
+   "entity_slug": "kiska_alaska"
+  },
+  "channel": "破译站 → 白宫",
+  "intel": "日军将佯攻阿留申群岛",
+  "assessment": "采信，但美军仍被牵制",
+  "decision": "派兵防御阿留申",
+  "outcome": "日本战略失败，但牵制美军兵力",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "kiska_alaska"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Aleutian campaign"
+  ]
+ },
+ {
+  "id": "flow-039",
+  "date": "1944-06-01",
+  "leader": {
+   "slug": "bradley",
+   "name": "奥马尔·布莱德雷"
+  },
+  "country": "USA",
+  "source": {
+   "type": "deception",
+   "name": "幽灵部队（第 23 特种部队）",
+   "entity_slug": "ghost_army"
+  },
+  "channel": "第 12 集团军群 → 布拉德利",
+  "intel": "用充气坦克/假无线电欺骗德军",
+  "assessment": "采信，多次误导德军",
+  "decision": "掩护真实部队调动",
+  "outcome": "西线多次误导德军判断主攻方向",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "ghost_army"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Ghost Army history"
+  ]
+ },
+ {
+  "id": "flow-040",
+  "date": "1944-06-06",
+  "leader": {
+   "slug": "menzies",
+   "name": "斯图尔特·孟席斯"
+  },
+  "country": "GBR",
+  "source": {
+   "type": "deception",
+   "name": "双十字系统/嘉宝",
+   "entity_slug": "double_cross"
+  },
+  "channel": "MI5 → SIS",
+  "intel": "策反全部在英德国间谍，可反向输送假情报",
+  "assessment": "采信，作为坚毅行动基础",
+  "decision": "嘉宝 D 日后谎报诺曼底为佯攻",
+  "outcome": "德军装甲预备队迟迟不动，诺曼底成功关键",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "double_cross",
+   "garbo"
+  ],
+  "relatedBattles": [
+   "wa-normandy_b"
+  ],
+  "sources": [
+   "MI5 history",
+   "Garbo papers"
+  ]
+ },
+ {
+  "id": "flow-041",
+  "date": "1942-05-27",
+  "leader": {
+   "slug": "menzies",
+   "name": "斯图尔特·孟席斯"
+  },
+  "country": "GBR",
+  "source": {
+   "type": "espionage",
+   "name": "类人猿行动（刺杀海德里希）",
+   "entity_slug": "operation_anthropoid"
+  },
+  "channel": "SOE → SIS",
+  "intel": "刺杀纳粹高官海德里希可行",
+  "assessment": "采信，批准行动",
+  "decision": "捷克流亡特工空降刺杀",
+  "outcome": "海德里希伤重身亡，引发利迪策大屠杀",
+  "confidence": "medium",
+  "verified": true,
+  "relatedIntel": [
+   "operation_anthropoid"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Operation Anthropoid"
+  ]
+ },
+ {
+  "id": "flow-042",
+  "date": "1943-01-01",
+  "leader": {
+   "slug": "menzies",
+   "name": "斯图尔特·孟席斯"
+  },
+  "country": "GBR",
+  "source": {
+   "type": "signals_intel",
+   "name": "日冕行动（无线电欺骗）",
+   "entity_slug": "operation_corona"
+  },
+  "channel": "皇家空军 → SIS",
+  "intel": "德语播音员可冒充德国地面指挥，扰乱德军夜间战斗机",
+  "assessment": "采信，实施日冕行动",
+  "decision": "向德军夜间战斗机发布虚假指令",
+  "outcome": "扰乱德国夜间防空，降低盟军轰炸机损失",
+  "confidence": "medium",
+  "verified": true,
+  "relatedIntel": [
+   "operation_corona"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "RAF Corona"
+  ]
+ },
+ {
+  "id": "flow-043",
+  "date": "1942-01-01",
+  "leader": {
+   "slug": "canaris",
+   "name": "威廉·卡纳里斯"
+  },
+  "country": "DEU",
+  "source": {
+   "type": "espionage",
+   "name": "齐柏林行动",
+   "entity_slug": "operation_zeppelin"
+  },
+  "channel": "Abwehr → 卡纳里斯",
+  "intel": "向苏联后方渗透破坏与策反",
+  "assessment": "采信，但成效有限",
+  "decision": "空投特工与破坏小组",
+  "outcome": "大部分被苏联内务部门识破，战果有限",
+  "confidence": "low",
+  "verified": true,
+  "relatedIntel": [
+   "operation_zeppelin"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Abwehr records"
+  ]
+ },
+ {
+  "id": "flow-044",
+  "date": "1941-01-01",
+  "leader": {
+   "slug": "canaris",
+   "name": "威廉·卡纳里斯"
+  },
+  "country": "DEU",
+  "source": {
+   "type": "espionage",
+   "name": "卡纳里斯的双面博弈",
+   "entity_slug": "canaris_double"
+  },
+  "channel": "Abwehr 内部 → 卡纳里斯",
+  "intel": "Abwehr 内部存在反希特勒力量，卡纳里斯本人暗中阻挠纳粹",
+  "assessment": "卡纳里斯长期暗中削弱纳粹情报",
+  "decision": "部分德军情报泄露给盟国",
+  "outcome": "德国情报体系内部矛盾，卡纳里斯因 7·20 阴谋被处决",
+  "confidence": "medium",
+  "verified": true,
+  "relatedIntel": [
+   "canaris_double"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Abwehr history"
+  ]
+ },
+ {
+  "id": "flow-045",
+  "date": "1941-07-10",
+  "leader": {
+   "slug": "chiang",
+   "name": "蒋介石"
+  },
+  "country": "CHN",
+  "source": {
+   "type": "sigint",
+   "name": "中国对日破译",
+   "entity_slug": "chinese_codebreak"
+  },
+  "channel": "军统/中统 → 国民政府",
+  "intel": "对日密码破译与敌后侦察",
+  "assessment": "采信，用于正面战场与敌后",
+  "decision": "组织敌后情报与正面作战",
+  "outcome": "支撑正面战场与敌后抗战",
+  "confidence": "medium",
+  "verified": true,
+  "relatedIntel": [
+   "chinese_codebreak"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Chinese intel records"
+  ]
+ },
+ {
+  "id": "flow-046",
+  "date": "1942-01-01",
+  "leader": {
+   "slug": "stalin",
+   "name": "约瑟夫·斯大林"
+  },
+  "country": "SUN",
+  "source": {
+   "type": "sigint",
+   "name": "苏联对德破译",
+   "entity_slug": "rote_kapelle"
+  },
+  "channel": "苏联内务部/军事情报总局 → 斯大林",
+  "intel": "对德密码破译与红色乐队谍网情报",
+  "assessment": "采信部分",
+  "decision": "用于制定战役计划",
+  "outcome": "东线情报能力逐步提升",
+  "confidence": "medium",
+  "verified": true,
+  "relatedIntel": [
+   "rote_kapelle"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "GRU records"
+  ]
+ },
+ {
+  "id": "flow-047",
+  "date": "1943-07-05",
+  "leader": {
+   "slug": "hitler",
+   "name": "阿道夫·希特勒"
+  },
+  "country": "DEU",
+  "source": {
+   "type": "sigint",
+   "name": "库尔斯克攻势被泄密",
+   "entity_slug": "lucy_ring"
+  },
+  "channel": "德国最高统帅部（内部泄露）→ 苏联",
+  "intel": "'堡垒行动'细节被露西谍网泄露给苏联",
+  "assessment": "希特勒不知情，仍按计划进攻",
+  "decision": "按期发动库尔斯克攻势",
+  "outcome": "苏军提前设防，德军攻势被挫，东线转折",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "lucy_ring"
+  ],
+  "relatedBattles": [
+   "wa-battle_of_kursk_b"
+  ],
+  "sources": [
+   "Rudolf Rössler files"
+  ]
+ },
+ {
+  "id": "flow-048",
+  "date": "1941-12-08",
+  "leader": {
+   "slug": "churchill",
+   "name": "温斯顿·丘吉尔"
+  },
+  "country": "GBR",
+  "source": {
+   "type": "sigint",
+   "name": "珍珠港后英美情报协调",
+   "entity_slug": "magic_george"
+  },
+  "channel": "华盛顿 → 伦敦",
+  "intel": "美国参战，英美情报全面协调",
+  "assessment": "采信，推动英美情报一体化",
+  "decision": "签署英美情报共享协定",
+  "outcome": "英美情报同盟（后五眼联盟雏形）",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "magic_george"
+  ],
+  "relatedBattles": [
+   "pac-001"
+  ],
+  "sources": [
+   "Anglo-American intel alliance"
+  ]
+ },
+ {
+  "id": "flow-049",
+  "date": "1945-08-14",
+  "leader": {
+   "slug": "hirohito",
+   "name": "裕仁天皇"
+  },
+  "country": "JPN",
+  "source": {
+   "type": "recon",
+   "name": "原子弹与苏军参战情报",
+   "entity_slug": "manhattan_security"
+  },
+  "channel": "大本营 → 御前会议",
+  "intel": "广岛长崎被原子弹摧毁，苏联 8 月 8 日对日宣战",
+  "assessment": "裕仁判定继续抵抗无望",
+  "decision": "接受《波茨坦公告》，8 月 15 日广播《终战诏书》",
+  "outcome": "日本无条件投降，二战结束",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "manhattan_security"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Imperial Conference records"
+  ]
+ },
+ {
+  "id": "flow-050",
+  "date": "1944-12-15",
+  "leader": {
+   "slug": "hitler",
+   "name": "阿道夫·希特勒"
+  },
+  "country": "DEU",
+  "source": {
+   "type": "deception",
+   "name": "阿登反击的突然性",
+   "entity_slug": "bulge_intel_failure"
+  },
+  "channel": "西线统帅部 → 最高统帅部",
+  "intel": "德军在阿登秘密集结 25 个师，盟军未察觉",
+  "assessment": "采信，批准阿登反击",
+  "decision": "12 月 16 日发动阿登反击",
+  "outcome": "突出部战役初期德军得手，但最终失败",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "bulge_intel_failure"
+  ],
+  "relatedBattles": [
+   "wa-bulge_b"
+  ],
+  "sources": [
+   "German command records"
+  ]
+ },
+ {
+  "id": "flow-051",
+  "date": "1941-06-01",
+  "leader": {
+   "slug": "churchill",
+   "name": "温斯顿·丘吉尔"
+  },
+  "country": "GBR",
+  "source": {
+   "type": "spy_network",
+   "name": "丘吉尔对苏预警",
+   "entity_slug": "hitler_barbarossa_intel"
+  },
+  "channel": "布莱切利园 → 丘吉尔 → 斯大林",
+  "intel": "德国即将入侵苏联，丘吉尔亲电警告斯大林",
+  "assessment": "斯大林视为英国离间计，未采信",
+  "decision": "斯大林拒绝相信",
+  "outcome": "苏军遭突袭，但英苏情报关系建立",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "hitler_barbarossa_intel"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Bletchley",
+   "Churchill telegrams"
+  ]
+ },
+ {
+  "id": "flow-052",
+  "date": "1942-11-01",
+  "leader": {
+   "slug": "montgomery",
+   "name": "伯纳德·蒙哥马利"
+  },
+  "country": "GBR",
+  "source": {
+   "type": "sigint",
+   "name": "ULTRA 破译北非德军补给",
+   "entity_slug": "ultra_begins"
+  },
+  "channel": "布莱切利园 → 第 8 集团军司令部",
+  "intel": "破译隆美尔补给船队航线与油料短缺",
+  "assessment": "采信，据此制定阿拉曼计划",
+  "decision": "掐断隆美尔补给，发起第二次阿拉曼",
+  "outcome": "第二次阿拉曼战役盟军取胜，北非转折",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "ultra_begins"
+  ],
+  "relatedBattles": [
+   "cdb-387"
+  ],
+  "sources": [
+   "Bletchley Park"
+  ]
+ },
+ {
+  "id": "flow-053",
+  "date": "1943-04-30",
+  "leader": {
+   "slug": "hitler",
+   "name": "阿道夫·希特勒"
+  },
+  "country": "DEU",
+  "source": {
+   "type": "deception",
+   "name": "肉馅行动文件",
+   "entity_slug": "operation_mincemeat"
+  },
+  "channel": "西班牙当局 → 德国军事情报局",
+  "intel": "'马丁少校'尸体携带盟军登陆希腊/撒丁计划文件",
+  "assessment": "德国军事情报局采信",
+  "decision": "增兵希腊与撒丁",
+  "outcome": "西西里防务空虚，盟军顺利登陆",
+  "confidence": "medium",
+  "verified": false,
+  "relatedIntel": [
+   "operation_mincemeat"
+  ],
+  "relatedBattles": [
+   "wa-allied_invasion_of_sicily_b"
+  ],
+  "sources": [
+   "Operation Mincemeat"
+  ]
+ },
+ {
+  "id": "flow-054",
+  "date": "1941-12-07",
+  "leader": {
+   "slug": "nimitz",
+   "name": "切斯特·尼米兹"
+  },
+  "country": "USA",
+  "source": {
+   "type": "sigint",
+   "name": "MAGIC 珍珠港前夜",
+   "entity_slug": "pearl_harbor_warning"
+  },
+  "channel": "破译站 → 海军部",
+  "intel": "日本即将对美开战，但攻击目标未明",
+  "assessment": "判断战争将至，但未料到珍珠港",
+  "decision": "发出预警，但未特别强化珍珠港戒备",
+  "outcome": "珍珠港遭突袭",
+  "confidence": "medium",
+  "verified": true,
+  "relatedIntel": [
+   "pearl_harbor_warning"
+  ],
+  "relatedBattles": [
+   "pac-001"
+  ],
+  "sources": [
+   "MAGIC decrypts"
+  ]
+ },
+ {
+  "id": "flow-055",
+  "date": "1945-08-06",
+  "leader": {
+   "slug": "truman",
+   "name": "哈里·杜鲁门"
+  },
+  "country": "USA",
+  "source": {
+   "type": "recon",
+   "name": "原子弹投放评估",
+   "entity_slug": "manhattan_security"
+  },
+  "channel": "陆军航空队 → 白宫",
+  "intel": "广岛原子弹投放成功，城市被摧毁",
+  "assessment": "采信，决定继续对日施压",
+  "decision": "8 月 9 日对长崎投掷第二颗原子弹",
+  "outcome": "长崎被毁，日本 8 月 15 日投降",
+  "confidence": "high",
+  "verified": true,
+  "relatedIntel": [
+   "manhattan_security"
+  ],
+  "relatedBattles": [],
+  "sources": [
+   "Manhattan Project records"
+  ]
+ }
+]

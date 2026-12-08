@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { cpSync, copyFileSync, existsSync, mkdirSync } from 'node:fs';
+import { orbitDataPlugin } from './scripts/orbit-data.js';
+import { cpSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 function copyMapAssets() {
@@ -12,7 +13,6 @@ function copyMapAssets() {
       if (!existsSync(source)) return;
       mkdirSync(destination, { recursive: true });
       cpSync(source, destination, { recursive: true, force: true });
-      copyFileSync(resolve(process.cwd(), 'app.js'), resolve(process.cwd(), 'dist/app.js'));
     }
   };
 }
@@ -20,7 +20,9 @@ function copyMapAssets() {
 // Vite 负责开发服务器、热更新和生产构建。
 // Cesium 的本地资源路径由 index.html 中的 CESIUM_BASE_URL 指定。
 export default defineConfig({
-  plugins: [react(), copyMapAssets()],
+  resolve: { dedupe: ['react', 'react-dom'] },
+  optimizeDeps: { include: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'antd', '@ant-design/icons', 'echarts/core', 'echarts/charts', 'echarts/components', 'echarts/renderers'] },
+  plugins: [react(), orbitDataPlugin(), copyMapAssets()],
   server: {
     host: '127.0.0.1',
     port: 4173

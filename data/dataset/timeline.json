@@ -41,6 +41,29 @@
  },
  {
   "type": "battle",
+  "id": "china-040",
+  "title": "Defense of the Great Wall",
+  "nameZh": "长城抗战",
+  "date": "1933-03-05",
+  "theater": "china",
+  "coords": {
+   "lat": 40.43,
+   "lng": 118.13,
+   "precision": "region"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "长城防线失守，签订塘沽协定"
+ },
+ {
+  "type": "battle",
   "id": "wa-defense_of_the_great_wall_b",
   "title": "defense of the Great Wall",
   "nameZh": null,
@@ -718,6 +741,29 @@
   "description": ""
  },
  {
+  "type": "battle",
+  "id": "china-001",
+  "title": "Marco Polo Bridge Incident",
+  "nameZh": "七七事变",
+  "date": "1937-07-07",
+  "theater": "china",
+  "coords": {
+   "lat": 39.85,
+   "lng": 116.21,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "日军占领卢沟桥、宛平城，全面抗战爆发"
+ },
+ {
   "type": "army_group",
   "id": "nra",
   "title": "National Revolutionary Army",
@@ -736,6 +782,29 @@
   ],
   "outcome": null,
   "description": "中华民国正规军，正面战场主力。"
+ },
+ {
+  "type": "battle",
+  "id": "china-002",
+  "title": "Beiping-Tianjin Operation",
+  "nameZh": "平津作战",
+  "date": "1937-07-08",
+  "theater": "china",
+  "coords": {
+   "lat": 39.6,
+   "lng": 116.8,
+   "precision": "region"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "平津沦陷"
  },
  {
   "type": "battle",
@@ -762,6 +831,29 @@
  },
  {
   "type": "battle",
+  "id": "china-003",
+  "title": "Battle of Nankou",
+  "nameZh": "南口战役",
+  "date": "1937-08-08",
+  "theater": "china",
+  "coords": {
+   "lat": 40.2,
+   "lng": 116.05,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "南口失守"
+ },
+ {
+  "type": "battle",
   "id": "wa-battle_of_shanghai_b",
   "title": "Battle of Shanghai",
   "nameZh": null,
@@ -782,6 +874,29 @@
   ],
   "outcome": "japanese_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "china-004",
+  "title": "Battle of Shanghai",
+  "nameZh": "淞沪会战",
+  "date": "1937-08-13",
+  "theater": "china",
+  "coords": {
+   "lat": 31.23,
+   "lng": 121.47,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "日军占领上海，中国军队撤往南京"
  },
  {
   "type": "army_group",
@@ -931,6 +1046,29 @@
  },
  {
   "type": "battle",
+  "id": "china-006",
+  "title": "Battle of Taiyuan",
+  "nameZh": "太原会战",
+  "date": "1937-09-13",
+  "theater": "china",
+  "coords": {
+   "lat": 37.87,
+   "lng": 112.55,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "太原失守，华北正面战场告一段落"
+ },
+ {
+  "type": "battle",
   "id": "wa-battle_of_santander_b",
   "title": "Battle of Santander",
   "nameZh": null,
@@ -970,6 +1108,29 @@
   "description": ""
  },
  {
+  "type": "battle",
+  "id": "china-005",
+  "title": "Battle of Pingxingguan",
+  "nameZh": "平型关战斗",
+  "date": "1937-09-25",
+  "theater": "china",
+  "coords": {
+   "lat": 39.34,
+   "lng": 113.9,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "八路军伏击歼敌千余，取得首胜"
+ },
+ {
   "type": "army_group",
   "id": "new_4th_army",
   "title": "New Fourth Army",
@@ -988,6 +1149,52 @@
   ],
   "outcome": null,
   "description": "华中敌后抗日主力，1941 皖南事变后重建。"
+ },
+ {
+  "type": "battle",
+  "id": "china-007",
+  "title": "Battle of Xinkou",
+  "nameZh": "忻口战役",
+  "date": "1937-10-13",
+  "theater": "china",
+  "coords": {
+   "lat": 38.99,
+   "lng": 112.73,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "忻口失守"
+ },
+ {
+  "type": "battle",
+  "id": "china-008",
+  "title": "Battle of Nanking",
+  "nameZh": "南京保卫战",
+  "date": "1937-12-01",
+  "theater": "china",
+  "coords": {
+   "lat": 32.06,
+   "lng": 118.8,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "南京陷落，随后发生南京大屠杀"
  },
  {
   "type": "battle",
@@ -1049,6 +1256,29 @@
   ],
   "outcome": "soviet_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "china-009",
+  "title": "Battle of Xuzhou",
+  "nameZh": "徐州会战",
+  "date": "1938-01-01",
+  "theater": "china",
+  "coords": {
+   "lat": 34.26,
+   "lng": 117.19,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "徐州失守，但含台儿庄大捷"
  },
  {
   "type": "battle",
@@ -1136,6 +1366,75 @@
  },
  {
   "type": "battle",
+  "id": "china-010",
+  "title": "Battle of Taierzhuang",
+  "nameZh": "台儿庄战役",
+  "date": "1938-03-24",
+  "theater": "china",
+  "coords": {
+   "lat": 34.55,
+   "lng": 117.74,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "歼敌万余，正面战场首次重大胜利"
+ },
+ {
+  "type": "battle",
+  "id": "china-011",
+  "title": "Battle of Lanfeng",
+  "nameZh": "兰封会战",
+  "date": "1938-05-01",
+  "theater": "china",
+  "coords": {
+   "lat": 34.8,
+   "lng": 114.8,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "围歼土肥原师团失利，花园口决堤"
+ },
+ {
+  "type": "battle",
+  "id": "china-012",
+  "title": "Battle of Wuhan",
+  "nameZh": "武汉会战",
+  "date": "1938-06-11",
+  "theater": "china",
+  "coords": {
+   "lat": 30.59,
+   "lng": 114.31,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "武汉失守，但抗战转入相持阶段"
+ },
+ {
+  "type": "battle",
   "id": "wa-battle_of_the_ebro_b",
   "title": "Battle of the Ebro",
   "nameZh": null,
@@ -1154,6 +1453,29 @@
   ],
   "outcome": "axis_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "china-013",
+  "title": "Battle of Wanjialing",
+  "nameZh": "万家岭战役",
+  "date": "1938-10-01",
+  "theater": "china",
+  "coords": {
+   "lat": 29.05,
+   "lng": 115.0,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "几乎全歼日军第106师团"
  },
  {
   "type": "battle",
@@ -1177,6 +1499,29 @@
   ],
   "outcome": "allied_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "china-014",
+  "title": "Battle of Canton",
+  "nameZh": "广州战役",
+  "date": "1938-10-12",
+  "theater": "china",
+  "coords": {
+   "lat": 23.13,
+   "lng": 113.26,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "广州失守，华南门户洞开"
  },
  {
   "type": "battle",
@@ -1314,6 +1659,52 @@
   ],
   "outcome": null,
   "description": "陆军信号情报处(SIS)与海军 OP-20-G 开展对日破译，后合并为 NSA。"
+ },
+ {
+  "type": "battle",
+  "id": "china-015",
+  "title": "Battle of Nanchang",
+  "nameZh": "南昌会战",
+  "date": "1939-03-17",
+  "theater": "china",
+  "coords": {
+   "lat": 28.68,
+   "lng": 115.86,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "南昌失守"
+ },
+ {
+  "type": "battle",
+  "id": "china-016",
+  "title": "Battle of Suixian-Zaoyang",
+  "nameZh": "随枣会战",
+  "date": "1939-05-01",
+  "theater": "china",
+  "coords": {
+   "lat": 31.69,
+   "lng": 113.38,
+   "precision": "region"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "draw",
+  "description": "日军攻势被遏制，恢复战前态势"
  },
  {
   "type": "battle",
@@ -1554,6 +1945,29 @@
  },
  {
   "type": "battle",
+  "id": "china-017",
+  "title": "First Battle of Changsha",
+  "nameZh": "第一次长沙会战",
+  "date": "1939-09-14",
+  "theater": "china",
+  "coords": {
+   "lat": 28.23,
+   "lng": 112.94,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "日军进攻受挫，被迫退回"
+ },
+ {
+  "type": "battle",
   "id": "wa-soviet_invasion_of_poland_b",
   "title": "Soviet invasion of Poland",
   "nameZh": null,
@@ -1616,6 +2030,29 @@
   ],
   "outcome": null,
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "china-018",
+  "title": "Battle of South Guangxi",
+  "nameZh": "桂南会战",
+  "date": "1939-11-15",
+  "theater": "china",
+  "coords": {
+   "lat": 23.0,
+   "lng": 108.5,
+   "precision": "region"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "draw",
+  "description": "含昆仑关大捷，日军攻势被遏制"
  },
  {
   "type": "battle",
@@ -1731,6 +2168,52 @@
   ],
   "outcome": "axis_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "atl-001",
+  "title": "Battle of the River Plate",
+  "nameZh": "拉普拉塔河口海战",
+  "date": "1939-12-13",
+  "theater": "atlantic",
+  "coords": {
+   "lat": -35.0,
+   "lng": -56.0,
+   "precision": "region"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "allied_victory",
+  "description": "格拉夫·斯佩号被迫自沉"
+ },
+ {
+  "type": "battle",
+  "id": "china-019",
+  "title": "Battle of Kunlun Pass",
+  "nameZh": "昆仑关战役",
+  "date": "1939-12-18",
+  "theater": "china",
+  "coords": {
+   "lat": 22.93,
+   "lng": 108.47,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "歼灭日军旅团大部，击毙旅团长"
  },
  {
   "type": "battle",
@@ -1900,6 +2383,29 @@
  },
  {
   "type": "battle",
+  "id": "atl-002",
+  "title": "Operation Weserübung (Naval)",
+  "nameZh": "威悉演习海战",
+  "date": "1940-04-08",
+  "theater": "atlantic",
+  "coords": {
+   "lat": 64.0,
+   "lng": 8.0,
+   "precision": "region"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "axis_victory",
+  "description": "德军占领挪威，但损失重巡布吕歇尔号"
+ },
+ {
+  "type": "battle",
   "id": "wa-battle_of_drbak_sound_b",
   "title": "Battle of Drøbak Sound",
   "nameZh": null,
@@ -2041,6 +2547,29 @@
   ],
   "outcome": "japanese_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "china-020",
+  "title": "Battle of Zaoyang-Yichang",
+  "nameZh": "枣宜会战",
+  "date": "1940-05-01",
+  "theater": "china",
+  "coords": {
+   "lat": 32.13,
+   "lng": 112.77,
+   "precision": "region"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "宜昌失守，张自忠殉国"
  },
  {
   "type": "battle",
@@ -2424,6 +2953,29 @@
  },
  {
   "type": "battle",
+  "id": "atl-003",
+  "title": "Dunkirk Evacuation (Naval)",
+  "nameZh": "敦刻尔克大撤退",
+  "date": "1940-05-26",
+  "theater": "atlantic",
+  "coords": {
+   "lat": 51.03,
+   "lng": 2.37,
+   "precision": "city"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "allied_victory",
+  "description": "撤出33.8万人，保留盟军有生力量"
+ },
+ {
+  "type": "battle",
   "id": "cdb-660",
   "title": "BOOS",
   "nameZh": null,
@@ -2547,6 +3099,29 @@
   "description": ""
  },
  {
+  "type": "battle",
+  "id": "bob-001",
+  "title": "Kanalkampf",
+  "nameZh": "海峡之战",
+  "date": "1940-07-10",
+  "theater": "europe",
+  "coords": {
+   "lat": 50.8,
+   "lng": 0.5,
+   "precision": "region"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "draw",
+  "description": "海峡航运遭重创，双方互有损失"
+ },
+ {
   "type": "intel",
   "id": "battle_of_britain_intel",
   "title": "RAF Chain Home Radar",
@@ -2564,6 +3139,52 @@
   ],
   "outcome": null,
   "description": "英国本土雷达链+指挥体系，使皇家空军能提前拦截德军空袭。"
+ },
+ {
+  "type": "battle",
+  "id": "bob-002",
+  "title": "Adlertag (Eagle Day)",
+  "nameZh": "鹰日",
+  "date": "1940-08-13",
+  "theater": "europe",
+  "coords": {
+   "lat": 51.0,
+   "lng": -1.0,
+   "precision": "region"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "draw",
+  "description": "德军首日攻势受挫，损失大量飞机"
+ },
+ {
+  "type": "battle",
+  "id": "bob-003",
+  "title": "The Hardest Day",
+  "nameZh": "最艰难的一天",
+  "date": "1940-08-18",
+  "theater": "europe",
+  "coords": {
+   "lat": 51.2,
+   "lng": -0.8,
+   "precision": "region"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "draw",
+  "description": "双方单日损失飞机均约69架"
  },
  {
   "type": "battle",
@@ -2590,6 +3211,52 @@
  },
  {
   "type": "battle",
+  "id": "china-021",
+  "title": "Hundred Regiments Offensive",
+  "nameZh": "百团大战",
+  "date": "1940-08-20",
+  "theater": "china",
+  "coords": {
+   "lat": 37.0,
+   "lng": 114.0,
+   "precision": "region"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "八路军破袭日伪交通，歼敌2.5万"
+ },
+ {
+  "type": "battle",
+  "id": "bob-004",
+  "title": "The Blitz Begins",
+  "nameZh": "伦敦大轰炸",
+  "date": "1940-09-07",
+  "theater": "europe",
+  "coords": {
+   "lat": 51.51,
+   "lng": -0.13,
+   "precision": "city"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "allied_victory",
+  "description": "伦敦坚持挺过轰炸，德空袭未能摧毁英国意志"
+ },
+ {
+  "type": "battle",
   "id": "wa-italian_bombing_of_mandatory_palestine_in_world_war_ii_b",
   "title": "Italian bombing of Mandatory Palestine in World War II",
   "nameZh": null,
@@ -2608,6 +3275,29 @@
   ],
   "outcome": null,
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "bob-005",
+  "title": "Battle of Britain Day",
+  "nameZh": "不列颠空战日",
+  "date": "1940-09-15",
+  "theater": "europe",
+  "coords": {
+   "lat": 51.51,
+   "lng": -0.13,
+   "precision": "city"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "allied_victory",
+  "description": "德军损失约60架，攻势受挫"
  },
  {
   "type": "battle",
@@ -2652,6 +3342,29 @@
   ],
   "outcome": "japanese_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "atl-007",
+  "title": "Convoy SC-7 Battle",
+  "nameZh": "SC-7护航战",
+  "date": "1940-10-16",
+  "theater": "atlantic",
+  "coords": {
+   "lat": 55.0,
+   "lng": -20.0,
+   "precision": "region"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "axis_victory",
+  "description": "35艘商船中20艘被击沉"
  },
  {
   "type": "battle",
@@ -2715,6 +3428,29 @@
   ],
   "outcome": "allied_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "atl-006",
+  "title": "Convoy HX-84 (Jervis Bay)",
+  "nameZh": "HX-84护航战",
+  "date": "1940-11-05",
+  "theater": "atlantic",
+  "coords": {
+   "lat": 52.0,
+   "lng": -32.0,
+   "precision": "region"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "axis_victory",
+  "description": "杰维斯湾号被击沉，但护住多数商船"
  },
  {
   "type": "battle",
@@ -2791,6 +3527,29 @@
   ],
   "outcome": "allied_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "bob-006",
+  "title": "Coventry Blitz",
+  "nameZh": "考文垂大轰炸",
+  "date": "1940-11-14",
+  "theater": "europe",
+  "coords": {
+   "lat": 52.41,
+   "lng": -1.51,
+   "precision": "city"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "axis_victory",
+  "description": "考文垂市中心被毁，568人丧生"
  },
  {
   "type": "intel",
@@ -2966,6 +3725,26 @@
   "description": "德国军事情报局局长卡纳里斯暗中同情抵抗运动，Abwehr 部分行动被其有意削弱或泄露。"
  },
  {
+  "type": "unit",
+  "id": "90th_light_div",
+  "title": "90th Light Division",
+  "nameZh": "第90轻装师",
+  "date": "1941-01-01",
+  "theater": null,
+  "coords": {
+   "lat": 32.89,
+   "lng": 13.19
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第90轻装师是非洲军团的摩托化轻步兵，参与托布鲁克、加扎拉与阿拉曼。"
+ },
+ {
   "type": "battle",
   "id": "wa-battle_of_bardia_b",
   "title": "Battle of Bardia",
@@ -3013,6 +3792,29 @@
  },
  {
   "type": "battle",
+  "id": "china-022",
+  "title": "Battle of South Henan",
+  "nameZh": "豫南会战",
+  "date": "1941-01-25",
+  "theater": "china",
+  "coords": {
+   "lat": 32.5,
+   "lng": 114.0,
+   "precision": "region"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "draw",
+  "description": "日军攻势被化解"
+ },
+ {
+  "type": "battle",
   "id": "wa-battle_of_south_henan_b",
   "title": "Battle of South Henan",
   "nameZh": null,
@@ -3055,6 +3857,26 @@
   "description": "隆美尔指挥的北非装甲主力，阿拉曼战败后于突尼斯覆灭。"
  },
  {
+  "type": "unit",
+  "id": "21st_panzer_div",
+  "title": "21st Panzer Division",
+  "nameZh": "第21装甲师",
+  "date": "1941-02-01",
+  "theater": null,
+  "coords": {
+   "lat": 32.89,
+   "lng": 13.19
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第21装甲师参与加扎拉、托布鲁克攻坚，阿拉曼战败后撤，终在突尼斯投降。"
+ },
+ {
   "type": "battle",
   "id": "wa-battle_of_keren_b",
   "title": "Battle of Keren",
@@ -3076,6 +3898,26 @@
   ],
   "outcome": "allied_victory",
   "description": ""
+ },
+ {
+  "type": "unit",
+  "id": "15th_panzer_div",
+  "title": "15th Panzer Division",
+  "nameZh": "第15装甲师",
+  "date": "1941-03-01",
+  "theater": null,
+  "coords": {
+   "lat": 32.89,
+   "lng": 13.19
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第15装甲师是非洲军团早期主力，从的黎波里打到阿拉曼，1943年5月在突尼斯投降。"
  },
  {
   "type": "battle",
@@ -3120,6 +3962,29 @@
   ],
   "outcome": "allied_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "china-023",
+  "title": "Battle of Shanggao",
+  "nameZh": "上高会战",
+  "date": "1941-03-15",
+  "theater": "china",
+  "coords": {
+   "lat": 28.23,
+   "lng": 114.93,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "重创日军，粉碎其进攻"
  },
  {
   "type": "battle",
@@ -3196,6 +4061,75 @@
   ],
   "outcome": "axis_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "china-024",
+  "title": "Battle of Zhongtiao Mountains",
+  "nameZh": "中条山战役",
+  "date": "1941-05-07",
+  "theater": "china",
+  "coords": {
+   "lat": 35.1,
+   "lng": 111.3,
+   "precision": "region"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "中国军队惨败，中条山失守"
+ },
+ {
+  "type": "battle",
+  "id": "atl-004",
+  "title": "Battle of the Denmark Strait",
+  "nameZh": "丹麦海峡海战",
+  "date": "1941-05-24",
+  "theater": "atlantic",
+  "coords": {
+   "lat": 63.0,
+   "lng": -28.0,
+   "precision": "region"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "axis_victory",
+  "description": "胡德号被击沉，1415人丧生"
+ },
+ {
+  "type": "battle",
+  "id": "atl-005",
+  "title": "Last Battle of Bismarck",
+  "nameZh": "俾斯麦号追击战",
+  "date": "1941-05-26",
+  "theater": "atlantic",
+  "coords": {
+   "lat": 48.17,
+   "lng": -16.2,
+   "precision": "region"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "allied_victory",
+  "description": "俾斯麦号被击沉"
  },
  {
   "type": "battle",
@@ -3505,6 +4439,206 @@
   ],
   "outcome": null,
   "description": "东线反攻主力，1946 年更名苏联武装力量。"
+ },
+ {
+  "type": "unit",
+  "id": "panzergruppe_2",
+  "title": "Panzergruppe 2",
+  "nameZh": "第2装甲集团军",
+  "date": "1941-06-22",
+  "theater": null,
+  "coords": {
+   "lat": 52.1,
+   "lng": 23.7
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "古德里安指挥的第2装甲集团军是巴巴罗萨中路先锋，明斯克、基辅合围后兵锋直指莫斯科南翼，12月初在严寒与苏军反攻下止步。"
+ },
+ {
+  "type": "unit",
+  "id": "panzergruppe_3",
+  "title": "Panzergruppe 3",
+  "nameZh": "第3装甲集团军",
+  "date": "1941-06-22",
+  "theater": null,
+  "coords": {
+   "lat": 54.1,
+   "lng": 22.93
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "霍特指挥的第3装甲集团军沿北路向莫斯科推进，10月参与维亚济马大合围，12月初在克林附近被苏军反攻击退。"
+ },
+ {
+  "type": "unit",
+  "id": "4th_army",
+  "title": "4th Army",
+  "nameZh": "第4集团军",
+  "date": "1941-06-22",
+  "theater": null,
+  "coords": {
+   "lat": 52.1,
+   "lng": 23.7
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "克卢格指挥的第4集团军是中央集团军群的步兵中坚，负责合围圈收口与正面推进，12月初在莫斯科西郊被苏军反攻击退。"
+ },
+ {
+  "type": "unit",
+  "id": "9th_army",
+  "title": "9th Army",
+  "nameZh": "第9集团军",
+  "date": "1941-06-22",
+  "theater": null,
+  "coords": {
+   "lat": 53.13,
+   "lng": 23.16
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第9集团军负责中央集团军群北翼，参与比亚韦斯托克-明斯克合围，后沿维捷布斯克-加里宁方向推进。"
+ },
+ {
+  "type": "unit",
+  "id": "7th_panzer_div",
+  "title": "7th Panzer Division",
+  "nameZh": "第7装甲师",
+  "date": "1941-06-22",
+  "theater": null,
+  "coords": {
+   "lat": 53.13,
+   "lng": 23.16
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第7装甲师(原隆美尔'幽灵师')在巴巴罗萨中随中央集团军群作战，后转入勒热夫突出部防御。"
+ },
+ {
+  "type": "unit",
+  "id": "17th_panzer_div",
+  "title": "17th Panzer Division",
+  "nameZh": "第17装甲师",
+  "date": "1941-06-22",
+  "theater": null,
+  "coords": {
+   "lat": 52.1,
+   "lng": 23.7
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第17装甲师随第2装甲集团军作战，参与明斯克、斯摩棱斯克与莫斯科战役。"
+ },
+ {
+  "type": "unit",
+  "id": "18th_panzer_div",
+  "title": "18th Panzer Division",
+  "nameZh": "第18装甲师",
+  "date": "1941-06-22",
+  "theater": null,
+  "coords": {
+   "lat": 52.2,
+   "lng": 23.9
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第18装甲师(装备潜水坦克)在布格河渡河作战中表现突出，后随军推进至莫斯科。"
+ },
+ {
+  "type": "unit",
+  "id": "10th_panzer_div",
+  "title": "10th Panzer Division",
+  "nameZh": "第10装甲师",
+  "date": "1941-06-22",
+  "theater": null,
+  "coords": {
+   "lat": 53.13,
+   "lng": 23.16
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第10装甲师参与明斯克、斯摩棱斯克与莫斯科方向的进攻。"
+ },
+ {
+  "type": "unit",
+  "id": "29th_motorized_div",
+  "title": "29th Motorized Infantry Division",
+  "nameZh": "第29摩托化师",
+  "date": "1941-06-22",
+  "theater": null,
+  "coords": {
+   "lat": 52.1,
+   "lng": 23.7
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第29摩托化师随第2装甲集团军南下参与基辅大合围。"
+ },
+ {
+  "type": "unit",
+  "id": "ss_das_reich",
+  "title": "SS Division Das Reich",
+  "nameZh": "党卫军帝国师",
+  "date": "1941-06-22",
+  "theater": null,
+  "coords": {
+   "lat": 53.13,
+   "lng": 23.16
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "帝国师是党卫军王牌，叶利尼亚与莫斯科西郊作战中伤亡惨重。"
  },
  {
   "type": "battle",
@@ -3944,6 +5078,29 @@
  },
  {
   "type": "battle",
+  "id": "china-025",
+  "title": "Second Battle of Changsha",
+  "nameZh": "第二次长沙会战",
+  "date": "1941-09-07",
+  "theater": "china",
+  "coords": {
+   "lat": 28.23,
+   "lng": 112.94,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "日军一度攻入长沙，后主动撤出"
+ },
+ {
+  "type": "battle",
   "id": "wa-siege_of_leningrad_b",
   "title": "Siege of Leningrad",
   "nameZh": null,
@@ -4333,6 +5490,29 @@
  },
  {
   "type": "battle",
+  "id": "pac-001",
+  "title": "Battle of Wake Island",
+  "nameZh": "威克岛战役",
+  "date": "1941-12-08",
+  "theater": "pacific",
+  "coords": {
+   "lat": 19.29,
+   "lng": 166.63,
+   "precision": "city"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "japanese_victory",
+  "description": "美军坚守两周后投降"
+ },
+ {
+  "type": "battle",
   "id": "cdb-487",
   "title": "JITRA",
   "nameZh": null,
@@ -4353,6 +5533,29 @@
   ],
   "outcome": "axis_victory",
   "description": "1"
+ },
+ {
+  "type": "battle",
+  "id": "china-026",
+  "title": "Third Battle of Changsha",
+  "nameZh": "第三次长沙会战",
+  "date": "1941-12-24",
+  "theater": "china",
+  "coords": {
+   "lat": 28.23,
+   "lng": 112.94,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "'天炉战法'大捷，日军伤亡5.6万"
  },
  {
   "type": "battle",
@@ -4649,6 +5852,29 @@
  },
  {
   "type": "battle",
+  "id": "atl-008",
+  "title": "Operation Drumbeat",
+  "nameZh": "击鼓行动",
+  "date": "1942-01-13",
+  "theater": "atlantic",
+  "coords": {
+   "lat": 30.0,
+   "lng": -75.0,
+   "precision": "region"
+  },
+  "countries": [
+   "DEU",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "axis_victory",
+  "description": "德军在美海岸击沉数百万吨商船"
+ },
+ {
+  "type": "battle",
   "id": "wa-operation_postmaster_b",
   "title": "Operation Postmaster",
   "nameZh": null,
@@ -4813,6 +6039,29 @@
  },
  {
   "type": "battle",
+  "id": "atl-010",
+  "title": "Operation Cerberus (Channel Dash)",
+  "nameZh": "海峡冲刺行动",
+  "date": "1942-02-11",
+  "theater": "atlantic",
+  "coords": {
+   "lat": 50.5,
+   "lng": 0.0,
+   "precision": "region"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "axis_victory",
+  "description": "德军三舰突破英吉利海峡"
+ },
+ {
+  "type": "battle",
   "id": "wa-battle_of_timor_b",
   "title": "Battle of Timor",
   "nameZh": null,
@@ -4848,6 +6097,29 @@
   "factions": [],
   "outcome": null,
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "pac-002",
+  "title": "Battle of the Java Sea",
+  "nameZh": "爪哇海海战",
+  "date": "1942-02-27",
+  "theater": "pacific",
+  "coords": {
+   "lat": -5.0,
+   "lng": 111.0,
+   "precision": "region"
+  },
+  "countries": [
+   "GBR",
+   "JPN"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "japanese_victory",
+  "description": "ABDA舰队主力被歼，指挥官阵亡"
  },
  {
   "type": "battle",
@@ -4977,6 +6249,52 @@
  },
  {
   "type": "battle",
+  "id": "pac-003",
+  "title": "Doolittle Raid",
+  "nameZh": "杜立特空袭",
+  "date": "1942-04-18",
+  "theater": "pacific",
+  "coords": {
+   "lat": 35.68,
+   "lng": 139.69,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "allied_victory",
+  "description": "首次空袭日本本土"
+ },
+ {
+  "type": "battle",
+  "id": "bob-007",
+  "title": "Baedeker Blitz",
+  "nameZh": "贝德克尔大轰炸",
+  "date": "1942-04-23",
+  "theater": "europe",
+  "coords": {
+   "lat": 51.4,
+   "lng": -0.5,
+   "precision": "region"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "axis_victory",
+  "description": "埃克塞特、巴斯、诺里奇等历史名城遭报复性轰炸"
+ },
+ {
+  "type": "battle",
   "id": "wa-battle_of_the_kerch_peninsula_b",
   "title": "Battle of the Kerch Peninsula",
   "nameZh": null,
@@ -4997,6 +6315,52 @@
   ],
   "outcome": "axis_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "atl-011",
+  "title": "Battle of the St. Lawrence",
+  "nameZh": "圣劳伦斯河海战",
+  "date": "1942-05-01",
+  "theater": "atlantic",
+  "coords": {
+   "lat": 48.0,
+   "lng": -63.0,
+   "precision": "region"
+  },
+  "countries": [
+   "CAN",
+   "DEU"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "axis_victory",
+  "description": "U艇深入加拿大内陆水道击沉多艘商船"
+ },
+ {
+  "type": "battle",
+  "id": "pac-004",
+  "title": "Battle of the Coral Sea",
+  "nameZh": "珊瑚海海战",
+  "date": "1942-05-04",
+  "theater": "pacific",
+  "coords": {
+   "lat": -16.0,
+   "lng": 158.0,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "draw",
+  "description": "史上首次航母对决，战术上日本占优但战略受挫"
  },
  {
   "type": "battle",
@@ -5065,6 +6429,29 @@
   ],
   "outcome": "japanese_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "china-027",
+  "title": "Zhejiang-Jiangxi Campaign",
+  "nameZh": "浙赣会战",
+  "date": "1942-05-15",
+  "theater": "china",
+  "coords": {
+   "lat": 29.0,
+   "lng": 119.0,
+   "precision": "region"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "draw",
+  "description": "日军破坏机场后撤退"
  },
  {
   "type": "battle",
@@ -5218,6 +6605,89 @@
  },
  {
   "type": "battle",
+  "id": "atl-009",
+  "title": "Convoy PQ-17 Disaster",
+  "nameZh": "PQ-17护航灾难",
+  "date": "1942-06-27",
+  "theater": "atlantic",
+  "coords": {
+   "lat": 75.0,
+   "lng": 40.0,
+   "precision": "region"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "axis_victory",
+  "description": "35艘商船中24艘被击沉"
+ },
+ {
+  "type": "unit",
+  "id": "14th_panzer_corps",
+  "title": "XIV Panzer Corps",
+  "nameZh": "第14装甲军",
+  "date": "1942-06-28",
+  "theater": null,
+  "coords": {
+   "lat": 49.99,
+   "lng": 36.23
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第14装甲军指挥第16/24装甲师与第3/60摩托化师，率先冲到伏尔加河，后被围歼于斯大林格勒。"
+ },
+ {
+  "type": "unit",
+  "id": "24th_panzer_div",
+  "title": "24th Panzer Division",
+  "nameZh": "第24装甲师",
+  "date": "1942-06-28",
+  "theater": null,
+  "coords": {
+   "lat": 49.99,
+   "lng": 36.23
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第24装甲师随第14装甲军推进至斯大林格勒南部，后被围歼。"
+ },
+ {
+  "type": "unit",
+  "id": "164th_light_div",
+  "title": "164th Light Division",
+  "nameZh": "第164轻装师",
+  "date": "1942-07-01",
+  "theater": null,
+  "coords": {
+   "lat": 32.89,
+   "lng": 13.19
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第164轻装师于1942年夏增援北非，参加阿拉曼战役后撤至突尼斯。"
+ },
+ {
+  "type": "battle",
   "id": "wa-battle_of_someri_b",
   "title": "Battle of Someri",
   "nameZh": null,
@@ -5355,6 +6825,89 @@
   "description": "Allied victory"
  },
  {
+  "type": "battle",
+  "id": "pac-005",
+  "title": "Battle of Savo Island",
+  "nameZh": "萨沃岛海战",
+  "date": "1942-08-09",
+  "theater": "pacific",
+  "coords": {
+   "lat": -9.13,
+   "lng": 159.82,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "japanese_victory",
+  "description": "盟军4艘重巡洋舰被击沉"
+ },
+ {
+  "type": "unit",
+  "id": "51st_corps",
+  "title": "LI Corps",
+  "nameZh": "第51军",
+  "date": "1942-08-17",
+  "theater": null,
+  "coords": {
+   "lat": 48.8,
+   "lng": 43.6
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第51军承担斯大林格勒市中心主攻，参与马马耶夫岗与中央车站血战，后被围歼。"
+ },
+ {
+  "type": "unit",
+  "id": "8th_corps",
+  "title": "VIII Corps",
+  "nameZh": "第8军",
+  "date": "1942-08-17",
+  "theater": null,
+  "coords": {
+   "lat": 48.7,
+   "lng": 43.9
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第8军负责斯大林格勒南部方向，后随集团军主力被围。"
+ },
+ {
+  "type": "unit",
+  "id": "11th_corps",
+  "title": "XI Corps",
+  "nameZh": "第11军",
+  "date": "1942-08-17",
+  "theater": null,
+  "coords": {
+   "lat": 48.8,
+   "lng": 43.5
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第11军坚守斯大林格勒北部工厂区，1943年2月2日最后一批投降。"
+ },
+ {
   "type": "intel",
   "id": "dieppe_intel",
   "title": "Dieppe Raid (Jubilee) Intelligence",
@@ -5398,6 +6951,26 @@
   "description": ""
  },
  {
+  "type": "unit",
+  "id": "16th_panzer_div",
+  "title": "16th Panzer Division",
+  "nameZh": "第16装甲师",
+  "date": "1942-08-23",
+  "theater": null,
+  "coords": {
+   "lat": 48.9,
+   "lng": 43.8
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第16装甲师于1942年8月23日率先冲到伏尔加河，象征斯大林格勒战役开始，后被围歼。"
+ },
+ {
   "type": "battle",
   "id": "wa-battle_of_the_eastern_solomons_b",
   "title": "Battle of the Eastern Solomons",
@@ -5419,6 +6992,86 @@
   ],
   "outcome": "draw",
   "description": ""
+ },
+ {
+  "type": "unit",
+  "id": "71st_inf_div",
+  "title": "71st Infantry Division",
+  "nameZh": "第71步兵师",
+  "date": "1942-08-24",
+  "theater": null,
+  "coords": {
+   "lat": 48.7,
+   "lng": 43.8
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第71步兵师是最先攻入斯大林格勒市中心、占领中央车站的部队，后被围歼。"
+ },
+ {
+  "type": "unit",
+  "id": "295th_inf_div",
+  "title": "295th Infantry Division",
+  "nameZh": "第295步兵师",
+  "date": "1942-08-24",
+  "theater": null,
+  "coords": {
+   "lat": 48.7,
+   "lng": 43.8
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第295步兵师是马马耶夫岗争夺战的主角之一，伤亡殆尽后投降。"
+ },
+ {
+  "type": "unit",
+  "id": "94th_inf_div",
+  "title": "94th Infantry Division",
+  "nameZh": "第94步兵师",
+  "date": "1942-08-24",
+  "theater": null,
+  "coords": {
+   "lat": 48.7,
+   "lng": 43.8
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第94步兵师在斯大林格勒北部工厂区激战，后被围歼。"
+ },
+ {
+  "type": "unit",
+  "id": "14th_panzer_div",
+  "title": "14th Panzer Division",
+  "nameZh": "第14装甲师",
+  "date": "1942-08-24",
+  "theater": null,
+  "coords": {
+   "lat": 48.7,
+   "lng": 43.9
+  },
+  "countries": [
+   "DEU"
+  ],
+  "factions": [
+   "axis"
+  ],
+  "outcome": null,
+  "description": "第14装甲师参与斯大林格勒北部拖拉机厂攻坚，是最后一支被围歼的装甲师。"
  },
  {
   "type": "battle",
@@ -5488,6 +7141,29 @@
   ],
   "outcome": "allied_victory",
   "description": "1"
+ },
+ {
+  "type": "battle",
+  "id": "pac-006",
+  "title": "Battle of the Santa Cruz Islands",
+  "nameZh": "圣克鲁斯群岛海战",
+  "date": "1942-10-25",
+  "theater": "pacific",
+  "coords": {
+   "lat": -11.0,
+   "lng": 166.0,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "japanese_victory",
+  "description": "大黄蜂号被击沉，但日军飞行员损失惨重"
  },
  {
   "type": "battle",
@@ -5661,6 +7337,29 @@
   ],
   "outcome": "allied_victory",
   "description": "-1"
+ },
+ {
+  "type": "battle",
+  "id": "pac-007",
+  "title": "Battle of Tassafaronga",
+  "nameZh": "塔萨法隆加海战",
+  "date": "1942-11-30",
+  "theater": "pacific",
+  "coords": {
+   "lat": -9.4,
+   "lng": 159.9,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "japanese_victory",
+  "description": "日军以鱼雷重创美军巡洋舰"
  },
  {
   "type": "battle",
@@ -5964,6 +7663,29 @@
   "description": ""
  },
  {
+  "type": "battle",
+  "id": "pac-008",
+  "title": "Battle of Rennell Island",
+  "nameZh": "伦内尔岛海战",
+  "date": "1943-01-29",
+  "theater": "pacific",
+  "coords": {
+   "lat": -11.6,
+   "lng": 160.2,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "japanese_victory",
+  "description": "芝加哥号重巡洋舰被击沉"
+ },
+ {
   "type": "intel",
   "id": "venona",
   "title": "VENONA Project",
@@ -6119,6 +7841,29 @@
  },
  {
   "type": "battle",
+  "id": "pac-009",
+  "title": "Battle of the Bismarck Sea",
+  "nameZh": "俾斯麦海海战",
+  "date": "1943-03-02",
+  "theater": "pacific",
+  "coords": {
+   "lat": -7.0,
+   "lng": 148.0,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "allied_victory",
+  "description": "日军增援船队被全歼"
+ },
+ {
+  "type": "battle",
   "id": "wa-battle_of_sokolovo_b",
   "title": "Battle of Sokolovo",
   "nameZh": null,
@@ -6160,6 +7905,29 @@
   ],
   "outcome": "allied_victory",
   "description": "-1"
+ },
+ {
+  "type": "battle",
+  "id": "pac-010",
+  "title": "Battle of the Komandorski Islands",
+  "nameZh": "科曼多尔斯基群岛海战",
+  "date": "1943-03-26",
+  "theater": "pacific",
+  "coords": {
+   "lat": 55.0,
+   "lng": 167.0,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "draw",
+  "description": "日军占优却主动撤退"
  },
  {
   "type": "battle",
@@ -6260,6 +8028,52 @@
   ],
   "outcome": null,
   "description": "将伪造文件放入'马丁少校'尸体漂到西班牙，误导德国相信盟军将登陆希腊而非西西里。"
+ },
+ {
+  "type": "battle",
+  "id": "atl-012",
+  "title": "Battle of the Biscay",
+  "nameZh": "比斯开湾海战",
+  "date": "1943-05-01",
+  "theater": "atlantic",
+  "coords": {
+   "lat": 45.0,
+   "lng": -8.0,
+   "precision": "region"
+  },
+  "countries": [
+   "DEU",
+   "GBR"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "allied_victory",
+  "description": "U艇在比斯开湾损失惨重"
+ },
+ {
+  "type": "battle",
+  "id": "china-028",
+  "title": "Battle of West Hubei",
+  "nameZh": "鄂西会战",
+  "date": "1943-05-05",
+  "theater": "china",
+  "coords": {
+   "lat": 30.69,
+   "lng": 111.29,
+   "precision": "region"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "石牌保卫战挫败日军西进"
  },
  {
   "type": "battle",
@@ -6516,6 +8330,29 @@
  },
  {
   "type": "battle",
+  "id": "pac-011",
+  "title": "Battle of Kula Gulf",
+  "nameZh": "库拉湾海战",
+  "date": "1943-07-06",
+  "theater": "pacific",
+  "coords": {
+   "lat": -8.0,
+   "lng": 157.2,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "draw",
+  "description": "美军损失海伦娜号，日军损失2驱逐舰"
+ },
+ {
+  "type": "battle",
   "id": "cdb-495",
   "title": "OBOYAN-KURSK (PHASE II)",
   "nameZh": null,
@@ -6687,6 +8524,29 @@
   ],
   "outcome": "soviet_victory",
   "description": "1"
+ },
+ {
+  "type": "battle",
+  "id": "pac-012",
+  "title": "Battle of Kolombangara",
+  "nameZh": "科隆班加拉海战",
+  "date": "1943-07-13",
+  "theater": "pacific",
+  "coords": {
+   "lat": -7.97,
+   "lng": 157.06,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "japanese_victory",
+  "description": "日军鱼雷重创盟军巡洋舰"
  },
  {
   "type": "battle",
@@ -7350,6 +9210,29 @@
  },
  {
   "type": "battle",
+  "id": "pac-013",
+  "title": "Battle of Vella Lavella (Naval)",
+  "nameZh": "维拉拉韦拉海战",
+  "date": "1943-10-06",
+  "theater": "pacific",
+  "coords": {
+   "lat": -7.7,
+   "lng": 156.7,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "draw",
+  "description": "日军成功撤走守军，双方各损失1驱逐舰"
+ },
+ {
+  "type": "battle",
   "id": "wa-battle_of_the_caucasus_b",
   "title": "Battle of the Caucasus",
   "nameZh": null,
@@ -7690,6 +9573,29 @@
   ],
   "outcome": "allied_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "china-029",
+  "title": "Battle of Changde",
+  "nameZh": "常德会战",
+  "date": "1943-11-02",
+  "theater": "china",
+  "coords": {
+   "lat": 29.03,
+   "lng": 111.7,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "常德失而复得，日军撤退"
  },
  {
   "type": "battle",
@@ -8806,6 +10712,29 @@
   "description": ""
  },
  {
+  "type": "battle",
+  "id": "pac-019",
+  "title": "Operation Hailstone",
+  "nameZh": "冰雹行动",
+  "date": "1944-02-17",
+  "theater": "pacific",
+  "coords": {
+   "lat": 7.43,
+   "lng": 151.85,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "allied_victory",
+  "description": "特鲁克基地被毁，被称为'太平洋的珍珠港'"
+ },
+ {
   "type": "operation",
   "id": "hailstone",
   "title": "Operation Hailstone",
@@ -8948,6 +10877,29 @@
   ],
   "outcome": "soviet_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "china-030",
+  "title": "Battle of Central Henan",
+  "nameZh": "豫中会战",
+  "date": "1944-04-17",
+  "theater": "china",
+  "coords": {
+   "lat": 34.0,
+   "lng": 113.5,
+   "precision": "region"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "中国军队大溃败，郑州、洛阳失守"
  },
  {
   "type": "battle",
@@ -9176,6 +11128,29 @@
   ],
   "outcome": "allied_victory",
   "description": "1"
+ },
+ {
+  "type": "battle",
+  "id": "china-036",
+  "title": "Battle of Myitkyina",
+  "nameZh": "密支那战役",
+  "date": "1944-05-17",
+  "theater": "china",
+  "coords": {
+   "lat": 25.39,
+   "lng": 97.39,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "攻克密支那，打通中印公路"
  },
  {
   "type": "battle",
@@ -9428,6 +11403,29 @@
  },
  {
   "type": "battle",
+  "id": "china-031",
+  "title": "Battle of Changsha-Hengyang",
+  "nameZh": "长衡会战",
+  "date": "1944-05-27",
+  "theater": "china",
+  "coords": {
+   "lat": 27.5,
+   "lng": 113.0,
+   "precision": "region"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "长沙、衡阳相继失守"
+ },
+ {
+  "type": "battle",
   "id": "cdb-449",
   "title": "VILLA CROCETTA",
   "nameZh": null,
@@ -9628,6 +11626,29 @@
   "description": "1"
  },
  {
+  "type": "battle",
+  "id": "china-034",
+  "title": "Battle of Mount Song",
+  "nameZh": "松山战役",
+  "date": "1944-06-04",
+  "theater": "china",
+  "coords": {
+   "lat": 24.73,
+   "lng": 98.9,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "全歼日军1300余人，攻克松山"
+ },
+ {
   "type": "intel",
   "id": "d_day_weather",
   "title": "D-Day Weather Forecast",
@@ -9825,6 +11846,26 @@
   "description": "蒙哥马利指挥的英加主力集团军群，诺曼底东翼与西北欧攻势。"
  },
  {
+  "type": "unit",
+  "id": "90th_inf_div",
+  "title": "90th Infantry Division",
+  "nameZh": "第90步兵师",
+  "date": "1944-06-08",
+  "theater": null,
+  "coords": {
+   "lat": 49.3,
+   "lng": -1.2
+  },
+  "countries": [
+   "USA"
+  ],
+  "factions": [
+   "allies"
+  ],
+  "outcome": null,
+  "description": "第90步兵师(后由范弗利特整训)随第3集团军一路打到莱茵河。"
+ },
+ {
   "type": "battle",
   "id": "wa-vyborg_petrozavodsk_offensive_b",
   "title": "Vyborg–Petrozavodsk Offensive",
@@ -9866,6 +11907,29 @@
  },
  {
   "type": "battle",
+  "id": "pac-014",
+  "title": "Battle of the Philippine Sea",
+  "nameZh": "菲律宾海海战",
+  "date": "1944-06-19",
+  "theater": "pacific",
+  "coords": {
+   "lat": 16.0,
+   "lng": 140.0,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "allied_victory",
+  "description": "日军3航母被击沉，损失600余架飞机"
+ },
+ {
+  "type": "battle",
   "id": "wa-battle_of_nerva_island_b",
   "title": "Battle of Nerva Island",
   "nameZh": null,
@@ -9899,6 +11963,29 @@
   "description": ""
  },
  {
+  "type": "battle",
+  "id": "china-032",
+  "title": "Defense of Hengyang",
+  "nameZh": "衡阳保卫战",
+  "date": "1944-06-22",
+  "theater": "china",
+  "coords": {
+   "lat": 26.9,
+   "lng": 112.57,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "坚守47天后衡阳失守"
+ },
+ {
   "type": "operation",
   "id": "bagration",
   "title": "Operation Bagration",
@@ -9916,6 +12003,26 @@
   ],
   "outcome": "soviet_victory",
   "description": "德国中央集团军群被摧毁，28 个师被歼，是德军在二战中最大的单次失败。"
+ },
+ {
+  "type": "unit",
+  "id": "8th_guards_army",
+  "title": "8th Guards Army",
+  "nameZh": "第8近卫集团军",
+  "date": "1944-06-22",
+  "theater": null,
+  "coords": {
+   "lat": 53.9,
+   "lng": 27.57
+  },
+  "countries": [
+   "SUN"
+  ],
+  "factions": [
+   "comintern"
+  ],
+  "outcome": null,
+  "description": "崔可夫的第8近卫集团军(原第62集团军)从白俄罗斯一路打到柏林，主攻泽洛高地与柏林市中心。"
  },
  {
   "type": "battle",
@@ -9985,6 +12092,69 @@
   ],
   "outcome": "allied_victory",
   "description": ""
+ },
+ {
+  "type": "unit",
+  "id": "2nd_guards_tank_army",
+  "title": "2nd Guards Tank Army",
+  "nameZh": "第2近卫坦克集团军",
+  "date": "1944-07-01",
+  "theater": null,
+  "coords": {
+   "lat": 52.23,
+   "lng": 21.01
+  },
+  "countries": [
+   "SUN"
+  ],
+  "factions": [
+   "comintern"
+  ],
+  "outcome": null,
+  "description": "博格丹诺夫的第2近卫坦克集团军从华沙打到柏林，参与城区攻坚。"
+ },
+ {
+  "type": "battle",
+  "id": "china-035",
+  "title": "Battle of Tengchong",
+  "nameZh": "腾冲战役",
+  "date": "1944-07-02",
+  "theater": "china",
+  "coords": {
+   "lat": 25.02,
+   "lng": 98.49,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "全歼日军3000人，收复腾冲"
+ },
+ {
+  "type": "unit",
+  "id": "5th_inf_div",
+  "title": "5th Infantry Division",
+  "nameZh": "第5步兵师",
+  "date": "1944-07-10",
+  "theater": null,
+  "coords": {
+   "lat": 49.18,
+   "lng": -0.37
+  },
+  "countries": [
+   "USA"
+  ],
+  "factions": [
+   "allies"
+  ],
+  "outcome": null,
+  "description": "第5步兵师随巴顿第3集团军从诺曼底打到莱茵河。"
  },
  {
   "type": "battle",
@@ -10274,6 +12444,26 @@
   "description": ""
  },
  {
+  "type": "unit",
+  "id": "4th_armored_div",
+  "title": "4th Armored Division",
+  "nameZh": "第4装甲师",
+  "date": "1944-07-28",
+  "theater": null,
+  "coords": {
+   "lat": 48.68,
+   "lng": -1.36
+  },
+  "countries": [
+   "USA"
+  ],
+  "factions": [
+   "allies"
+  ],
+  "outcome": null,
+  "description": "第4装甲师是巴顿王牌，阿登战役中长途奔袭百里解巴斯托涅之围。"
+ },
+ {
   "type": "battle",
   "id": "cdb-508",
   "title": "VISTULA RIVER, CROSSING, PHASE I",
@@ -10352,6 +12542,86 @@
   ],
   "outcome": null,
   "description": "巴顿的装甲矛头，阿登反击中急驰解围巴斯托涅。"
+ },
+ {
+  "type": "unit",
+  "id": "8th_corps_usa",
+  "title": "VIII Corps",
+  "nameZh": "第8军",
+  "date": "1944-08-01",
+  "theater": null,
+  "coords": {
+   "lat": 48.39,
+   "lng": -4.48
+  },
+  "countries": [
+   "USA"
+  ],
+  "factions": [
+   "allies"
+  ],
+  "outcome": null,
+  "description": "第8军负责布列塔尼肃清，阿登战役中首当其冲被德军突袭，后坚守巴斯托涅并解围。"
+ },
+ {
+  "type": "unit",
+  "id": "12th_corps_usa",
+  "title": "XII Corps",
+  "nameZh": "第12军",
+  "date": "1944-08-01",
+  "theater": null,
+  "coords": {
+   "lat": 47.9,
+   "lng": 1.91
+  },
+  "countries": [
+   "USA"
+  ],
+  "factions": [
+   "allies"
+  ],
+  "outcome": null,
+  "description": "第12军沿梅斯-萨尔-莱茵推进，3月22日在美因茨附近渡莱茵河。"
+ },
+ {
+  "type": "unit",
+  "id": "20th_corps_usa",
+  "title": "XX Corps",
+  "nameZh": "第20军",
+  "date": "1944-08-01",
+  "theater": null,
+  "coords": {
+   "lat": 47.9,
+   "lng": 1.91
+  },
+  "countries": [
+   "USA"
+  ],
+  "factions": [
+   "allies"
+  ],
+  "outcome": null,
+  "description": "第20军攻克梅斯、法兰克福，战争末期推进至布拉格。"
+ },
+ {
+  "type": "unit",
+  "id": "80th_inf_div",
+  "title": "80th Infantry Division",
+  "nameZh": "第80步兵师",
+  "date": "1944-08-01",
+  "theater": null,
+  "coords": {
+   "lat": 48.68,
+   "lng": -1.36
+  },
+  "countries": [
+   "USA"
+  ],
+  "factions": [
+   "allies"
+  ],
+  "outcome": null,
+  "description": "第80步兵师参与阿登反击与巴斯托涅解围，后渡过莱茵河。"
  },
  {
   "type": "battle",
@@ -10668,6 +12938,46 @@
   "description": ""
  },
  {
+  "type": "unit",
+  "id": "26th_inf_div",
+  "title": "26th Infantry Division",
+  "nameZh": "第26步兵师",
+  "date": "1944-09-01",
+  "theater": null,
+  "coords": {
+   "lat": 49.12,
+   "lng": 6.18
+  },
+  "countries": [
+   "USA"
+  ],
+  "factions": [
+   "allies"
+  ],
+  "outcome": null,
+  "description": "第26步兵师(扬基师)参与梅斯、阿登与莱茵战役。"
+ },
+ {
+  "type": "unit",
+  "id": "10th_armored_div",
+  "title": "10th Armored Division",
+  "nameZh": "第10装甲师",
+  "date": "1944-09-01",
+  "theater": null,
+  "coords": {
+   "lat": 49.12,
+   "lng": 6.18
+  },
+  "countries": [
+   "USA"
+  ],
+  "factions": [
+   "allies"
+  ],
+  "outcome": null,
+  "description": "第10装甲师(老虎师)在阿登战役中先期抵达巴斯托涅坚守，直至解围。"
+ },
+ {
   "type": "battle",
   "id": "cdb-465",
   "title": "MOSELLE-METZ",
@@ -10712,6 +13022,29 @@
   ],
   "outcome": "soviet_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "china-033",
+  "title": "Battle of Guilin-Liuzhou",
+  "nameZh": "桂柳会战",
+  "date": "1944-09-08",
+  "theater": "china",
+  "coords": {
+   "lat": 24.8,
+   "lng": 109.5,
+   "precision": "region"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "japanese_victory",
+  "description": "桂林、柳州失守，豫湘桂会战结束"
  },
  {
   "type": "battle",
@@ -10925,6 +13258,26 @@
   "description": ""
  },
  {
+  "type": "unit",
+  "id": "5th_shock_army",
+  "title": "5th Shock Army",
+  "nameZh": "第5突击集团军",
+  "date": "1944-10-01",
+  "theater": null,
+  "coords": {
+   "lat": 52.23,
+   "lng": 21.01
+  },
+  "countries": [
+   "SUN"
+  ],
+  "factions": [
+   "comintern"
+  ],
+  "outcome": null,
+  "description": "别尔扎林的第5突击集团军是柏林主攻部队之一，其司令后任柏林首任城防司令。"
+ },
+ {
   "type": "battle",
   "id": "wa-battle_of_aachen_b",
   "title": "Battle of Aachen",
@@ -11101,6 +13454,98 @@
  },
  {
   "type": "battle",
+  "id": "pac-015",
+  "title": "Battle of the Sibuyan Sea",
+  "nameZh": "锡布延海海战",
+  "date": "1944-10-24",
+  "theater": "pacific",
+  "coords": {
+   "lat": 12.5,
+   "lng": 122.0,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "allied_victory",
+  "description": "超级战列舰武藏号被击沉"
+ },
+ {
+  "type": "battle",
+  "id": "pac-016",
+  "title": "Battle of Surigao Strait",
+  "nameZh": "苏里高海峡海战",
+  "date": "1944-10-25",
+  "theater": "pacific",
+  "coords": {
+   "lat": 9.8,
+   "lng": 125.4,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "allied_victory",
+  "description": "日军战列舰扶桑、山城被击沉"
+ },
+ {
+  "type": "battle",
+  "id": "pac-017",
+  "title": "Battle off Samar",
+  "nameZh": "萨马岛海战",
+  "date": "1944-10-25",
+  "theater": "pacific",
+  "coords": {
+   "lat": 11.5,
+   "lng": 126.0,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "allied_victory",
+  "description": "以弱胜强，护住登陆场"
+ },
+ {
+  "type": "battle",
+  "id": "pac-018",
+  "title": "Battle of Cape Engaño",
+  "nameZh": "恩加诺角海战",
+  "date": "1944-10-25",
+  "theater": "pacific",
+  "coords": {
+   "lat": 18.5,
+   "lng": 126.0,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "allied_victory",
+  "description": "日军4艘航母全部被击沉"
+ },
+ {
+  "type": "battle",
   "id": "wa-battle_of_debrecen_b",
   "title": "Battle of Debrecen",
   "nameZh": null,
@@ -11144,6 +13589,26 @@
   ],
   "outcome": "soviet_victory",
   "description": ""
+ },
+ {
+  "type": "unit",
+  "id": "1st_guards_tank_army",
+  "title": "1st Guards Tank Army",
+  "nameZh": "第1近卫坦克集团军",
+  "date": "1944-11-01",
+  "theater": null,
+  "coords": {
+   "lat": 52.23,
+   "lng": 21.01
+  },
+  "countries": [
+   "SUN"
+  ],
+  "factions": [
+   "comintern"
+  ],
+  "outcome": null,
+  "description": "卡图科夫的第1近卫坦克集团军是柏林战役中突入市区的坦克主力。"
  },
  {
   "type": "battle",
@@ -12547,6 +15012,29 @@
  },
  {
   "type": "battle",
+  "id": "china-037",
+  "title": "Battle of West Henan-North Hubei",
+  "nameZh": "豫西鄂北会战",
+  "date": "1945-03-21",
+  "theater": "china",
+  "coords": {
+   "lat": 32.0,
+   "lng": 112.0,
+   "precision": "region"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "日军攻势被遏制"
+ },
+ {
+  "type": "battle",
   "id": "wa-upper_silesian_offensive_b",
   "title": "Upper Silesian Offensive",
   "nameZh": null,
@@ -12609,6 +15097,29 @@
   ],
   "outcome": "allied_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "china-039",
+  "title": "Battle of Zhijiang",
+  "nameZh": "芷江战役",
+  "date": "1945-04-01",
+  "theater": "china",
+  "coords": {
+   "lat": 27.44,
+   "lng": 109.68,
+   "precision": "city"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "芷江机场守住，日本投降洽降地"
  },
  {
   "type": "army_group",
@@ -12790,6 +15301,52 @@
   ],
   "outcome": "allied_victory",
   "description": ""
+ },
+ {
+  "type": "battle",
+  "id": "pac-020",
+  "title": "Operation Ten-Go",
+  "nameZh": "天一作战",
+  "date": "1945-04-07",
+  "theater": "pacific",
+  "coords": {
+   "lat": 30.4,
+   "lng": 128.1,
+   "precision": "region"
+  },
+  "countries": [
+   "JPN",
+   "USA"
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "outcome": "allied_victory",
+  "description": "大和号被击沉，3000余人阵亡"
+ },
+ {
+  "type": "battle",
+  "id": "china-038",
+  "title": "Battle of West Hunan",
+  "nameZh": "湘西会战",
+  "date": "1945-04-09",
+  "theater": "china",
+  "coords": {
+   "lat": 27.2,
+   "lng": 110.4,
+   "precision": "region"
+  },
+  "countries": [
+   "CHN",
+   "JPN"
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "outcome": "allied_victory",
+  "description": "日军惨败，抗战最后一次大会战胜利"
  },
  {
   "type": "battle",

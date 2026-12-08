@@ -1,0 +1,2966 @@
+[
+ {
+  "slug": "panzergruppe_2",
+  "name": "Panzergruppe 2",
+  "nameZh": "第2装甲集团军",
+  "parent": "ag_centre",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "panzer_group",
+  "commanders": [
+   "guderian"
+  ],
+  "period": {
+   "start": "1941-06-22",
+   "end": "1941-12-05"
+  },
+  "path": [
+   {
+    "lat": 52.1,
+    "lng": 23.7,
+    "date": "1941-06-22",
+    "note": "布列斯特出发"
+   },
+   {
+    "lat": 53.13,
+    "lng": 23.16,
+    "date": "1941-06-24",
+    "note": "比亚韦斯托克"
+   },
+   {
+    "lat": 53.4,
+    "lng": 24.8,
+    "date": "1941-06-27",
+    "note": "斯洛尼姆"
+   },
+   {
+    "lat": 53.9,
+    "lng": 27.57,
+    "date": "1941-06-30",
+    "note": "明斯克合围"
+   },
+   {
+    "lat": 54.3,
+    "lng": 29.5,
+    "date": "1941-07-07",
+    "note": "别列津纳河渡河"
+   },
+   {
+    "lat": 54.78,
+    "lng": 32.05,
+    "date": "1941-07-16",
+    "note": "斯摩棱斯克"
+   },
+   {
+    "lat": 54.6,
+    "lng": 33.3,
+    "date": "1941-07-25",
+    "note": "叶利尼亚突出部"
+   },
+   {
+    "lat": 52.3,
+    "lng": 32.5,
+    "date": "1941-08-20",
+    "note": "南下基辅方向"
+   },
+   {
+    "lat": 51.6,
+    "lng": 32.4,
+    "date": "1941-09-10",
+    "note": "切尔尼戈夫"
+   },
+   {
+    "lat": 50.45,
+    "lng": 30.52,
+    "date": "1941-09-19",
+    "note": "基辅合围(与第1装甲集群会师)"
+   },
+   {
+    "lat": 52.97,
+    "lng": 36.08,
+    "date": "1941-10-03",
+    "note": "奥廖尔"
+   },
+   {
+    "lat": 53.4,
+    "lng": 36.0,
+    "date": "1941-10-10",
+    "note": "姆岑斯克"
+   },
+   {
+    "lat": 54.2,
+    "lng": 37.62,
+    "date": "1941-10-30",
+    "note": "图拉攻坚"
+   },
+   {
+    "lat": 54.6,
+    "lng": 38.0,
+    "date": "1941-11-24",
+    "note": "卡希拉"
+   },
+   {
+    "lat": 54.9,
+    "lng": 37.6,
+    "date": "1941-12-05",
+    "note": "莫斯科南郊止步"
+   }
+  ],
+  "battles": [
+   "bialystok_minsk",
+   "smolensk",
+   "kiev_1941",
+   "moscow"
+  ],
+  "strength": {
+   "date": "1941-06-22",
+   "personnel": 210000,
+   "tanks": 950,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "古德里安指挥的第2装甲集团军是巴巴罗萨中路先锋，明斯克、基辅合围后兵锋直指莫斯科南翼，12月初在严寒与苏军反攻下止步。"
+ },
+ {
+  "slug": "panzergruppe_3",
+  "name": "Panzergruppe 3",
+  "nameZh": "第3装甲集团军",
+  "parent": "ag_centre",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "panzer_group",
+  "commanders": [
+   "hoth"
+  ],
+  "period": {
+   "start": "1941-06-22",
+   "end": "1941-12-05"
+  },
+  "path": [
+   {
+    "lat": 54.1,
+    "lng": 22.93,
+    "date": "1941-06-22",
+    "note": "苏瓦乌基出发"
+   },
+   {
+    "lat": 54.69,
+    "lng": 25.28,
+    "date": "1941-06-24",
+    "note": "维尔纽斯"
+   },
+   {
+    "lat": 54.2,
+    "lng": 26.8,
+    "date": "1941-06-28",
+    "note": "莫洛杰奇诺"
+   },
+   {
+    "lat": 53.9,
+    "lng": 27.57,
+    "date": "1941-06-30",
+    "note": "明斯克合围"
+   },
+   {
+    "lat": 55.19,
+    "lng": 30.2,
+    "date": "1941-07-11",
+    "note": "维捷布斯克"
+   },
+   {
+    "lat": 54.78,
+    "lng": 32.05,
+    "date": "1941-07-16",
+    "note": "斯摩棱斯克东郊"
+   },
+   {
+    "lat": 55.3,
+    "lng": 33.0,
+    "date": "1941-08-10",
+    "note": "杜霍夫希纳"
+   },
+   {
+    "lat": 55.21,
+    "lng": 34.3,
+    "date": "1941-10-07",
+    "note": "维亚济马合围"
+   },
+   {
+    "lat": 56.3,
+    "lng": 35.0,
+    "date": "1941-10-15",
+    "note": "加里宁(特维尔)"
+   },
+   {
+    "lat": 56.33,
+    "lng": 36.73,
+    "date": "1941-11-23",
+    "note": "克林"
+   },
+   {
+    "lat": 56.1,
+    "lng": 37.3,
+    "date": "1941-11-30",
+    "note": "伊斯特拉"
+   },
+   {
+    "lat": 55.9,
+    "lng": 37.5,
+    "date": "1941-12-05",
+    "note": "莫斯科西北郊止步"
+   }
+  ],
+  "battles": [
+   "bialystok_minsk",
+   "smolensk",
+   "vyazma_bryansk",
+   "moscow"
+  ],
+  "strength": {
+   "date": "1941-06-22",
+   "personnel": 195000,
+   "tanks": 990,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "霍特指挥的第3装甲集团军沿北路向莫斯科推进，10月参与维亚济马大合围，12月初在克林附近被苏军反攻击退。"
+ },
+ {
+  "slug": "4th_army",
+  "name": "4th Army",
+  "nameZh": "第4集团军",
+  "parent": "ag_centre",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "army",
+  "commanders": [
+   "kluge"
+  ],
+  "period": {
+   "start": "1941-06-22",
+   "end": "1941-12-05"
+  },
+  "path": [
+   {
+    "lat": 52.1,
+    "lng": 23.7,
+    "date": "1941-06-22",
+    "note": "布列斯特"
+   },
+   {
+    "lat": 52.6,
+    "lng": 24.5,
+    "date": "1941-06-27",
+    "note": "普鲁扎内"
+   },
+   {
+    "lat": 53.9,
+    "lng": 27.57,
+    "date": "1941-07-02",
+    "note": "明斯克合围"
+   },
+   {
+    "lat": 54.2,
+    "lng": 29.8,
+    "date": "1941-07-12",
+    "note": "第聂伯河"
+   },
+   {
+    "lat": 54.78,
+    "lng": 32.05,
+    "date": "1941-07-25",
+    "note": "斯摩棱斯克"
+   },
+   {
+    "lat": 54.6,
+    "lng": 33.4,
+    "date": "1941-08-20",
+    "note": "叶利尼亚"
+   },
+   {
+    "lat": 55.21,
+    "lng": 34.3,
+    "date": "1941-10-07",
+    "note": "维亚济马合围"
+   },
+   {
+    "lat": 55.3,
+    "lng": 36.0,
+    "date": "1941-11-20",
+    "note": "莫扎伊斯克"
+   },
+   {
+    "lat": 55.6,
+    "lng": 37.2,
+    "date": "1941-12-05",
+    "note": "莫斯科西郊止步"
+   }
+  ],
+  "battles": [
+   "bialystok_minsk",
+   "smolensk",
+   "vyazma_bryansk",
+   "moscow"
+  ],
+  "strength": {
+   "date": "1941-06-22",
+   "personnel": 490000,
+   "tanks": null,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "集团军含步兵为主，近似估计"
+  },
+  "description": "克卢格指挥的第4集团军是中央集团军群的步兵中坚，负责合围圈收口与正面推进，12月初在莫斯科西郊被苏军反攻击退。"
+ },
+ {
+  "slug": "9th_army",
+  "name": "9th Army",
+  "nameZh": "第9集团军",
+  "parent": "ag_centre",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "army",
+  "commanders": [
+   "strauss"
+  ],
+  "period": {
+   "start": "1941-06-22",
+   "end": "1941-12-05"
+  },
+  "path": [
+   {
+    "lat": 53.13,
+    "lng": 23.16,
+    "date": "1941-06-22",
+    "note": "比亚韦斯托克突出部"
+   },
+   {
+    "lat": 53.6,
+    "lng": 25.2,
+    "date": "1941-06-27",
+    "note": "比亚韦斯托克合围"
+   },
+   {
+    "lat": 53.9,
+    "lng": 27.57,
+    "date": "1941-07-02",
+    "note": "明斯克"
+   },
+   {
+    "lat": 55.0,
+    "lng": 29.5,
+    "date": "1941-07-20",
+    "note": "波洛茨克"
+   },
+   {
+    "lat": 55.19,
+    "lng": 30.2,
+    "date": "1941-07-30",
+    "note": "维捷布斯克"
+   },
+   {
+    "lat": 55.5,
+    "lng": 32.5,
+    "date": "1941-08-25",
+    "note": "韦利日"
+   },
+   {
+    "lat": 56.3,
+    "lng": 33.0,
+    "date": "1941-10-15",
+    "note": "勒热夫方向"
+   },
+   {
+    "lat": 56.86,
+    "lng": 35.92,
+    "date": "1941-11-20",
+    "note": "加里宁北翼"
+   },
+   {
+    "lat": 56.5,
+    "lng": 35.5,
+    "date": "1941-12-05",
+    "note": "加里宁附近止步"
+   }
+  ],
+  "battles": [
+   "bialystok_minsk",
+   "smolensk",
+   "moscow"
+  ],
+  "strength": {
+   "date": "1941-06-22",
+   "personnel": 380000,
+   "tanks": null,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第9集团军负责中央集团军群北翼，参与比亚韦斯托克-明斯克合围，后沿维捷布斯克-加里宁方向推进。"
+ },
+ {
+  "slug": "7th_panzer_div",
+  "name": "7th Panzer Division",
+  "nameZh": "第7装甲师",
+  "parent": "ag_centre",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "panzer_division",
+  "commanders": [
+   "funck"
+  ],
+  "period": {
+   "start": "1941-06-22",
+   "end": "1942-03-01"
+  },
+  "path": [
+   {
+    "lat": 53.13,
+    "lng": 23.16,
+    "date": "1941-06-22",
+    "note": "比亚韦斯托克出发"
+   },
+   {
+    "lat": 53.9,
+    "lng": 27.57,
+    "date": "1941-06-28",
+    "note": "明斯克"
+   },
+   {
+    "lat": 54.78,
+    "lng": 32.05,
+    "date": "1941-07-16",
+    "note": "斯摩棱斯克"
+   },
+   {
+    "lat": 54.58,
+    "lng": 33.17,
+    "date": "1941-08-01",
+    "note": "叶利尼亚"
+   },
+   {
+    "lat": 55.21,
+    "lng": 34.3,
+    "date": "1941-10-07",
+    "note": "维亚济马合围"
+   },
+   {
+    "lat": 55.6,
+    "lng": 34.5,
+    "date": "1941-11-15",
+    "note": "莫扎伊斯克方向"
+   },
+   {
+    "lat": 56.26,
+    "lng": 34.33,
+    "date": "1942-01-15",
+    "note": "勒热夫突出部(转入防御)"
+   },
+   {
+    "lat": 56.0,
+    "lng": 34.8,
+    "date": "1942-03-01",
+    "note": "勒热夫附近整补"
+   }
+  ],
+  "battles": [
+   "bialystok_minsk",
+   "smolensk",
+   "vyazma_bryansk",
+   "rzhev"
+  ],
+  "strength": {
+   "date": "1941-06-22",
+   "personnel": 18000,
+   "tanks": 265,
+   "artillery": 58,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第7装甲师(原隆美尔'幽灵师')在巴巴罗萨中随中央集团军群作战，后转入勒热夫突出部防御。"
+ },
+ {
+  "slug": "17th_panzer_div",
+  "name": "17th Panzer Division",
+  "nameZh": "第17装甲师",
+  "parent": "ag_centre",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "panzer_division",
+  "commanders": [
+   "arnim"
+  ],
+  "period": {
+   "start": "1941-06-22",
+   "end": "1941-12-05"
+  },
+  "path": [
+   {
+    "lat": 52.1,
+    "lng": 23.7,
+    "date": "1941-06-22",
+    "note": "布列斯特"
+   },
+   {
+    "lat": 53.4,
+    "lng": 25.2,
+    "date": "1941-06-27",
+    "note": "斯洛尼姆"
+   },
+   {
+    "lat": 53.9,
+    "lng": 27.57,
+    "date": "1941-07-01",
+    "note": "明斯克"
+   },
+   {
+    "lat": 54.78,
+    "lng": 32.05,
+    "date": "1941-07-20",
+    "note": "斯摩棱斯克"
+   },
+   {
+    "lat": 54.6,
+    "lng": 33.3,
+    "date": "1941-08-15",
+    "note": "叶利尼亚"
+   },
+   {
+    "lat": 55.21,
+    "lng": 34.3,
+    "date": "1941-10-07",
+    "note": "维亚济马合围"
+   },
+   {
+    "lat": 55.3,
+    "lng": 36.0,
+    "date": "1941-11-20",
+    "note": "莫扎伊斯克"
+   },
+   {
+    "lat": 55.6,
+    "lng": 37.2,
+    "date": "1941-12-05",
+    "note": "莫斯科西郊止步"
+   }
+  ],
+  "battles": [
+   "bialystok_minsk",
+   "smolensk",
+   "vyazma_bryansk",
+   "moscow"
+  ],
+  "strength": {
+   "date": "1941-06-22",
+   "personnel": 17000,
+   "tanks": 200,
+   "artillery": 58,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第17装甲师随第2装甲集团军作战，参与明斯克、斯摩棱斯克与莫斯科战役。"
+ },
+ {
+  "slug": "18th_panzer_div",
+  "name": "18th Panzer Division",
+  "nameZh": "第18装甲师",
+  "parent": "ag_centre",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "panzer_division",
+  "commanders": [
+   "nehring"
+  ],
+  "period": {
+   "start": "1941-06-22",
+   "end": "1941-12-05"
+  },
+  "path": [
+   {
+    "lat": 52.2,
+    "lng": 23.9,
+    "date": "1941-06-22",
+    "note": "布格河渡河"
+   },
+   {
+    "lat": 53.3,
+    "lng": 25.0,
+    "date": "1941-06-27",
+    "note": "斯洛尼姆"
+   },
+   {
+    "lat": 53.9,
+    "lng": 27.57,
+    "date": "1941-07-01",
+    "note": "明斯克"
+   },
+   {
+    "lat": 54.78,
+    "lng": 32.05,
+    "date": "1941-07-18",
+    "note": "斯摩棱斯克"
+   },
+   {
+    "lat": 55.21,
+    "lng": 34.3,
+    "date": "1941-10-07",
+    "note": "维亚济马合围"
+   },
+   {
+    "lat": 55.4,
+    "lng": 35.5,
+    "date": "1941-11-15",
+    "note": "莫扎伊斯克方向"
+   },
+   {
+    "lat": 55.65,
+    "lng": 37.3,
+    "date": "1941-12-05",
+    "note": "莫斯科西郊止步"
+   }
+  ],
+  "battles": [
+   "bialystok_minsk",
+   "smolensk",
+   "vyazma_bryansk",
+   "moscow"
+  ],
+  "strength": {
+   "date": "1941-06-22",
+   "personnel": 17000,
+   "tanks": 218,
+   "artillery": 58,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计，含潜水坦克"
+  },
+  "description": "第18装甲师(装备潜水坦克)在布格河渡河作战中表现突出，后随军推进至莫斯科。"
+ },
+ {
+  "slug": "10th_panzer_div",
+  "name": "10th Panzer Division",
+  "nameZh": "第10装甲师",
+  "parent": "ag_centre",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "panzer_division",
+  "commanders": [
+   "schaal"
+  ],
+  "period": {
+   "start": "1941-06-22",
+   "end": "1941-12-05"
+  },
+  "path": [
+   {
+    "lat": 53.13,
+    "lng": 23.16,
+    "date": "1941-06-22",
+    "note": "比亚韦斯托克"
+   },
+   {
+    "lat": 53.9,
+    "lng": 27.57,
+    "date": "1941-06-30",
+    "note": "明斯克"
+   },
+   {
+    "lat": 54.78,
+    "lng": 32.05,
+    "date": "1941-07-17",
+    "note": "斯摩棱斯克"
+   },
+   {
+    "lat": 54.58,
+    "lng": 33.17,
+    "date": "1941-08-10",
+    "note": "叶利尼亚"
+   },
+   {
+    "lat": 55.21,
+    "lng": 34.3,
+    "date": "1941-10-07",
+    "note": "维亚济马合围"
+   },
+   {
+    "lat": 55.3,
+    "lng": 36.0,
+    "date": "1941-11-18",
+    "note": "莫扎伊斯克"
+   },
+   {
+    "lat": 55.6,
+    "lng": 37.2,
+    "date": "1941-12-05",
+    "note": "莫斯科西郊止步"
+   }
+  ],
+  "battles": [
+   "bialystok_minsk",
+   "smolensk",
+   "vyazma_bryansk",
+   "moscow"
+  ],
+  "strength": {
+   "date": "1941-06-22",
+   "personnel": 17000,
+   "tanks": 180,
+   "artillery": 58,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第10装甲师参与明斯克、斯摩棱斯克与莫斯科方向的进攻。"
+ },
+ {
+  "slug": "29th_motorized_div",
+  "name": "29th Motorized Infantry Division",
+  "nameZh": "第29摩托化师",
+  "parent": "ag_centre",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "motorized_division",
+  "commanders": [
+   "boltenstern"
+  ],
+  "period": {
+   "start": "1941-06-22",
+   "end": "1941-09-26"
+  },
+  "path": [
+   {
+    "lat": 52.1,
+    "lng": 23.7,
+    "date": "1941-06-22",
+    "note": "布列斯特"
+   },
+   {
+    "lat": 53.9,
+    "lng": 27.57,
+    "date": "1941-07-01",
+    "note": "明斯克"
+   },
+   {
+    "lat": 54.78,
+    "lng": 32.05,
+    "date": "1941-07-18",
+    "note": "斯摩棱斯克"
+   },
+   {
+    "lat": 53.2,
+    "lng": 31.0,
+    "date": "1941-08-20",
+    "note": "南下基辅方向"
+   },
+   {
+    "lat": 51.6,
+    "lng": 32.4,
+    "date": "1941-09-10",
+    "note": "切尔尼戈夫"
+   },
+   {
+    "lat": 50.45,
+    "lng": 30.52,
+    "date": "1941-09-26",
+    "note": "基辅合围"
+   }
+  ],
+  "battles": [
+   "bialystok_minsk",
+   "smolensk",
+   "kiev_1941"
+  ],
+  "strength": {
+   "date": "1941-06-22",
+   "personnel": 14500,
+   "tanks": null,
+   "artillery": 58,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第29摩托化师随第2装甲集团军南下参与基辅大合围。"
+ },
+ {
+  "slug": "ss_das_reich",
+  "name": "SS Division Das Reich",
+  "nameZh": "党卫军帝国师",
+  "parent": "ag_centre",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "motorized_division",
+  "commanders": [
+   "hausser"
+  ],
+  "period": {
+   "start": "1941-06-22",
+   "end": "1941-12-05"
+  },
+  "path": [
+   {
+    "lat": 53.13,
+    "lng": 23.16,
+    "date": "1941-06-22",
+    "note": "比亚韦斯托克"
+   },
+   {
+    "lat": 53.9,
+    "lng": 27.57,
+    "date": "1941-06-29",
+    "note": "明斯克"
+   },
+   {
+    "lat": 54.78,
+    "lng": 32.05,
+    "date": "1941-07-16",
+    "note": "斯摩棱斯克"
+   },
+   {
+    "lat": 54.58,
+    "lng": 33.17,
+    "date": "1941-08-05",
+    "note": "叶利尼亚(苦战)"
+   },
+   {
+    "lat": 55.21,
+    "lng": 34.3,
+    "date": "1941-10-07",
+    "note": "维亚济马合围"
+   },
+   {
+    "lat": 55.4,
+    "lng": 35.5,
+    "date": "1941-11-15",
+    "note": "莫扎伊斯克方向"
+   },
+   {
+    "lat": 55.65,
+    "lng": 37.3,
+    "date": "1941-12-05",
+    "note": "莫斯科西郊止步"
+   }
+  ],
+  "battles": [
+   "bialystok_minsk",
+   "smolensk",
+   "yelnia",
+   "vyazma_bryansk",
+   "moscow"
+  ],
+  "strength": {
+   "date": "1941-06-22",
+   "personnel": 19000,
+   "tanks": null,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "帝国师是党卫军王牌，叶利尼亚与莫斯科西郊作战中伤亡惨重。"
+ },
+ {
+  "slug": "14th_panzer_corps",
+  "name": "XIV Panzer Corps",
+  "nameZh": "第14装甲军",
+  "parent": "6th_army",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "corps",
+  "commanders": [
+   "wietersheim"
+  ],
+  "period": {
+   "start": "1942-06-28",
+   "end": "1943-01-31"
+  },
+  "path": [
+   {
+    "lat": 49.99,
+    "lng": 36.23,
+    "date": "1942-06-28",
+    "note": "哈尔科夫出发"
+   },
+   {
+    "lat": 49.2,
+    "lng": 39.5,
+    "date": "1942-07-10",
+    "note": "顿河弯曲部"
+   },
+   {
+    "lat": 48.8,
+    "lng": 42.5,
+    "date": "1942-08-08",
+    "note": "卡拉奇方向"
+   },
+   {
+    "lat": 48.71,
+    "lng": 44.51,
+    "date": "1942-08-23",
+    "note": "斯大林格勒北郊"
+   },
+   {
+    "lat": 48.9,
+    "lng": 44.4,
+    "date": "1942-09-15",
+    "note": "斯大林格勒北翼"
+   },
+   {
+    "lat": 48.8,
+    "lng": 44.2,
+    "date": "1942-10-01",
+    "note": "工厂区外围"
+   },
+   {
+    "lat": 48.75,
+    "lng": 44.1,
+    "date": "1942-11-19",
+    "note": "苏军反攻,被围"
+   },
+   {
+    "lat": 48.71,
+    "lng": 44.51,
+    "date": "1943-01-31",
+    "note": "斯大林格勒投降"
+   }
+  ],
+  "battles": [
+   "stalingrad"
+  ],
+  "strength": {
+   "date": "1942-08-01",
+   "personnel": 60000,
+   "tanks": 300,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第14装甲军指挥第16/24装甲师与第3/60摩托化师，率先冲到伏尔加河，后被围歼于斯大林格勒。"
+ },
+ {
+  "slug": "51st_corps",
+  "name": "LI Corps",
+  "nameZh": "第51军",
+  "parent": "6th_army",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "corps",
+  "commanders": [
+   "seydlitz"
+  ],
+  "period": {
+   "start": "1942-08-17",
+   "end": "1943-01-31"
+  },
+  "path": [
+   {
+    "lat": 48.8,
+    "lng": 43.6,
+    "date": "1942-08-17",
+    "note": "顿河渡河"
+   },
+   {
+    "lat": 48.75,
+    "lng": 44.4,
+    "date": "1942-09-10",
+    "note": "斯大林格勒市中心"
+   },
+   {
+    "lat": 48.74,
+    "lng": 44.54,
+    "date": "1942-09-27",
+    "note": "马马耶夫岗方向"
+   },
+   {
+    "lat": 48.72,
+    "lng": 44.51,
+    "date": "1942-10-15",
+    "note": "中央车站攻坚"
+   },
+   {
+    "lat": 48.71,
+    "lng": 44.48,
+    "date": "1942-11-19",
+    "note": "苏军反攻,被围"
+   },
+   {
+    "lat": 48.71,
+    "lng": 44.51,
+    "date": "1943-01-31",
+    "note": "投降"
+   }
+  ],
+  "battles": [
+   "stalingrad"
+  ],
+  "strength": {
+   "date": "1942-09-01",
+   "personnel": 50000,
+   "tanks": null,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第51军承担斯大林格勒市中心主攻，参与马马耶夫岗与中央车站血战，后被围歼。"
+ },
+ {
+  "slug": "8th_corps",
+  "name": "VIII Corps",
+  "nameZh": "第8军",
+  "parent": "6th_army",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "corps",
+  "commanders": [
+   "heitz"
+  ],
+  "period": {
+   "start": "1942-08-17",
+   "end": "1943-01-31"
+  },
+  "path": [
+   {
+    "lat": 48.7,
+    "lng": 43.9,
+    "date": "1942-08-17",
+    "note": "顿河渡河"
+   },
+   {
+    "lat": 48.6,
+    "lng": 44.2,
+    "date": "1942-09-05",
+    "note": "斯大林格勒南郊"
+   },
+   {
+    "lat": 48.68,
+    "lng": 44.4,
+    "date": "1942-09-20",
+    "note": "南部街区"
+   },
+   {
+    "lat": 48.66,
+    "lng": 44.45,
+    "date": "1942-10-20",
+    "note": "伏尔加河岸"
+   },
+   {
+    "lat": 48.65,
+    "lng": 44.4,
+    "date": "1942-11-19",
+    "note": "被围"
+   },
+   {
+    "lat": 48.71,
+    "lng": 44.51,
+    "date": "1943-01-31",
+    "note": "投降"
+   }
+  ],
+  "battles": [
+   "stalingrad"
+  ],
+  "strength": {
+   "date": "1942-09-01",
+   "personnel": 45000,
+   "tanks": null,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第8军负责斯大林格勒南部方向，后随集团军主力被围。"
+ },
+ {
+  "slug": "11th_corps",
+  "name": "XI Corps",
+  "nameZh": "第11军",
+  "parent": "6th_army",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "corps",
+  "commanders": [
+   "strecker"
+  ],
+  "period": {
+   "start": "1942-08-17",
+   "end": "1943-02-02"
+  },
+  "path": [
+   {
+    "lat": 48.8,
+    "lng": 43.5,
+    "date": "1942-08-17",
+    "note": "顿河渡河"
+   },
+   {
+    "lat": 48.85,
+    "lng": 44.3,
+    "date": "1942-09-10",
+    "note": "斯大林格勒北郊"
+   },
+   {
+    "lat": 48.8,
+    "lng": 44.4,
+    "date": "1942-10-10",
+    "note": "工厂区"
+   },
+   {
+    "lat": 48.78,
+    "lng": 44.35,
+    "date": "1942-11-19",
+    "note": "被围"
+   },
+   {
+    "lat": 48.71,
+    "lng": 44.51,
+    "date": "1943-02-02",
+    "note": "最后投降(北袋)"
+   }
+  ],
+  "battles": [
+   "stalingrad"
+  ],
+  "strength": {
+   "date": "1942-09-01",
+   "personnel": 40000,
+   "tanks": null,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第11军坚守斯大林格勒北部工厂区，1943年2月2日最后一批投降。"
+ },
+ {
+  "slug": "71st_inf_div",
+  "name": "71st Infantry Division",
+  "nameZh": "第71步兵师",
+  "parent": "6th_army",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "infantry_division",
+  "commanders": [
+   "hartmann"
+  ],
+  "period": {
+   "start": "1942-08-24",
+   "end": "1943-01-31"
+  },
+  "path": [
+   {
+    "lat": 48.7,
+    "lng": 43.8,
+    "date": "1942-08-24",
+    "note": "顿河渡河"
+   },
+   {
+    "lat": 48.72,
+    "lng": 44.45,
+    "date": "1942-09-14",
+    "note": "斯大林格勒中央车站"
+   },
+   {
+    "lat": 48.74,
+    "lng": 44.5,
+    "date": "1942-09-20",
+    "note": "市中心攻坚"
+   },
+   {
+    "lat": 48.71,
+    "lng": 44.48,
+    "date": "1942-10-20",
+    "note": "残部巷战"
+   },
+   {
+    "lat": 48.71,
+    "lng": 44.51,
+    "date": "1943-01-31",
+    "note": "投降"
+   }
+  ],
+  "battles": [
+   "stalingrad"
+  ],
+  "strength": {
+   "date": "1942-09-01",
+   "personnel": 10000,
+   "tanks": null,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第71步兵师是最先攻入斯大林格勒市中心、占领中央车站的部队，后被围歼。"
+ },
+ {
+  "slug": "295th_inf_div",
+  "name": "295th Infantry Division",
+  "nameZh": "第295步兵师",
+  "parent": "6th_army",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "infantry_division",
+  "commanders": [
+   "korfes"
+  ],
+  "period": {
+   "start": "1942-08-24",
+   "end": "1943-01-31"
+  },
+  "path": [
+   {
+    "lat": 48.7,
+    "lng": 43.8,
+    "date": "1942-08-24",
+    "note": "顿河渡河"
+   },
+   {
+    "lat": 48.73,
+    "lng": 44.45,
+    "date": "1942-09-16",
+    "note": "斯大林格勒"
+   },
+   {
+    "lat": 48.74,
+    "lng": 44.54,
+    "date": "1942-09-28",
+    "note": "马马耶夫岗血战"
+   },
+   {
+    "lat": 48.73,
+    "lng": 44.52,
+    "date": "1942-10-25",
+    "note": "残部巷战"
+   },
+   {
+    "lat": 48.71,
+    "lng": 44.51,
+    "date": "1943-01-31",
+    "note": "投降"
+   }
+  ],
+  "battles": [
+   "stalingrad"
+  ],
+  "strength": {
+   "date": "1942-09-01",
+   "personnel": 10000,
+   "tanks": null,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第295步兵师是马马耶夫岗争夺战的主角之一，伤亡殆尽后投降。"
+ },
+ {
+  "slug": "94th_inf_div",
+  "name": "94th Infantry Division",
+  "nameZh": "第94步兵师",
+  "parent": "6th_army",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "infantry_division",
+  "commanders": [
+   "pfeiffer"
+  ],
+  "period": {
+   "start": "1942-08-24",
+   "end": "1943-01-31"
+  },
+  "path": [
+   {
+    "lat": 48.7,
+    "lng": 43.8,
+    "date": "1942-08-24",
+    "note": "顿河渡河"
+   },
+   {
+    "lat": 48.8,
+    "lng": 44.3,
+    "date": "1942-09-12",
+    "note": "斯大林格勒北郊"
+   },
+   {
+    "lat": 48.78,
+    "lng": 44.4,
+    "date": "1942-10-05",
+    "note": "工厂区(红十月/街垒)"
+   },
+   {
+    "lat": 48.76,
+    "lng": 44.35,
+    "date": "1942-11-19",
+    "note": "被围"
+   },
+   {
+    "lat": 48.71,
+    "lng": 44.51,
+    "date": "1943-01-31",
+    "note": "投降"
+   }
+  ],
+  "battles": [
+   "stalingrad"
+  ],
+  "strength": {
+   "date": "1942-09-01",
+   "personnel": 10000,
+   "tanks": null,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第94步兵师在斯大林格勒北部工厂区激战，后被围歼。"
+ },
+ {
+  "slug": "14th_panzer_div",
+  "name": "14th Panzer Division",
+  "nameZh": "第14装甲师",
+  "parent": "6th_army",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "panzer_division",
+  "commanders": [
+   "hube"
+  ],
+  "period": {
+   "start": "1942-08-24",
+   "end": "1943-01-31"
+  },
+  "path": [
+   {
+    "lat": 48.7,
+    "lng": 43.9,
+    "date": "1942-08-24",
+    "note": "顿河渡河"
+   },
+   {
+    "lat": 48.8,
+    "lng": 44.2,
+    "date": "1942-09-10",
+    "note": "斯大林格勒北郊"
+   },
+   {
+    "lat": 48.79,
+    "lng": 44.4,
+    "date": "1942-10-10",
+    "note": "拖拉机厂攻坚"
+   },
+   {
+    "lat": 48.76,
+    "lng": 44.35,
+    "date": "1942-11-19",
+    "note": "被围"
+   },
+   {
+    "lat": 48.71,
+    "lng": 44.51,
+    "date": "1943-01-31",
+    "note": "投降"
+   }
+  ],
+  "battles": [
+   "stalingrad"
+  ],
+  "strength": {
+   "date": "1942-09-01",
+   "personnel": 15000,
+   "tanks": 180,
+   "artillery": 58,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第14装甲师参与斯大林格勒北部拖拉机厂攻坚，是最后一支被围歼的装甲师。"
+ },
+ {
+  "slug": "16th_panzer_div",
+  "name": "16th Panzer Division",
+  "nameZh": "第16装甲师",
+  "parent": "6th_army",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "panzer_division",
+  "commanders": [
+   "angern"
+  ],
+  "period": {
+   "start": "1942-08-23",
+   "end": "1943-02-02"
+  },
+  "path": [
+   {
+    "lat": 48.9,
+    "lng": 43.8,
+    "date": "1942-08-23",
+    "note": "当日冲到伏尔加河"
+   },
+   {
+    "lat": 48.85,
+    "lng": 44.6,
+    "date": "1942-08-24",
+    "note": "伏尔加河岸"
+   },
+   {
+    "lat": 48.8,
+    "lng": 44.4,
+    "date": "1942-09-15",
+    "note": "北翼防御"
+   },
+   {
+    "lat": 48.78,
+    "lng": 44.3,
+    "date": "1942-11-19",
+    "note": "被围"
+   },
+   {
+    "lat": 48.71,
+    "lng": 44.51,
+    "date": "1943-02-02",
+    "note": "北袋投降"
+   }
+  ],
+  "battles": [
+   "stalingrad"
+  ],
+  "strength": {
+   "date": "1942-08-23",
+   "personnel": 15000,
+   "tanks": 140,
+   "artillery": 58,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第16装甲师于1942年8月23日率先冲到伏尔加河，象征斯大林格勒战役开始，后被围歼。"
+ },
+ {
+  "slug": "24th_panzer_div",
+  "name": "24th Panzer Division",
+  "nameZh": "第24装甲师",
+  "parent": "6th_army",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "panzer_division",
+  "commanders": [
+   "lenski"
+  ],
+  "period": {
+   "start": "1942-06-28",
+   "end": "1943-01-31"
+  },
+  "path": [
+   {
+    "lat": 49.99,
+    "lng": 36.23,
+    "date": "1942-06-28",
+    "note": "哈尔科夫出发"
+   },
+   {
+    "lat": 49.2,
+    "lng": 39.5,
+    "date": "1942-07-10",
+    "note": "顿河弯曲部"
+   },
+   {
+    "lat": 48.8,
+    "lng": 42.5,
+    "date": "1942-08-08",
+    "note": "卡拉奇方向"
+   },
+   {
+    "lat": 48.71,
+    "lng": 44.4,
+    "date": "1942-09-10",
+    "note": "斯大林格勒南郊"
+   },
+   {
+    "lat": 48.68,
+    "lng": 44.45,
+    "date": "1942-10-15",
+    "note": "南部街区"
+   },
+   {
+    "lat": 48.66,
+    "lng": 44.4,
+    "date": "1942-11-19",
+    "note": "被围"
+   },
+   {
+    "lat": 48.71,
+    "lng": 44.51,
+    "date": "1943-01-31",
+    "note": "投降"
+   }
+  ],
+  "battles": [
+   "stalingrad"
+  ],
+  "strength": {
+   "date": "1942-08-01",
+   "personnel": 15000,
+   "tanks": 160,
+   "artillery": 58,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第24装甲师随第14装甲军推进至斯大林格勒南部，后被围歼。"
+ },
+ {
+  "slug": "8th_corps_usa",
+  "name": "VIII Corps",
+  "nameZh": "第8军",
+  "parent": "3rd_army_patton",
+  "country": "USA",
+  "faction": "allies",
+  "type": "corps",
+  "commanders": [
+   "middleton"
+  ],
+  "period": {
+   "start": "1944-08-01",
+   "end": "1945-05-08"
+  },
+  "path": [
+   {
+    "lat": 48.39,
+    "lng": -4.48,
+    "date": "1944-08-01",
+    "note": "布列塔尼(布雷斯特)"
+   },
+   {
+    "lat": 48.2,
+    "lng": -3.3,
+    "date": "1944-08-20",
+    "note": "洛里昂方向"
+   },
+   {
+    "lat": 49.5,
+    "lng": -1.5,
+    "date": "1944-09-15",
+    "note": "布列塔尼肃清"
+   },
+   {
+    "lat": 49.6,
+    "lng": 5.5,
+    "date": "1944-12-16",
+    "note": "阿登遭德军突袭"
+   },
+   {
+    "lat": 50.0,
+    "lng": 5.72,
+    "date": "1944-12-20",
+    "note": "巴斯托涅被围"
+   },
+   {
+    "lat": 50.0,
+    "lng": 5.72,
+    "date": "1944-12-26",
+    "note": "巴斯托涅解围"
+   },
+   {
+    "lat": 50.2,
+    "lng": 6.5,
+    "date": "1945-01-20",
+    "note": "阿登反攻推进"
+   },
+   {
+    "lat": 50.1,
+    "lng": 7.5,
+    "date": "1945-03-15",
+    "note": "莱茵兰"
+   },
+   {
+    "lat": 50.0,
+    "lng": 8.0,
+    "date": "1945-04-01",
+    "note": "莱茵河东岸"
+   },
+   {
+    "lat": 49.5,
+    "lng": 10.5,
+    "date": "1945-05-01",
+    "note": "巴伐利亚"
+   }
+  ],
+  "battles": [
+   "brest",
+   "bulge",
+   "battle_of_the_bulge"
+  ],
+  "strength": {
+   "date": "1944-08-01",
+   "personnel": 55000,
+   "tanks": 200,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第8军负责布列塔尼肃清，阿登战役中首当其冲被德军突袭，后坚守巴斯托涅并解围。"
+ },
+ {
+  "slug": "12th_corps_usa",
+  "name": "XII Corps",
+  "nameZh": "第12军",
+  "parent": "3rd_army_patton",
+  "country": "USA",
+  "faction": "allies",
+  "type": "corps",
+  "commanders": [
+   "eddy"
+  ],
+  "period": {
+   "start": "1944-08-01",
+   "end": "1945-05-08"
+  },
+  "path": [
+   {
+    "lat": 47.9,
+    "lng": 1.91,
+    "date": "1944-08-01",
+    "note": "奥尔良"
+   },
+   {
+    "lat": 48.2,
+    "lng": 3.5,
+    "date": "1944-08-20",
+    "note": "向塞纳河推进"
+   },
+   {
+    "lat": 48.9,
+    "lng": 4.5,
+    "date": "1944-09-01",
+    "note": "马恩河"
+   },
+   {
+    "lat": 49.12,
+    "lng": 6.18,
+    "date": "1944-09-15",
+    "note": "梅斯攻坚"
+   },
+   {
+    "lat": 49.2,
+    "lng": 6.8,
+    "date": "1944-12-01",
+    "note": "萨尔"
+   },
+   {
+    "lat": 49.3,
+    "lng": 7.0,
+    "date": "1945-02-01",
+    "note": "萨尔布吕肯方向"
+   },
+   {
+    "lat": 49.5,
+    "lng": 7.8,
+    "date": "1945-03-20",
+    "note": "莱茵河西岸"
+   },
+   {
+    "lat": 50.0,
+    "lng": 8.27,
+    "date": "1945-03-22",
+    "note": "美因茨渡河"
+   },
+   {
+    "lat": 49.8,
+    "lng": 9.5,
+    "date": "1945-04-15",
+    "note": "向纽伦堡"
+   },
+   {
+    "lat": 49.45,
+    "lng": 11.08,
+    "date": "1945-05-01",
+    "note": "纽伦堡"
+   }
+  ],
+  "battles": [
+   "metz",
+   "crossing_of_the_rhine"
+  ],
+  "strength": {
+   "date": "1944-08-01",
+   "personnel": 55000,
+   "tanks": 200,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第12军沿梅斯-萨尔-莱茵推进，3月22日在美因茨附近渡莱茵河。"
+ },
+ {
+  "slug": "20th_corps_usa",
+  "name": "XX Corps",
+  "nameZh": "第20军",
+  "parent": "3rd_army_patton",
+  "country": "USA",
+  "faction": "allies",
+  "type": "corps",
+  "commanders": [
+   "walker"
+  ],
+  "period": {
+   "start": "1944-08-01",
+   "end": "1945-05-08"
+  },
+  "path": [
+   {
+    "lat": 47.9,
+    "lng": 1.91,
+    "date": "1944-08-01",
+    "note": "奥尔良"
+   },
+   {
+    "lat": 48.69,
+    "lng": 2.3,
+    "date": "1944-08-20",
+    "note": "向塞纳河"
+   },
+   {
+    "lat": 49.12,
+    "lng": 6.18,
+    "date": "1944-09-10",
+    "note": "梅斯"
+   },
+   {
+    "lat": 49.1,
+    "lng": 7.0,
+    "date": "1944-11-15",
+    "note": "梅斯陷落"
+   },
+   {
+    "lat": 49.3,
+    "lng": 7.5,
+    "date": "1945-02-20",
+    "note": "萨尔"
+   },
+   {
+    "lat": 49.8,
+    "lng": 8.3,
+    "date": "1945-03-20",
+    "note": "莱茵"
+   },
+   {
+    "lat": 50.11,
+    "lng": 8.68,
+    "date": "1945-03-28",
+    "note": "法兰克福"
+   },
+   {
+    "lat": 49.8,
+    "lng": 11.0,
+    "date": "1945-04-20",
+    "note": "巴伐利亚北部"
+   },
+   {
+    "lat": 50.08,
+    "lng": 14.44,
+    "date": "1945-05-07",
+    "note": "布拉格"
+   }
+  ],
+  "battles": [
+   "metz",
+   "crossing_of_the_rhine",
+   "frankfurt"
+  ],
+  "strength": {
+   "date": "1944-08-01",
+   "personnel": 55000,
+   "tanks": 200,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第20军攻克梅斯、法兰克福，战争末期推进至布拉格。"
+ },
+ {
+  "slug": "4th_armored_div",
+  "name": "4th Armored Division",
+  "nameZh": "第4装甲师",
+  "parent": "3rd_army_patton",
+  "country": "USA",
+  "faction": "allies",
+  "type": "panzer_division",
+  "commanders": [
+   "wood",
+   "grow"
+  ],
+  "period": {
+   "start": "1944-07-28",
+   "end": "1945-05-08"
+  },
+  "path": [
+   {
+    "lat": 48.68,
+    "lng": -1.36,
+    "date": "1944-07-28",
+    "note": "阿夫朗什突破"
+   },
+   {
+    "lat": 48.01,
+    "lng": 0.2,
+    "date": "1944-08-05",
+    "note": "勒芒"
+   },
+   {
+    "lat": 47.9,
+    "lng": 1.91,
+    "date": "1944-08-20",
+    "note": "奥尔良"
+   },
+   {
+    "lat": 48.9,
+    "lng": 4.5,
+    "date": "1944-08-30",
+    "note": "向梅斯疾进"
+   },
+   {
+    "lat": 49.12,
+    "lng": 6.18,
+    "date": "1944-09-12",
+    "note": "梅斯外围"
+   },
+   {
+    "lat": 49.3,
+    "lng": 6.5,
+    "date": "1944-11-15",
+    "note": "萨尔"
+   },
+   {
+    "lat": 49.6,
+    "lng": 5.8,
+    "date": "1944-12-20",
+    "note": "急调巴斯托涅"
+   },
+   {
+    "lat": 50.0,
+    "lng": 5.72,
+    "date": "1944-12-26",
+    "note": "巴斯托涅解围"
+   },
+   {
+    "lat": 50.0,
+    "lng": 6.8,
+    "date": "1945-02-01",
+    "note": "阿登肃清"
+   },
+   {
+    "lat": 49.8,
+    "lng": 8.5,
+    "date": "1945-03-25",
+    "note": "莱茵渡河"
+   },
+   {
+    "lat": 49.5,
+    "lng": 10.5,
+    "date": "1945-04-20",
+    "note": "巴伐利亚"
+   },
+   {
+    "lat": 48.3,
+    "lng": 12.5,
+    "date": "1945-05-08",
+    "note": "奥地利边境"
+   }
+  ],
+  "battles": [
+   "normandy",
+   "relief_of_bastogne",
+   "bulge",
+   "crossing_of_the_rhine"
+  ],
+  "strength": {
+   "date": "1944-08-01",
+   "personnel": 15000,
+   "tanks": 250,
+   "artillery": 54,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第4装甲师是巴顿王牌，阿登战役中长途奔袭百里解巴斯托涅之围。"
+ },
+ {
+  "slug": "5th_inf_div",
+  "name": "5th Infantry Division",
+  "nameZh": "第5步兵师",
+  "parent": "3rd_army_patton",
+  "country": "USA",
+  "faction": "allies",
+  "type": "infantry_division",
+  "commanders": [
+   "irwin"
+  ],
+  "period": {
+   "start": "1944-07-10",
+   "end": "1945-05-08"
+  },
+  "path": [
+   {
+    "lat": 49.18,
+    "lng": -0.37,
+    "date": "1944-07-10",
+    "note": "诺曼底卡昂方向"
+   },
+   {
+    "lat": 48.68,
+    "lng": -1.36,
+    "date": "1944-07-28",
+    "note": "阿夫朗什突破"
+   },
+   {
+    "lat": 48.01,
+    "lng": 0.2,
+    "date": "1944-08-10",
+    "note": "勒芒"
+   },
+   {
+    "lat": 49.12,
+    "lng": 6.18,
+    "date": "1944-09-10",
+    "note": "梅斯攻坚"
+   },
+   {
+    "lat": 49.2,
+    "lng": 6.8,
+    "date": "1944-11-15",
+    "note": "梅斯陷落"
+   },
+   {
+    "lat": 49.3,
+    "lng": 7.0,
+    "date": "1945-02-10",
+    "note": "萨尔"
+   },
+   {
+    "lat": 49.6,
+    "lng": 8.2,
+    "date": "1945-03-22",
+    "note": "莱茵渡河"
+   },
+   {
+    "lat": 49.8,
+    "lng": 9.5,
+    "date": "1945-04-15",
+    "note": "法兰克福方向"
+   },
+   {
+    "lat": 49.0,
+    "lng": 11.0,
+    "date": "1945-05-01",
+    "note": "巴伐利亚"
+   }
+  ],
+  "battles": [
+   "normandy",
+   "metz",
+   "crossing_of_the_rhine"
+  ],
+  "strength": {
+   "date": "1944-08-01",
+   "personnel": 14000,
+   "tanks": null,
+   "artillery": 54,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第5步兵师随巴顿第3集团军从诺曼底打到莱茵河。"
+ },
+ {
+  "slug": "26th_inf_div",
+  "name": "26th Infantry Division",
+  "nameZh": "第26步兵师",
+  "parent": "3rd_army_patton",
+  "country": "USA",
+  "faction": "allies",
+  "type": "infantry_division",
+  "commanders": [
+   "paul"
+  ],
+  "period": {
+   "start": "1944-09-01",
+   "end": "1945-05-08"
+  },
+  "path": [
+   {
+    "lat": 49.12,
+    "lng": 6.18,
+    "date": "1944-09-01",
+    "note": "梅斯"
+   },
+   {
+    "lat": 49.2,
+    "lng": 6.6,
+    "date": "1944-10-15",
+    "note": "萨尔"
+   },
+   {
+    "lat": 49.5,
+    "lng": 5.8,
+    "date": "1944-12-18",
+    "note": "阿登增援"
+   },
+   {
+    "lat": 50.0,
+    "lng": 5.72,
+    "date": "1944-12-25",
+    "note": "巴斯托涅方向"
+   },
+   {
+    "lat": 50.0,
+    "lng": 6.2,
+    "date": "1945-01-20",
+    "note": "阿登反攻"
+   },
+   {
+    "lat": 49.4,
+    "lng": 7.0,
+    "date": "1945-02-20",
+    "note": "萨尔"
+   },
+   {
+    "lat": 49.6,
+    "lng": 8.2,
+    "date": "1945-03-24",
+    "note": "莱茵渡河"
+   },
+   {
+    "lat": 49.5,
+    "lng": 10.5,
+    "date": "1945-04-25",
+    "note": "巴伐利亚"
+   }
+  ],
+  "battles": [
+   "metz",
+   "bulge",
+   "crossing_of_the_rhine"
+  ],
+  "strength": {
+   "date": "1944-09-01",
+   "personnel": 14000,
+   "tanks": null,
+   "artillery": 54,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第26步兵师(扬基师)参与梅斯、阿登与莱茵战役。"
+ },
+ {
+  "slug": "80th_inf_div",
+  "name": "80th Infantry Division",
+  "nameZh": "第80步兵师",
+  "parent": "3rd_army_patton",
+  "country": "USA",
+  "faction": "allies",
+  "type": "infantry_division",
+  "commanders": [
+   "mcbride"
+  ],
+  "period": {
+   "start": "1944-08-01",
+   "end": "1945-05-08"
+  },
+  "path": [
+   {
+    "lat": 48.68,
+    "lng": -1.36,
+    "date": "1944-08-01",
+    "note": "阿夫朗什"
+   },
+   {
+    "lat": 48.01,
+    "lng": 0.2,
+    "date": "1944-08-15",
+    "note": "勒芒"
+   },
+   {
+    "lat": 49.12,
+    "lng": 6.18,
+    "date": "1944-09-10",
+    "note": "梅斯"
+   },
+   {
+    "lat": 49.2,
+    "lng": 6.6,
+    "date": "1944-11-10",
+    "note": "萨尔"
+   },
+   {
+    "lat": 50.0,
+    "lng": 5.72,
+    "date": "1944-12-22",
+    "note": "巴斯托涅解围"
+   },
+   {
+    "lat": 50.0,
+    "lng": 6.2,
+    "date": "1945-01-20",
+    "note": "阿登反攻"
+   },
+   {
+    "lat": 49.4,
+    "lng": 7.0,
+    "date": "1945-02-20",
+    "note": "萨尔"
+   },
+   {
+    "lat": 49.6,
+    "lng": 8.2,
+    "date": "1945-03-24",
+    "note": "莱茵渡河"
+   },
+   {
+    "lat": 49.5,
+    "lng": 10.5,
+    "date": "1945-04-25",
+    "note": "巴伐利亚"
+   }
+  ],
+  "battles": [
+   "metz",
+   "bulge",
+   "relief_of_bastogne",
+   "crossing_of_the_rhine"
+  ],
+  "strength": {
+   "date": "1944-08-01",
+   "personnel": 14000,
+   "tanks": null,
+   "artillery": 54,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第80步兵师参与阿登反击与巴斯托涅解围，后渡过莱茵河。"
+ },
+ {
+  "slug": "90th_inf_div",
+  "name": "90th Infantry Division",
+  "nameZh": "第90步兵师",
+  "parent": "3rd_army_patton",
+  "country": "USA",
+  "faction": "allies",
+  "type": "infantry_division",
+  "commanders": [
+   "van_fleet"
+  ],
+  "period": {
+   "start": "1944-06-08",
+   "end": "1945-05-08"
+  },
+  "path": [
+   {
+    "lat": 49.3,
+    "lng": -1.2,
+    "date": "1944-06-08",
+    "note": "诺曼底犹他滩"
+   },
+   {
+    "lat": 48.68,
+    "lng": -1.36,
+    "date": "1944-07-28",
+    "note": "阿夫朗什突破"
+   },
+   {
+    "lat": 48.01,
+    "lng": 0.2,
+    "date": "1944-08-12",
+    "note": "勒芒"
+   },
+   {
+    "lat": 49.12,
+    "lng": 6.18,
+    "date": "1944-09-10",
+    "note": "梅斯攻坚"
+   },
+   {
+    "lat": 49.2,
+    "lng": 6.6,
+    "date": "1944-11-20",
+    "note": "梅斯陷落"
+   },
+   {
+    "lat": 49.3,
+    "lng": 7.0,
+    "date": "1945-02-10",
+    "note": "萨尔"
+   },
+   {
+    "lat": 49.6,
+    "lng": 8.2,
+    "date": "1945-03-24",
+    "note": "莱茵渡河"
+   },
+   {
+    "lat": 49.8,
+    "lng": 9.5,
+    "date": "1945-04-15",
+    "note": "向法兰克福"
+   },
+   {
+    "lat": 49.0,
+    "lng": 11.0,
+    "date": "1945-05-01",
+    "note": "巴伐利亚"
+   }
+  ],
+  "battles": [
+   "normandy",
+   "metz",
+   "crossing_of_the_rhine"
+  ],
+  "strength": {
+   "date": "1944-08-01",
+   "personnel": 14000,
+   "tanks": null,
+   "artillery": 54,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第90步兵师(后由范弗利特整训)随第3集团军一路打到莱茵河。"
+ },
+ {
+  "slug": "10th_armored_div",
+  "name": "10th Armored Division",
+  "nameZh": "第10装甲师",
+  "parent": "3rd_army_patton",
+  "country": "USA",
+  "faction": "allies",
+  "type": "panzer_division",
+  "commanders": [
+   "morrissey"
+  ],
+  "period": {
+   "start": "1944-09-01",
+   "end": "1945-05-08"
+  },
+  "path": [
+   {
+    "lat": 49.12,
+    "lng": 6.18,
+    "date": "1944-09-01",
+    "note": "梅斯方向"
+   },
+   {
+    "lat": 49.2,
+    "lng": 6.6,
+    "date": "1944-10-15",
+    "note": "萨尔"
+   },
+   {
+    "lat": 49.6,
+    "lng": 5.8,
+    "date": "1944-12-18",
+    "note": "急调巴斯托涅"
+   },
+   {
+    "lat": 50.0,
+    "lng": 5.72,
+    "date": "1944-12-19",
+    "note": "巴斯托涅守城"
+   },
+   {
+    "lat": 50.0,
+    "lng": 5.72,
+    "date": "1944-12-26",
+    "note": "解围"
+   },
+   {
+    "lat": 50.0,
+    "lng": 6.2,
+    "date": "1945-01-20",
+    "note": "阿登反攻"
+   },
+   {
+    "lat": 49.4,
+    "lng": 7.0,
+    "date": "1945-02-20",
+    "note": "萨尔"
+   },
+   {
+    "lat": 49.6,
+    "lng": 8.2,
+    "date": "1945-03-24",
+    "note": "莱茵渡河"
+   },
+   {
+    "lat": 49.5,
+    "lng": 10.5,
+    "date": "1945-04-25",
+    "note": "巴伐利亚"
+   }
+  ],
+  "battles": [
+   "bulge",
+   "bastogne",
+   "crossing_of_the_rhine"
+  ],
+  "strength": {
+   "date": "1944-09-01",
+   "personnel": 15000,
+   "tanks": 200,
+   "artillery": 54,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第10装甲师(老虎师)在阿登战役中先期抵达巴斯托涅坚守，直至解围。"
+ },
+ {
+  "slug": "15th_panzer_div",
+  "name": "15th Panzer Division",
+  "nameZh": "第15装甲师",
+  "parent": "afrika_korps",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "panzer_division",
+  "commanders": [
+   "neumann_silkow"
+  ],
+  "period": {
+   "start": "1941-03-01",
+   "end": "1943-05-13"
+  },
+  "path": [
+   {
+    "lat": 32.89,
+    "lng": 13.19,
+    "date": "1941-03-01",
+    "note": "的黎波里登陆"
+   },
+   {
+    "lat": 30.26,
+    "lng": 19.2,
+    "date": "1941-04-01",
+    "note": "阿盖拉"
+   },
+   {
+    "lat": 31.76,
+    "lng": 25.09,
+    "date": "1941-04-15",
+    "note": "拜尔迪耶"
+   },
+   {
+    "lat": 32.08,
+    "lng": 23.96,
+    "date": "1941-04-30",
+    "note": "托布鲁克围城"
+   },
+   {
+    "lat": 31.55,
+    "lng": 25.16,
+    "date": "1941-06-01",
+    "note": "萨卢姆"
+   },
+   {
+    "lat": 32.17,
+    "lng": 23.45,
+    "date": "1942-05-27",
+    "note": "加扎拉"
+   },
+   {
+    "lat": 31.76,
+    "lng": 25.09,
+    "date": "1942-06-20",
+    "note": "再攻托布鲁克"
+   },
+   {
+    "lat": 30.82,
+    "lng": 28.95,
+    "date": "1942-10-23",
+    "note": "阿拉曼"
+   },
+   {
+    "lat": 30.26,
+    "lng": 19.2,
+    "date": "1942-11-20",
+    "note": "撤往阿盖拉"
+   },
+   {
+    "lat": 35.17,
+    "lng": 8.84,
+    "date": "1943-02-19",
+    "note": "凯塞林山口"
+   },
+   {
+    "lat": 36.81,
+    "lng": 10.17,
+    "date": "1943-05-13",
+    "note": "突尼斯投降"
+   }
+  ],
+  "battles": [
+   "tobruk",
+   "gazala",
+   "el_alamein",
+   "kasserine_pass"
+  ],
+  "strength": {
+   "date": "1941-03-01",
+   "personnel": 15000,
+   "tanks": 200,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第15装甲师是非洲军团早期主力，从的黎波里打到阿拉曼，1943年5月在突尼斯投降。"
+ },
+ {
+  "slug": "21st_panzer_div",
+  "name": "21st Panzer Division",
+  "nameZh": "第21装甲师",
+  "parent": "afrika_korps",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "panzer_division",
+  "commanders": [
+   "ravenstein",
+   "bismarck"
+  ],
+  "period": {
+   "start": "1941-02-01",
+   "end": "1943-05-13"
+  },
+  "path": [
+   {
+    "lat": 32.89,
+    "lng": 13.19,
+    "date": "1941-02-01",
+    "note": "的黎波里"
+   },
+   {
+    "lat": 30.26,
+    "lng": 19.2,
+    "date": "1941-04-01",
+    "note": "阿盖拉"
+   },
+   {
+    "lat": 31.76,
+    "lng": 25.09,
+    "date": "1941-04-15",
+    "note": "拜尔迪耶"
+   },
+   {
+    "lat": 32.08,
+    "lng": 23.96,
+    "date": "1941-05-01",
+    "note": "托布鲁克"
+   },
+   {
+    "lat": 31.55,
+    "lng": 25.16,
+    "date": "1941-11-20",
+    "note": "萨卢姆(十字军行动)"
+   },
+   {
+    "lat": 32.17,
+    "lng": 23.45,
+    "date": "1942-05-27",
+    "note": "加扎拉"
+   },
+   {
+    "lat": 31.76,
+    "lng": 25.09,
+    "date": "1942-06-21",
+    "note": "攻陷托布鲁克"
+   },
+   {
+    "lat": 30.82,
+    "lng": 28.95,
+    "date": "1942-10-23",
+    "note": "阿拉曼"
+   },
+   {
+    "lat": 30.26,
+    "lng": 19.2,
+    "date": "1942-11-20",
+    "note": "撤退"
+   },
+   {
+    "lat": 35.17,
+    "lng": 8.84,
+    "date": "1943-02-19",
+    "note": "凯塞林山口"
+   },
+   {
+    "lat": 36.81,
+    "lng": 10.17,
+    "date": "1943-05-13",
+    "note": "突尼斯投降"
+   }
+  ],
+  "battles": [
+   "tobruk",
+   "gazala",
+   "el_alamein",
+   "kasserine_pass"
+  ],
+  "strength": {
+   "date": "1941-02-01",
+   "personnel": 15000,
+   "tanks": 200,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第21装甲师参与加扎拉、托布鲁克攻坚，阿拉曼战败后撤，终在突尼斯投降。"
+ },
+ {
+  "slug": "90th_light_div",
+  "name": "90th Light Division",
+  "nameZh": "第90轻装师",
+  "parent": "afrika_korps",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "light_division",
+  "commanders": [
+   "summermann"
+  ],
+  "period": {
+   "start": "1941-01-01",
+   "end": "1943-05-13"
+  },
+  "path": [
+   {
+    "lat": 32.89,
+    "lng": 13.19,
+    "date": "1941-01-01",
+    "note": "的黎波里"
+   },
+   {
+    "lat": 31.76,
+    "lng": 25.09,
+    "date": "1941-04-15",
+    "note": "拜尔迪耶"
+   },
+   {
+    "lat": 32.08,
+    "lng": 23.96,
+    "date": "1941-05-01",
+    "note": "托布鲁克"
+   },
+   {
+    "lat": 32.17,
+    "lng": 23.45,
+    "date": "1942-05-27",
+    "note": "加扎拉"
+   },
+   {
+    "lat": 30.82,
+    "lng": 28.95,
+    "date": "1942-10-23",
+    "note": "阿拉曼"
+   },
+   {
+    "lat": 36.81,
+    "lng": 10.17,
+    "date": "1943-05-13",
+    "note": "突尼斯投降"
+   }
+  ],
+  "battles": [
+   "tobruk",
+   "gazala",
+   "el_alamein"
+  ],
+  "strength": {
+   "date": "1941-01-01",
+   "personnel": 12000,
+   "tanks": null,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第90轻装师是非洲军团的摩托化轻步兵，参与托布鲁克、加扎拉与阿拉曼。"
+ },
+ {
+  "slug": "164th_light_div",
+  "name": "164th Light Division",
+  "nameZh": "第164轻装师",
+  "parent": "afrika_korps",
+  "country": "DEU",
+  "faction": "axis",
+  "type": "light_division",
+  "commanders": [
+   "lungershausen"
+  ],
+  "period": {
+   "start": "1942-07-01",
+   "end": "1943-05-13"
+  },
+  "path": [
+   {
+    "lat": 32.89,
+    "lng": 13.19,
+    "date": "1942-07-01",
+    "note": "增援抵达"
+   },
+   {
+    "lat": 30.82,
+    "lng": 28.95,
+    "date": "1942-10-23",
+    "note": "阿拉曼"
+   },
+   {
+    "lat": 30.26,
+    "lng": 19.2,
+    "date": "1942-11-20",
+    "note": "撤退"
+   },
+   {
+    "lat": 36.81,
+    "lng": 10.17,
+    "date": "1943-05-13",
+    "note": "突尼斯投降"
+   }
+  ],
+  "battles": [
+   "el_alamein"
+  ],
+  "strength": {
+   "date": "1942-07-01",
+   "personnel": 10000,
+   "tanks": null,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "第164轻装师于1942年夏增援北非，参加阿拉曼战役后撤至突尼斯。"
+ },
+ {
+  "slug": "8th_guards_army",
+  "name": "8th Guards Army",
+  "nameZh": "第8近卫集团军",
+  "parent": "1st_bel_front",
+  "country": "SUN",
+  "faction": "comintern",
+  "type": "guards_army",
+  "commanders": [
+   "chuikov"
+  ],
+  "period": {
+   "start": "1944-06-22",
+   "end": "1945-05-02"
+  },
+  "path": [
+   {
+    "lat": 53.9,
+    "lng": 27.57,
+    "date": "1944-06-22",
+    "note": "巴格拉季昂(白俄罗斯)"
+   },
+   {
+    "lat": 52.2,
+    "lng": 23.7,
+    "date": "1944-07-20",
+    "note": "布列斯特"
+   },
+   {
+    "lat": 52.23,
+    "lng": 21.01,
+    "date": "1944-08-01",
+    "note": "华沙东郊"
+   },
+   {
+    "lat": 52.3,
+    "lng": 20.5,
+    "date": "1945-01-14",
+    "note": "维斯瓦-奥得河攻势"
+   },
+   {
+    "lat": 52.4,
+    "lng": 16.9,
+    "date": "1945-01-28",
+    "note": "波兹南"
+   },
+   {
+    "lat": 52.59,
+    "lng": 14.65,
+    "date": "1945-02-02",
+    "note": "库斯特林"
+   },
+   {
+    "lat": 52.53,
+    "lng": 14.38,
+    "date": "1945-04-16",
+    "note": "泽洛高地攻坚"
+   },
+   {
+    "lat": 52.52,
+    "lng": 13.4,
+    "date": "1945-04-25",
+    "note": "柏林市中心"
+   },
+   {
+    "lat": 52.52,
+    "lng": 13.4,
+    "date": "1945-05-02",
+    "note": "柏林陷落"
+   }
+  ],
+  "battles": [
+   "bagration",
+   "vistula_oder",
+   "berlin",
+   "seelow_heights"
+  ],
+  "strength": {
+   "date": "1945-01-01",
+   "personnel": 80000,
+   "tanks": 400,
+   "artillery": 1000,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "崔可夫的第8近卫集团军(原第62集团军)从白俄罗斯一路打到柏林，主攻泽洛高地与柏林市中心。"
+ },
+ {
+  "slug": "5th_shock_army",
+  "name": "5th Shock Army",
+  "nameZh": "第5突击集团军",
+  "parent": "1st_bel_front",
+  "country": "SUN",
+  "faction": "comintern",
+  "type": "shock_army",
+  "commanders": [
+   "berzarin"
+  ],
+  "period": {
+   "start": "1944-10-01",
+   "end": "1945-05-02"
+  },
+  "path": [
+   {
+    "lat": 52.23,
+    "lng": 21.01,
+    "date": "1944-10-01",
+    "note": "华沙方向"
+   },
+   {
+    "lat": 52.3,
+    "lng": 20.5,
+    "date": "1945-01-14",
+    "note": "维斯瓦-奥得河攻势"
+   },
+   {
+    "lat": 52.41,
+    "lng": 16.93,
+    "date": "1945-01-28",
+    "note": "波兹南"
+   },
+   {
+    "lat": 52.59,
+    "lng": 14.65,
+    "date": "1945-02-02",
+    "note": "库斯特林"
+   },
+   {
+    "lat": 52.53,
+    "lng": 14.38,
+    "date": "1945-04-16",
+    "note": "泽洛高地"
+   },
+   {
+    "lat": 52.52,
+    "lng": 13.4,
+    "date": "1945-04-23",
+    "note": "柏林市中心"
+   },
+   {
+    "lat": 52.52,
+    "lng": 13.4,
+    "date": "1945-05-02",
+    "note": "柏林陷落"
+   }
+  ],
+  "battles": [
+   "vistula_oder",
+   "berlin",
+   "seelow_heights"
+  ],
+  "strength": {
+   "date": "1945-01-01",
+   "personnel": 70000,
+   "tanks": 300,
+   "artillery": 900,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "别尔扎林的第5突击集团军是柏林主攻部队之一，其司令后任柏林首任城防司令。"
+ },
+ {
+  "slug": "1st_guards_tank_army",
+  "name": "1st Guards Tank Army",
+  "nameZh": "第1近卫坦克集团军",
+  "parent": "1st_bel_front",
+  "country": "SUN",
+  "faction": "comintern",
+  "type": "tank_army",
+  "commanders": [
+   "katukov"
+  ],
+  "period": {
+   "start": "1944-11-01",
+   "end": "1945-05-02"
+  },
+  "path": [
+   {
+    "lat": 52.23,
+    "lng": 21.01,
+    "date": "1944-11-01",
+    "note": "华沙方向"
+   },
+   {
+    "lat": 52.3,
+    "lng": 20.5,
+    "date": "1945-01-14",
+    "note": "维斯瓦-奥得河攻势"
+   },
+   {
+    "lat": 52.41,
+    "lng": 16.93,
+    "date": "1945-01-28",
+    "note": "波兹南"
+   },
+   {
+    "lat": 52.59,
+    "lng": 14.65,
+    "date": "1945-02-02",
+    "note": "库斯特林"
+   },
+   {
+    "lat": 52.53,
+    "lng": 14.38,
+    "date": "1945-04-16",
+    "note": "泽洛高地南翼"
+   },
+   {
+    "lat": 52.5,
+    "lng": 13.3,
+    "date": "1945-04-22",
+    "note": "柏林西郊"
+   },
+   {
+    "lat": 52.52,
+    "lng": 13.4,
+    "date": "1945-05-02",
+    "note": "柏林陷落"
+   }
+  ],
+  "battles": [
+   "vistula_oder",
+   "berlin"
+  ],
+  "strength": {
+   "date": "1945-01-01",
+   "personnel": 50000,
+   "tanks": 700,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "卡图科夫的第1近卫坦克集团军是柏林战役中突入市区的坦克主力。"
+ },
+ {
+  "slug": "2nd_guards_tank_army",
+  "name": "2nd Guards Tank Army",
+  "nameZh": "第2近卫坦克集团军",
+  "parent": "1st_bel_front",
+  "country": "SUN",
+  "faction": "comintern",
+  "type": "tank_army",
+  "commanders": [
+   "bogdanov"
+  ],
+  "period": {
+   "start": "1944-07-01",
+   "end": "1945-05-02"
+  },
+  "path": [
+   {
+    "lat": 52.23,
+    "lng": 21.01,
+    "date": "1944-07-01",
+    "note": "华沙东郊"
+   },
+   {
+    "lat": 52.3,
+    "lng": 20.5,
+    "date": "1945-01-14",
+    "note": "维斯瓦-奥得河攻势"
+   },
+   {
+    "lat": 52.41,
+    "lng": 16.93,
+    "date": "1945-01-28",
+    "note": "波兹南"
+   },
+   {
+    "lat": 52.59,
+    "lng": 14.65,
+    "date": "1945-02-02",
+    "note": "库斯特林"
+   },
+   {
+    "lat": 52.53,
+    "lng": 14.38,
+    "date": "1945-04-16",
+    "note": "泽洛高地北翼"
+   },
+   {
+    "lat": 52.55,
+    "lng": 13.35,
+    "date": "1945-04-22",
+    "note": "柏林北部"
+   },
+   {
+    "lat": 52.52,
+    "lng": 13.4,
+    "date": "1945-05-02",
+    "note": "柏林陷落"
+   }
+  ],
+  "battles": [
+   "vistula_oder",
+   "berlin"
+  ],
+  "strength": {
+   "date": "1945-01-01",
+   "personnel": 50000,
+   "tanks": 650,
+   "artillery": null,
+   "aircraft": null,
+   "ships": null,
+   "note": "近似估计"
+  },
+  "description": "博格丹诺夫的第2近卫坦克集团军从华沙打到柏林，参与城区攻坚。"
+ }
+]

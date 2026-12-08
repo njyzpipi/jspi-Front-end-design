@@ -1,0 +1,6 @@
+GREECE_CRETE : [('wa-axis_occupation_of_greece_b', 'Axis occupation of Greece', 1941), ('wa-battle_of_greece_b', 'Battle of Greece', 1941)]
+MARKET_GARDEN2 : []
+KASSERINE : [('cdb-604', 'KASSERINE PASS', 1943)]
+EL_ALAMEIN_FULL : [('cdb-387', 'EL ALAMEIN II', 1942), ('cdb-389', 'ALAMEIN BRIDGEHEAD EXPANSION', 1942)]
+MONTE_CASSINO : []
+ANZIO_OP : [('cdb-443', 'ANZIO-ALBANO ROAD', 1944), ('cdb-444', 'ANZIO BREAKOUT', 1944)]

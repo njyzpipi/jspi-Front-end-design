@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import * as echarts from 'echarts/core';
-import { GraphChart, HeatmapChart, ScatterChart, TreeChart } from 'echarts/charts';
+import { BarChart, GraphChart, HeatmapChart, ScatterChart, TreeChart } from 'echarts/charts';
 import { GridComponent, LegendComponent, TooltipComponent, VisualMapComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
 import { Alert, Spin } from 'antd';
 
 echarts.use([
+  BarChart,
   GraphChart,
   HeatmapChart,
   ScatterChart,
@@ -33,6 +34,7 @@ export default function EChart({ option, label, onPointClick }) {
     if (!container) return undefined;
 
     let chart;
+    const observer = new ResizeObserver(() => handleResize());
     const handleResize = () => chart?.resize();
     const handleClick = params => clickHandlerRef.current?.(params);
     const handleFinished = () => setReady(true);
@@ -42,14 +44,14 @@ export default function EChart({ option, label, onPointClick }) {
       chartRef.current = chart;
       chart.on('click', handleClick);
       chart.on('finished', handleFinished);
-      window.addEventListener('resize', handleResize);
+      observer.observe(container);
       setError('');
     } catch (initializationError) {
       setError(initializationError.message || '图表初始化失败');
     }
 
     return () => {
-      window.removeEventListener('resize', handleResize);
+      observer.disconnect();
       chart?.off('click', handleClick);
       chart?.off('finished', handleFinished);
       chart?.dispose();

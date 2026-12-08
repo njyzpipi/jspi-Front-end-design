@@ -827,6 +827,13 @@ body {
   gap:5px
 }
 
+.legend-occupation {
+  display: inline-block;
+  width: 10px;
+  height: 8px;
+  background: repeating-linear-gradient(45deg, #a29bb6 0 1px, transparent 1px 3px);
+}
+
 .legend-dot {
   width:5px;
   height:5px;
@@ -2280,12 +2287,12 @@ body {
   inset:0;
   z-index:1;
   pointer-events:none;
-  background:rgba(7,37,70,.18);
+  background:rgba(12,23,37,.075);
   mix-blend-mode:color
 }
 
 .map-vignette {
-  background:radial-gradient(ellipse at 50% 48%,transparent 28%,rgba(2,10,24,.18) 58%,rgba(1,6,16,.68) 100%)
+  background:radial-gradient(ellipse at 50% 47%,transparent 39%,rgba(9,14,20,.10) 68%,rgba(5,10,17,.48) 100%)
 }
 
 .timeline-bar {
@@ -2296,3 +2303,113 @@ body {
 
 .dashboard { bottom:160px }
 .bottom-dock { bottom:70px }
+
+@media (max-width: 760px) {
+  html, body { height: auto; overflow: auto }
+  body { min-width: 0 }
+  .app-shell { --mobile-map-height: clamp(350px, 58svh, 580px); height: auto; min-height: 100svh }
+  .topbar {
+    position: relative;
+    height: auto;
+    min-height: 88px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    padding: 8px 12px;
+  }
+  .header-center, .utc-clock span { display: none }
+  .header-tools { min-width: 0; justify-content: flex-start; gap: 6px }
+  .dashboard {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    padding: 0 10px 103px;
+  }
+  #cesiumContainer { inset: 88px 0 auto; height: var(--mobile-map-height) }
+  .map-vignette, .map-grid { inset: 88px 0 auto; height: var(--mobile-map-height) }
+  .map-hud { order: -1; height: var(--mobile-map-height) }
+  .map-location { top: 8px }
+  .map-controls { top: auto; bottom: 47px; transform: none }
+  .map-scale, .map-credit, .tool-caption { display: none }
+  .map-legend { bottom: 23px; right: 0; gap: 6px }
+  .map-attribution { right: 0 }
+  .bottom-dock { position: static; height: auto; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 8px }
+  .timeline-bar {
+    height: 96px;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 4px 8px;
+    padding: 6px 10px;
+  }
+  .timeline-heading { min-width: 0 }
+  .timeline-track-wrap { min-width: 0 }
+  .timeline-ticks { display: none }
+  .timeline-range { grid-column: 1 / -1; justify-content: space-between; gap: 2px }
+  .timeline-range .range-chip.ant-btn { width: auto; flex: 1; padding-inline: 1px }
+}
+
+/* The archive and index sit above the map and scroll independently. */
+.orbit-dashboard { bottom: 84px }
+.orbit-index-panel, .orbit-dossier-panel { padding: 14px; min-height: 0; overflow: auto }
+.orbit-index-panel { display: grid; gap: 9px }
+.orbit-index-panel h2, .orbit-analysis-panel h2 { font-size: 15px; margin: 0 }
+.orbit-index-panel h2 span, .orbit-analysis-panel h2 small { margin-left: 6px; color: #80c4dc }
+.orbit-index-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px }
+.orbit-index-panel .ant-table { background: transparent }
+.orbit-index-panel .ant-table-cell { padding: 0 !important }
+.orbit-event {
+  display: grid; width: 100%; gap: 4px; padding: 9px 10px 9px 12px; text-align: left;
+  border: 0; border-left: 2px solid #6ab6d1; background: transparent; color: #e0edf7; cursor: pointer;
+}
+.orbit-event.event-military { border-left-color: #bf7268 }
+.orbit-event.event-political { border-left-color: #ca9b64 }
+.orbit-event b { font-size: 13px; overflow-wrap: anywhere }
+.orbit-event small, .orbit-dossier small, .orbit-flow small, .orbit-muted { color: #a4bdd2; font-size: 11px }
+.orbit-event[aria-current], .orbit-event:hover { background: #19374b }
+.orbit-dossier h2 { font: 600 22px/1.35 'Noto Serif SC','Songti SC',serif; margin: 5px 0 }
+.orbit-dossier h4, .orbit-flow h4 { font-size: 14px; margin: 10px 0 4px }
+.orbit-dossier p, .orbit-flow p { line-height: 1.65; overflow-wrap: anywhere }
+.orbit-dossier-kicker { color: #82c5df; font-size: 11px }
+.orbit-dossier .ant-tabs-content { min-width: 0 }
+.orbit-reference-list { padding-left: 18px; overflow-wrap: anywhere }
+.orbit-reference-list li { margin-block: 6px }
+.orbit-reference-list a { color: #83d2ef }
+.orbit-phase-list { margin-top: 16px }
+.orbit-facts { margin: 0; display: grid; gap: 7px }
+.orbit-facts div { padding: 6px 9px; background: rgba(99,160,197,.09) }
+.orbit-facts dt { font-weight: 600 }
+.orbit-facts dd { margin: 2px 0 0 }
+.orbit-range-chart { margin-block: 12px }
+.orbit-range-chart .analysis-chart-frame { height: 148px }
+.orbit-mobile-open.ant-btn { display: none }
+.orbit-timeline { display: grid; grid-template-columns: 132px minmax(0,1fr) 100px; gap: 12px; align-items: center }
+.orbit-timeline-date { display: flex; gap: 7px; align-items: center; color: #a9ddf3; font-variant-numeric: tabular-nums }
+.orbit-density .analysis-chart-frame { height: 26px; border: 0; background: transparent; overflow: visible }
+.orbit-timeline .timeline-track-wrap { padding: 0 }
+.orbit-map-inspection, .orbit-layer-error { position: absolute; z-index: 4; left: 45px; bottom: 65px; width: min(230px, calc(100% - 60px)); padding: 9px; pointer-events: auto }
+.orbit-map-inspection button { float: right }
+.orbit-map-inspection small { display: block; color: #d3b786 }
+.orbit-map-inspection p { margin: 5px 0 0 }
+.orbit-map-sources { margin: 5px 0 0; padding-left: 16px; color: #a4bdd2; font-size: 10px; line-height: 1.5 }
+.orbit-map-sources a { color: #83d2ef }
+.orbit-line-solid, .orbit-line-dash, .orbit-line-track { display: inline-block; vertical-align: middle; width: 13px; margin-right: 4px; border-top: 2px solid #f59573 }
+.orbit-line-dash { border-top-style: dashed }
+.orbit-line-track { border-color: #79cce5 }
+.orbit-control-band { display: inline-block; width: 13px; height: 7px; margin-right: 4px; vertical-align: middle; background: rgba(238,118,94,.2); border: 1px solid rgba(238,118,94,.62) }
+.orbit-change-area { display: inline-block; width: 13px; height: 7px; margin-right: 4px; vertical-align: middle; background: rgba(226,172,97,.28); border: 1px solid rgba(226,172,97,.65) }
+.orbit-intelligence-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px }
+.orbit-analysis-panel { padding: 14px; min-width: 0 }
+.orbit-analysis-panel .analysis-chart-frame { height: 240px; margin: 10px 0 }
+.orbit-flow-picker { max-height: 172px; display: grid; overflow: auto; margin: 8px 0 }
+.orbit-flow-picker .ant-btn { width: 100%; text-align: left; white-space: normal; height: auto; min-height: 30px }
+.orbit-flow { margin: 10px 0; border-top: 1px solid rgba(112,187,220,.25); padding-top: 9px }
+.orbit-flow .ant-descriptions { margin-top: 7px }
+.orbit-flow .ant-btn-link { padding-inline: 0; margin-right: 9px; white-space: normal; height: auto; text-align: left }
+@media (max-width: 760px) {
+  .orbit-desktop-dossier { display: none }
+  .orbit-mobile-open.ant-btn { display: block; pointer-events: auto; order: -1 }
+  .orbit-timeline { height: 75px; grid-template-columns: 79px minmax(0,1fr) 75px; gap: 7px }
+  .orbit-timeline-date { flex-direction: column; gap: 2px; align-items: flex-start }
+  .orbit-intelligence-grid { grid-template-columns: minmax(0,1fr) }
+  .orbit-intelligence .analysis-filters { flex-wrap: wrap }
+  .orbit-analysis-panel .analysis-chart-frame { height: 200px }
+  .orbit-index-panel { margin-top: 8px }
+}

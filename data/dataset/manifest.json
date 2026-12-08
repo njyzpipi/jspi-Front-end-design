@@ -10,32 +10,36 @@
    "url": "https://doi.org/10.5281/zenodo.23928303",
    "license": "CC0 / Public Domain"
   },
+  "curated": {
+   "note": "手工整理中日战场战役 + 军/师级单位轨迹"
+  },
   "seed": {
    "note": "手工整理 + web_search 校验"
   }
  },
  "counts": {
-  "battles": 553,
+  "battles": 632,
   "battles_by_source": {
    "waratlas": 361,
-   "cdb90": 192
+   "cdb90": 192,
+   "curated": 79
   },
   "battles_by_theater": {
-   "china": 34,
-   "europe": 58,
+   "china": 74,
+   "europe": 65,
    "eastern_front": 173,
    "mediterranean": 132,
    "western_front": 97,
-   "pacific": 58,
-   "atlantic": 1
+   "pacific": 78,
+   "atlantic": 13
   },
   "battles_by_outcome": {
-   "draw": 41,
-   "axis_victory": 159,
+   "draw": 52,
+   "axis_victory": 169,
    "null": 30,
-   "allied_victory": 205,
+   "allied_victory": 236,
    "soviet_victory": 93,
-   "japanese_victory": 25
+   "japanese_victory": 52
   },
   "countries": 34,
   "leaders": 51,
@@ -43,8 +47,12 @@
   "operations": 14,
   "intel_events": 49,
   "army_groups": 23,
+  "units": 37,
   "weapons": 54,
-  "timeline": 639,
+  "frontlines": 6,
+  "battle_processes": 632,
+  "intel_flow": 55,
+  "timeline": 755,
   "people": 8406,
   "sources": 19020
  }

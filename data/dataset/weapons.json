@@ -9,9 +9,13 @@
   "specs": {
    "weight_t": 57,
    "main_gun": "88mm KwK 36",
+   "caliber_mm": 88,
    "armor_mm": "100–120",
+   "penetration_mm": 120,
+   "speed_kmh": 38,
+   "range_km": 195,
    "crew": 5,
-   "speed_kmh": 38
+   "production": 1347
   },
   "description": "德军标志性重型坦克，88 炮威力巨大，装甲厚重，但机动性差、故障率高。"
  },
@@ -25,9 +29,13 @@
   "specs": {
    "weight_t": 70,
    "main_gun": "88mm KwK 43",
+   "caliber_mm": 88,
    "armor_mm": "150–185",
+   "penetration_mm": 200,
+   "speed_kmh": 38,
+   "range_km": 170,
    "crew": 5,
-   "speed_kmh": 38
+   "production": 489
   },
   "description": "二战装甲最厚重坦克之一，产量约 490 辆，可靠性差。"
  },
@@ -41,9 +49,13 @@
   "specs": {
    "weight_t": 45,
    "main_gun": "75mm KwK 42",
+   "caliber_mm": 75,
    "armor_mm": "80–120",
+   "penetration_mm": 150,
+   "speed_kmh": 55,
+   "range_km": 200,
    "crew": 5,
-   "speed_kmh": 55
+   "production": 6000
   },
   "description": "为克制 T-34 设计，火力装甲均衡，库尔斯克首次参战。"
  },
@@ -57,9 +69,13 @@
   "specs": {
    "weight_t": 25,
    "main_gun": "75mm KwK 40",
+   "caliber_mm": 75,
    "armor_mm": "50–80",
+   "penetration_mm": 100,
+   "speed_kmh": 42,
+   "range_km": 200,
    "crew": 5,
-   "speed_kmh": 42
+   "production": 8500
   },
   "description": "德军战争全程主力，产量最多，升级潜力强。"
  },
@@ -73,27 +89,35 @@
   "specs": {
    "weight_t": 24,
    "main_gun": "75mm StuK 40",
+   "caliber_mm": 75,
    "armor_mm": "80",
+   "penetration_mm": 100,
+   "speed_kmh": 40,
+   "range_km": 155,
    "crew": 4,
-   "speed_kmh": 40
+   "production": 9400
   },
   "description": "无炮塔突击炮，反装甲战绩突出，产量约 9400 辆。"
  },
  {
   "slug": "t34",
-  "name": "T-34",
+  "name": "T-34 (76)",
   "nameZh": "T-34 中型坦克",
   "category": "tank",
   "country": "SUN",
   "year": 1940,
   "specs": {
    "weight_t": 26,
-   "main_gun": "76.2mm / 85mm",
+   "main_gun": "76.2mm F-34",
+   "caliber_mm": 76.2,
    "armor_mm": "45–90 倾斜",
+   "penetration_mm": 70,
+   "speed_kmh": 55,
+   "range_km": 400,
    "crew": 4,
-   "speed_kmh": 55
+   "production": 35000
   },
-  "description": "二战最佳中型坦克之一，倾斜装甲+宽履带，产量超 8 万辆。"
+  "description": "二战最佳中型坦克之一，倾斜装甲+宽履带，产量超 3.5 万辆。"
  },
  {
   "slug": "t34_85",
@@ -105,9 +129,13 @@
   "specs": {
    "weight_t": 32,
    "main_gun": "85mm ZiS-S-53",
+   "caliber_mm": 85,
    "armor_mm": "45–90",
+   "penetration_mm": 110,
+   "speed_kmh": 55,
+   "range_km": 360,
    "crew": 5,
-   "speed_kmh": 55
+   "production": 22000
   },
   "description": "换装 85mm 炮与三人炮塔，弥补早期 T-34 缺陷。"
  },
@@ -121,9 +149,13 @@
   "specs": {
    "weight_t": 45,
    "main_gun": "76.2mm",
+   "caliber_mm": 76.2,
    "armor_mm": "75–90",
+   "penetration_mm": 70,
+   "speed_kmh": 35,
+   "range_km": 250,
    "crew": 5,
-   "speed_kmh": 35
+   "production": 5000
   },
   "description": "战争初期装甲最厚的苏联重型坦克，德 37mm 炮无法击穿。"
  },
@@ -137,9 +169,13 @@
   "specs": {
    "weight_t": 46,
    "main_gun": "122mm D-25T",
+   "caliber_mm": 122,
    "armor_mm": "120",
+   "penetration_mm": 160,
+   "speed_kmh": 37,
+   "range_km": 240,
    "crew": 4,
-   "speed_kmh": 37
+   "production": 3400
   },
   "description": "斯大林重型坦克，122 炮威力巨大，柏林战役主力。"
  },
@@ -153,9 +189,13 @@
   "specs": {
    "weight_t": 30,
    "main_gun": "75mm / 76mm",
+   "caliber_mm": 76.2,
    "armor_mm": "51–76",
+   "penetration_mm": 90,
+   "speed_kmh": 48,
+   "range_km": 190,
    "crew": 5,
-   "speed_kmh": 48
+   "production": 49000
   },
   "description": "盟军主力，可靠量产，产量近 5 万辆，但装甲火力逊于虎豹。"
  },
@@ -169,9 +209,13 @@
   "specs": {
    "weight_t": 42,
    "main_gun": "90mm M3",
+   "caliber_mm": 90,
    "armor_mm": "102",
+   "penetration_mm": 160,
+   "speed_kmh": 48,
+   "range_km": 160,
    "crew": 5,
-   "speed_kmh": 48
+   "production": 2200
   },
   "description": "美军战末重型坦克，少数参战欧洲。"
  },
@@ -185,9 +229,13 @@
   "specs": {
    "weight_t": 39,
    "main_gun": "75mm",
+   "caliber_mm": 75,
    "armor_mm": "102",
+   "penetration_mm": 90,
+   "speed_kmh": 24,
+   "range_km": 145,
    "crew": 5,
-   "speed_kmh": 24
+   "production": 5600
   },
   "description": "英国重型步兵坦克，装甲厚但速度慢，诺曼底清障先锋。"
  },
@@ -201,9 +249,13 @@
   "specs": {
    "weight_t": 28,
    "main_gun": "75mm",
+   "caliber_mm": 75,
    "armor_mm": "76",
+   "penetration_mm": 90,
+   "speed_kmh": 64,
+   "range_km": 280,
    "crew": 5,
-   "speed_kmh": 64
+   "production": 4000
   },
   "description": "英国快速巡洋坦克，诺曼底后西线主力。"
  },
@@ -217,9 +269,13 @@
   "specs": {
    "weight_t": 15,
    "main_gun": "57mm",
+   "caliber_mm": 57,
    "armor_mm": "25",
+   "penetration_mm": 30,
+   "speed_kmh": 38,
+   "range_km": 210,
    "crew": 4,
-   "speed_kmh": 38
+   "production": 2100
   },
   "description": "日本陆军主力中型坦克，装甲薄弱，逊于盟军。"
  },
@@ -233,9 +289,13 @@
   "specs": {
    "weight_t": 7.4,
    "main_gun": "37mm",
+   "caliber_mm": 37,
    "armor_mm": "12",
+   "penetration_mm": 25,
+   "speed_kmh": 45,
+   "range_km": 250,
    "crew": 3,
-   "speed_kmh": 45
+   "production": 2300
   },
   "description": "日本轻型坦克，太平洋与东南亚广泛使用。"
  },
@@ -250,8 +310,11 @@
    "role": "fighter",
    "engine": "DB 605",
    "speed_kmh": 640,
+   "range_km": 850,
    "ceiling_m": 12000,
-   "armament": "2×MG131 + 1×MK108"
+   "climb_rate_ms": 17,
+   "armament": "2×MG131 + 1×MK108",
+   "production": 33984
   },
   "description": "德国空军主力战斗机，全战期服役，产量约 3.4 万架。"
  },
@@ -266,8 +329,11 @@
    "role": "fighter",
    "engine": "BMW 801",
    "speed_kmh": 656,
+   "range_km": 800,
    "ceiling_m": 11400,
-   "armament": "2×MG151 + 2×MG131"
+   "climb_rate_ms": 15,
+   "armament": "2×MG151 + 2×MG131",
+   "production": 20000
   },
   "description": "德国空军强击战斗机，对地攻击与空战俱佳。"
  },
@@ -281,8 +347,10 @@
   "specs": {
    "role": "dive_bomber",
    "speed_kmh": 390,
+   "range_km": 500,
    "bomb_kg": 1800,
-   "armament": "2×MG17"
+   "armament": "2×MG17",
+   "production": 6500
   },
   "description": "闪击战象征，俯冲精确轰炸，装备耶利哥号角。"
  },
@@ -296,7 +364,9 @@
   "specs": {
    "role": "bomber",
    "speed_kmh": 510,
-   "bomb_kg": 3000
+   "range_km": 2430,
+   "bomb_kg": 3000,
+   "production": 15000
   },
   "description": "德国主力双发轰炸机，用途广泛。"
  },
@@ -310,8 +380,11 @@
   "specs": {
    "role": "jet_fighter",
    "speed_kmh": 870,
+   "range_km": 1050,
    "ceiling_m": 11450,
-   "armament": "4×MK108"
+   "climb_rate_ms": 20,
+   "armament": "4×MK108",
+   "production": 1433
   },
   "description": "世界首款实战喷气战斗机，速度远超盟军，但生产与燃油受限。"
  },
@@ -326,8 +399,11 @@
    "role": "fighter",
    "engine": "Merlin",
    "speed_kmh": 595,
+   "range_km": 1840,
    "ceiling_m": 11300,
-   "armament": "8×.303 / 2×20mm"
+   "climb_rate_ms": 13.5,
+   "armament": "8×.303 / 2×20mm",
+   "production": 20351
   },
   "description": "不列颠空战主力，英国标志性战机。"
  },
@@ -341,7 +417,10 @@
   "specs": {
    "role": "fighter",
    "speed_kmh": 547,
-   "armament": "8×.303"
+   "range_km": 965,
+   "ceiling_m": 10900,
+   "armament": "8×.303",
+   "production": 14487
   },
   "description": "不列颠空战击落德军机最多，稳定可靠。"
  },
@@ -355,7 +434,9 @@
   "specs": {
    "role": "heavy_bomber",
    "bomb_kg": 6350,
-   "speed_kmh": 462
+   "speed_kmh": 462,
+   "range_km": 4073,
+   "production": 7377
   },
   "description": "英国战略轰炸主力，执行'惩罚行动'轰炸鲁尔水坝。"
  },
@@ -370,8 +451,11 @@
    "role": "fighter",
    "engine": "Merlin",
    "speed_kmh": 703,
+   "range_km": 2655,
    "ceiling_m": 12800,
-   "range_km": 2655
+   "climb_rate_ms": 16.3,
+   "armament": "6×.50",
+   "production": 15586
   },
   "description": "远程护航战斗机，使战略轰炸全程护航成为可能。"
  },
@@ -385,7 +469,10 @@
   "specs": {
    "role": "fighter_bomber",
    "speed_kmh": 697,
-   "armament": "8×.50"
+   "range_km": 1290,
+   "ceiling_m": 12800,
+   "armament": "8×.50",
+   "production": 15686
   },
   "description": "重型战斗轰炸机，对地攻击凶猛。"
  },
@@ -400,7 +487,9 @@
    "role": "heavy_bomber",
    "bomb_kg": 3600,
    "speed_kmh": 462,
-   "armament": "13×.50"
+   "range_km": 3219,
+   "armament": "13×.50",
+   "production": 12731
   },
   "description": "美国第 8 航空队主力，昼间战略轰炸德国。"
  },
@@ -415,7 +504,8 @@
    "role": "heavy_bomber",
    "bomb_kg": 9072,
    "speed_kmh": 574,
-   "range_km": 5230
+   "range_km": 5230,
+   "production": 3970
   },
   "description": "远程战略轰炸机，投放原子弹'小男孩'与'胖子'。"
  },
@@ -430,7 +520,9 @@
    "role": "fighter",
    "speed_kmh": 533,
    "range_km": 3105,
-   "armament": "2×20mm + 2×7.7mm"
+   "ceiling_m": 10000,
+   "armament": "2×20mm + 2×7.7mm",
+   "production": 10939
   },
   "description": "太平洋战争初期最强舰载机，机动性极佳但防护薄弱。"
  },
@@ -444,7 +536,9 @@
   "specs": {
    "role": "ground_attack",
    "speed_kmh": 414,
-   "armament": "2×23mm + 炸弹/火箭"
+   "range_km": 720,
+   "armament": "2×23mm + 炸弹/火箭",
+   "production": 36183
   },
   "description": "'飞行坦克'，产量约 3.6 万架，苏军对地攻击主力。"
  },
@@ -458,7 +552,9 @@
   "specs": {
    "role": "fighter",
    "speed_kmh": 600,
-   "armament": "20mm + 2×12.7mm"
+   "range_km": 875,
+   "armament": "20mm + 2×12.7mm",
+   "production": 16769
   },
   "description": "苏军东线主力战斗机，产量巨大。"
  },
@@ -471,9 +567,11 @@
   "year": 1941,
   "specs": {
    "displacement_t": 72808,
+   "length_m": 263,
    "main_gun": "9×460mm",
+   "armor_mm": 410,
    "speed_kt": 27,
-   "length_m": 263
+   "production": 2
   },
   "description": "史上最大战列舰，460mm 主炮，1945-04 冲绳特攻被击沉。"
  },
@@ -486,9 +584,11 @@
   "year": 1940,
   "specs": {
    "displacement_t": 50900,
+   "length_m": 251,
    "main_gun": "8×380mm",
+   "armor_mm": 320,
    "speed_kt": 30,
-   "length_m": 251
+   "production": 2
   },
   "description": "德国海军旗舰，1941-05 击沉胡德号后被围歼。"
  },
@@ -501,8 +601,11 @@
   "year": 1943,
   "specs": {
    "displacement_t": 57000,
+   "length_m": 270,
    "main_gun": "9×406mm",
-   "speed_kt": 33
+   "armor_mm": 310,
+   "speed_kt": 33,
+   "production": 4
   },
   "description": "美国高速战列舰，护航航母舰队与炮击支援。"
  },
@@ -516,7 +619,8 @@
   "specs": {
    "displacement_t": 36380,
    "aircraft": 90,
-   "speed_kt": 33
+   "speed_kt": 33,
+   "production": 24
   },
   "description": "美国太平洋舰队主力航母，量产 24 艘。"
  },
@@ -530,7 +634,8 @@
   "specs": {
    "displacement_t": 2500,
    "main_gun": "5×127mm",
-   "speed_kt": 36
+   "speed_kt": 36,
+   "production": 175
   },
   "description": "二战美国主力驱逐舰，产量 175 艘。"
  },
@@ -544,7 +649,9 @@
   "specs": {
    "displacement_t": 769,
    "torpedo_tubes": 5,
-   "speed_kt": 17.7
+   "speed_kt": 17.7,
+   "range_km": 15700,
+   "production": 703
   },
   "description": "大西洋狼群主力潜艇，产量约 700 艘。"
  },
@@ -558,7 +665,8 @@
   "specs": {
    "displacement_t": 1819,
    "speed_kt": 17,
-   "submerged_kt": 17
+   "submerged_kt": 17,
+   "production": 118
   },
   "description": "电动潜艇先驱，水下高速，投产过晚未及参战。"
  },
@@ -572,7 +680,9 @@
   "specs": {
    "displacement_t": 2424,
    "torpedo_tubes": 10,
-   "speed_kt": 20
+   "speed_kt": 21,
+   "range_km": 20000,
+   "production": 77
   },
   "description": "美军太平洋破交主力，沉重打击日本航运。"
  },
@@ -584,9 +694,11 @@
   "country": "DEU",
   "year": 1942,
   "specs": {
-   "caliber": "7.92mm",
+   "caliber": "7.92×57mm",
    "rate_of_fire_rpm": 1200,
-   "weight_kg": 11.6
+   "muzzle_velocity_ms": 740,
+   "weight_kg": 11.6,
+   "production": 400000
   },
   "description": "'希特勒的电锯'，射速极高，德国步兵班核心火力。"
  },
@@ -599,7 +711,9 @@
   "year": 1944,
   "specs": {
    "caliber": "7.92×33mm Kurz",
-   "rate_of_fire_rpm": 500
+   "rate_of_fire_rpm": 500,
+   "muzzle_velocity_ms": 685,
+   "production": 425000
   },
   "description": "世界首款大规模装备的突击步枪，开创中间威力弹概念。"
  },
@@ -613,7 +727,9 @@
   "specs": {
    "caliber": "7.62×25mm",
    "rate_of_fire_rpm": 900,
-   "magazine": "71 发弹鼓"
+   "muzzle_velocity_ms": 488,
+   "magazine": "71 发弹鼓",
+   "production": 6000000
   },
   "description": "苏军步兵标志性冲锋枪，产量约 600 万支。"
  },
@@ -626,7 +742,9 @@
   "year": 1891,
   "specs": {
    "caliber": "7.62×54mmR",
-   "magazine": 5
+   "muzzle_velocity_ms": 865,
+   "magazine": 5,
+   "production": 37000000
   },
   "description": "苏军主力栓动步枪，配刺刀，产量巨大。"
  },
@@ -639,8 +757,10 @@
   "year": 1936,
   "specs": {
    "caliber": ".30-06",
+   "muzzle_velocity_ms": 853,
    "magazine": 8,
-   "semi_auto": true
+   "semi_auto": true,
+   "production": 5400000
   },
   "description": "美军标准半自动步枪，'最伟大的战斗装备'。"
  },
@@ -653,7 +773,9 @@
   "year": 1942,
   "specs": {
    "caliber": ".30 Carbine",
-   "magazine": 15
+   "muzzle_velocity_ms": 607,
+   "magazine": 15,
+   "production": 6100000
   },
   "description": "美军辅助人员配发，轻便半自动。"
  },
@@ -666,7 +788,9 @@
   "year": 1921,
   "specs": {
    "caliber": ".45 ACP",
-   "rate_of_fire_rpm": 600
+   "rate_of_fire_rpm": 600,
+   "muzzle_velocity_ms": 285,
+   "production": 1500000
   },
   "description": "'芝加哥打字机'，盟军广泛装备。"
  },
@@ -679,7 +803,9 @@
   "year": 1941,
   "specs": {
    "caliber": ".303 British",
-   "magazine": 10
+   "muzzle_velocity_ms": 744,
+   "magazine": 10,
+   "production": 17000000
   },
   "description": "英军主力栓动步枪，射速快。"
  },
@@ -692,7 +818,10 @@
   "year": 1941,
   "specs": {
    "caliber": "9×19mm",
-   "magazine": 32
+   "rate_of_fire_rpm": 500,
+   "muzzle_velocity_ms": 365,
+   "magazine": 32,
+   "production": 4600000
   },
   "description": "英国廉价冲锋枪，大规模装备空降兵与抵抗组织。"
  },
@@ -705,7 +834,9 @@
   "year": 1905,
   "specs": {
    "caliber": "6.5×50mm / 7.7×58mm",
-   "magazine": 5
+   "muzzle_velocity_ms": 762,
+   "magazine": 5,
+   "production": 3500000
   },
   "description": "日本陆军标准栓动步枪。"
  },
@@ -718,7 +849,9 @@
   "year": 1935,
   "specs": {
    "caliber": "7.92×57mm",
-   "magazine": 5
+   "muzzle_velocity_ms": 760,
+   "magazine": 5,
+   "production": 14500000
   },
   "description": "德军主力栓动步枪，产量超 1400 万支。"
  },
@@ -731,7 +864,9 @@
   "year": 1936,
   "specs": {
    "caliber": "88mm",
-   "range_km": 14.8
+   "range_km": 14.8,
+   "armor_penetration_mm": 132,
+   "production": 21000
   },
   "description": "'八十八'双用途炮，反坦克威力闻名，虎式同源。"
  },
@@ -744,7 +879,9 @@
   "year": 1942,
   "specs": {
    "caliber": "75mm",
-   "armor_penetration_mm": "130@500m"
+   "range_km": 7.7,
+   "armor_penetration_mm": "130@500m",
+   "production": 23000
   },
   "description": "德军主力反坦克炮。"
  },
@@ -757,7 +894,9 @@
   "year": 1941,
   "specs": {
    "caliber": "132mm",
-   "rockets": 16
+   "range_km": 8.5,
+   "rockets": 16,
+   "production": 10000
   },
   "description": "苏军多管火箭炮，齐射覆盖面积杀伤，'斯大林管风琴'。"
  },
@@ -770,7 +909,8 @@
   "year": 1941,
   "specs": {
    "caliber": "105mm",
-   "range_km": 11
+   "range_km": 11.27,
+   "production": 10200
   },
   "description": "美军师属标准榴弹炮。"
  },
@@ -783,7 +923,8 @@
   "year": 1940,
   "specs": {
    "caliber": "87.6mm",
-   "range_km": 12.25
+   "range_km": 12.25,
+   "production": 12000
   },
   "description": "英军主力野战炮。"
  }

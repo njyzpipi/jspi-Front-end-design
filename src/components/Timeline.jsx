@@ -1,64 +1,59 @@
-import { Button } from 'antd';
+import { Button, Select } from 'antd';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { firstMonth, lastMonth, monthNumber, monthAt } from '../data/orbit.js';
 
-const firstMonth = '1937-07';
-const lastMonth = '1945-09';
-const monthIndex = month => {
-  const [year, monthNumber] = String(month).split('-').map(Number);
-  if (!Number.isFinite(monthNumber)) return year * 12;
-  return year * 12 + monthNumber - 1;
-};
-const monthAtIndex = index => `${Math.floor(index / 12)}-${String(index % 12 + 1).padStart(2, '0')}`;
-const monthCount = monthIndex(lastMonth) - monthIndex(firstMonth) + 1;
-const years = Array.from({ length: 9 }, (_, index) => 1937 + index);
+const EChart = lazy(() => import('./EChart.jsx'));
+const first = monthNumber(firstMonth);
+const last = monthNumber(lastMonth);
+const months = Array.from({ length: last - first + 1 }, (_, index) => monthAt(first + index));
+const years = [...new Set(months.map(month => month.slice(0, 4)))].map(year => ({ value: year, label: year + ' 年' }));
 
-export default function Timeline({ value, onChange, eventCount }) {
-  const progress = `${(monthIndex(value) - monthIndex(firstMonth)) / (monthCount - 1) * 100}%`;
+export default function Timeline({ value, onChange, events, eventCount }) {
+  const [playing, setPlaying] = useState(false);
+  const position = monthNumber(value);
+  useEffect(() => {
+    if (!playing) return undefined;
+    const timer = setTimeout(() => {
+      if (position === last) setPlaying(false);
+      else onChange(monthAt(position + 1));
+    }, 850);
+    return () => clearTimeout(timer);
+  }, [playing, position, onChange]);
+
+  const option = useMemo(() => {
+    const counts = Array(months.length).fill(0);
+    for (const event of events) counts[monthNumber(event.time) - first]++;
+    return {
+      animation: false, grid: { top: 0, bottom: 0, left: 0, right: 0 },
+      tooltip: { trigger: 'axis' },
+      xAxis: { type: 'category', data: months, show: false },
+      yAxis: { type: 'value', show: false },
+      series: [{ name: '新发生事件', type: 'bar', data: counts, itemStyle: { color: '#4da6cb' } }]
+    };
+  }, [events]);
 
   return (
-    <footer className="timeline-bar" aria-label="事件发生年月筛选">
-      <div className="timeline-heading">
-        <div className="timeline-current">
-          <b>事件截止日期 · 选择年月</b>
-          <strong>{String(value).replace('-', ' / ')}</strong>
-        </div>
+    <footer className="timeline-bar orbit-timeline" aria-label="历史月份回放">
+      <div className="orbit-timeline-date">
+        <Button size="small" onClick={() => {
+          if (!playing && position === last) onChange(firstMonth);
+          setPlaying(!playing);
+        }}>{playing ? '暂停' : '播放'}</Button>
+        <strong>{value}</strong>
       </div>
       <div className="timeline-track-wrap">
-        <div className="timeline-ticks" aria-hidden="true">
-          {years.map((year, index) => (
-            <span key={year} style={{ left: `${((monthIndex(`${year}-01`) - monthIndex(firstMonth)) / (monthCount - 1)) * 100}%` }}>{year}</span>
-          ))}
+        <div className="orbit-density">
+          <Suspense fallback={null}><EChart option={option} label="各月新发生事件数" onPointClick={params => onChange(params.name)} /></Suspense>
         </div>
-        <div className="timeline-track" style={{ '--timeline-value': progress }}>
+        <div className="timeline-track" style={{ '--timeline-value': (position - first) / (last - first) * 100 + '%' }}>
           <div className="timeline-progress" />
-          <input
-            id="timeSlider"
-            type="range"
-            min={0}
-            max={monthCount - 1}
-            step="1"
-            value={monthIndex(value) - monthIndex(firstMonth)}
-            onChange={event => onChange(monthAtIndex(monthIndex(firstMonth) + Number(event.target.value)))}
-            aria-label="选择事件截止年月"
-            aria-valuetext={`情报截止 ${String(value).replace('-', '年')}月，共 ${eventCount} 个已知节点`}
-          />
-        </div>
-        <div className="timeline-events" aria-hidden="true">
-          {years.flatMap(year => Array.from({ length: 12 }, (_, index) => `${year}-${String(index + 1).padStart(2, '0')}`)).filter(month => month >= firstMonth && month <= lastMonth).map(month => <i key={month} className={month === value ? 'hot' : ''} style={{ '--x': `${(monthIndex(month) - monthIndex(firstMonth)) / (monthCount - 1) * 100}%` }} />)}
+          <input id="timeSlider" type="range" min={0} max={last - first} value={position - first}
+            aria-label="选择历史月份" aria-valuetext={value + '，' + eventCount + ' 条事件'}
+            onChange={event => onChange(monthAt(first + Number(event.target.value)))} />
         </div>
       </div>
-      <div className="timeline-range" aria-label="快捷选择年份">
-        {years.map(year => (
-          <Button
-            key={year}
-            className="range-chip"
-            type={Number(String(value).slice(0, 4)) === year ? 'primary' : 'text'}
-            aria-pressed={Number(String(value).slice(0, 4)) === year}
-            onClick={() => onChange(`${year}-${year === 1937 ? '07' : year === 1945 ? '09' : '01'}`)}
-          >
-            {year}
-          </Button>
-        ))}
-      </div>
+      <Select size="small" aria-label="跳转年份" value={value.slice(0, 4)} options={years}
+        onChange={year => onChange(year === firstMonth.slice(0, 4) ? firstMonth : year + '-01')} />
     </footer>
   );
 }

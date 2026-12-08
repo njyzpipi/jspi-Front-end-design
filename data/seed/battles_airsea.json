@@ -1,0 +1,316 @@
+[
+  {"id":"atl-001","source":"curated","title":"Battle of the River Plate","nameZh":"拉普拉塔河口海战","aliases":["普雷特河海战"],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"大西洋海战","theater":"atlantic","dateStart":"1939-12-13","dateEnd":"1939-12-17","dateDisplay":"1939年12月13日–17日","year":1939,"location":"拉普拉塔河口","coords":{"lat":-35.0,"lng":-56.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"}],"side":"attacker","rawSide":"皇家海军南美分舰队","strengthLow":1600,"strengthHigh":1600,"strengthConfidence":"estimate","casualtiesLow":72,"casualtiesHigh":72,"casualtiesConfidence":"estimate","units":"重巡洋舰1轻巡2","commanders":["Harwood"],"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"defender","rawSide":"德国海军","strengthLow":1100,"strengthHigh":1100,"strengthConfidence":"estimate","casualtiesLow":36,"casualtiesHigh":36,"casualtiesConfidence":"estimate","units":"袖珍战列舰格拉夫·斯佩海军上将号","commanders":["Langsdorff"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Harwood","side":"英国","rank":"准将"}],
+   "result":{"outcome":"allied_victory","summary":"格拉夫·斯佩号被迫自沉","source":"curated"},
+   "intensity":3,"significance":"二战首场海战，德国水面袭击舰被逼入中立港自沉。","narrative":"三艘英国巡洋舰在拉普拉塔河口围攻德国袖珍战列舰格拉夫·斯佩号，12月17日舰长兰斯多夫在蒙得维的亚港外自沉战舰并自杀。","sources":["《大西洋海战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"atl-002","source":"curated","title":"Operation Weserübung (Naval)","nameZh":"威悉演习海战","aliases":["挪威海战"],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"大西洋海战","theater":"atlantic","dateStart":"1940-04-08","dateEnd":"1940-04-13","dateDisplay":"1940年4月8日–13日","year":1940,"location":"挪威海域","coords":{"lat":64.0,"lng":8.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"}],"side":"attacker","rawSide":"皇家海军本土舰队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":null,"commanders":["Whitworth"],"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"defender","rawSide":"德国海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":null,"commanders":["Raeder"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Whitworth","side":"英国","rank":"中将"}],
+   "result":{"outcome":"axis_victory","summary":"德军占领挪威，但损失重巡布吕歇尔号","source":"curated"},
+   "intensity":4,"significance":"德军以水面舰队强攻挪威成功，但布吕歇尔号在奥斯陆峡湾被岸炮击沉。","narrative":"德军登陆挪威，4月9日重巡洋舰布吕歇尔号在奥斯陆峡湾被挪威岸炮与鱼雷击沉，英德在纳尔维克外海两度交战。","sources":["《挪威战役》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"atl-003","source":"curated","title":"Dunkirk Evacuation (Naval)","nameZh":"敦刻尔克大撤退","aliases":["发电机行动"],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"大西洋海战","theater":"atlantic","dateStart":"1940-05-26","dateEnd":"1940-06-04","dateDisplay":"1940年5月26日–6月4日","year":1940,"location":"敦刻尔克","coords":{"lat":51.03,"lng":2.37,"precision":"city"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"},{"code":"FRA","name":"法国","faction":"allies"}],"side":"defender","rawSide":"英国远征军+法军","strengthLow":400000,"strengthHigh":400000,"strengthConfidence":"estimate","casualtiesLow":68000,"casualtiesHigh":68000,"casualtiesConfidence":"estimate","units":"护航船队+民船850艘","commanders":["Ramsay"],"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"attacker","rawSide":"德国空军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":null,"commanders":["Kesselring"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Ramsay","side":"英国","rank":"海军上将"}],
+   "result":{"outcome":"allied_victory","summary":"撤出33.8万人，保留盟军有生力量","source":"curated"},
+   "intensity":5,"significance":"敦刻尔克大撤退在九天之内撤出33.8万盟军，是战争史上最大规模的海上撤退。","narrative":"5月26日至6月4日，皇家海军与850艘民船在德军空袭下从敦刻尔克撤出33.8万余人，丢弃全部重装备。","sources":["《敦刻尔克》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"atl-004","source":"curated","title":"Battle of the Denmark Strait","nameZh":"丹麦海峡海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"大西洋海战","theater":"atlantic","dateStart":"1941-05-24","dateEnd":"1941-05-24","dateDisplay":"1941年5月24日","year":1941,"location":"丹麦海峡","coords":{"lat":63.0,"lng":-28.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"}],"side":"attacker","rawSide":"皇家海军","strengthLow":3000,"strengthHigh":3000,"strengthConfidence":"estimate","casualtiesLow":1415,"casualtiesHigh":1415,"casualtiesConfidence":"estimate","units":"胡德号战列巡洋舰+威尔士亲王号战列舰","commanders":["Holland"],"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"defender","rawSide":"德国海军","strengthLow":2200,"strengthHigh":2200,"strengthConfidence":"estimate","casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"俾斯麦号+欧根亲王号","commanders":["Lütjens"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Holland","side":"英国","rank":"中将"}],
+   "result":{"outcome":"axis_victory","summary":"胡德号被击沉，1415人丧生","source":"curated"},
+   "intensity":4,"significance":"胡德号被俾斯麦号一次齐射击沉，是英国海军史上最惨痛的一次单舰损失。","narrative":"1941年5月24日，俾斯麦号与欧根亲王号在丹麦海峡遭遇胡德号与威尔士亲王号，胡德号被第五轮齐射击中弹药库爆炸沉没，1415名舰员仅3人生还。","sources":["《俾斯麦号》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"atl-005","source":"curated","title":"Last Battle of Bismarck","nameZh":"俾斯麦号追击战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"大西洋海战","theater":"atlantic","dateStart":"1941-05-26","dateEnd":"1941-05-27","dateDisplay":"1941年5月26日–27日","year":1941,"location":"比斯开湾外海","coords":{"lat":48.17,"lng":-16.2,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"}],"side":"attacker","rawSide":"皇家海军本土舰队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":49,"casualtiesHigh":49,"casualtiesConfidence":"estimate","units":"乔治五世号等战列舰+剑鱼鱼雷机","commanders":["Tovey"],"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"defender","rawSide":"德国海军","strengthLow":2200,"strengthHigh":2200,"strengthConfidence":"estimate","casualtiesLow":2200,"casualtiesHigh":2200,"casualtiesConfidence":"estimate","units":"俾斯麦号","commanders":["Lütjens"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Tovey","side":"英国","rank":"海军上将"}],
+   "result":{"outcome":"allied_victory","summary":"俾斯麦号被击沉","source":"curated"},
+   "intensity":4,"significance":"俾斯麦号沉没终结了德国水面舰在大西洋的破交战略，此后德国海军转向潜艇战。","narrative":"5月26日剑鱼式鱼雷机命中俾斯麦号舵机使其失去机动，27日英国战列舰与巡洋舰围攻击沉俾斯麦号，全舰2200余人几乎全部丧生。","sources":["《俾斯麦号》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"atl-006","source":"curated","title":"Convoy HX-84 (Jervis Bay)","nameZh":"HX-84护航战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"大西洋海战","theater":"atlantic","dateStart":"1940-11-05","dateEnd":"1940-11-05","dateDisplay":"1940年11月5日","year":1940,"location":"北大西洋","coords":{"lat":52.0,"lng":-32.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"}],"side":"defender","rawSide":"皇家海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":190,"casualtiesHigh":190,"casualtiesConfidence":"estimate","units":"武装商船杰维斯湾号","commanders":["Fegen"],"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"attacker","rawSide":"德国海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"袖珍战列舰舍尔海军上将号","commanders":["Krancke"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Fegen","side":"英国","rank":"舰长"}],
+   "result":{"outcome":"axis_victory","summary":"杰维斯湾号被击沉，但护住多数商船","source":"curated"},
+   "intensity":3,"significance":"杰维斯湾号以牺牲掩护船队，舰长费根获追授维多利亚十字勋章。","narrative":"11月5日，舍尔海军上将号攻击HX-84船队，武装商船杰维斯湾号以自身为代价拖住德舰，37艘商船中32艘成功逃脱。","sources":["《大西洋海战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"atl-007","source":"curated","title":"Convoy SC-7 Battle","nameZh":"SC-7护航战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"大西洋海战","theater":"atlantic","dateStart":"1940-10-16","dateEnd":"1940-10-19","dateDisplay":"1940年10月16日–19日","year":1940,"location":"北大西洋","coords":{"lat":55.0,"lng":-20.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"}],"side":"defender","rawSide":"皇家海军护航队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"护航舰3艘+商船35艘","commanders":null,"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"attacker","rawSide":"德国潜艇狼群","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"U艇约7艘","commanders":["Dönitz"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":null,
+   "result":{"outcome":"axis_victory","summary":"35艘商船中20艘被击沉","source":"curated"},
+   "intensity":4,"significance":"SC-7是'第一次快乐时光'中狼群战术的典型战例，20艘商船被击沉。","narrative":"1940年10月，德国U艇狼群在北大西洋围攻SC-7慢速船队，35艘商船中20艘被击沉，仅7艘U艇参战。","sources":["《大西洋海战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"atl-008","source":"curated","title":"Operation Drumbeat","nameZh":"击鼓行动","aliases":["第二次快乐时光"],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"大西洋海战","theater":"atlantic","dateStart":"1942-01-13","dateEnd":"1942-08-01","dateDisplay":"1942年1月–8月","year":1942,"location":"美国东海岸/加勒比海","coords":{"lat":30.0,"lng":-75.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"defender","rawSide":"美国海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":null,"commanders":["King"],"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"attacker","rawSide":"德国潜艇部队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"U艇约12艘","commanders":["Dönitz"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":null,
+   "result":{"outcome":"axis_victory","summary":"德军在美海岸击沉数百万吨商船","source":"curated"},
+   "intensity":4,"significance":"击鼓行动初期美国缺乏护航与灯火管制，U艇在美东海岸畅行无阻，被称为'第二次快乐时光'。","narrative":"1942年初，德国U艇突入美国东海岸与加勒比海，几个月内击沉商船数百万吨，美方一度措手不及。","sources":["《大西洋海战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"atl-009","source":"curated","title":"Convoy PQ-17 Disaster","nameZh":"PQ-17护航灾难","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"大西洋海战","theater":"atlantic","dateStart":"1942-06-27","dateEnd":"1942-07-10","dateDisplay":"1942年6月27日–7月10日","year":1942,"location":"北冰洋","coords":{"lat":75.0,"lng":40.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"},{"code":"USA","name":"美国","faction":"allies"}],"side":"defender","rawSide":"盟军护航队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":153,"casualtiesHigh":153,"casualtiesConfidence":"estimate","units":"商船35艘+护航舰","commanders":["Broome"],"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"attacker","rawSide":"德国海军+空军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"提尔皮茨号威胁+U艇+轰炸机","commanders":null,"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Broome","side":"英国","rank":"准将"}],
+   "result":{"outcome":"axis_victory","summary":"35艘商船中24艘被击沉","source":"curated"},
+   "intensity":4,"significance":"PQ-17是北极护航最惨重的一次灾难，因误判提尔皮茨号出击而下令船队解散，24艘商船被击沉。","narrative":"1942年7月，英国海军部误判德国战列舰提尔皮茨号出击，命令PQ-17船队解散自航，结果24艘商船被U艇和飞机击沉。","sources":["《北极护航》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"atl-010","source":"curated","title":"Operation Cerberus (Channel Dash)","nameZh":"海峡冲刺行动","aliases":["地狱犬行动"],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"大西洋海战","theater":"atlantic","dateStart":"1942-02-11","dateEnd":"1942-02-13","dateDisplay":"1942年2月11日–13日","year":1942,"location":"英吉利海峡","coords":{"lat":50.5,"lng":0.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"}],"side":"defender","rawSide":"皇家海军/空军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":null,"commanders":null,"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"attacker","rawSide":"德国海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"沙恩霍斯特+格奈森瑙+欧根亲王号","commanders":["Ciliax"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":null,
+   "result":{"outcome":"axis_victory","summary":"德军三舰突破英吉利海峡","source":"curated"},
+   "intensity":3,"significance":"德军三艘大型军舰白天突破英吉利海峡返回德国，英国拦截失败，但两舰此后均触雷受损。","narrative":"2月11日，沙恩霍斯特号、格奈森瑙号与欧根亲王号从布雷斯特出发，白天强闯英吉利海峡返回德国，英方海空拦截均告失败。","sources":["《大西洋海战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"atl-011","source":"curated","title":"Battle of the St. Lawrence","nameZh":"圣劳伦斯河海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"大西洋海战","theater":"atlantic","dateStart":"1942-05-01","dateEnd":"1944-11-01","dateDisplay":"1942年5月–1944年11月","year":1942,"location":"圣劳伦斯河/圣劳伦斯湾","coords":{"lat":48.0,"lng":-63.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"CAN","name":"加拿大","faction":"allies"},"countries":[{"code":"CAN","name":"加拿大","faction":"allies"}],"side":"defender","rawSide":"加拿大海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":null,"commanders":null,"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"attacker","rawSide":"德国潜艇","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"U艇","commanders":null,"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":null,
+   "result":{"outcome":"axis_victory","summary":"U艇深入加拿大内陆水道击沉多艘商船","source":"curated"},
+   "intensity":3,"significance":"圣劳伦斯河海战是二战中轴心国仅有的几次直接威胁北美大陆内水道的作战。","narrative":"德国U艇深入圣劳伦斯河与海湾，两年间击沉多艘盟国商船与军舰，加拿大被迫加强近海护航。","sources":["《大西洋海战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"atl-012","source":"curated","title":"Battle of the Biscay","nameZh":"比斯开湾海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"大西洋海战","theater":"atlantic","dateStart":"1943-05-01","dateEnd":"1943-08-02","dateDisplay":"1943年5月–8月","year":1943,"location":"比斯开湾","coords":{"lat":45.0,"lng":-8.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"}],"side":"attacker","rawSide":"皇家空军海岸司令部","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":null,"commanders":null,"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"defender","rawSide":"德国潜艇","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"U艇","commanders":["Dönitz"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":null,
+   "result":{"outcome":"allied_victory","summary":"U艇在比斯开湾损失惨重","source":"curated"},
+   "intensity":3,"significance":"1943年夏盟军反潜机在比斯开湾重创U艇，是大西洋海战转折点的一部分。","narrative":"盟军远程反潜机在比斯开湾猎杀进出基地的德国U艇，多艘U艇被击沉，德军被迫改走更远航线。","sources":["《大西洋海战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+
+  {"id":"bob-001","source":"curated","title":"Kanalkampf","nameZh":"海峡之战","aliases":["英吉利海峡空战"],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"不列颠空战","theater":"europe","dateStart":"1940-07-10","dateEnd":"1940-08-11","dateDisplay":"1940年7月10日–8月11日","year":1940,"location":"英吉利海峡","coords":{"lat":50.8,"lng":0.5,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"}],"side":"defender","rawSide":"皇家空军战斗机司令部","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"飓风+喷火战斗机","commanders":["Dowding"],"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"attacker","rawSide":"德国空军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"Bf109+Bf110+斯图卡","commanders":["Kesselring"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Dowding","side":"英国","rank":"空军上将"}],
+   "result":{"outcome":"draw","summary":"海峡航运遭重创，双方互有损失","source":"curated"},
+   "intensity":4,"significance":"海峡之战是不列颠空战第一阶段，德军试图诱歼皇家空军并封锁海峡航运。","narrative":"7月10日起，德军空袭英吉利海峡船队与港口，英国战斗机部队进行反击，双方展开消耗战。","sources":["《不列颠空战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"bob-002","source":"curated","title":"Adlertag (Eagle Day)","nameZh":"鹰日","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"不列颠空战","theater":"europe","dateStart":"1940-08-13","dateEnd":"1940-08-13","dateDisplay":"1940年8月13日","year":1940,"location":"英国南部","coords":{"lat":51.0,"lng":-1.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"}],"side":"defender","rawSide":"皇家空军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":null,"commanders":["Park"],"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"attacker","rawSide":"德国空军第2/3航空队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"轰炸机约1500架","commanders":["Kesselring","Sperrle"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Park","side":"英国","rank":"少将"}],
+   "result":{"outcome":"draw","summary":"德军首日攻势受挫，损失大量飞机","source":"curated"},
+   "intensity":4,"significance":"鹰日是德国空军对英国本土发起全面空中攻势的代号，首日即损失惨重。","narrative":"8月13日'鹰日'，德军出动约1500架飞机空袭英国机场与雷达站，因天气与英军雷达预警，攻势未达预期。","sources":["《不列颠空战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"bob-003","source":"curated","title":"The Hardest Day","nameZh":"最艰难的一天","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"不列颠空战","theater":"europe","dateStart":"1940-08-18","dateEnd":"1940-08-18","dateDisplay":"1940年8月18日","year":1940,"location":"英国南部","coords":{"lat":51.2,"lng":-0.8,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"}],"side":"defender","rawSide":"皇家空军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":null,"commanders":["Park"],"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"attacker","rawSide":"德国空军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":null,"commanders":["Kesselring"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Park","side":"英国","rank":"少将"}],
+   "result":{"outcome":"draw","summary":"双方单日损失飞机均约69架","source":"curated"},
+   "intensity":4,"significance":"8月18日是'不列颠空战中最艰难的一天'，双方损失飞机合计约140架。","narrative":"8月18日，德军对英国南部机场发动大规模空袭，双方各损失飞机约69架，是空战最惨烈的一天。","sources":["《不列颠空战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"bob-004","source":"curated","title":"The Blitz Begins","nameZh":"伦敦大轰炸","aliases":["闪电战"],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"不列颠空战","theater":"europe","dateStart":"1940-09-07","dateEnd":"1941-05-11","dateDisplay":"1940年9月7日–1941年5月11日","year":1940,"location":"伦敦","coords":{"lat":51.51,"lng":-0.13,"precision":"city"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"}],"side":"defender","rawSide":"英国防空部队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":43000,"casualtiesHigh":43000,"casualtiesConfidence":"estimate","units":null,"commanders":null,"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"attacker","rawSide":"德国空军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":null,"commanders":["Kesselring"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":null,
+   "result":{"outcome":"allied_victory","summary":"伦敦坚持挺过轰炸，德空袭未能摧毁英国意志","source":"curated"},
+   "intensity":5,"significance":"伦敦大轰炸持续8个月、约4.3万平民丧生，但未能瓦解英国抵抗，反而使德国空军偏离摧毁皇家空军的原目标。","narrative":"1940年9月7日起，德国空军转而夜袭伦敦，连续57晚轰炸，至1941年5月共造成约4.3万伦敦平民丧生。","sources":["《伦敦大轰炸》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"bob-005","source":"curated","title":"Battle of Britain Day","nameZh":"不列颠空战日","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"不列颠空战","theater":"europe","dateStart":"1940-09-15","dateEnd":"1940-09-15","dateDisplay":"1940年9月15日","year":1940,"location":"伦敦上空","coords":{"lat":51.51,"lng":-0.13,"precision":"city"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"}],"side":"defender","rawSide":"皇家空军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":null,"commanders":["Park"],"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"attacker","rawSide":"德国空军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":null,"commanders":["Kesselring"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Park","side":"英国","rank":"少将"}],
+   "result":{"outcome":"allied_victory","summary":"德军损失约60架，攻势受挫","source":"curated"},
+   "intensity":4,"significance":"9月15日被定为'不列颠空战日'，德国空军损失惨重，标志着其夺取制空权的失败。","narrative":"9月15日，德国空军对伦敦发动两次大规模昼间空袭，被皇家空军击落约60架，此后德军转为主要夜袭。","sources":["《不列颠空战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"bob-006","source":"curated","title":"Coventry Blitz","nameZh":"考文垂大轰炸","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"不列颠空战","theater":"europe","dateStart":"1940-11-14","dateEnd":"1940-11-15","dateDisplay":"1940年11月14日–15日","year":1940,"location":"考文垂","coords":{"lat":52.41,"lng":-1.51,"precision":"city"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"}],"side":"defender","rawSide":"英国防空部队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":568,"casualtiesHigh":568,"casualtiesConfidence":"estimate","units":null,"commanders":null,"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"attacker","rawSide":"德国空军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"轰炸机500余架","commanders":null,"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":null,
+   "result":{"outcome":"axis_victory","summary":"考文垂市中心被毁，568人丧生","source":"curated"},
+   "intensity":4,"significance":"考文垂大轰炸几乎夷平市中心，是'闪电战'中最具破坏性的单次空袭之一。","narrative":"11月14日夜，500余架德机对考文垂投下500余吨炸弹，市中心大教堂被毁，568人丧生。","sources":["《考文垂大轰炸》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"bob-007","source":"curated","title":"Baedeker Blitz","nameZh":"贝德克尔大轰炸","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"不列颠空战","theater":"europe","dateStart":"1942-04-23","dateEnd":"1942-05-29","dateDisplay":"1942年4月–5月","year":1942,"location":"英国历史名城","coords":{"lat":51.4,"lng":-0.5,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"}],"side":"defender","rawSide":"英国防空部队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":null,"commanders":null,"weapons":null},
+    {"country":{"code":"DEU","name":"德国","faction":"axis"},"countries":[{"code":"DEU","name":"德国","faction":"axis"}],"side":"attacker","rawSide":"德国空军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":null,"commanders":null,"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":null,
+   "result":{"outcome":"axis_victory","summary":"埃克塞特、巴斯、诺里奇等历史名城遭报复性轰炸","source":"curated"},
+   "intensity":3,"significance":"贝德克尔大轰炸是德国对盟军轰炸德国城市的报复，专挑英国历史文化名城下手。","narrative":"1942年4月至5月，德国空军按旅游指南'贝德克尔'挑选英国历史名城进行报复性空袭，埃克塞特、巴斯、诺里奇、约克等遭轰炸。","sources":["《不列颠空战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+
+  {"id":"pac-001","source":"curated","title":"Battle of Wake Island","nameZh":"威克岛战役","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1941-12-08","dateEnd":"1941-12-23","dateDisplay":"1941年12月8日–23日","year":1941,"location":"威克岛","coords":{"lat":19.29,"lng":166.63,"precision":"city"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"defender","rawSide":"美国海军陆战队","strengthLow":449,"strengthHigh":449,"strengthConfidence":"estimate","casualtiesLow":120,"casualtiesHigh":120,"casualtiesConfidence":"estimate","units":"陆战队449人+飞行员","commanders":["Devereux"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"attacker","rawSide":"日本海军","strengthLow":2500,"strengthHigh":2500,"strengthConfidence":"estimate","casualtiesLow":820,"casualtiesHigh":820,"casualtiesConfidence":"estimate","units":"登陆部队+舰载机","commanders":["Kajioka"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Devereux","side":"美国","rank":"少校"}],
+   "result":{"outcome":"japanese_victory","summary":"美军坚守两周后投降","source":"curated"},
+   "intensity":3,"significance":"威克岛守军以449人坚守两周，击沉两艘日舰，虽败犹荣。","narrative":"1941年12月，威克岛美军陆战队以寡敌众，击退日军首次登陆并击沉两艘驱逐舰，12月23日弹尽援绝投降。","sources":["《太平洋战争》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-002","source":"curated","title":"Battle of the Java Sea","nameZh":"爪哇海海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1942-02-27","dateEnd":"1942-02-28","dateDisplay":"1942年2月27日–28日","year":1942,"location":"爪哇海","coords":{"lat":-5.0,"lng":111.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"GBR","name":"英国","faction":"allies"},"countries":[{"code":"GBR","name":"英国","faction":"allies"},{"code":"USA","name":"美国","faction":"allies"},{"code":"NLD","name":"荷兰","faction":"allies"},{"code":"AUS","name":"澳大利亚","faction":"allies"}],"side":"defender","rawSide":"ABDA联合舰队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":2300,"casualtiesHigh":2300,"casualtiesConfidence":"estimate","units":"巡洋舰5驱逐舰9","commanders":["Doorman"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"attacker","rawSide":"日本海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"巡洋舰4驱逐舰14","commanders":["Takagi"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Doorman","side":"荷兰","rank":"海军少将"}],
+   "result":{"outcome":"japanese_victory","summary":"ABDA舰队主力被歼，指挥官阵亡","source":"curated"},
+   "intensity":4,"significance":"爪哇海海战ABDA联合舰队惨败，盟军荷属东印度防线崩溃。","narrative":"2月27日，荷兰海军少将杜尔曼率ABDA联合舰队迎击日军，旗舰德鲁伊特号被鱼雷击沉，杜尔曼随舰阵亡。","sources":["《太平洋战争》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-003","source":"curated","title":"Doolittle Raid","nameZh":"杜立特空袭","aliases":["空袭东京"],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1942-04-18","dateEnd":"1942-04-18","dateDisplay":"1942年4月18日","year":1942,"location":"东京/名古屋/大阪","coords":{"lat":35.68,"lng":139.69,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"attacker","rawSide":"美国陆军航空队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"16架B-25轰炸机","commanders":["Doolittle"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"defender","rawSide":"日本本土防空","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":50,"casualtiesHigh":50,"casualtiesConfidence":"estimate","units":null,"commanders":null,"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Doolittle","side":"美国","rank":"中校"}],
+   "result":{"outcome":"allied_victory","summary":"首次空袭日本本土","source":"curated"},
+   "intensity":3,"significance":"杜立特空袭虽战果有限，但极大鼓舞美国士气，并促使日本发动中途岛作战。","narrative":"4月18日，16架B-25轰炸机从大黄蜂号航母起飞轰炸东京等地，随后多数迫降中国。","sources":["《太平洋战争》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-004","source":"curated","title":"Battle of the Coral Sea","nameZh":"珊瑚海海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1942-05-04","dateEnd":"1942-05-08","dateDisplay":"1942年5月4日–8日","year":1942,"location":"珊瑚海","coords":{"lat":-16.0,"lng":158.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"},{"code":"AUS","name":"澳大利亚","faction":"allies"}],"side":"defender","rawSide":"美国海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":543,"casualtiesHigh":543,"casualtiesConfidence":"estimate","units":"航母2(列克星敦+约克城)","commanders":["Fletcher"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"attacker","rawSide":"日本海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":1074,"casualtiesHigh":1074,"casualtiesConfidence":"estimate","units":"航母3(祥凤+翔鹤+瑞鹤)","commanders":["Takagi"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Fletcher","side":"美国","rank":"海军少将"}],
+   "result":{"outcome":"draw","summary":"史上首次航母对决，战术上日本占优但战略受挫","source":"curated"},
+   "intensity":5,"significance":"珊瑚海海战是史上首次双方航母舰载机对决，虽美军损失列克星敦号，但挫败日军进攻莫尔兹比港企图。","narrative":"5月7-8日，美日航母在珊瑚海首次交锋，美军损失列克星敦号、日军损失祥凤号，日军登陆莫尔兹比港计划被取消。","sources":["《珊瑚海海战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-005","source":"curated","title":"Battle of Savo Island","nameZh":"萨沃岛海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1942-08-09","dateEnd":"1942-08-09","dateDisplay":"1942年8月9日","year":1942,"location":"萨沃岛","coords":{"lat":-9.13,"lng":159.82,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"},{"code":"AUS","name":"澳大利亚","faction":"allies"}],"side":"defender","rawSide":"盟军海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":1077,"casualtiesHigh":1077,"casualtiesConfidence":"estimate","units":"巡洋舰6驱逐舰多艘","commanders":["Crutchley"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"attacker","rawSide":"日本海军第8舰队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":129,"casualtiesHigh":129,"casualtiesConfidence":"estimate","units":"巡洋舰5","commanders":["Mikawa"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Crutchley","side":"澳大利亚","rank":"海军少将"}],
+   "result":{"outcome":"japanese_victory","summary":"盟军4艘重巡洋舰被击沉","source":"curated"},
+   "intensity":4,"significance":"萨沃岛海战是美军在瓜岛战役中最惨重的一次海战失利，一夜损失4艘重巡洋舰。","narrative":"8月9日凌晨，三川军一率日舰夜袭萨沃岛，突袭盟军掩护舰队，击沉4艘盟军重巡洋舰。","sources":["《瓜达尔卡纳尔》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-006","source":"curated","title":"Battle of the Santa Cruz Islands","nameZh":"圣克鲁斯群岛海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1942-10-25","dateEnd":"1942-10-27","dateDisplay":"1942年10月25日–27日","year":1942,"location":"圣克鲁斯群岛","coords":{"lat":-11.0,"lng":166.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"defender","rawSide":"美国海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":266,"casualtiesHigh":266,"casualtiesConfidence":"estimate","units":"航母2(大黄蜂+企业)","commanders":["Kinkaid"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"attacker","rawSide":"日本海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":500,"casualtiesHigh":500,"casualtiesConfidence":"estimate","units":"航母4","commanders":["Nagumo"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Kinkaid","side":"美国","rank":"海军少将"}],
+   "result":{"outcome":"japanese_victory","summary":"大黄蜂号被击沉，但日军飞行员损失惨重","source":"curated"},
+   "intensity":4,"significance":"圣克鲁斯海战日军战术上获胜击沉大黄蜂号，但损失大批精锐舰载机飞行员，战略上得不偿失。","narrative":"10月26日，美日航母在圣克鲁斯群岛再度交锋，美军大黄蜂号被击沉，但日军损失大量飞行员与飞机。","sources":["《太平洋战争》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-007","source":"curated","title":"Battle of Tassafaronga","nameZh":"塔萨法隆加海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1942-11-30","dateEnd":"1942-11-30","dateDisplay":"1942年11月30日","year":1942,"location":"塔萨法隆加","coords":{"lat":-9.4,"lng":159.9,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"defender","rawSide":"美国海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":395,"casualtiesHigh":395,"casualtiesConfidence":"estimate","units":"巡洋舰5驱逐舰6","commanders":["Wright"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"attacker","rawSide":"日本海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":197,"casualtiesHigh":197,"casualtiesConfidence":"estimate","units":"驱逐舰8","commanders":["Tanaka"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Wright","side":"美国","rank":"海军少将"}],
+   "result":{"outcome":"japanese_victory","summary":"日军以鱼雷重创美军巡洋舰","source":"curated"},
+   "intensity":4,"significance":"塔萨法隆加海战日军以劣势兵力用鱼雷重创美军4艘重巡洋舰，是日本驱逐舰夜战的一次典范。","narrative":"11月30日夜，田中赖三率8艘驱逐舰突袭美军舰队，以长矛鱼雷重创4艘美国重巡洋舰，自身仅损失1艘驱逐舰。","sources":["《瓜达尔卡纳尔》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-008","source":"curated","title":"Battle of Rennell Island","nameZh":"伦内尔岛海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1943-01-29","dateEnd":"1943-01-30","dateDisplay":"1943年1月29日–30日","year":1943,"location":"伦内尔岛","coords":{"lat":-11.6,"lng":160.2,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"defender","rawSide":"美国海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":85,"casualtiesHigh":85,"casualtiesConfidence":"estimate","units":"巡洋舰芝加哥号等","commanders":["Giffen"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"attacker","rawSide":"日本海军航空队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"陆攻机","commanders":null,"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Giffen","side":"美国","rank":"海军少将"}],
+   "result":{"outcome":"japanese_victory","summary":"芝加哥号重巡洋舰被击沉","source":"curated"},
+   "intensity":3,"significance":"伦内尔岛海战日军鱼雷机夜袭成功击沉芝加哥号，是瓜岛战役尾声的一次战术胜利。","narrative":"1月29-30日，日本陆攻机在伦内尔岛海域以鱼雷击沉美国重巡洋舰芝加哥号。","sources":["《太平洋战争》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-009","source":"curated","title":"Battle of the Bismarck Sea","nameZh":"俾斯麦海海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1943-03-02","dateEnd":"1943-03-04","dateDisplay":"1943年3月2日–4日","year":1943,"location":"俾斯麦海","coords":{"lat":-7.0,"lng":148.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"},{"code":"AUS","name":"澳大利亚","faction":"allies"}],"side":"attacker","rawSide":"盟军航空队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"B-25+B-17+博福特轰炸机","commanders":["Kenney"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"defender","rawSide":"日本海军","strengthLow":6900,"strengthHigh":6900,"strengthConfidence":"estimate","casualtiesLow":2890,"casualtiesHigh":2890,"casualtiesConfidence":"estimate","units":"运输船8+驱逐舰8","commanders":["Kimura"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Kenney","side":"美国","rank":"中将"}],
+   "result":{"outcome":"allied_victory","summary":"日军增援船队被全歼","source":"curated"},
+   "intensity":4,"significance":"俾斯麦海海战盟军以跳弹轰炸全歼日军增援船队，切断新几内亚日军补给。","narrative":"3月2-4日，盟军轰炸机在俾斯麦海全歼日军运兵船队，8艘运输船全部被击沉，日军死伤近3000人。","sources":["《太平洋战争》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-010","source":"curated","title":"Battle of the Komandorski Islands","nameZh":"科曼多尔斯基群岛海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1943-03-26","dateEnd":"1943-03-26","dateDisplay":"1943年3月26日","year":1943,"location":"科曼多尔斯基群岛","coords":{"lat":55.0,"lng":167.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"defender","rawSide":"美国海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"巡洋舰2驱逐舰4","commanders":["McMorris"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"attacker","rawSide":"日本海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"巡洋舰4驱逐舰4","commanders":["Hosogaya"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"McMorris","side":"美国","rank":"海军少将"}],
+   "result":{"outcome":"draw","summary":"日军占优却主动撤退","source":"curated"},
+   "intensity":3,"significance":"科曼多尔斯基群岛海战是二战中少有的一场纯粹水面炮战，日军占优势却因担心空袭主动撤退。","narrative":"3月26日，美日巡洋舰编队在阿留申群岛附近发生炮战，日军虽占优势但忌惮盟军航空兵主动撤退。","sources":["《太平洋战争》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-011","source":"curated","title":"Battle of Kula Gulf","nameZh":"库拉湾海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1943-07-06","dateEnd":"1943-07-06","dateDisplay":"1943年7月6日","year":1943,"location":"库拉湾","coords":{"lat":-8.0,"lng":157.2,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"defender","rawSide":"美国海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":168,"casualtiesHigh":168,"casualtiesConfidence":"estimate","units":"巡洋舰3驱逐舰4","commanders":["Ainsworth"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"attacker","rawSide":"日本海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":324,"casualtiesHigh":324,"casualtiesConfidence":"estimate","units":"驱逐舰10","commanders":["Akiyama"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Ainsworth","side":"美国","rank":"海军少将"}],
+   "result":{"outcome":"draw","summary":"美军损失海伦娜号，日军损失2驱逐舰","source":"curated"},
+   "intensity":3,"significance":"库拉湾海战是中所罗门夜战的一环，美军轻巡洋舰海伦娜号被击沉。","narrative":"7月6日夜，美日驱逐舰编队在库拉湾交战，美军损失海伦娜号轻巡洋舰，日军损失2艘驱逐舰。","sources":["《太平洋战争》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-012","source":"curated","title":"Battle of Kolombangara","nameZh":"科隆班加拉海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1943-07-13","dateEnd":"1943-07-13","dateDisplay":"1943年7月13日","year":1943,"location":"科隆班加拉","coords":{"lat":-7.97,"lng":157.06,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"defender","rawSide":"美国海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"巡洋舰3驱逐舰10","commanders":["Ainsworth"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"attacker","rawSide":"日本海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"驱逐舰5","commanders":["Izaki"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Ainsworth","side":"美国","rank":"海军少将"}],
+   "result":{"outcome":"japanese_victory","summary":"日军鱼雷重创盟军巡洋舰","source":"curated"},
+   "intensity":3,"significance":"科隆班加拉海战日军再度以鱼雷夜战重创盟军巡洋舰，但未阻止其撤离。","narrative":"7月13日，日军5艘驱逐舰在科隆班加拉夜袭盟军，以鱼雷重创盟军巡洋舰，自身损失1艘。","sources":["《太平洋战争》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-013","source":"curated","title":"Battle of Vella Lavella (Naval)","nameZh":"维拉拉韦拉海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1943-10-06","dateEnd":"1943-10-06","dateDisplay":"1943年10月6日","year":1943,"location":"维拉拉韦拉","coords":{"lat":-7.7,"lng":156.7,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"attacker","rawSide":"美国海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"驱逐舰6","commanders":["Walker"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"defender","rawSide":"日本海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"驱逐舰9","commanders":["Ijuin"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":null,
+   "result":{"outcome":"draw","summary":"日军成功撤走守军，双方各损失1驱逐舰","source":"curated"},
+   "intensity":3,"significance":"维拉拉韦拉海战是中所罗门夜战尾声，日军成功撤离守军。","narrative":"10月6日，日美驱逐舰在维拉拉韦拉交战，日军成功撤离地面部队，双方各损失1艘驱逐舰。","sources":["《太平洋战争》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-014","source":"curated","title":"Battle of the Philippine Sea","nameZh":"菲律宾海海战","aliases":["马里亚纳射火鸡"],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1944-06-19","dateEnd":"1944-06-20","dateDisplay":"1944年6月19日–20日","year":1944,"location":"菲律宾海","coords":{"lat":16.0,"lng":140.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"defender","rawSide":"美国海军第5舰队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":109,"casualtiesHigh":109,"casualtiesConfidence":"estimate","units":"航母15+舰载机900","commanders":["Spruance"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"attacker","rawSide":"日本海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":3000,"casualtiesHigh":3000,"casualtiesConfidence":"estimate","units":"航母9+舰载机450","commanders":["Ozawa"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Spruance","side":"美国","rank":"海军上将"}],
+   "result":{"outcome":"allied_victory","summary":"日军3航母被击沉，损失600余架飞机","source":"curated"},
+   "intensity":5,"significance":"菲律宾海海战美军以极小代价击沉日军3艘航母、击落600余架飞机，被称为'马里亚纳射火鸡大赛'，日本航母航空兵至此覆灭。","narrative":"6月19-20日，美日航母在菲律宾海决战，日军翔鹤、大凤、飞鹰三舰被击沉，损失飞机600余架，精锐飞行员损失殆尽。","sources":["《菲律宾海海战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-015","source":"curated","title":"Battle of the Sibuyan Sea","nameZh":"锡布延海海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"莱特湾海战","theater":"pacific","dateStart":"1944-10-24","dateEnd":"1944-10-24","dateDisplay":"1944年10月24日","year":1944,"location":"锡布延海","coords":{"lat":12.5,"lng":122.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"attacker","rawSide":"美国海军第3舰队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"航母8+舰载机260","commanders":["Halsey"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"defender","rawSide":"日本海军中央舰队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"战列舰5(含武藏+大和)","commanders":["Kurita"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Halsey","side":"美国","rank":"海军上将"}],
+   "result":{"outcome":"allied_victory","summary":"超级战列舰武藏号被击沉","source":"curated"},
+   "intensity":5,"significance":"锡布延海海战中美军舰载机击沉世界最大战列舰武藏号，重创栗田舰队。","narrative":"10月24日，哈尔西的舰载机在锡布延海连续空袭栗田舰队，武藏号超级战列舰中19枚鱼雷、17枚炸弹后沉没。","sources":["《莱特湾海战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-016","source":"curated","title":"Battle of Surigao Strait","nameZh":"苏里高海峡海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"莱特湾海战","theater":"pacific","dateStart":"1944-10-25","dateEnd":"1944-10-25","dateDisplay":"1944年10月25日","year":1944,"location":"苏里高海峡","coords":{"lat":9.8,"lng":125.4,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"defender","rawSide":"美国海军第7舰队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":39,"casualtiesHigh":39,"casualtiesConfidence":"estimate","units":"战列舰6巡洋舰8","commanders":["Oldendorf"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"attacker","rawSide":"日本海军南舰队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":4000,"casualtiesHigh":4000,"casualtiesConfidence":"estimate","units":"战列舰扶桑+山城","commanders":["Nishimura"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Oldendorf","side":"美国","rank":"海军少将"}],
+   "result":{"outcome":"allied_victory","summary":"日军战列舰扶桑、山城被击沉","source":"curated"},
+   "intensity":4,"significance":"苏里高海峡海战是史上最后一次战列舰之间的对决，日军南舰队几乎全军覆没。","narrative":"10月25日凌晨，西村舰队突入苏里高海峡，遭美军战列舰T字战列线集中炮击，扶桑号与山城号被击沉。","sources":["《莱特湾海战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-017","source":"curated","title":"Battle off Samar","nameZh":"萨马岛海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"莱特湾海战","theater":"pacific","dateStart":"1944-10-25","dateEnd":"1944-10-25","dateDisplay":"1944年10月25日","year":1944,"location":"萨马岛外海","coords":{"lat":11.5,"lng":126.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"defender","rawSide":"美国海军第77.4.3特混大队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":1583,"casualtiesHigh":1583,"casualtiesConfidence":"estimate","units":"护航航母6驱逐舰7","commanders":["Sprague"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"attacker","rawSide":"日本海军中央舰队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"战列舰4(含大和)","commanders":["Kurita"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Sprague","side":"美国","rank":"海军少将"}],
+   "result":{"outcome":"allied_victory","summary":"以弱胜强，护住登陆场","source":"curated"},
+   "intensity":5,"significance":"萨马岛海战'塔菲三号'以护航航母与驱逐舰拼死缠住栗田的大和号舰队，堪称海战史上最英勇的防御战之一。","narrative":"10月25日，栗田舰队突现萨马岛外海，美军'塔菲三号'护航航母编队以驱逐舰拼死冲锋，最终迫使占绝对优势的栗田撤退。","sources":["《莱特湾海战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-018","source":"curated","title":"Battle of Cape Engaño","nameZh":"恩加诺角海战","aliases":[],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"莱特湾海战","theater":"pacific","dateStart":"1944-10-25","dateEnd":"1944-10-25","dateDisplay":"1944年10月25日","year":1944,"location":"恩加诺角","coords":{"lat":18.5,"lng":126.0,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"attacker","rawSide":"美国海军第38特混舰队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"航母10+舰载机","commanders":["Halsey"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"defender","rawSide":"日本海军北方舰队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"航母4(含瑞鹤)","commanders":["Ozawa"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Halsey","side":"美国","rank":"海军上将"}],
+   "result":{"outcome":"allied_victory","summary":"日军4艘航母全部被击沉","source":"curated"},
+   "intensity":4,"significance":"恩加诺角海战小泽诱饵舰队4艘航母全部被击沉，包括参与偷袭珍珠港的瑞鹤号，日本海军航母战力彻底终结。","narrative":"10月25日，哈尔西北上追击小泽治三郎的诱饵舰队，击沉瑞鹤、瑞凤、千岁、千代田4艘航母。","sources":["《莱特湾海战》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-019","source":"curated","title":"Operation Hailstone","nameZh":"冰雹行动","aliases":["特鲁克大空袭"],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1944-02-17","dateEnd":"1944-02-18","dateDisplay":"1944年2月17日–18日","year":1944,"location":"特鲁克环礁","coords":{"lat":7.43,"lng":151.85,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"attacker","rawSide":"美国海军第58特混舰队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"航母5+舰载机","commanders":["Mitscher"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"defender","rawSide":"日本海军","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":null,"casualtiesHigh":null,"casualtiesConfidence":null,"units":"特鲁克基地舰艇","commanders":null,"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Mitscher","side":"美国","rank":"海军中将"}],
+   "result":{"outcome":"allied_victory","summary":"特鲁克基地被毁，被称为'太平洋的珍珠港'","source":"curated"},
+   "intensity":4,"significance":"冰雹行动摧毁了日军特鲁克基地，击沉舰艇40余艘、飞机270余架，被称为'日本在太平洋的珍珠港'。","narrative":"2月17-18日，美军第58特混舰队空袭特鲁克环礁，击沉日军舰艇40余艘、摧毁飞机270余架。","sources":["《太平洋战争》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}},
+  {"id":"pac-020","source":"curated","title":"Operation Ten-Go","nameZh":"天一作战","aliases":["大和号特攻"],"war":{"slug":"wwii","name":"第二次世界大战"},"campaign":"太平洋战争","theater":"pacific","dateStart":"1945-04-07","dateEnd":"1945-04-07","dateDisplay":"1945年4月7日","year":1945,"location":"坊之岬外海","coords":{"lat":30.4,"lng":128.1,"precision":"region"},
+   "belligerents":[
+    {"country":{"code":"USA","name":"美国","faction":"allies"},"countries":[{"code":"USA","name":"美国","faction":"allies"}],"side":"attacker","rawSide":"美国海军第58特混舰队","strengthLow":null,"strengthHigh":null,"strengthConfidence":null,"casualtiesLow":97,"casualtiesHigh":97,"casualtiesConfidence":"estimate","units":"航母11+舰载机400","commanders":["Mitscher"],"weapons":null},
+    {"country":{"code":"JPN","name":"日本","faction":"axis"},"countries":[{"code":"JPN","name":"日本","faction":"axis"}],"side":"defender","rawSide":"日本海军第2舰队","strengthLow":3300,"strengthHigh":3300,"strengthConfidence":"estimate","casualtiesLow":3055,"casualtiesHigh":3055,"casualtiesConfidence":"estimate","units":"大和号+巡洋舰矢矧+驱逐舰8","commanders":["Itō"],"weapons":null}
+   ],
+   "factions":["allies","axis"],"commanders":[{"slug":null,"name":"Mitscher","side":"美国","rank":"海军中将"}],
+   "result":{"outcome":"allied_victory","summary":"大和号被击沉，3000余人阵亡","source":"curated"},
+   "intensity":5,"significance":"天一作战是日本海军最后的自杀式出击，象征意义大于军事价值，大和号沉没标志日本联合舰队覆灭。","narrative":"4月7日，大和号战列舰在缺乏航空掩护下出击冲绳，遭美军约400架舰载机轮番攻击，中10余枚鱼雷、7枚炸弹后沉没，3055人丧生。","sources":["《太平洋战争》"],"sourceRefs":[],"tactical":null,"links":{"wikidata":null,"wikipedia":null,"url":null}}
+]

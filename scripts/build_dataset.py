@@ -371,6 +371,12 @@ operations = load_json(os.path.join(SEED, "operations.json"))
 intel_events = load_json(os.path.join(SEED, "intel_events.json"))
 army_groups = load_json(os.path.join(SEED, "army_groups.json"))
 weapons = load_json(os.path.join(SEED, "weapons.json"))
+units = load_json(os.path.join(SEED, "units.json"))
+china_battles = load_json(os.path.join(SEED, "battles_china.json"))
+airsea_battles = load_json(os.path.join(SEED, "battles_airsea.json"))
+frontlines = load_json(os.path.join(SEED, "frontlines_dense.json"))
+battle_processes = load_json(os.path.join(SEED, "battle_processes.json"))
+intel_flow = load_json(os.path.join(SEED, "intel_flow.json"))
 country_by_code = {c["code"]: c for c in countries}
 
 # people.json / sources.json 由 build_people.py / build_sources.py 生成；存在则加载并原样透传
@@ -652,8 +658,10 @@ for b in wa_battles:
     if b.get("war_slug") in WA_ALL:
         battles_out.append(build_wa_record(b, cdb_outcome_by_name))
 battles_out.extend(cdb_records)
+battles_out.extend(china_battles)
+battles_out.extend(airsea_battles)
 
-print(f"[OUT] total battles: {len(battles_out)}  (WA: {sum(1 for x in battles_out if x['source']=='waratlas')}, CDB90: {sum(1 for x in battles_out if x['source']=='cdb90')})")
+print(f"[OUT] total battles: {len(battles_out)}  (WA: {sum(1 for x in battles_out if x['source']=='waratlas')}, CDB90: {sum(1 for x in battles_out if x['source']=='cdb90')}, curated: {sum(1 for x in battles_out if x['source']=='curated')})")
 
 # ---------------------------------------------------------------- 时间轴
 timeline = []
@@ -668,7 +676,7 @@ def add_tl(typ, id_, title, name_zh, date, theater, coords, country_codes, facti
 
 for b in battles_out:
     b_countries = sorted({bel["country"]["code"] for bel in b["belligerents"] if bel.get("country")})
-    add_tl("battle", b["id"], b["title"], None, b["dateStart"], b["theater"], b["coords"],
+    add_tl("battle", b["id"], b["title"], b.get("nameZh"), b["dateStart"], b["theater"], b["coords"],
            b_countries, b["factions"], b["result"]["outcome"], b["result"]["summary"])
 
 for op in operations:
@@ -688,6 +696,13 @@ for ag in army_groups:
     add_tl("army_group", ag["slug"], ag["name"], ag["nameZh"], ag["period"]["start"], None,
            coords, [ag["country"]], factions, None, ag["description"])
 
+for un in units:
+    factions = [FACTION_OF.get(un["country"], "unknown")]
+    first = un["path"][0] if un["path"] else {}
+    coords = {"lat": first.get("lat"), "lng": first.get("lng")}
+    add_tl("unit", un["slug"], un["name"], un["nameZh"], un["period"]["start"], None,
+           coords, [un["country"]], factions, None, un["description"])
+
 timeline.sort(key=lambda x: x["date"] or "")
 print(f"[OUT] timeline events: {len(timeline)}")
 
@@ -704,7 +719,11 @@ dump("theaters.json", theaters)
 dump("operations.json", operations)
 dump("intel_events.json", intel_events)
 dump("army_groups.json", army_groups)
+dump("units.json", units)
 dump("weapons.json", weapons)
+dump("frontlines.json", frontlines)
+dump("battle_processes.json", battle_processes)
+dump("intel_flow.json", intel_flow)
 dump("battles.json", battles_out)
 dump("timeline.json", timeline)
 if people is not None:
@@ -726,6 +745,7 @@ manifest = {
     "sources": {
         "waratlas": {"url": "https://thewaratlas.co/data", "license": "CC BY 4.0"},
         "cdb90": {"url": "https://doi.org/10.5281/zenodo.23928303", "license": "CC0 / Public Domain"},
+        "curated": {"note": "手工整理中日战场战役 + 军/师级单位轨迹"},
         "seed": {"note": "手工整理 + web_search 校验"},
     },
     "counts": {
@@ -735,7 +755,9 @@ manifest = {
         "battles_by_outcome": dict(outcome_count),
         "countries": len(countries), "leaders": len(leaders), "theaters": len(theaters),
         "operations": len(operations), "intel_events": len(intel_events),
-        "army_groups": len(army_groups), "weapons": len(weapons), "timeline": len(timeline),
+        "army_groups": len(army_groups), "units": len(units), "weapons": len(weapons),
+        "frontlines": len(frontlines), "battle_processes": len(battle_processes),
+        "intel_flow": len(intel_flow), "timeline": len(timeline),
         "people": len(people) if people else 0, "sources": len(sources) if sources else 0,
     },
 }

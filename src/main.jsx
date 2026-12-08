@@ -1,3 +1,4 @@
+import '../app.js';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { App as AntdApp, ConfigProvider, theme } from 'antd';

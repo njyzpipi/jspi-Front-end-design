@@ -7,14 +7,13 @@
     <link rel="icon" href="data:," />
     <title>ORBIT // 全球态势情报系统</title>
     <link rel="stylesheet" href="./assets/cesium/Widgets/widgets.css" />
-    <link rel="stylesheet" href="./styles.css?v=historical-atlas-5" />
+    <link rel="stylesheet" href="./styles.css?v=orbit-dossiers" />
   </head>
   <body>
     <!-- React 挂载整张态势工作台；Cesium 与原始模拟数据脚本提前加载。 -->
     <div id="react-root"></div>
     <script>window.CESIUM_BASE_URL = './assets/cesium/';</script>
     <script src="./assets/cesium/Cesium.js"></script>
-    <script src="./app.js?v=historical-land-borders-3"></script>
-    <script type="module" src="/src/main.jsx?v=react-vite"></script>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

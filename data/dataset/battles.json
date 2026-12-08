@@ -67430,5 +67430,8713 @@
    "wikidata": "",
    "wikipedia": ""
   }
+ },
+ {
+  "id": "china-001",
+  "source": "curated",
+  "title": "Marco Polo Bridge Incident",
+  "nameZh": "七七事变",
+  "aliases": [
+   "卢沟桥事变"
+  ],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "全面抗战爆发",
+  "theater": "china",
+  "dateStart": "1937-07-07",
+  "dateEnd": "1937-07-09",
+  "dateDisplay": "1937年7月7日–9日",
+  "year": 1937,
+  "location": "北平卢沟桥",
+  "coords": {
+   "lat": 39.85,
+   "lng": 116.21,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军第29军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "宋哲元",
+     "佟麟阁"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本中国驻屯军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "田代皖一郎"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "宋哲元",
+    "side": "中国",
+    "rank": "军长"
+   },
+   {
+    "slug": null,
+    "name": "佟麟阁",
+    "side": "中国",
+    "rank": "副军长"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "日军占领卢沟桥、宛平城，全面抗战爆发",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "七七事变是日本全面侵华与中国全民族抗战的起点。",
+  "narrative": "1937年7月7日夜，日军借口士兵失踪炮轰宛平城，中国第29军奋起抵抗，7月底平津相继失守。",
+  "sources": [
+   "《抗日战争史》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-002",
+  "source": "curated",
+  "title": "Beiping-Tianjin Operation",
+  "nameZh": "平津作战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "平津作战",
+  "theater": "china",
+  "dateStart": "1937-07-08",
+  "dateEnd": "1937-07-29",
+  "dateDisplay": "1937年7月8日–29日",
+  "year": 1937,
+  "location": "北平/天津",
+  "coords": {
+   "lat": 39.6,
+   "lng": 116.8,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军第29军",
+    "strengthLow": 100000,
+    "strengthHigh": 100000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "宋哲元"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "香月清司"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "宋哲元",
+    "side": "中国",
+    "rank": "军长"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "平津沦陷",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "平津失守标志华北门户洞开。",
+  "narrative": "日军进攻北平、天津，第29军佟麟阁、赵登禹阵亡，7月底平津沦陷。",
+  "sources": [
+   "《抗日战争史》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-003",
+  "source": "curated",
+  "title": "Battle of Nankou",
+  "nameZh": "南口战役",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "平绥线作战",
+  "theater": "china",
+  "dateStart": "1937-08-08",
+  "dateEnd": "1937-08-26",
+  "dateDisplay": "1937年8月8日–26日",
+  "year": 1937,
+  "location": "昌平南口",
+  "coords": {
+   "lat": 40.2,
+   "lng": 116.05,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军",
+    "strengthLow": 60000,
+    "strengthHigh": 60000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "汤恩伯"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本军",
+    "strengthLow": 70000,
+    "strengthHigh": 70000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "板垣征四郎"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "汤恩伯",
+    "side": "中国",
+    "rank": "军团长"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "南口失守",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "南口失守使日军打通平绥线，威胁山西。",
+  "narrative": "汤恩伯部在南口顽强阻击日军半月，终因侧翼失守撤退。",
+  "sources": [
+   "《抗日战争史》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-004",
+  "source": "curated",
+  "title": "Battle of Shanghai",
+  "nameZh": "淞沪会战",
+  "aliases": [
+   "八一三事变"
+  ],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "淞沪会战",
+  "theater": "china",
+  "dateStart": "1937-08-13",
+  "dateEnd": "1937-11-26",
+  "dateDisplay": "1937年8月13日–11月26日",
+  "year": 1937,
+  "location": "上海",
+  "coords": {
+   "lat": 31.23,
+   "lng": 121.47,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军",
+    "strengthLow": 700000,
+    "strengthHigh": 750000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 250000,
+    "casualtiesHigh": 300000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "蒋介石",
+     "张治中",
+     "陈诚"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本军(上海派遣军)",
+    "strengthLow": 250000,
+    "strengthHigh": 300000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 40000,
+    "casualtiesHigh": 90000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "松井石根"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "蒋介石",
+    "side": "中国",
+    "rank": "委员长"
+   },
+   {
+    "slug": null,
+    "name": "张治中",
+    "side": "中国",
+    "rank": "集团军总司令"
+   },
+   {
+    "slug": null,
+    "name": "松井石根",
+    "side": "日本",
+    "rank": "大将"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "日军占领上海，中国军队撤往南京",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "淞沪会战是全面抗战第一场大规模会战，粉碎了日军'三个月亡华'的企图。",
+  "narrative": "中国投入约70余万兵力、伤亡25-30万，坚持三个月；日军亦付出4万以上伤亡，11月上海陷落。",
+  "sources": [
+   "《淞沪会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-005",
+  "source": "curated",
+  "title": "Battle of Pingxingguan",
+  "nameZh": "平型关战斗",
+  "aliases": [
+   "平型关大捷"
+  ],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "太原会战",
+  "theater": "china",
+  "dateStart": "1937-09-25",
+  "dateEnd": "1937-09-25",
+  "dateDisplay": "1937年9月25日",
+  "year": 1937,
+  "location": "平型关",
+  "coords": {
+   "lat": 39.34,
+   "lng": 113.9,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "八路军第115师",
+    "strengthLow": 12000,
+    "strengthHigh": 12000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 600,
+    "casualtiesHigh": 600,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "林彪",
+     "聂荣臻"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第5师团第21旅团",
+    "strengthLow": 4000,
+    "strengthHigh": 4000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 1000,
+    "casualtiesHigh": 1000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "板垣征四郎"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "林彪",
+    "side": "中国",
+    "rank": "师长"
+   },
+   {
+    "slug": null,
+    "name": "聂荣臻",
+    "side": "中国",
+    "rank": "副师长"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "八路军伏击歼敌千余，取得首胜",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "平型关大捷是八路军出师华北后首次大胜，极大鼓舞全国抗战信心。",
+  "narrative": "1937年9月25日，八路军第115师在平型关伏击日军辎重队，歼灭日军约1000人。",
+  "sources": [
+   "《八路军战史》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-006",
+  "source": "curated",
+  "title": "Battle of Taiyuan",
+  "nameZh": "太原会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "太原会战",
+  "theater": "china",
+  "dateStart": "1937-09-13",
+  "dateEnd": "1937-11-09",
+  "dateDisplay": "1937年9月13日–11月9日",
+  "year": 1937,
+  "location": "太原",
+  "coords": {
+   "lat": 37.87,
+   "lng": 112.55,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第二战区部队",
+    "strengthLow": 280000,
+    "strengthHigh": 280000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 100000,
+    "casualtiesHigh": 100000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "阎锡山",
+     "卫立煌",
+     "朱德"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军北支那方面军",
+    "strengthLow": 140000,
+    "strengthHigh": 140000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 30000,
+    "casualtiesHigh": 30000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "寺内寿一"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "阎锡山",
+    "side": "中国",
+    "rank": "司令长官"
+   },
+   {
+    "slug": null,
+    "name": "卫立煌",
+    "side": "中国",
+    "rank": "总司令"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "太原失守，华北正面战场告一段落",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "太原会战含忻口、娘子关等战役，标志华北正规战基本结束。",
+  "narrative": "日军沿平绥、正太两线进攻山西，中国军队在忻口等地苦战月余，11月9日太原失守。",
+  "sources": [
+   "《抗日战争史》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-007",
+  "source": "curated",
+  "title": "Battle of Xinkou",
+  "nameZh": "忻口战役",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "太原会战",
+  "theater": "china",
+  "dateStart": "1937-10-13",
+  "dateEnd": "1937-11-02",
+  "dateDisplay": "1937年10月13日–11月2日",
+  "year": 1937,
+  "location": "忻口",
+  "coords": {
+   "lat": 38.99,
+   "lng": 112.73,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军",
+    "strengthLow": 200000,
+    "strengthHigh": 200000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 100000,
+    "casualtiesHigh": 100000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "卫立煌",
+     "郝梦龄"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第5师团等",
+    "strengthLow": 50000,
+    "strengthHigh": 50000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 20000,
+    "casualtiesHigh": 20000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "板垣征四郎"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "卫立煌",
+    "side": "中国",
+    "rank": "总司令"
+   },
+   {
+    "slug": null,
+    "name": "郝梦龄",
+    "side": "中国",
+    "rank": "军长"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "忻口失守",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "忻口战役是华北抗战最激烈的一战，军长郝梦龄、师长刘家麒等殉国。",
+  "narrative": "中日两军围绕忻口反复争夺二十余日，中国军队伤亡惨重，郝梦龄在督战时阵亡。",
+  "sources": [
+   "《抗日战争史》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-008",
+  "source": "curated",
+  "title": "Battle of Nanking",
+  "nameZh": "南京保卫战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "南京保卫战",
+  "theater": "china",
+  "dateStart": "1937-12-01",
+  "dateEnd": "1937-12-13",
+  "dateDisplay": "1937年12月1日–13日",
+  "year": 1937,
+  "location": "南京",
+  "coords": {
+   "lat": 32.06,
+   "lng": 118.8,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军",
+    "strengthLow": 150000,
+    "strengthHigh": 150000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 50000,
+    "casualtiesHigh": 50000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "唐生智"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军华中方面军",
+    "strengthLow": 200000,
+    "strengthHigh": 200000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "松井石根"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "唐生智",
+    "side": "中国",
+    "rank": "卫戍司令"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "南京陷落，随后发生南京大屠杀",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "南京陷落后日军制造惨绝人寰的南京大屠杀，三十余万军民遇难。",
+  "narrative": "12月13日南京陷落，随后六周内日军屠杀中国军民三十余万，是为南京大屠杀。",
+  "sources": [
+   "《南京大屠杀史料集》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-009",
+  "source": "curated",
+  "title": "Battle of Xuzhou",
+  "nameZh": "徐州会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "徐州会战",
+  "theater": "china",
+  "dateStart": "1938-01-01",
+  "dateEnd": "1938-05-19",
+  "dateDisplay": "1938年1月–5月19日",
+  "year": 1938,
+  "location": "徐州",
+  "coords": {
+   "lat": 34.26,
+   "lng": 117.19,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第五战区部队",
+    "strengthLow": 600000,
+    "strengthHigh": 600000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 100000,
+    "casualtiesHigh": 100000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "李宗仁"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军华北/华中方面军",
+    "strengthLow": 240000,
+    "strengthHigh": 240000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 30000,
+    "casualtiesHigh": 30000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "畑俊六"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "李宗仁",
+    "side": "中国",
+    "rank": "司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "徐州失守，但含台儿庄大捷",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "徐州会战中台儿庄大捷是中国正面战场首次重大胜利，但最终徐州仍失守。",
+  "narrative": "中国第五战区在徐州周边与日军周旋，台儿庄歼敌万余，后因日军合围主动突围。",
+  "sources": [
+   "《徐州会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-010",
+  "source": "curated",
+  "title": "Battle of Taierzhuang",
+  "nameZh": "台儿庄战役",
+  "aliases": [
+   "台儿庄大捷"
+  ],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "徐州会战",
+  "theater": "china",
+  "dateStart": "1938-03-24",
+  "dateEnd": "1938-04-07",
+  "dateDisplay": "1938年3月24日–4月7日",
+  "year": 1938,
+  "location": "台儿庄",
+  "coords": {
+   "lat": 34.55,
+   "lng": 117.74,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第五战区部队",
+    "strengthLow": 290000,
+    "strengthHigh": 290000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 20000,
+    "casualtiesHigh": 20000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "李宗仁",
+     "孙连仲",
+     "汤恩伯"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第10、第5师团",
+    "strengthLow": 50000,
+    "strengthHigh": 50000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 12000,
+    "casualtiesHigh": 20000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "矶谷廉介",
+     "板垣征四郎"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "李宗仁",
+    "side": "中国",
+    "rank": "司令长官"
+   },
+   {
+    "slug": null,
+    "name": "孙连仲",
+    "side": "中国",
+    "rank": "集团军总司令"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "歼敌万余，正面战场首次重大胜利",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "台儿庄大捷是抗战以来正面战场最大胜利，打破了日军不可战胜的神话。",
+  "narrative": "中国军队在台儿庄顽强阻击并反包围日军，歼敌1万余人，4月7日取得大捷。",
+  "sources": [
+   "《台儿庄战役》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-011",
+  "source": "curated",
+  "title": "Battle of Lanfeng",
+  "nameZh": "兰封会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "豫东作战",
+  "theater": "china",
+  "dateStart": "1938-05-01",
+  "dateEnd": "1938-05-31",
+  "dateDisplay": "1938年5月",
+  "year": 1938,
+  "location": "兰封",
+  "coords": {
+   "lat": 34.8,
+   "lng": 114.8,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军",
+    "strengthLow": 120000,
+    "strengthHigh": 120000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "薛岳"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第14师团",
+    "strengthLow": 20000,
+    "strengthHigh": 20000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "土肥原贤二"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "薛岳",
+    "side": "中国",
+    "rank": "总司令"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "围歼土肥原师团失利，花园口决堤",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "兰封会战中国军队功败垂成，随后国民党军掘开花园口黄河大堤以阻日军。",
+  "narrative": "中国军队试图围歼孤军深入的土肥原师团未果，日军西进，国民党军掘开花园口大堤。",
+  "sources": [
+   "《抗日战争史》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-012",
+  "source": "curated",
+  "title": "Battle of Wuhan",
+  "nameZh": "武汉会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "武汉会战",
+  "theater": "china",
+  "dateStart": "1938-06-11",
+  "dateEnd": "1938-10-27",
+  "dateDisplay": "1938年6月11日–10月27日",
+  "year": 1938,
+  "location": "武汉",
+  "coords": {
+   "lat": 30.59,
+   "lng": 114.31,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军",
+    "strengthLow": 1000000,
+    "strengthHigh": 1100000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 400000,
+    "casualtiesHigh": 400000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "蒋介石",
+     "陈诚",
+     "薛岳"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军华中派遣军",
+    "strengthLow": 350000,
+    "strengthHigh": 350000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 100000,
+    "casualtiesHigh": 140000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "畑俊六"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "陈诚",
+    "side": "中国",
+    "rank": "司令长官"
+   },
+   {
+    "slug": null,
+    "name": "薛岳",
+    "side": "中国",
+    "rank": "总司令"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "武汉失守，但抗战转入相持阶段",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "武汉会战是抗战中规模最大的一次会战，中国虽失武汉，但抗战进入持久相持阶段。",
+  "narrative": "中国投入百万兵力、伤亡40余万，坚持四个月；日军亦伤亡10万以上，10月武汉失守。",
+  "sources": [
+   "《武汉会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-013",
+  "source": "curated",
+  "title": "Battle of Wanjialing",
+  "nameZh": "万家岭战役",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "武汉会战",
+  "theater": "china",
+  "dateStart": "1938-10-01",
+  "dateEnd": "1938-10-11",
+  "dateDisplay": "1938年10月1日–11日",
+  "year": 1938,
+  "location": "万家岭",
+  "coords": {
+   "lat": 29.05,
+   "lng": 115.0,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军",
+    "strengthLow": 100000,
+    "strengthHigh": 100000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "薛岳"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第106师团",
+    "strengthLow": 20000,
+    "strengthHigh": 20000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 10000,
+    "casualtiesHigh": 10000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "松浦淳六郎"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "薛岳",
+    "side": "中国",
+    "rank": "总司令"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "几乎全歼日军第106师团",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "万家岭大捷几乎全歼日军一个师团，是武汉会战中的辉煌战果。",
+  "narrative": "薛岳指挥部队在万家岭包围日军第106师团，歼灭其主力万余人。",
+  "sources": [
+   "《万家岭大捷》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-014",
+  "source": "curated",
+  "title": "Battle of Canton",
+  "nameZh": "广州战役",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "广州作战",
+  "theater": "china",
+  "dateStart": "1938-10-12",
+  "dateEnd": "1938-10-29",
+  "dateDisplay": "1938年10月12日–29日",
+  "year": 1938,
+  "location": "广州",
+  "coords": {
+   "lat": 23.13,
+   "lng": 113.26,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "余汉谋"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第21军",
+    "strengthLow": 70000,
+    "strengthHigh": 70000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "古庄干郎"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "余汉谋",
+    "side": "中国",
+    "rank": "司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "广州失守，华南门户洞开",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "广州失守切断中国从华南的海上外援通道。",
+  "narrative": "日军在大亚湾登陆，10月21日攻占广州，切断华南重要补给线。",
+  "sources": [
+   "《抗日战争史》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-015",
+  "source": "curated",
+  "title": "Battle of Nanchang",
+  "nameZh": "南昌会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "南昌会战",
+  "theater": "china",
+  "dateStart": "1939-03-17",
+  "dateEnd": "1939-05-09",
+  "dateDisplay": "1939年3月17日–5月9日",
+  "year": 1939,
+  "location": "南昌",
+  "coords": {
+   "lat": 28.68,
+   "lng": 115.86,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军",
+    "strengthLow": 200000,
+    "strengthHigh": 200000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "薛岳"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第11军",
+    "strengthLow": 120000,
+    "strengthHigh": 120000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "冈村宁次"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "薛岳",
+    "side": "中国",
+    "rank": "司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "南昌失守",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "南昌失守使日军控制长江中游与浙赣线。",
+  "narrative": "日军第11军进攻南昌，中国军队反攻失利，5月南昌沦陷。",
+  "sources": [
+   "《抗日战争史》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-016",
+  "source": "curated",
+  "title": "Battle of Suixian-Zaoyang",
+  "nameZh": "随枣会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "随枣会战",
+  "theater": "china",
+  "dateStart": "1939-05-01",
+  "dateEnd": "1939-05-20",
+  "dateDisplay": "1939年5月1日–20日",
+  "year": 1939,
+  "location": "随州/枣阳",
+  "coords": {
+   "lat": 31.69,
+   "lng": 113.38,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第五战区部队",
+    "strengthLow": 220000,
+    "strengthHigh": 220000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 20000,
+    "casualtiesHigh": 20000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "李宗仁"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第11军",
+    "strengthLow": 113000,
+    "strengthHigh": 113000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 13000,
+    "casualtiesHigh": 13000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "冈村宁次"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "李宗仁",
+    "side": "中国",
+    "rank": "司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "draw",
+   "summary": "日军攻势被遏制，恢复战前态势",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "随枣会战中国军队遏制了日军进攻，双方恢复战前态势。",
+  "narrative": "日军进攻随县、枣阳，中国军队反击，最终双方各退回原地。",
+  "sources": [
+   "《抗日战争史》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-017",
+  "source": "curated",
+  "title": "First Battle of Changsha",
+  "nameZh": "第一次长沙会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "长沙会战",
+  "theater": "china",
+  "dateStart": "1939-09-14",
+  "dateEnd": "1939-10-14",
+  "dateDisplay": "1939年9月14日–10月14日",
+  "year": 1939,
+  "location": "长沙",
+  "coords": {
+   "lat": 28.23,
+   "lng": 112.94,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第九战区部队",
+    "strengthLow": 240000,
+    "strengthHigh": 240000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 40000,
+    "casualtiesHigh": 40000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "薛岳"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第11军",
+    "strengthLow": 120000,
+    "strengthHigh": 120000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 30000,
+    "casualtiesHigh": 30000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "冈村宁次"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "薛岳",
+    "side": "中国",
+    "rank": "司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "日军进攻受挫，被迫退回",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "第一次长沙会战中国军队成功挫败日军进攻。",
+  "narrative": "日军分路进攻长沙，薛岳指挥部队节节抵抗并反击，10月日军被迫退回。",
+  "sources": [
+   "《长沙会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-018",
+  "source": "curated",
+  "title": "Battle of South Guangxi",
+  "nameZh": "桂南会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "桂南会战",
+  "theater": "china",
+  "dateStart": "1939-11-15",
+  "dateEnd": "1940-02-01",
+  "dateDisplay": "1939年11月15日–1940年2月",
+  "year": 1939,
+  "location": "广西",
+  "coords": {
+   "lat": 23.0,
+   "lng": 108.5,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军",
+    "strengthLow": 150000,
+    "strengthHigh": 150000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "白崇禧",
+     "杜聿明"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第5师团等",
+    "strengthLow": 30000,
+    "strengthHigh": 30000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "今村均"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "白崇禧",
+    "side": "中国",
+    "rank": "副总参谋长"
+   }
+  ],
+  "result": {
+   "outcome": "draw",
+   "summary": "含昆仑关大捷，日军攻势被遏制",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "桂南会战中的昆仑关大捷重创日军第5师团。",
+  "narrative": "日军在钦州湾登陆进攻广西，中国军队在昆仑关歼敌4000余人，后日军反扑。",
+  "sources": [
+   "《桂南会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-019",
+  "source": "curated",
+  "title": "Battle of Kunlun Pass",
+  "nameZh": "昆仑关战役",
+  "aliases": [
+   "昆仑关大捷"
+  ],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "桂南会战",
+  "theater": "china",
+  "dateStart": "1939-12-18",
+  "dateEnd": "1939-12-31",
+  "dateDisplay": "1939年12月18日–31日",
+  "year": 1939,
+  "location": "昆仑关",
+  "coords": {
+   "lat": 22.93,
+   "lng": 108.47,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军第5军",
+    "strengthLow": 50000,
+    "strengthHigh": 50000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 14000,
+    "casualtiesHigh": 14000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "杜聿明"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第5师团第21旅团",
+    "strengthLow": 8000,
+    "strengthHigh": 8000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 4000,
+    "casualtiesHigh": 5000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "中村正雄"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "杜聿明",
+    "side": "中国",
+    "rank": "军长"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "歼灭日军旅团大部，击毙旅团长",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "昆仑关大捷是正面战场攻坚战的典范，击毙日军旅团长中村正雄。",
+  "narrative": "杜聿明指挥第5军强攻昆仑关，歼灭日军第21旅团4000余人，击毙旅团长中村正雄。",
+  "sources": [
+   "《昆仑关大捷》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-020",
+  "source": "curated",
+  "title": "Battle of Zaoyang-Yichang",
+  "nameZh": "枣宜会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "枣宜会战",
+  "theater": "china",
+  "dateStart": "1940-05-01",
+  "dateEnd": "1940-06-18",
+  "dateDisplay": "1940年5月1日–6月18日",
+  "year": 1940,
+  "location": "枣阳/宜昌",
+  "coords": {
+   "lat": 32.13,
+   "lng": 112.77,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第五战区部队",
+    "strengthLow": 300000,
+    "strengthHigh": 300000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "李宗仁",
+     "张自忠"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第11军",
+    "strengthLow": 100000,
+    "strengthHigh": 100000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "园部和一郎"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "李宗仁",
+    "side": "中国",
+    "rank": "司令长官"
+   },
+   {
+    "slug": null,
+    "name": "张自忠",
+    "side": "中国",
+    "rank": "集团军总司令"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "宜昌失守，张自忠殉国",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "枣宜会战中第33集团军总司令张自忠殉国，是抗战中阵亡的最高将领之一。",
+  "narrative": "日军进攻枣阳、宜昌，张自忠亲赴前线督战，5月16日在南瓜店壮烈殉国。",
+  "sources": [
+   "《枣宜会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-021",
+  "source": "curated",
+  "title": "Hundred Regiments Offensive",
+  "nameZh": "百团大战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "百团大战",
+  "theater": "china",
+  "dateStart": "1940-08-20",
+  "dateEnd": "1940-12-05",
+  "dateDisplay": "1940年8月20日–12月5日",
+  "year": 1940,
+  "location": "华北",
+  "coords": {
+   "lat": 37.0,
+   "lng": 114.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "八路军",
+    "strengthLow": 400000,
+    "strengthHigh": 400000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 17000,
+    "casualtiesHigh": 17000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "彭德怀",
+     "朱德"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "日军华北方面军",
+    "strengthLow": 270000,
+    "strengthHigh": 270000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 25000,
+    "casualtiesHigh": 25000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "多田骏"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "彭德怀",
+    "side": "中国",
+    "rank": "副总司令"
+   },
+   {
+    "slug": null,
+    "name": "朱德",
+    "side": "中国",
+    "rank": "总司令"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "八路军破袭日伪交通，歼敌2.5万",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "百团大战是八路军在华北发动的大规模进攻作战，沉重打击日军，但亦招致日军报复性扫荡。",
+  "narrative": "八路军105个团约40万人破袭正太等铁路公路，毙伤日伪军2.5万余人。",
+  "sources": [
+   "《百团大战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-022",
+  "source": "curated",
+  "title": "Battle of South Henan",
+  "nameZh": "豫南会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "豫南会战",
+  "theater": "china",
+  "dateStart": "1941-01-25",
+  "dateEnd": "1941-02-10",
+  "dateDisplay": "1941年1月25日–2月10日",
+  "year": 1941,
+  "location": "河南南部",
+  "coords": {
+   "lat": 32.5,
+   "lng": 114.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第五战区部队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "李宗仁"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第11军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "园部和一郎"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "李宗仁",
+    "side": "中国",
+    "rank": "司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "draw",
+   "summary": "日军攻势被化解",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "豫南会战中国军队避实击虚，日军攻势落空。",
+  "narrative": "日军进攻豫南，中国军队避其锋芒、侧击其退路，日军无功而返。",
+  "sources": [
+   "《抗日战争史》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-023",
+  "source": "curated",
+  "title": "Battle of Shanggao",
+  "nameZh": "上高会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "上高会战",
+  "theater": "china",
+  "dateStart": "1941-03-15",
+  "dateEnd": "1941-04-09",
+  "dateDisplay": "1941年3月15日–4月9日",
+  "year": 1941,
+  "location": "上高",
+  "coords": {
+   "lat": 28.23,
+   "lng": 114.93,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第九战区部队",
+    "strengthLow": 100000,
+    "strengthHigh": 100000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 20000,
+    "casualtiesHigh": 20000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "罗卓英"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第11军",
+    "strengthLow": 40000,
+    "strengthHigh": 40000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 15000,
+    "casualtiesHigh": 15000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "园部和一郎"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "罗卓英",
+    "side": "中国",
+    "rank": "总司令"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "重创日军，粉碎其进攻",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "上高会战是抗战中一次较大规模的反击战，重创日军。",
+  "narrative": "罗卓英指挥部队在上高地区反击，歼灭日军1.5万余人。",
+  "sources": [
+   "《上高会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-024",
+  "source": "curated",
+  "title": "Battle of Zhongtiao Mountains",
+  "nameZh": "中条山战役",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "中条山战役",
+  "theater": "china",
+  "dateStart": "1941-05-07",
+  "dateEnd": "1941-05-27",
+  "dateDisplay": "1941年5月7日–27日",
+  "year": 1941,
+  "location": "中条山",
+  "coords": {
+   "lat": 35.1,
+   "lng": 111.3,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第一战区部队",
+    "strengthLow": 180000,
+    "strengthHigh": 180000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 100000,
+    "casualtiesHigh": 100000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "卫立煌"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军华北方面军",
+    "strengthLow": 100000,
+    "strengthHigh": 100000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 3000,
+    "casualtiesHigh": 3000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "多田骏"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "卫立煌",
+    "side": "中国",
+    "rank": "司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "中国军队惨败，中条山失守",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "中条山战役是抗战进入相持阶段后正面战场一次惨败，被称为'抗战史上最大的耻辱'。",
+  "narrative": "日军围剿中条山，中国军队损失惨重，10余万人伤亡或被俘。",
+  "sources": [
+   "《抗日战争史》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-025",
+  "source": "curated",
+  "title": "Second Battle of Changsha",
+  "nameZh": "第二次长沙会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "长沙会战",
+  "theater": "china",
+  "dateStart": "1941-09-07",
+  "dateEnd": "1941-10-09",
+  "dateDisplay": "1941年9月7日–10月9日",
+  "year": 1941,
+  "location": "长沙",
+  "coords": {
+   "lat": 28.23,
+   "lng": 112.94,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第九战区部队",
+    "strengthLow": 300000,
+    "strengthHigh": 300000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 70000,
+    "casualtiesHigh": 70000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "薛岳"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第11军",
+    "strengthLow": 120000,
+    "strengthHigh": 120000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 13000,
+    "casualtiesHigh": 13000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "阿南惟几"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "薛岳",
+    "side": "中国",
+    "rank": "司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "日军一度攻入长沙，后主动撤出",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "第二次长沙会战日军一度攻入长沙，中国军队伤亡较大。",
+  "narrative": "日军以阿南惟几指挥强攻，一度攻入长沙，后因补给与侧翼威胁主动撤退。",
+  "sources": [
+   "《长沙会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-026",
+  "source": "curated",
+  "title": "Third Battle of Changsha",
+  "nameZh": "第三次长沙会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "长沙会战",
+  "theater": "china",
+  "dateStart": "1941-12-24",
+  "dateEnd": "1942-01-15",
+  "dateDisplay": "1941年12月24日–1942年1月15日",
+  "year": 1941,
+  "location": "长沙",
+  "coords": {
+   "lat": 28.23,
+   "lng": 112.94,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第九战区部队",
+    "strengthLow": 300000,
+    "strengthHigh": 300000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 28000,
+    "casualtiesHigh": 28000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "薛岳"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第11军",
+    "strengthLow": 120000,
+    "strengthHigh": 120000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 56000,
+    "casualtiesHigh": 56000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "阿南惟几"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "薛岳",
+    "side": "中国",
+    "rank": "司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "'天炉战法'大捷，日军伤亡5.6万",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "第三次长沙会战是太平洋战争爆发后盟军首次大捷，薛岳'天炉战法'名震中外。",
+  "narrative": "薛岳以'天炉战法'诱敌深入、四面合围，日军在长沙城下伤亡5.6万余人。",
+  "sources": [
+   "《长沙会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-027",
+  "source": "curated",
+  "title": "Zhejiang-Jiangxi Campaign",
+  "nameZh": "浙赣会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "浙赣会战",
+  "theater": "china",
+  "dateStart": "1942-05-15",
+  "dateEnd": "1942-09-04",
+  "dateDisplay": "1942年5月15日–9月4日",
+  "year": 1942,
+  "location": "浙江/江西",
+  "coords": {
+   "lat": 29.0,
+   "lng": 119.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第三战区部队",
+    "strengthLow": 300000,
+    "strengthHigh": 300000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 70000,
+    "casualtiesHigh": 70000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "顾祝同"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第13军等",
+    "strengthLow": 140000,
+    "strengthHigh": 140000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 36000,
+    "casualtiesHigh": 36000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "畑俊六"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "顾祝同",
+    "side": "中国",
+    "rank": "司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "draw",
+   "summary": "日军破坏机场后撤退",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "浙赣会战是日军为摧毁盟军机场而发动的报复性作战，破坏巨大。",
+  "narrative": "日军为摧毁浙江衢州等机场发动进攻，破坏机场与城乡后大部分撤回。",
+  "sources": [
+   "《浙赣会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-028",
+  "source": "curated",
+  "title": "Battle of West Hubei",
+  "nameZh": "鄂西会战",
+  "aliases": [
+   "石牌保卫战"
+  ],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "鄂西会战",
+  "theater": "china",
+  "dateStart": "1943-05-05",
+  "dateEnd": "1943-06-12",
+  "dateDisplay": "1943年5月5日–6月12日",
+  "year": 1943,
+  "location": "宜昌以西",
+  "coords": {
+   "lat": 30.69,
+   "lng": 111.29,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第六战区部队",
+    "strengthLow": 140000,
+    "strengthHigh": 140000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "陈诚",
+     "胡琏"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第11军",
+    "strengthLow": 100000,
+    "strengthHigh": 100000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "横山勇"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "陈诚",
+    "side": "中国",
+    "rank": "司令长官"
+   },
+   {
+    "slug": null,
+    "name": "胡琏",
+    "side": "中国",
+    "rank": "师长"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "石牌保卫战挫败日军西进",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "鄂西会战石牌保卫战挫败了日军进逼重庆的企图，被称'东方斯大林格勒'。",
+  "narrative": "胡琏第18军第11师在石牌要塞顽强阻击，日军攻势受挫后撤退。",
+  "sources": [
+   "《鄂西会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-029",
+  "source": "curated",
+  "title": "Battle of Changde",
+  "nameZh": "常德会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "常德会战",
+  "theater": "china",
+  "dateStart": "1943-11-02",
+  "dateEnd": "1943-12-20",
+  "dateDisplay": "1943年11月2日–12月20日",
+  "year": 1943,
+  "location": "常德",
+  "coords": {
+   "lat": 29.03,
+   "lng": 111.7,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第六/九战区部队",
+    "strengthLow": 210000,
+    "strengthHigh": 210000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 60000,
+    "casualtiesHigh": 60000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "孙连仲",
+     "余程万"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第11军",
+    "strengthLow": 100000,
+    "strengthHigh": 100000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 40000,
+    "casualtiesHigh": 40000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "横山勇"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "孙连仲",
+    "side": "中国",
+    "rank": "司令长官"
+   },
+   {
+    "slug": null,
+    "name": "余程万",
+    "side": "中国",
+    "rank": "师长"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "常德失而复得，日军撤退",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "常德会战余程万率8000余守军孤军守城，被誉为'东方斯大林格勒保卫战'。",
+  "narrative": "日军围攻常德，余程万第57师8000余人与城共存亡，12月3日常德陷落，后中国军队反击收复。",
+  "sources": [
+   "《常德会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-030",
+  "source": "curated",
+  "title": "Battle of Central Henan",
+  "nameZh": "豫中会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "豫湘桂会战(一号作战)",
+  "theater": "china",
+  "dateStart": "1944-04-17",
+  "dateEnd": "1944-05-25",
+  "dateDisplay": "1944年4月17日–5月25日",
+  "year": 1944,
+  "location": "河南中部",
+  "coords": {
+   "lat": 34.0,
+   "lng": 113.5,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第一战区部队",
+    "strengthLow": 400000,
+    "strengthHigh": 400000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 200000,
+    "casualtiesHigh": 200000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "蒋鼎文",
+     "汤恩伯"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军华北方面军第12军",
+    "strengthLow": 150000,
+    "strengthHigh": 150000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 4000,
+    "casualtiesHigh": 4000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "内山英太郎"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "蒋鼎文",
+    "side": "中国",
+    "rank": "司令长官"
+   },
+   {
+    "slug": null,
+    "name": "汤恩伯",
+    "side": "中国",
+    "rank": "副司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "中国军队大溃败，郑州、洛阳失守",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "豫中会战是豫湘桂会战的开端，中国军队惨败，汤恩伯部一溃千里。",
+  "narrative": "日军发起'一号作战'，第一战区40万大军溃败，郑州、洛阳相继失守。",
+  "sources": [
+   "《豫湘桂会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-031",
+  "source": "curated",
+  "title": "Battle of Changsha-Hengyang",
+  "nameZh": "长衡会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "豫湘桂会战(一号作战)",
+  "theater": "china",
+  "dateStart": "1944-05-27",
+  "dateEnd": "1944-08-08",
+  "dateDisplay": "1944年5月27日–8月8日",
+  "year": 1944,
+  "location": "长沙→衡阳",
+  "coords": {
+   "lat": 27.5,
+   "lng": 113.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第九战区部队",
+    "strengthLow": 400000,
+    "strengthHigh": 400000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 90000,
+    "casualtiesHigh": 90000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "薛岳",
+     "方先觉"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第11军",
+    "strengthLow": 360000,
+    "strengthHigh": 360000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 66000,
+    "casualtiesHigh": 66000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "横山勇"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "薛岳",
+    "side": "中国",
+    "rank": "司令长官"
+   },
+   {
+    "slug": null,
+    "name": "方先觉",
+    "side": "中国",
+    "rank": "军长"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "长沙、衡阳相继失守",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "长衡会战中衡阳保卫战坚守47天，是抗战史上坚守时间最长的城市保卫战。",
+  "narrative": "日军连续攻占长沙、衡阳，衡阳守军第10军1.7万人坚守47天、伤亡约1.5万。",
+  "sources": [
+   "《衡阳保卫战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-032",
+  "source": "curated",
+  "title": "Defense of Hengyang",
+  "nameZh": "衡阳保卫战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "豫湘桂会战(一号作战)",
+  "theater": "china",
+  "dateStart": "1944-06-22",
+  "dateEnd": "1944-08-08",
+  "dateDisplay": "1944年6月22日–8月8日",
+  "year": 1944,
+  "location": "衡阳",
+  "coords": {
+   "lat": 26.9,
+   "lng": 112.57,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第10军",
+    "strengthLow": 17000,
+    "strengthHigh": 17000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 15000,
+    "casualtiesHigh": 15000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "方先觉"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第11军",
+    "strengthLow": 100000,
+    "strengthHigh": 100000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 20000,
+    "casualtiesHigh": 40000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "横山勇"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "方先觉",
+    "side": "中国",
+    "rank": "军长"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "坚守47天后衡阳失守",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "衡阳保卫战坚守47天、毙伤日军2万以上，是抗战中守城时间最长的战役。",
+  "narrative": "方先觉率第10军1.7万人孤守衡阳，弹尽粮绝后8月8日城破，日军亦付出重大伤亡。",
+  "sources": [
+   "《衡阳保卫战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-033",
+  "source": "curated",
+  "title": "Battle of Guilin-Liuzhou",
+  "nameZh": "桂柳会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "豫湘桂会战(一号作战)",
+  "theater": "china",
+  "dateStart": "1944-09-08",
+  "dateEnd": "1944-12-10",
+  "dateDisplay": "1944年9月8日–12月10日",
+  "year": 1944,
+  "location": "桂林/柳州",
+  "coords": {
+   "lat": 24.8,
+   "lng": 109.5,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第四战区部队",
+    "strengthLow": 200000,
+    "strengthHigh": 200000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "张发奎"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第11军等",
+    "strengthLow": 150000,
+    "strengthHigh": 150000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "冈村宁次"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "张发奎",
+    "side": "中国",
+    "rank": "司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "桂林、柳州失守，豫湘桂会战结束",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "桂柳会战是豫湘桂会战最后阶段，日军打通大陆交通线。",
+  "narrative": "日军攻占桂林、柳州，打通从华北到越南的大陆交通线，但兵力分散未达战略目的。",
+  "sources": [
+   "《豫湘桂会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-034",
+  "source": "curated",
+  "title": "Battle of Mount Song",
+  "nameZh": "松山战役",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "滇西缅北反攻",
+  "theater": "china",
+  "dateStart": "1944-06-04",
+  "dateEnd": "1944-09-07",
+  "dateDisplay": "1944年6月4日–9月7日",
+  "year": 1944,
+  "location": "松山",
+  "coords": {
+   "lat": 24.73,
+   "lng": 98.9,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "中国远征军",
+    "strengthLow": 20000,
+    "strengthHigh": 20000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 7000,
+    "casualtiesHigh": 7000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "卫立煌"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "日军第56师团一部",
+    "strengthLow": 1300,
+    "strengthHigh": 1300,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 1300,
+    "casualtiesHigh": 1300,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "松山守备队"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "卫立煌",
+    "side": "中国",
+    "rank": "远征军司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "全歼日军1300余人，攻克松山",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "松山战役是中国远征军滇西反攻的关键一役，全歼日军守备队。",
+  "narrative": "中国远征军强攻松山要塞三个月，全歼日军1300余人，打通滇缅公路。",
+  "sources": [
+   "《滇西抗战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-035",
+  "source": "curated",
+  "title": "Battle of Tengchong",
+  "nameZh": "腾冲战役",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "滇西缅北反攻",
+  "theater": "china",
+  "dateStart": "1944-07-02",
+  "dateEnd": "1944-09-14",
+  "dateDisplay": "1944年7月2日–9月14日",
+  "year": 1944,
+  "location": "腾冲",
+  "coords": {
+   "lat": 25.02,
+   "lng": 98.49,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "中国远征军",
+    "strengthLow": 50000,
+    "strengthHigh": 50000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 9000,
+    "casualtiesHigh": 9000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "霍揆彰"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "日军第56师团一部",
+    "strengthLow": 3000,
+    "strengthHigh": 3000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 3000,
+    "casualtiesHigh": 3000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "腾冲守备队"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "霍揆彰",
+    "side": "中国",
+    "rank": "集团军总司令"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "全歼日军3000人，收复腾冲",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "腾冲战役中国远征军以惨重代价收复滇西重镇，全歼守敌。",
+  "narrative": "中国远征军强攻腾冲古城，经焦土血战全歼日军3000人，9月14日光复腾冲。",
+  "sources": [
+   "《滇西抗战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-036",
+  "source": "curated",
+  "title": "Battle of Myitkyina",
+  "nameZh": "密支那战役",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "滇西缅北反攻",
+  "theater": "china",
+  "dateStart": "1944-05-17",
+  "dateEnd": "1944-08-03",
+  "dateDisplay": "1944年5月17日–8月3日",
+  "year": 1944,
+  "location": "密支那",
+  "coords": {
+   "lat": 25.39,
+   "lng": 97.39,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "中国驻印军+美军",
+    "strengthLow": 30000,
+    "strengthHigh": 30000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 6000,
+    "casualtiesHigh": 6000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "孙立人",
+     "史迪威"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "日军第18师团一部",
+    "strengthLow": 3000,
+    "strengthHigh": 3000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 3000,
+    "casualtiesHigh": 3000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "水上源藏"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "孙立人",
+    "side": "中国",
+    "rank": "军长"
+   },
+   {
+    "slug": null,
+    "name": "史迪威",
+    "side": "美国",
+    "rank": "总指挥"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "攻克密支那，打通中印公路",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "密支那战役是中美联军在缅北反攻的关键一役，打通中印公路。",
+  "narrative": "中美联军(驻印军)围攻密支那两个月，全歼日军守军，打通中印公路北段。",
+  "sources": [
+   "《缅北反攻》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-037",
+  "source": "curated",
+  "title": "Battle of West Henan-North Hubei",
+  "nameZh": "豫西鄂北会战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "豫西鄂北会战",
+  "theater": "china",
+  "dateStart": "1945-03-21",
+  "dateEnd": "1945-05-01",
+  "dateDisplay": "1945年3月–5月",
+  "year": 1945,
+  "location": "豫西/鄂北",
+  "coords": {
+   "lat": 32.0,
+   "lng": 112.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "第一/五战区部队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "刘峙"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第12军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "内山英太郎"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "刘峙",
+    "side": "中国",
+    "rank": "司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "日军攻势被遏制",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "豫西鄂北会战是抗战末期日军一次局部攻势，被中国军队遏制。",
+  "narrative": "日军进攻豫西鄂北，中国军队节节抵抗，日军未达目的即撤退。",
+  "sources": [
+   "《抗日战争史》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-038",
+  "source": "curated",
+  "title": "Battle of West Hunan",
+  "nameZh": "湘西会战",
+  "aliases": [
+   "雪峰山会战"
+  ],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "湘西会战",
+  "theater": "china",
+  "dateStart": "1945-04-09",
+  "dateEnd": "1945-06-07",
+  "dateDisplay": "1945年4月9日–6月7日",
+  "year": 1945,
+  "location": "雪峰山",
+  "coords": {
+   "lat": 27.2,
+   "lng": 110.4,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军",
+    "strengthLow": 260000,
+    "strengthHigh": 260000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 20000,
+    "casualtiesHigh": 20000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "王耀武"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军第20军",
+    "strengthLow": 80000,
+    "strengthHigh": 80000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 27000,
+    "casualtiesHigh": 27000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": [
+     "坂西一良"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "王耀武",
+    "side": "中国",
+    "rank": "司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "日军惨败，抗战最后一次大会战胜利",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "湘西会战(雪峰山会战)是抗战最后一次大会战，中国军队大胜，日军进攻芷江机场的企图破产。",
+  "narrative": "日军进攻湘西雪峰山、企图摧毁芷江机场，王耀武指挥部队依托山地反击，日军伤亡2.7万惨败。",
+  "sources": [
+   "《湘西会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-039",
+  "source": "curated",
+  "title": "Battle of Zhijiang",
+  "nameZh": "芷江战役",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "湘西会战",
+  "theater": "china",
+  "dateStart": "1945-04-01",
+  "dateEnd": "1945-06-01",
+  "dateDisplay": "1945年4月–6月",
+  "year": 1945,
+  "location": "芷江",
+  "coords": {
+   "lat": 27.44,
+   "lng": 109.68,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "王耀武"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "坂西一良"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "王耀武",
+    "side": "中国",
+    "rank": "司令长官"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "芷江机场守住，日本投降洽降地",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "芷江战役保卫了芷江机场，1945年8月日本投降洽降会谈即在芷江举行。",
+  "narrative": "日军进攻芷江机场未果，湘西会战失败后撤退；芷江后成为日本投降洽降地点。",
+  "sources": [
+   "《湘西会战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "china-040",
+  "source": "curated",
+  "title": "Defense of the Great Wall",
+  "nameZh": "长城抗战",
+  "aliases": [],
+  "war": {
+   "slug": "second_sino_japanese_war",
+   "name": "抗日战争"
+  },
+  "campaign": "长城抗战(前史)",
+  "theater": "china",
+  "dateStart": "1933-03-05",
+  "dateEnd": "1933-05-31",
+  "dateDisplay": "1933年3月5日–5月31日",
+  "year": 1933,
+  "location": "长城喜峰口",
+  "coords": {
+   "lat": 40.43,
+   "lng": 118.13,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CHN",
+     "name": "中国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CHN",
+      "name": "中国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "国民革命军第29军等",
+    "strengthLow": 250000,
+    "strengthHigh": 250000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "宋哲元",
+     "冯治安"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "关东军",
+    "strengthLow": 50000,
+    "strengthHigh": 50000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "武藤信义"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "axis",
+   "allies"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "宋哲元",
+    "side": "中国",
+    "rank": "军长"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "长城防线失守，签订塘沽协定",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "长城抗战含喜峰口大刀队夜袭等英勇战斗，是全面抗战前的重要局部抗战。",
+  "narrative": "中国军队在长城各口顽强抗击日军，第29军大刀队夜袭喜峰口名震一时，最终签订塘沽停战协定。",
+  "sources": [
+   "《长城抗战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "atl-001",
+  "source": "curated",
+  "title": "Battle of the River Plate",
+  "nameZh": "拉普拉塔河口海战",
+  "aliases": [
+   "普雷特河海战"
+  ],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "大西洋海战",
+  "theater": "atlantic",
+  "dateStart": "1939-12-13",
+  "dateEnd": "1939-12-17",
+  "dateDisplay": "1939年12月13日–17日",
+  "year": 1939,
+  "location": "拉普拉塔河口",
+  "coords": {
+   "lat": -35.0,
+   "lng": -56.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "皇家海军南美分舰队",
+    "strengthLow": 1600,
+    "strengthHigh": 1600,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 72,
+    "casualtiesHigh": 72,
+    "casualtiesConfidence": "estimate",
+    "units": "重巡洋舰1轻巡2",
+    "commanders": [
+     "Harwood"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "德国海军",
+    "strengthLow": 1100,
+    "strengthHigh": 1100,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 36,
+    "casualtiesHigh": 36,
+    "casualtiesConfidence": "estimate",
+    "units": "袖珍战列舰格拉夫·斯佩海军上将号",
+    "commanders": [
+     "Langsdorff"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Harwood",
+    "side": "英国",
+    "rank": "准将"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "格拉夫·斯佩号被迫自沉",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "二战首场海战，德国水面袭击舰被逼入中立港自沉。",
+  "narrative": "三艘英国巡洋舰在拉普拉塔河口围攻德国袖珍战列舰格拉夫·斯佩号，12月17日舰长兰斯多夫在蒙得维的亚港外自沉战舰并自杀。",
+  "sources": [
+   "《大西洋海战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "atl-002",
+  "source": "curated",
+  "title": "Operation Weserübung (Naval)",
+  "nameZh": "威悉演习海战",
+  "aliases": [
+   "挪威海战"
+  ],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "大西洋海战",
+  "theater": "atlantic",
+  "dateStart": "1940-04-08",
+  "dateEnd": "1940-04-13",
+  "dateDisplay": "1940年4月8日–13日",
+  "year": 1940,
+  "location": "挪威海域",
+  "coords": {
+   "lat": 64.0,
+   "lng": 8.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "皇家海军本土舰队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "Whitworth"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "德国海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "Raeder"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Whitworth",
+    "side": "英国",
+    "rank": "中将"
+   }
+  ],
+  "result": {
+   "outcome": "axis_victory",
+   "summary": "德军占领挪威，但损失重巡布吕歇尔号",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "德军以水面舰队强攻挪威成功，但布吕歇尔号在奥斯陆峡湾被岸炮击沉。",
+  "narrative": "德军登陆挪威，4月9日重巡洋舰布吕歇尔号在奥斯陆峡湾被挪威岸炮与鱼雷击沉，英德在纳尔维克外海两度交战。",
+  "sources": [
+   "《挪威战役》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "atl-003",
+  "source": "curated",
+  "title": "Dunkirk Evacuation (Naval)",
+  "nameZh": "敦刻尔克大撤退",
+  "aliases": [
+   "发电机行动"
+  ],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "大西洋海战",
+  "theater": "atlantic",
+  "dateStart": "1940-05-26",
+  "dateEnd": "1940-06-04",
+  "dateDisplay": "1940年5月26日–6月4日",
+  "year": 1940,
+  "location": "敦刻尔克",
+  "coords": {
+   "lat": 51.03,
+   "lng": 2.37,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     },
+     {
+      "code": "FRA",
+      "name": "法国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "英国远征军+法军",
+    "strengthLow": 400000,
+    "strengthHigh": 400000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 68000,
+    "casualtiesHigh": 68000,
+    "casualtiesConfidence": "estimate",
+    "units": "护航船队+民船850艘",
+    "commanders": [
+     "Ramsay"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "德国空军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "Kesselring"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Ramsay",
+    "side": "英国",
+    "rank": "海军上将"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "撤出33.8万人，保留盟军有生力量",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "敦刻尔克大撤退在九天之内撤出33.8万盟军，是战争史上最大规模的海上撤退。",
+  "narrative": "5月26日至6月4日，皇家海军与850艘民船在德军空袭下从敦刻尔克撤出33.8万余人，丢弃全部重装备。",
+  "sources": [
+   "《敦刻尔克》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "atl-004",
+  "source": "curated",
+  "title": "Battle of the Denmark Strait",
+  "nameZh": "丹麦海峡海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "大西洋海战",
+  "theater": "atlantic",
+  "dateStart": "1941-05-24",
+  "dateEnd": "1941-05-24",
+  "dateDisplay": "1941年5月24日",
+  "year": 1941,
+  "location": "丹麦海峡",
+  "coords": {
+   "lat": 63.0,
+   "lng": -28.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "皇家海军",
+    "strengthLow": 3000,
+    "strengthHigh": 3000,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 1415,
+    "casualtiesHigh": 1415,
+    "casualtiesConfidence": "estimate",
+    "units": "胡德号战列巡洋舰+威尔士亲王号战列舰",
+    "commanders": [
+     "Holland"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "德国海军",
+    "strengthLow": 2200,
+    "strengthHigh": 2200,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "俾斯麦号+欧根亲王号",
+    "commanders": [
+     "Lütjens"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Holland",
+    "side": "英国",
+    "rank": "中将"
+   }
+  ],
+  "result": {
+   "outcome": "axis_victory",
+   "summary": "胡德号被击沉，1415人丧生",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "胡德号被俾斯麦号一次齐射击沉，是英国海军史上最惨痛的一次单舰损失。",
+  "narrative": "1941年5月24日，俾斯麦号与欧根亲王号在丹麦海峡遭遇胡德号与威尔士亲王号，胡德号被第五轮齐射击中弹药库爆炸沉没，1415名舰员仅3人生还。",
+  "sources": [
+   "《俾斯麦号》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "atl-005",
+  "source": "curated",
+  "title": "Last Battle of Bismarck",
+  "nameZh": "俾斯麦号追击战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "大西洋海战",
+  "theater": "atlantic",
+  "dateStart": "1941-05-26",
+  "dateEnd": "1941-05-27",
+  "dateDisplay": "1941年5月26日–27日",
+  "year": 1941,
+  "location": "比斯开湾外海",
+  "coords": {
+   "lat": 48.17,
+   "lng": -16.2,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "皇家海军本土舰队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 49,
+    "casualtiesHigh": 49,
+    "casualtiesConfidence": "estimate",
+    "units": "乔治五世号等战列舰+剑鱼鱼雷机",
+    "commanders": [
+     "Tovey"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "德国海军",
+    "strengthLow": 2200,
+    "strengthHigh": 2200,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 2200,
+    "casualtiesHigh": 2200,
+    "casualtiesConfidence": "estimate",
+    "units": "俾斯麦号",
+    "commanders": [
+     "Lütjens"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Tovey",
+    "side": "英国",
+    "rank": "海军上将"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "俾斯麦号被击沉",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "俾斯麦号沉没终结了德国水面舰在大西洋的破交战略，此后德国海军转向潜艇战。",
+  "narrative": "5月26日剑鱼式鱼雷机命中俾斯麦号舵机使其失去机动，27日英国战列舰与巡洋舰围攻击沉俾斯麦号，全舰2200余人几乎全部丧生。",
+  "sources": [
+   "《俾斯麦号》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "atl-006",
+  "source": "curated",
+  "title": "Convoy HX-84 (Jervis Bay)",
+  "nameZh": "HX-84护航战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "大西洋海战",
+  "theater": "atlantic",
+  "dateStart": "1940-11-05",
+  "dateEnd": "1940-11-05",
+  "dateDisplay": "1940年11月5日",
+  "year": 1940,
+  "location": "北大西洋",
+  "coords": {
+   "lat": 52.0,
+   "lng": -32.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "皇家海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 190,
+    "casualtiesHigh": 190,
+    "casualtiesConfidence": "estimate",
+    "units": "武装商船杰维斯湾号",
+    "commanders": [
+     "Fegen"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "德国海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "袖珍战列舰舍尔海军上将号",
+    "commanders": [
+     "Krancke"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Fegen",
+    "side": "英国",
+    "rank": "舰长"
+   }
+  ],
+  "result": {
+   "outcome": "axis_victory",
+   "summary": "杰维斯湾号被击沉，但护住多数商船",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "杰维斯湾号以牺牲掩护船队，舰长费根获追授维多利亚十字勋章。",
+  "narrative": "11月5日，舍尔海军上将号攻击HX-84船队，武装商船杰维斯湾号以自身为代价拖住德舰，37艘商船中32艘成功逃脱。",
+  "sources": [
+   "《大西洋海战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "atl-007",
+  "source": "curated",
+  "title": "Convoy SC-7 Battle",
+  "nameZh": "SC-7护航战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "大西洋海战",
+  "theater": "atlantic",
+  "dateStart": "1940-10-16",
+  "dateEnd": "1940-10-19",
+  "dateDisplay": "1940年10月16日–19日",
+  "year": 1940,
+  "location": "北大西洋",
+  "coords": {
+   "lat": 55.0,
+   "lng": -20.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "皇家海军护航队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "护航舰3艘+商船35艘",
+    "commanders": null,
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "德国潜艇狼群",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "U艇约7艘",
+    "commanders": [
+     "Dönitz"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": null,
+  "result": {
+   "outcome": "axis_victory",
+   "summary": "35艘商船中20艘被击沉",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "SC-7是'第一次快乐时光'中狼群战术的典型战例，20艘商船被击沉。",
+  "narrative": "1940年10月，德国U艇狼群在北大西洋围攻SC-7慢速船队，35艘商船中20艘被击沉，仅7艘U艇参战。",
+  "sources": [
+   "《大西洋海战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "atl-008",
+  "source": "curated",
+  "title": "Operation Drumbeat",
+  "nameZh": "击鼓行动",
+  "aliases": [
+   "第二次快乐时光"
+  ],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "大西洋海战",
+  "theater": "atlantic",
+  "dateStart": "1942-01-13",
+  "dateEnd": "1942-08-01",
+  "dateDisplay": "1942年1月–8月",
+  "year": 1942,
+  "location": "美国东海岸/加勒比海",
+  "coords": {
+   "lat": 30.0,
+   "lng": -75.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "美国海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "King"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "德国潜艇部队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "U艇约12艘",
+    "commanders": [
+     "Dönitz"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": null,
+  "result": {
+   "outcome": "axis_victory",
+   "summary": "德军在美海岸击沉数百万吨商船",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "击鼓行动初期美国缺乏护航与灯火管制，U艇在美东海岸畅行无阻，被称为'第二次快乐时光'。",
+  "narrative": "1942年初，德国U艇突入美国东海岸与加勒比海，几个月内击沉商船数百万吨，美方一度措手不及。",
+  "sources": [
+   "《大西洋海战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "atl-009",
+  "source": "curated",
+  "title": "Convoy PQ-17 Disaster",
+  "nameZh": "PQ-17护航灾难",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "大西洋海战",
+  "theater": "atlantic",
+  "dateStart": "1942-06-27",
+  "dateEnd": "1942-07-10",
+  "dateDisplay": "1942年6月27日–7月10日",
+  "year": 1942,
+  "location": "北冰洋",
+  "coords": {
+   "lat": 75.0,
+   "lng": 40.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     },
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "盟军护航队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 153,
+    "casualtiesHigh": 153,
+    "casualtiesConfidence": "estimate",
+    "units": "商船35艘+护航舰",
+    "commanders": [
+     "Broome"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "德国海军+空军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "提尔皮茨号威胁+U艇+轰炸机",
+    "commanders": null,
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Broome",
+    "side": "英国",
+    "rank": "准将"
+   }
+  ],
+  "result": {
+   "outcome": "axis_victory",
+   "summary": "35艘商船中24艘被击沉",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "PQ-17是北极护航最惨重的一次灾难，因误判提尔皮茨号出击而下令船队解散，24艘商船被击沉。",
+  "narrative": "1942年7月，英国海军部误判德国战列舰提尔皮茨号出击，命令PQ-17船队解散自航，结果24艘商船被U艇和飞机击沉。",
+  "sources": [
+   "《北极护航》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "atl-010",
+  "source": "curated",
+  "title": "Operation Cerberus (Channel Dash)",
+  "nameZh": "海峡冲刺行动",
+  "aliases": [
+   "地狱犬行动"
+  ],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "大西洋海战",
+  "theater": "atlantic",
+  "dateStart": "1942-02-11",
+  "dateEnd": "1942-02-13",
+  "dateDisplay": "1942年2月11日–13日",
+  "year": 1942,
+  "location": "英吉利海峡",
+  "coords": {
+   "lat": 50.5,
+   "lng": 0.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "皇家海军/空军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": null,
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "德国海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "沙恩霍斯特+格奈森瑙+欧根亲王号",
+    "commanders": [
+     "Ciliax"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": null,
+  "result": {
+   "outcome": "axis_victory",
+   "summary": "德军三舰突破英吉利海峡",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "德军三艘大型军舰白天突破英吉利海峡返回德国，英国拦截失败，但两舰此后均触雷受损。",
+  "narrative": "2月11日，沙恩霍斯特号、格奈森瑙号与欧根亲王号从布雷斯特出发，白天强闯英吉利海峡返回德国，英方海空拦截均告失败。",
+  "sources": [
+   "《大西洋海战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "atl-011",
+  "source": "curated",
+  "title": "Battle of the St. Lawrence",
+  "nameZh": "圣劳伦斯河海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "大西洋海战",
+  "theater": "atlantic",
+  "dateStart": "1942-05-01",
+  "dateEnd": "1944-11-01",
+  "dateDisplay": "1942年5月–1944年11月",
+  "year": 1942,
+  "location": "圣劳伦斯河/圣劳伦斯湾",
+  "coords": {
+   "lat": 48.0,
+   "lng": -63.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "CAN",
+     "name": "加拿大",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "CAN",
+      "name": "加拿大",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "加拿大海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": null,
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "德国潜艇",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "U艇",
+    "commanders": null,
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": null,
+  "result": {
+   "outcome": "axis_victory",
+   "summary": "U艇深入加拿大内陆水道击沉多艘商船",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "圣劳伦斯河海战是二战中轴心国仅有的几次直接威胁北美大陆内水道的作战。",
+  "narrative": "德国U艇深入圣劳伦斯河与海湾，两年间击沉多艘盟国商船与军舰，加拿大被迫加强近海护航。",
+  "sources": [
+   "《大西洋海战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "atl-012",
+  "source": "curated",
+  "title": "Battle of the Biscay",
+  "nameZh": "比斯开湾海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "大西洋海战",
+  "theater": "atlantic",
+  "dateStart": "1943-05-01",
+  "dateEnd": "1943-08-02",
+  "dateDisplay": "1943年5月–8月",
+  "year": 1943,
+  "location": "比斯开湾",
+  "coords": {
+   "lat": 45.0,
+   "lng": -8.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "皇家空军海岸司令部",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": null,
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "德国潜艇",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "U艇",
+    "commanders": [
+     "Dönitz"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": null,
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "U艇在比斯开湾损失惨重",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "1943年夏盟军反潜机在比斯开湾重创U艇，是大西洋海战转折点的一部分。",
+  "narrative": "盟军远程反潜机在比斯开湾猎杀进出基地的德国U艇，多艘U艇被击沉，德军被迫改走更远航线。",
+  "sources": [
+   "《大西洋海战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "bob-001",
+  "source": "curated",
+  "title": "Kanalkampf",
+  "nameZh": "海峡之战",
+  "aliases": [
+   "英吉利海峡空战"
+  ],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "不列颠空战",
+  "theater": "europe",
+  "dateStart": "1940-07-10",
+  "dateEnd": "1940-08-11",
+  "dateDisplay": "1940年7月10日–8月11日",
+  "year": 1940,
+  "location": "英吉利海峡",
+  "coords": {
+   "lat": 50.8,
+   "lng": 0.5,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "皇家空军战斗机司令部",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "飓风+喷火战斗机",
+    "commanders": [
+     "Dowding"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "德国空军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "Bf109+Bf110+斯图卡",
+    "commanders": [
+     "Kesselring"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Dowding",
+    "side": "英国",
+    "rank": "空军上将"
+   }
+  ],
+  "result": {
+   "outcome": "draw",
+   "summary": "海峡航运遭重创，双方互有损失",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "海峡之战是不列颠空战第一阶段，德军试图诱歼皇家空军并封锁海峡航运。",
+  "narrative": "7月10日起，德军空袭英吉利海峡船队与港口，英国战斗机部队进行反击，双方展开消耗战。",
+  "sources": [
+   "《不列颠空战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "bob-002",
+  "source": "curated",
+  "title": "Adlertag (Eagle Day)",
+  "nameZh": "鹰日",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "不列颠空战",
+  "theater": "europe",
+  "dateStart": "1940-08-13",
+  "dateEnd": "1940-08-13",
+  "dateDisplay": "1940年8月13日",
+  "year": 1940,
+  "location": "英国南部",
+  "coords": {
+   "lat": 51.0,
+   "lng": -1.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "皇家空军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "Park"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "德国空军第2/3航空队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "轰炸机约1500架",
+    "commanders": [
+     "Kesselring",
+     "Sperrle"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Park",
+    "side": "英国",
+    "rank": "少将"
+   }
+  ],
+  "result": {
+   "outcome": "draw",
+   "summary": "德军首日攻势受挫，损失大量飞机",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "鹰日是德国空军对英国本土发起全面空中攻势的代号，首日即损失惨重。",
+  "narrative": "8月13日'鹰日'，德军出动约1500架飞机空袭英国机场与雷达站，因天气与英军雷达预警，攻势未达预期。",
+  "sources": [
+   "《不列颠空战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "bob-003",
+  "source": "curated",
+  "title": "The Hardest Day",
+  "nameZh": "最艰难的一天",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "不列颠空战",
+  "theater": "europe",
+  "dateStart": "1940-08-18",
+  "dateEnd": "1940-08-18",
+  "dateDisplay": "1940年8月18日",
+  "year": 1940,
+  "location": "英国南部",
+  "coords": {
+   "lat": 51.2,
+   "lng": -0.8,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "皇家空军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "Park"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "德国空军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "Kesselring"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Park",
+    "side": "英国",
+    "rank": "少将"
+   }
+  ],
+  "result": {
+   "outcome": "draw",
+   "summary": "双方单日损失飞机均约69架",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "8月18日是'不列颠空战中最艰难的一天'，双方损失飞机合计约140架。",
+  "narrative": "8月18日，德军对英国南部机场发动大规模空袭，双方各损失飞机约69架，是空战最惨烈的一天。",
+  "sources": [
+   "《不列颠空战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "bob-004",
+  "source": "curated",
+  "title": "The Blitz Begins",
+  "nameZh": "伦敦大轰炸",
+  "aliases": [
+   "闪电战"
+  ],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "不列颠空战",
+  "theater": "europe",
+  "dateStart": "1940-09-07",
+  "dateEnd": "1941-05-11",
+  "dateDisplay": "1940年9月7日–1941年5月11日",
+  "year": 1940,
+  "location": "伦敦",
+  "coords": {
+   "lat": 51.51,
+   "lng": -0.13,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "英国防空部队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 43000,
+    "casualtiesHigh": 43000,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": null,
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "德国空军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "Kesselring"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": null,
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "伦敦坚持挺过轰炸，德空袭未能摧毁英国意志",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "伦敦大轰炸持续8个月、约4.3万平民丧生，但未能瓦解英国抵抗，反而使德国空军偏离摧毁皇家空军的原目标。",
+  "narrative": "1940年9月7日起，德国空军转而夜袭伦敦，连续57晚轰炸，至1941年5月共造成约4.3万伦敦平民丧生。",
+  "sources": [
+   "《伦敦大轰炸》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "bob-005",
+  "source": "curated",
+  "title": "Battle of Britain Day",
+  "nameZh": "不列颠空战日",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "不列颠空战",
+  "theater": "europe",
+  "dateStart": "1940-09-15",
+  "dateEnd": "1940-09-15",
+  "dateDisplay": "1940年9月15日",
+  "year": 1940,
+  "location": "伦敦上空",
+  "coords": {
+   "lat": 51.51,
+   "lng": -0.13,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "皇家空军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "Park"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "德国空军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": [
+     "Kesselring"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Park",
+    "side": "英国",
+    "rank": "少将"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "德军损失约60架，攻势受挫",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "9月15日被定为'不列颠空战日'，德国空军损失惨重，标志着其夺取制空权的失败。",
+  "narrative": "9月15日，德国空军对伦敦发动两次大规模昼间空袭，被皇家空军击落约60架，此后德军转为主要夜袭。",
+  "sources": [
+   "《不列颠空战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "bob-006",
+  "source": "curated",
+  "title": "Coventry Blitz",
+  "nameZh": "考文垂大轰炸",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "不列颠空战",
+  "theater": "europe",
+  "dateStart": "1940-11-14",
+  "dateEnd": "1940-11-15",
+  "dateDisplay": "1940年11月14日–15日",
+  "year": 1940,
+  "location": "考文垂",
+  "coords": {
+   "lat": 52.41,
+   "lng": -1.51,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "英国防空部队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 568,
+    "casualtiesHigh": 568,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": null,
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "德国空军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "轰炸机500余架",
+    "commanders": null,
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": null,
+  "result": {
+   "outcome": "axis_victory",
+   "summary": "考文垂市中心被毁，568人丧生",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "考文垂大轰炸几乎夷平市中心，是'闪电战'中最具破坏性的单次空袭之一。",
+  "narrative": "11月14日夜，500余架德机对考文垂投下500余吨炸弹，市中心大教堂被毁，568人丧生。",
+  "sources": [
+   "《考文垂大轰炸》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "bob-007",
+  "source": "curated",
+  "title": "Baedeker Blitz",
+  "nameZh": "贝德克尔大轰炸",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "不列颠空战",
+  "theater": "europe",
+  "dateStart": "1942-04-23",
+  "dateEnd": "1942-05-29",
+  "dateDisplay": "1942年4月–5月",
+  "year": 1942,
+  "location": "英国历史名城",
+  "coords": {
+   "lat": 51.4,
+   "lng": -0.5,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "英国防空部队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": null,
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "DEU",
+     "name": "德国",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "DEU",
+      "name": "德国",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "德国空军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": null,
+    "commanders": null,
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": null,
+  "result": {
+   "outcome": "axis_victory",
+   "summary": "埃克塞特、巴斯、诺里奇等历史名城遭报复性轰炸",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "贝德克尔大轰炸是德国对盟军轰炸德国城市的报复，专挑英国历史文化名城下手。",
+  "narrative": "1942年4月至5月，德国空军按旅游指南'贝德克尔'挑选英国历史名城进行报复性空袭，埃克塞特、巴斯、诺里奇、约克等遭轰炸。",
+  "sources": [
+   "《不列颠空战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-001",
+  "source": "curated",
+  "title": "Battle of Wake Island",
+  "nameZh": "威克岛战役",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1941-12-08",
+  "dateEnd": "1941-12-23",
+  "dateDisplay": "1941年12月8日–23日",
+  "year": 1941,
+  "location": "威克岛",
+  "coords": {
+   "lat": 19.29,
+   "lng": 166.63,
+   "precision": "city"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "美国海军陆战队",
+    "strengthLow": 449,
+    "strengthHigh": 449,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 120,
+    "casualtiesHigh": 120,
+    "casualtiesConfidence": "estimate",
+    "units": "陆战队449人+飞行员",
+    "commanders": [
+     "Devereux"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本海军",
+    "strengthLow": 2500,
+    "strengthHigh": 2500,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 820,
+    "casualtiesHigh": 820,
+    "casualtiesConfidence": "estimate",
+    "units": "登陆部队+舰载机",
+    "commanders": [
+     "Kajioka"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Devereux",
+    "side": "美国",
+    "rank": "少校"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "美军坚守两周后投降",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "威克岛守军以449人坚守两周，击沉两艘日舰，虽败犹荣。",
+  "narrative": "1941年12月，威克岛美军陆战队以寡敌众，击退日军首次登陆并击沉两艘驱逐舰，12月23日弹尽援绝投降。",
+  "sources": [
+   "《太平洋战争》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-002",
+  "source": "curated",
+  "title": "Battle of the Java Sea",
+  "nameZh": "爪哇海海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1942-02-27",
+  "dateEnd": "1942-02-28",
+  "dateDisplay": "1942年2月27日–28日",
+  "year": 1942,
+  "location": "爪哇海",
+  "coords": {
+   "lat": -5.0,
+   "lng": 111.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "GBR",
+     "name": "英国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "GBR",
+      "name": "英国",
+      "faction": "allies"
+     },
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     },
+     {
+      "code": "NLD",
+      "name": "荷兰",
+      "faction": "allies"
+     },
+     {
+      "code": "AUS",
+      "name": "澳大利亚",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "ABDA联合舰队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 2300,
+    "casualtiesHigh": 2300,
+    "casualtiesConfidence": "estimate",
+    "units": "巡洋舰5驱逐舰9",
+    "commanders": [
+     "Doorman"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "巡洋舰4驱逐舰14",
+    "commanders": [
+     "Takagi"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Doorman",
+    "side": "荷兰",
+    "rank": "海军少将"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "ABDA舰队主力被歼，指挥官阵亡",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "爪哇海海战ABDA联合舰队惨败，盟军荷属东印度防线崩溃。",
+  "narrative": "2月27日，荷兰海军少将杜尔曼率ABDA联合舰队迎击日军，旗舰德鲁伊特号被鱼雷击沉，杜尔曼随舰阵亡。",
+  "sources": [
+   "《太平洋战争》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-003",
+  "source": "curated",
+  "title": "Doolittle Raid",
+  "nameZh": "杜立特空袭",
+  "aliases": [
+   "空袭东京"
+  ],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1942-04-18",
+  "dateEnd": "1942-04-18",
+  "dateDisplay": "1942年4月18日",
+  "year": 1942,
+  "location": "东京/名古屋/大阪",
+  "coords": {
+   "lat": 35.68,
+   "lng": 139.69,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "美国陆军航空队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "16架B-25轰炸机",
+    "commanders": [
+     "Doolittle"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "日本本土防空",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 50,
+    "casualtiesHigh": 50,
+    "casualtiesConfidence": "estimate",
+    "units": null,
+    "commanders": null,
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Doolittle",
+    "side": "美国",
+    "rank": "中校"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "首次空袭日本本土",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "杜立特空袭虽战果有限，但极大鼓舞美国士气，并促使日本发动中途岛作战。",
+  "narrative": "4月18日，16架B-25轰炸机从大黄蜂号航母起飞轰炸东京等地，随后多数迫降中国。",
+  "sources": [
+   "《太平洋战争》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-004",
+  "source": "curated",
+  "title": "Battle of the Coral Sea",
+  "nameZh": "珊瑚海海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1942-05-04",
+  "dateEnd": "1942-05-08",
+  "dateDisplay": "1942年5月4日–8日",
+  "year": 1942,
+  "location": "珊瑚海",
+  "coords": {
+   "lat": -16.0,
+   "lng": 158.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     },
+     {
+      "code": "AUS",
+      "name": "澳大利亚",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "美国海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 543,
+    "casualtiesHigh": 543,
+    "casualtiesConfidence": "estimate",
+    "units": "航母2(列克星敦+约克城)",
+    "commanders": [
+     "Fletcher"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 1074,
+    "casualtiesHigh": 1074,
+    "casualtiesConfidence": "estimate",
+    "units": "航母3(祥凤+翔鹤+瑞鹤)",
+    "commanders": [
+     "Takagi"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Fletcher",
+    "side": "美国",
+    "rank": "海军少将"
+   }
+  ],
+  "result": {
+   "outcome": "draw",
+   "summary": "史上首次航母对决，战术上日本占优但战略受挫",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "珊瑚海海战是史上首次双方航母舰载机对决，虽美军损失列克星敦号，但挫败日军进攻莫尔兹比港企图。",
+  "narrative": "5月7-8日，美日航母在珊瑚海首次交锋，美军损失列克星敦号、日军损失祥凤号，日军登陆莫尔兹比港计划被取消。",
+  "sources": [
+   "《珊瑚海海战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-005",
+  "source": "curated",
+  "title": "Battle of Savo Island",
+  "nameZh": "萨沃岛海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1942-08-09",
+  "dateEnd": "1942-08-09",
+  "dateDisplay": "1942年8月9日",
+  "year": 1942,
+  "location": "萨沃岛",
+  "coords": {
+   "lat": -9.13,
+   "lng": 159.82,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     },
+     {
+      "code": "AUS",
+      "name": "澳大利亚",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "盟军海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 1077,
+    "casualtiesHigh": 1077,
+    "casualtiesConfidence": "estimate",
+    "units": "巡洋舰6驱逐舰多艘",
+    "commanders": [
+     "Crutchley"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本海军第8舰队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 129,
+    "casualtiesHigh": 129,
+    "casualtiesConfidence": "estimate",
+    "units": "巡洋舰5",
+    "commanders": [
+     "Mikawa"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Crutchley",
+    "side": "澳大利亚",
+    "rank": "海军少将"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "盟军4艘重巡洋舰被击沉",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "萨沃岛海战是美军在瓜岛战役中最惨重的一次海战失利，一夜损失4艘重巡洋舰。",
+  "narrative": "8月9日凌晨，三川军一率日舰夜袭萨沃岛，突袭盟军掩护舰队，击沉4艘盟军重巡洋舰。",
+  "sources": [
+   "《瓜达尔卡纳尔》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-006",
+  "source": "curated",
+  "title": "Battle of the Santa Cruz Islands",
+  "nameZh": "圣克鲁斯群岛海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1942-10-25",
+  "dateEnd": "1942-10-27",
+  "dateDisplay": "1942年10月25日–27日",
+  "year": 1942,
+  "location": "圣克鲁斯群岛",
+  "coords": {
+   "lat": -11.0,
+   "lng": 166.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "美国海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 266,
+    "casualtiesHigh": 266,
+    "casualtiesConfidence": "estimate",
+    "units": "航母2(大黄蜂+企业)",
+    "commanders": [
+     "Kinkaid"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 500,
+    "casualtiesHigh": 500,
+    "casualtiesConfidence": "estimate",
+    "units": "航母4",
+    "commanders": [
+     "Nagumo"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Kinkaid",
+    "side": "美国",
+    "rank": "海军少将"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "大黄蜂号被击沉，但日军飞行员损失惨重",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "圣克鲁斯海战日军战术上获胜击沉大黄蜂号，但损失大批精锐舰载机飞行员，战略上得不偿失。",
+  "narrative": "10月26日，美日航母在圣克鲁斯群岛再度交锋，美军大黄蜂号被击沉，但日军损失大量飞行员与飞机。",
+  "sources": [
+   "《太平洋战争》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-007",
+  "source": "curated",
+  "title": "Battle of Tassafaronga",
+  "nameZh": "塔萨法隆加海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1942-11-30",
+  "dateEnd": "1942-11-30",
+  "dateDisplay": "1942年11月30日",
+  "year": 1942,
+  "location": "塔萨法隆加",
+  "coords": {
+   "lat": -9.4,
+   "lng": 159.9,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "美国海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 395,
+    "casualtiesHigh": 395,
+    "casualtiesConfidence": "estimate",
+    "units": "巡洋舰5驱逐舰6",
+    "commanders": [
+     "Wright"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 197,
+    "casualtiesHigh": 197,
+    "casualtiesConfidence": "estimate",
+    "units": "驱逐舰8",
+    "commanders": [
+     "Tanaka"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Wright",
+    "side": "美国",
+    "rank": "海军少将"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "日军以鱼雷重创美军巡洋舰",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "塔萨法隆加海战日军以劣势兵力用鱼雷重创美军4艘重巡洋舰，是日本驱逐舰夜战的一次典范。",
+  "narrative": "11月30日夜，田中赖三率8艘驱逐舰突袭美军舰队，以长矛鱼雷重创4艘美国重巡洋舰，自身仅损失1艘驱逐舰。",
+  "sources": [
+   "《瓜达尔卡纳尔》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-008",
+  "source": "curated",
+  "title": "Battle of Rennell Island",
+  "nameZh": "伦内尔岛海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1943-01-29",
+  "dateEnd": "1943-01-30",
+  "dateDisplay": "1943年1月29日–30日",
+  "year": 1943,
+  "location": "伦内尔岛",
+  "coords": {
+   "lat": -11.6,
+   "lng": 160.2,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "美国海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 85,
+    "casualtiesHigh": 85,
+    "casualtiesConfidence": "estimate",
+    "units": "巡洋舰芝加哥号等",
+    "commanders": [
+     "Giffen"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本海军航空队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "陆攻机",
+    "commanders": null,
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Giffen",
+    "side": "美国",
+    "rank": "海军少将"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "芝加哥号重巡洋舰被击沉",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "伦内尔岛海战日军鱼雷机夜袭成功击沉芝加哥号，是瓜岛战役尾声的一次战术胜利。",
+  "narrative": "1月29-30日，日本陆攻机在伦内尔岛海域以鱼雷击沉美国重巡洋舰芝加哥号。",
+  "sources": [
+   "《太平洋战争》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-009",
+  "source": "curated",
+  "title": "Battle of the Bismarck Sea",
+  "nameZh": "俾斯麦海海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1943-03-02",
+  "dateEnd": "1943-03-04",
+  "dateDisplay": "1943年3月2日–4日",
+  "year": 1943,
+  "location": "俾斯麦海",
+  "coords": {
+   "lat": -7.0,
+   "lng": 148.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     },
+     {
+      "code": "AUS",
+      "name": "澳大利亚",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "盟军航空队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "B-25+B-17+博福特轰炸机",
+    "commanders": [
+     "Kenney"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "日本海军",
+    "strengthLow": 6900,
+    "strengthHigh": 6900,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 2890,
+    "casualtiesHigh": 2890,
+    "casualtiesConfidence": "estimate",
+    "units": "运输船8+驱逐舰8",
+    "commanders": [
+     "Kimura"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Kenney",
+    "side": "美国",
+    "rank": "中将"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "日军增援船队被全歼",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "俾斯麦海海战盟军以跳弹轰炸全歼日军增援船队，切断新几内亚日军补给。",
+  "narrative": "3月2-4日，盟军轰炸机在俾斯麦海全歼日军运兵船队，8艘运输船全部被击沉，日军死伤近3000人。",
+  "sources": [
+   "《太平洋战争》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-010",
+  "source": "curated",
+  "title": "Battle of the Komandorski Islands",
+  "nameZh": "科曼多尔斯基群岛海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1943-03-26",
+  "dateEnd": "1943-03-26",
+  "dateDisplay": "1943年3月26日",
+  "year": 1943,
+  "location": "科曼多尔斯基群岛",
+  "coords": {
+   "lat": 55.0,
+   "lng": 167.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "美国海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "巡洋舰2驱逐舰4",
+    "commanders": [
+     "McMorris"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "巡洋舰4驱逐舰4",
+    "commanders": [
+     "Hosogaya"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "McMorris",
+    "side": "美国",
+    "rank": "海军少将"
+   }
+  ],
+  "result": {
+   "outcome": "draw",
+   "summary": "日军占优却主动撤退",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "科曼多尔斯基群岛海战是二战中少有的一场纯粹水面炮战，日军占优势却因担心空袭主动撤退。",
+  "narrative": "3月26日，美日巡洋舰编队在阿留申群岛附近发生炮战，日军虽占优势但忌惮盟军航空兵主动撤退。",
+  "sources": [
+   "《太平洋战争》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-011",
+  "source": "curated",
+  "title": "Battle of Kula Gulf",
+  "nameZh": "库拉湾海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1943-07-06",
+  "dateEnd": "1943-07-06",
+  "dateDisplay": "1943年7月6日",
+  "year": 1943,
+  "location": "库拉湾",
+  "coords": {
+   "lat": -8.0,
+   "lng": 157.2,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "美国海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 168,
+    "casualtiesHigh": 168,
+    "casualtiesConfidence": "estimate",
+    "units": "巡洋舰3驱逐舰4",
+    "commanders": [
+     "Ainsworth"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 324,
+    "casualtiesHigh": 324,
+    "casualtiesConfidence": "estimate",
+    "units": "驱逐舰10",
+    "commanders": [
+     "Akiyama"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Ainsworth",
+    "side": "美国",
+    "rank": "海军少将"
+   }
+  ],
+  "result": {
+   "outcome": "draw",
+   "summary": "美军损失海伦娜号，日军损失2驱逐舰",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "库拉湾海战是中所罗门夜战的一环，美军轻巡洋舰海伦娜号被击沉。",
+  "narrative": "7月6日夜，美日驱逐舰编队在库拉湾交战，美军损失海伦娜号轻巡洋舰，日军损失2艘驱逐舰。",
+  "sources": [
+   "《太平洋战争》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-012",
+  "source": "curated",
+  "title": "Battle of Kolombangara",
+  "nameZh": "科隆班加拉海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1943-07-13",
+  "dateEnd": "1943-07-13",
+  "dateDisplay": "1943年7月13日",
+  "year": 1943,
+  "location": "科隆班加拉",
+  "coords": {
+   "lat": -7.97,
+   "lng": 157.06,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "美国海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "巡洋舰3驱逐舰10",
+    "commanders": [
+     "Ainsworth"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "驱逐舰5",
+    "commanders": [
+     "Izaki"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Ainsworth",
+    "side": "美国",
+    "rank": "海军少将"
+   }
+  ],
+  "result": {
+   "outcome": "japanese_victory",
+   "summary": "日军鱼雷重创盟军巡洋舰",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "科隆班加拉海战日军再度以鱼雷夜战重创盟军巡洋舰，但未阻止其撤离。",
+  "narrative": "7月13日，日军5艘驱逐舰在科隆班加拉夜袭盟军，以鱼雷重创盟军巡洋舰，自身损失1艘。",
+  "sources": [
+   "《太平洋战争》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-013",
+  "source": "curated",
+  "title": "Battle of Vella Lavella (Naval)",
+  "nameZh": "维拉拉韦拉海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1943-10-06",
+  "dateEnd": "1943-10-06",
+  "dateDisplay": "1943年10月6日",
+  "year": 1943,
+  "location": "维拉拉韦拉",
+  "coords": {
+   "lat": -7.7,
+   "lng": 156.7,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "美国海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "驱逐舰6",
+    "commanders": [
+     "Walker"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "日本海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "驱逐舰9",
+    "commanders": [
+     "Ijuin"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": null,
+  "result": {
+   "outcome": "draw",
+   "summary": "日军成功撤走守军，双方各损失1驱逐舰",
+   "source": "curated"
+  },
+  "intensity": 3,
+  "significance": "维拉拉韦拉海战是中所罗门夜战尾声，日军成功撤离守军。",
+  "narrative": "10月6日，日美驱逐舰在维拉拉韦拉交战，日军成功撤离地面部队，双方各损失1艘驱逐舰。",
+  "sources": [
+   "《太平洋战争》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-014",
+  "source": "curated",
+  "title": "Battle of the Philippine Sea",
+  "nameZh": "菲律宾海海战",
+  "aliases": [
+   "马里亚纳射火鸡"
+  ],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1944-06-19",
+  "dateEnd": "1944-06-20",
+  "dateDisplay": "1944年6月19日–20日",
+  "year": 1944,
+  "location": "菲律宾海",
+  "coords": {
+   "lat": 16.0,
+   "lng": 140.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "美国海军第5舰队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 109,
+    "casualtiesHigh": 109,
+    "casualtiesConfidence": "estimate",
+    "units": "航母15+舰载机900",
+    "commanders": [
+     "Spruance"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 3000,
+    "casualtiesHigh": 3000,
+    "casualtiesConfidence": "estimate",
+    "units": "航母9+舰载机450",
+    "commanders": [
+     "Ozawa"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Spruance",
+    "side": "美国",
+    "rank": "海军上将"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "日军3航母被击沉，损失600余架飞机",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "菲律宾海海战美军以极小代价击沉日军3艘航母、击落600余架飞机，被称为'马里亚纳射火鸡大赛'，日本航母航空兵至此覆灭。",
+  "narrative": "6月19-20日，美日航母在菲律宾海决战，日军翔鹤、大凤、飞鹰三舰被击沉，损失飞机600余架，精锐飞行员损失殆尽。",
+  "sources": [
+   "《菲律宾海海战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-015",
+  "source": "curated",
+  "title": "Battle of the Sibuyan Sea",
+  "nameZh": "锡布延海海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "莱特湾海战",
+  "theater": "pacific",
+  "dateStart": "1944-10-24",
+  "dateEnd": "1944-10-24",
+  "dateDisplay": "1944年10月24日",
+  "year": 1944,
+  "location": "锡布延海",
+  "coords": {
+   "lat": 12.5,
+   "lng": 122.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "美国海军第3舰队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "航母8+舰载机260",
+    "commanders": [
+     "Halsey"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "日本海军中央舰队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "战列舰5(含武藏+大和)",
+    "commanders": [
+     "Kurita"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Halsey",
+    "side": "美国",
+    "rank": "海军上将"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "超级战列舰武藏号被击沉",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "锡布延海海战中美军舰载机击沉世界最大战列舰武藏号，重创栗田舰队。",
+  "narrative": "10月24日，哈尔西的舰载机在锡布延海连续空袭栗田舰队，武藏号超级战列舰中19枚鱼雷、17枚炸弹后沉没。",
+  "sources": [
+   "《莱特湾海战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-016",
+  "source": "curated",
+  "title": "Battle of Surigao Strait",
+  "nameZh": "苏里高海峡海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "莱特湾海战",
+  "theater": "pacific",
+  "dateStart": "1944-10-25",
+  "dateEnd": "1944-10-25",
+  "dateDisplay": "1944年10月25日",
+  "year": 1944,
+  "location": "苏里高海峡",
+  "coords": {
+   "lat": 9.8,
+   "lng": 125.4,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "美国海军第7舰队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 39,
+    "casualtiesHigh": 39,
+    "casualtiesConfidence": "estimate",
+    "units": "战列舰6巡洋舰8",
+    "commanders": [
+     "Oldendorf"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本海军南舰队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 4000,
+    "casualtiesHigh": 4000,
+    "casualtiesConfidence": "estimate",
+    "units": "战列舰扶桑+山城",
+    "commanders": [
+     "Nishimura"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Oldendorf",
+    "side": "美国",
+    "rank": "海军少将"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "日军战列舰扶桑、山城被击沉",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "苏里高海峡海战是史上最后一次战列舰之间的对决，日军南舰队几乎全军覆没。",
+  "narrative": "10月25日凌晨，西村舰队突入苏里高海峡，遭美军战列舰T字战列线集中炮击，扶桑号与山城号被击沉。",
+  "sources": [
+   "《莱特湾海战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-017",
+  "source": "curated",
+  "title": "Battle off Samar",
+  "nameZh": "萨马岛海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "莱特湾海战",
+  "theater": "pacific",
+  "dateStart": "1944-10-25",
+  "dateEnd": "1944-10-25",
+  "dateDisplay": "1944年10月25日",
+  "year": 1944,
+  "location": "萨马岛外海",
+  "coords": {
+   "lat": 11.5,
+   "lng": 126.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "美国海军第77.4.3特混大队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 1583,
+    "casualtiesHigh": 1583,
+    "casualtiesConfidence": "estimate",
+    "units": "护航航母6驱逐舰7",
+    "commanders": [
+     "Sprague"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "日本海军中央舰队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "战列舰4(含大和)",
+    "commanders": [
+     "Kurita"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Sprague",
+    "side": "美国",
+    "rank": "海军少将"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "以弱胜强，护住登陆场",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "萨马岛海战'塔菲三号'以护航航母与驱逐舰拼死缠住栗田的大和号舰队，堪称海战史上最英勇的防御战之一。",
+  "narrative": "10月25日，栗田舰队突现萨马岛外海，美军'塔菲三号'护航航母编队以驱逐舰拼死冲锋，最终迫使占绝对优势的栗田撤退。",
+  "sources": [
+   "《莱特湾海战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-018",
+  "source": "curated",
+  "title": "Battle of Cape Engaño",
+  "nameZh": "恩加诺角海战",
+  "aliases": [],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "莱特湾海战",
+  "theater": "pacific",
+  "dateStart": "1944-10-25",
+  "dateEnd": "1944-10-25",
+  "dateDisplay": "1944年10月25日",
+  "year": 1944,
+  "location": "恩加诺角",
+  "coords": {
+   "lat": 18.5,
+   "lng": 126.0,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "美国海军第38特混舰队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "航母10+舰载机",
+    "commanders": [
+     "Halsey"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "日本海军北方舰队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "航母4(含瑞鹤)",
+    "commanders": [
+     "Ozawa"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Halsey",
+    "side": "美国",
+    "rank": "海军上将"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "日军4艘航母全部被击沉",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "恩加诺角海战小泽诱饵舰队4艘航母全部被击沉，包括参与偷袭珍珠港的瑞鹤号，日本海军航母战力彻底终结。",
+  "narrative": "10月25日，哈尔西北上追击小泽治三郎的诱饵舰队，击沉瑞鹤、瑞凤、千岁、千代田4艘航母。",
+  "sources": [
+   "《莱特湾海战》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-019",
+  "source": "curated",
+  "title": "Operation Hailstone",
+  "nameZh": "冰雹行动",
+  "aliases": [
+   "特鲁克大空袭"
+  ],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1944-02-17",
+  "dateEnd": "1944-02-18",
+  "dateDisplay": "1944年2月17日–18日",
+  "year": 1944,
+  "location": "特鲁克环礁",
+  "coords": {
+   "lat": 7.43,
+   "lng": 151.85,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "美国海军第58特混舰队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "航母5+舰载机",
+    "commanders": [
+     "Mitscher"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "日本海军",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": null,
+    "casualtiesHigh": null,
+    "casualtiesConfidence": null,
+    "units": "特鲁克基地舰艇",
+    "commanders": null,
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Mitscher",
+    "side": "美国",
+    "rank": "海军中将"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "特鲁克基地被毁，被称为'太平洋的珍珠港'",
+   "source": "curated"
+  },
+  "intensity": 4,
+  "significance": "冰雹行动摧毁了日军特鲁克基地，击沉舰艇40余艘、飞机270余架，被称为'日本在太平洋的珍珠港'。",
+  "narrative": "2月17-18日，美军第58特混舰队空袭特鲁克环礁，击沉日军舰艇40余艘、摧毁飞机270余架。",
+  "sources": [
+   "《太平洋战争》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
+ },
+ {
+  "id": "pac-020",
+  "source": "curated",
+  "title": "Operation Ten-Go",
+  "nameZh": "天一作战",
+  "aliases": [
+   "大和号特攻"
+  ],
+  "war": {
+   "slug": "wwii",
+   "name": "第二次世界大战"
+  },
+  "campaign": "太平洋战争",
+  "theater": "pacific",
+  "dateStart": "1945-04-07",
+  "dateEnd": "1945-04-07",
+  "dateDisplay": "1945年4月7日",
+  "year": 1945,
+  "location": "坊之岬外海",
+  "coords": {
+   "lat": 30.4,
+   "lng": 128.1,
+   "precision": "region"
+  },
+  "belligerents": [
+   {
+    "country": {
+     "code": "USA",
+     "name": "美国",
+     "faction": "allies"
+    },
+    "countries": [
+     {
+      "code": "USA",
+      "name": "美国",
+      "faction": "allies"
+     }
+    ],
+    "side": "attacker",
+    "rawSide": "美国海军第58特混舰队",
+    "strengthLow": null,
+    "strengthHigh": null,
+    "strengthConfidence": null,
+    "casualtiesLow": 97,
+    "casualtiesHigh": 97,
+    "casualtiesConfidence": "estimate",
+    "units": "航母11+舰载机400",
+    "commanders": [
+     "Mitscher"
+    ],
+    "weapons": null
+   },
+   {
+    "country": {
+     "code": "JPN",
+     "name": "日本",
+     "faction": "axis"
+    },
+    "countries": [
+     {
+      "code": "JPN",
+      "name": "日本",
+      "faction": "axis"
+     }
+    ],
+    "side": "defender",
+    "rawSide": "日本海军第2舰队",
+    "strengthLow": 3300,
+    "strengthHigh": 3300,
+    "strengthConfidence": "estimate",
+    "casualtiesLow": 3055,
+    "casualtiesHigh": 3055,
+    "casualtiesConfidence": "estimate",
+    "units": "大和号+巡洋舰矢矧+驱逐舰8",
+    "commanders": [
+     "Itō"
+    ],
+    "weapons": null
+   }
+  ],
+  "factions": [
+   "allies",
+   "axis"
+  ],
+  "commanders": [
+   {
+    "slug": null,
+    "name": "Mitscher",
+    "side": "美国",
+    "rank": "海军中将"
+   }
+  ],
+  "result": {
+   "outcome": "allied_victory",
+   "summary": "大和号被击沉，3000余人阵亡",
+   "source": "curated"
+  },
+  "intensity": 5,
+  "significance": "天一作战是日本海军最后的自杀式出击，象征意义大于军事价值，大和号沉没标志日本联合舰队覆灭。",
+  "narrative": "4月7日，大和号战列舰在缺乏航空掩护下出击冲绳，遭美军约400架舰载机轮番攻击，中10余枚鱼雷、7枚炸弹后沉没，3055人丧生。",
+  "sources": [
+   "《太平洋战争》"
+  ],
+  "sourceRefs": [],
+  "tactical": null,
+  "links": {
+   "wikidata": null,
+   "wikipedia": null,
+   "url": null
+  }
  }
 ]
