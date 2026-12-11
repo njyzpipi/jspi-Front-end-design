@@ -1,57 +1,212 @@
 import { App as AntdApp, Button, Drawer, Spin } from 'antd';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { events, eventById, intersectsMonth, monthEnd } from './data/orbit.js';
+import { useSearchParams } from 'react-router-dom';
+import { events, eventById, firstMonth, intersectsMonth, lastMonth, monthAt, monthEnd, monthNumber } from './data/orbit.js';
+import { changesInMonth } from '../assets/world/historical/territorial-changes.js';
 import { useOrbitData } from './data/useOrbitData.js';
 import LeftReportPanel from './components/LeftReportPanel.jsx';
+import BootSequence from './components/BootSequence.jsx';
+import CommandBrief from './components/CommandBrief.jsx';
+import CompareModal from './components/CompareModal.jsx';
+import CountryDossier from './components/CountryDossier.jsx';
 import MapView, { GlobeBackdrop } from './components/MapView.jsx';
+import StoryPanel from './components/StoryPanel.jsx';
 import Timeline from './components/Timeline.jsx';
 import TopBar from './components/TopBar.jsx';
+import { storyStops } from './data/story.js';
+import { intelCaseById, intelCaseForEvent } from './data/intel/index.js';
+import { searchEventIds } from './data/search.js';
 
 const Dossier = lazy(() => import('./components/Dossier.jsx'));
 const Intelligence = lazy(() => import('./components/Intelligence.jsx'));
-const initialMonth = '1945-09';
-const initialLayers = { events: true, zones: false, borders: true, highResolution: true, ...window.ORBIT_MAP_API?.initialLayers() };
+const IntelWorkbench = lazy(() => import('./components/IntelWorkbench.jsx'));
+const initialMonth = '1944-06';
+const initialLayers = { events: true, zones: false, strategic: false, unitLabels: true, operationArrows: true, borders: true, highResolution: true, ...window.ORBIT_MAP_API?.initialLayers() };
 const overview = { name: '欧洲总览', coords: '51.0° N · 18.0° E' };
+// 四个预设各自只讲一件事：图层、事件类型和填色语义一起切换。
+// eventFilter 只影响地图节点和左侧索引；用户仍可切到“自定义”自由组合。
+const presetConfig = {
+  political: {
+    label: '政治态势',
+    layers: { borders: true, frontlines: false, controlZones: false, tracks: false, unitLabels: false, strategic: false, operationArrows: false, events: true, zones: false, graticule: false },
+    fillMode: 'faction',
+    eventFilter: event => event.type === 'political'
+  },
+  military: {
+    label: '军事战线',
+    layers: { borders: false, frontlines: true, controlZones: false, tracks: true, unitLabels: true, strategic: true, operationArrows: true, events: true, zones: false, graticule: false },
+    fillMode: 'neutral',
+    eventFilter: event => event.type === 'military'
+  },
+  intel: {
+    label: '情报决策',
+    layers: { borders: false, frontlines: false, controlZones: false, tracks: false, unitLabels: false, strategic: false, operationArrows: false, events: true, zones: true, graticule: false },
+    fillMode: 'neutral',
+    eventFilter: event => event.kind === 'intel'
+  },
+  civilian: {
+    label: '平民代价',
+    layers: { borders: false, frontlines: false, controlZones: false, tracks: false, unitLabels: false, strategic: false, operationArrows: false, events: true, zones: false, graticule: false },
+    fillMode: 'neutral',
+    eventFilter: event => event.type === 'humanitarian'
+  }
+};
+const presetLayers = Object.fromEntries(Object.entries(presetConfig).map(([key, config]) => [key, config.layers]));
+const legacyPresets = { all: 'political', atlas: 'political' };
+// 分享链接只携带月份、事件和预设，刷新或换设备打开即可回到同一截面。
+const initialParams = new URLSearchParams(window.location.search);
+const urlMonth = initialParams.get('m');
+const urlEventId = initialParams.get('e');
+const urlPreset = initialParams.get('p');
+const initialEvent = urlEventId && eventById.get(urlEventId);
+// 首次打开直接进入政治态势：阵营填色是这张历史地图的基础语义，
+// 不能再要求用户先点一次预设才看得到轴心 / 盟军 / 共产国际的分布。
+const initialPreset = presetConfig[urlPreset] ? urlPreset : legacyPresets[urlPreset] ?? 'political';
+// 旧分享链接可能指向 1937 年之前；落到区间外时夹到最近的档案边界，
+// 不再退回默认月份，避免打开链接后突然跳到 1944 年。
+const initialUrlMonth = /^\d{4}-\d{2}$/.test(urlMonth ?? '')
+  ? (urlMonth < firstMonth ? firstMonth : urlMonth > lastMonth ? lastMonth : urlMonth)
+  : initialEvent?.time.slice(0, 7) ?? initialMonth;
+const initialPresetLayers = { ...initialLayers, ...presetLayers[initialPreset] };
+// 分享链接如果同时带有情报事件和情报预设，直接打开卷宗工作台。
+const initialIntelCase = initialPreset === 'intel' && initialEvent ? intelCaseForEvent(initialEvent.id) : null;
+// 左右栏宽度保存在本地；拖动过程中只写 CSS 变量，松手后才落盘。
+const PANEL_STORAGE_KEY = 'orbit.panel-widths';
+const PANEL_MIN_LEFT = 210;
+const PANEL_MIN_RIGHT = 230;
+const PANEL_STEP = 18;
+
+function clampValue(value, low, high) {
+  return Math.max(low, Math.min(Math.max(low, high), value));
+}
+
+function panelMapMinimum(total) {
+  return Math.max(260, Math.min(520, total * 0.3));
+}
+
+function measurePanelLayout(dashboard) {
+  const left = dashboard.querySelector('.left-column')?.getBoundingClientRect().width ?? 0;
+  const right = dashboard.querySelector('.right-column')?.getBoundingClientRect().width ?? 0;
+  const gap = parseFloat(getComputedStyle(dashboard).columnGap) || 14;
+  return { left, right, gap, total: dashboard.clientWidth };
+}
+
+function readSavedPanelWidths() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PANEL_STORAGE_KEY) ?? 'null');
+    if (Number.isFinite(saved?.left) && Number.isFinite(saved?.right) && saved.left > 0 && saved.right > 0) {
+      return { left: Math.round(saved.left), right: Math.round(saved.right) };
+    }
+  } catch {
+    // 本地记录缺失或损坏时回退到响应式默认宽度。
+  }
+  return { left: null, right: null };
+}
 
 export default function App() {
+  const [urlParams, setUrlParams] = useSearchParams();
   const [activeView, setActiveView] = useState('situation');
-  const [currentMonth, setCurrentMonth] = useState(initialMonth);
-  const [selectedId, setSelectedId] = useState('');
+  const [currentMonth, setCurrentMonth] = useState(initialUrlMonth);
+  const [selectedId, setSelectedId] = useState(initialEvent?.id ?? '');
   const [filter, setFilter] = useState({ kind: 'all', theater: '', faction: '', query: '' });
-  const [layers, setLayers] = useState(initialLayers);
+  const [layers, setLayers] = useState(initialPresetLayers);
+  const [preset, setPreset] = useState(initialPreset);
+  const [fillMode, setFillMode] = useState(presetConfig[initialPreset].fillMode);
   const [mapStatus, setMapStatus] = useState('正在初始化地球');
   const [mapReady, setMapReady] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [location, setLocation] = useState(overview);
+  const [drawerOpen, setDrawerOpen] = useState(Boolean(initialEvent));
+  const [location, setLocation] = useState(initialEvent
+    ? { name: initialEvent.place, coords: initialEvent.coords?.map(value => value.toFixed(2) + '°').join(' / ') ?? '地点未定位' }
+    : overview);
   const [inspection, setInspection] = useState(null);
+  const [country, setCountry] = useState(null);
+  const [compareOpen, setCompareOpen] = useState(false);
+  const [compareStart, setCompareStart] = useState(monthAt(monthNumber(initialMonth) - 6));
+  const [compareEnd, setCompareEnd] = useState(initialMonth);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1);
+  const [storyIndex, setStoryIndex] = useState(-1);
+  const [panelWidths, setPanelWidths] = useState(readSavedPanelWidths);
+  const [intelOpen, setIntelOpen] = useState(Boolean(initialIntelCase));
+  const [intelCaseId, setIntelCaseId] = useState(initialIntelCase?.id ?? '');
+  const dashboardRef = useRef(null);
+  const resizeFrame = useRef(0);
+  const presetRef = useRef(preset);
+  const intelCase = intelCaseId ? intelCaseById.get(intelCaseId) : null;
   const { message } = AntdApp.useApp();
   const map = window.ORBIT_MAP_API;
   const frontlines = useOrbitData(layers.frontlines ? 'frontlines.json' : null);
   const tracks = useOrbitData(layers.tracks ? 'tracks.json' : null);
+  const strategic = useOrbitData(layers.strategic ? 'strategic.json' : null);
   const flyTo = useRef('');
-  const search = filter.query.trim().toLowerCase();
+  const search = filter.query.trim();
+  const searchMatches = useMemo(() => new Set(searchEventIds(search)), [search]);
+  const presetEventFilter = presetConfig[preset]?.eventFilter;
   const filtered = useMemo(() => events.filter(event =>
+    (!presetEventFilter || presetEventFilter(event)) &&
     (filter.kind === 'all' || (filter.kind === 'featured' ? event.featured : filter.kind === event.kind)) &&
     (!filter.theater || filter.theater === event.regionId) &&
     (!filter.faction || event.factions.includes(filter.faction)) &&
-    (!search || event.search.includes(search))
-  ), [filter.kind, filter.theater, filter.faction, search]);
+    (!search || searchMatches.has(event.id))
+  ), [presetEventFilter, filter.kind, filter.theater, filter.faction, search, searchMatches]);
   const visible = useMemo(() => filtered.filter(event => intersectsMonth(event, currentMonth)), [filtered, currentMonth]);
-  const selected = visible.find(event => event.id === selectedId);
+  // 选中的事件不受预设类型限制：故事模式和国家档案会跨类别跳转，
+  // 档案与地图标记必须继续跟随当前选择，否则会出现“点了但打不开”的空档。
+  const selectedEvent = selectedId ? eventById.get(selectedId) : null;
+  const selected = selectedEvent && intersectsMonth(selectedEvent, currentMonth) ? selectedEvent : undefined;
+  const visibleReports = useMemo(() => selected && !visible.includes(selected) ? [...visible, selected] : visible, [visible, selected]);
   const cutoff = monthEnd(currentMonth);
+  const monthSummary = useMemo(() => {
+    const monthEvents = filtered.filter(event => event.time.slice(0, 7) === currentMonth);
+    return {
+      total: monthEvents.length,
+      battles: monthEvents.filter(event => event.kind === 'battle' || event.kind === 'operation').length,
+      ongoing: visible.length,
+      fronts: (frontlines.data ?? []).filter(front => front.segments?.some(segment => segment.date.slice(0, 7) === currentMonth)).length,
+      changes: changesInMonth(currentMonth).length
+    };
+  }, [currentMonth, filtered, frontlines.data, visible.length]);
+  const related = useMemo(() => {
+    if (!selected) return [];
+    const center = monthNumber(selected.time.slice(0, 7));
+    return events.filter(event => event.id !== selected.id && event.regionId === selected.regionId &&
+      Math.abs(monthNumber(event.time.slice(0, 7)) - center) <= 3)
+      .sort((left, right) => left.time.localeCompare(right.time)).slice(0, 6);
+  }, [selected]);
+
+  useEffect(() => {
+    presetRef.current = preset;
+  }, [preset]);
 
   useEffect(() => {
     let active = true;
     function handleSelection({ detail }) {
       setSelectedId(detail.id);
       setDrawerOpen(true);
+      setCountry(null);
       setLocation({ name: detail.place, coords: detail.coords.map(value => value.toFixed(2) + '°').join(' / ') });
+      const caseData = intelCaseForEvent(detail.id);
+      if (presetRef.current === 'intel') {
+        if (caseData) {
+          setIntelCaseId(caseData.id);
+          setIntelOpen(true);
+        } else setIntelOpen(false);
+      }
     }
     const handleStatus = event => setMapStatus(event.detail);
     const handleInspection = event => setInspection(event.detail);
+    const handleCountry = event => {
+      setCountry(event.detail ?? null);
+      if (event.detail) {
+        setDrawerOpen(true);
+        setIntelOpen(false);
+        map?.clearIntelCase?.();
+      }
+    };
     window.addEventListener('orbit:select-report', handleSelection);
     window.addEventListener('orbit:map-status', handleStatus);
     window.addEventListener('orbit:inspect-layer', handleInspection);
+    window.addEventListener('orbit:select-country', handleCountry);
     if (map) {
       map.init(events).then(() => { if (active) setMapReady(true); }, error => {
         if (active) setMapStatus('地球加载失败 · ' + error.message);
@@ -62,13 +217,36 @@ export default function App() {
       window.removeEventListener('orbit:select-report', handleSelection);
       window.removeEventListener('orbit:map-status', handleStatus);
       window.removeEventListener('orbit:inspect-layer', handleInspection);
+      window.removeEventListener('orbit:select-country', handleCountry);
     };
   }, [map]);
 
   useEffect(() => {
     map?.setTimeCutoff(cutoff + 'T23:59:59Z');
-    map?.setVisibleReports(visible.map(event => event.id));
-  }, [map, cutoff, visible]);
+    map?.setVisibleReports(visibleReports.map(event => event.id));
+  }, [map, cutoff, visibleReports]);
+
+  useEffect(() => {
+    if (!mapReady) return;
+    // 分享链接可能带着非默认预设，地图就绪后一次性同步到 Cesium。
+    for (const [name, enabled] of Object.entries(layers)) map?.setLayer(name, enabled);
+    map?.setAtlasFillMode?.(fillMode);
+  }, [map, mapReady]);
+
+  useEffect(() => {
+    if (!mapReady) return;
+    if (intelOpen && intelCase) map?.showIntelCase?.(intelCase);
+    else map?.clearIntelCase?.();
+  }, [map, mapReady, intelOpen, intelCase]);
+
+  useEffect(() => {
+    // 保留情报工作台写入的 wm/wsrc/wsec 等参数，月份与选中的变化不应把它们冲掉。
+    const next = new URLSearchParams(urlParams);
+    next.set('m', currentMonth);
+    if (selectedId) next.set('e', selectedId); else next.delete('e');
+    if (presetConfig[preset]) next.set('p', preset); else next.delete('p');
+    if (next.toString() !== urlParams.toString()) setUrlParams(next, { replace: true });
+  }, [currentMonth, selectedId, preset, urlParams, setUrlParams]);
 
   useEffect(() => {
     if (!mapReady) return;
@@ -78,14 +256,55 @@ export default function App() {
   }, [map, mapReady, selected, activeView]);
 
   useEffect(() => {
+    // 播放状态交给 Cesium：播放时疆域淡化和战线滑动会占用接近整月的间隔。
+    map?.setPlayback?.({ playing, speed });
+  }, [map, playing, speed]);
+
+  useEffect(() => {
+    if (activeView !== 'situation') return undefined;
+    const dashboard = dashboardRef.current;
+    if (!dashboard || !panelWidths.left || !panelWidths.right) return undefined;
+    // 窗口变窄时按比例回收两侧宽度，保证地图始终留有可读区域。
+    const fit = () => {
+      const gap = parseFloat(getComputedStyle(dashboard).columnGap) || 14;
+      const available = Math.max(0, dashboard.clientWidth - gap * 2 - panelMapMinimum(dashboard.clientWidth));
+      let { left, right } = panelWidths;
+      if (left + right > available) {
+        const ratio = available / Math.max(1, left + right);
+        left = Math.max(PANEL_MIN_LEFT, Math.round(left * ratio));
+        right = Math.max(PANEL_MIN_RIGHT, Math.round(right * ratio));
+      }
+      dashboard.style.setProperty('--orbit-left-width', left + 'px');
+      dashboard.style.setProperty('--orbit-right-width', right + 'px');
+      scheduleMapResize();
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [panelWidths, activeView]);
+
+  useEffect(() => {
     if (!mapReady) return undefined;
-    // 拖动时间轴时合并连续更新，避免每个月都重建整批 Cesium 实体。
+    // 拖动时间轴时合并连续更新，避免每个月都重建整批 Cesium 实体；
+    // 播放时立即应用，保证动画有完整的月份间隔可用。
     const timer = setTimeout(() => {
-      map?.setReplay({ cutoff, frontlines: frontlines.data ?? [], tracks: tracks.data ?? [], theater: filter.theater, faction: filter.faction });
+      map?.setReplay({ cutoff, frontlines: frontlines.data ?? [], tracks: tracks.data ?? [], strategic: strategic.data, theater: filter.theater, faction: filter.faction });
       setInspection(null);
-    }, 90);
+      setCountry(null);
+    }, playing ? 0 : 90);
     return () => clearTimeout(timer);
-  }, [map, mapReady, cutoff, frontlines.data, tracks.data, filter.theater, filter.faction]);
+  }, [map, mapReady, cutoff, frontlines.data, tracks.data, strategic.data, layers.strategic, filter.theater, filter.faction, playing]);
+
+  function openIntel(caseId) {
+    if (!caseId) return;
+    setIntelCaseId(caseId);
+    setIntelOpen(true);
+  }
+
+  function closeIntel() {
+    setIntelOpen(false);
+    map?.clearIntelCase?.();
+  }
 
   function selectEvent(id, jump = false) {
     const event = eventById.get(id);
@@ -94,39 +313,157 @@ export default function App() {
     if (!intersectsMonth(event, currentMonth)) setCurrentMonth(event.time.slice(0, 7));
     flyTo.current = event.coords ? id : '';
     setActiveView('situation');
+    setCountry(null);
     setSelectedId(id);
     setDrawerOpen(true);
     setLocation({ name: event.place, coords: event.coords?.map(value => value.toFixed(2) + '°').join(' / ') ?? '地点未定位' });
+    const caseData = intelCaseForEvent(id);
+    if (preset === 'intel') {
+      if (caseData) openIntel(caseData.id);
+      else closeIntel();
+    }
     if (mapReady && selected?.id === id && activeView === 'situation' && event.coords) {
       map.selectReport(id, true, false);
       flyTo.current = '';
     }
   }
 
+  function goStory(index) {
+    const stop = storyStops[index];
+    if (!stop) return;
+    setPlaying(false);
+    setStoryIndex(index);
+    setActiveView('situation');
+    selectEvent(stop.eventId, true);
+  }
+
+  function startStory() {
+    goStory(0);
+  }
+
+  async function shareLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      message.success('已复制当前视图链接');
+    } catch {
+      message.info(window.location.href);
+    }
+  }
+
+  function exportMap() {
+    if (map?.exportPNG(currentMonth)) message.success('地图已导出为 PNG');
+    else message.warning('地球尚未就绪，请稍后重试');
+  }
+
+  // 拖动侧栏时地图画布尺寸会连续变化；每帧只同步一次 Cesium，避免拖动卡顿。
+  function scheduleMapResize() {
+    if (resizeFrame.current) return;
+    resizeFrame.current = requestAnimationFrame(() => {
+      resizeFrame.current = 0;
+      window.ORBIT_MAP_API?.resize?.();
+    });
+  }
+
+  function applyPanelWidths(left, right) {
+    const dashboard = dashboardRef.current;
+    if (!dashboard) return;
+    dashboard.style.setProperty('--orbit-left-width', Math.round(left) + 'px');
+    dashboard.style.setProperty('--orbit-right-width', Math.round(right) + 'px');
+    scheduleMapResize();
+  }
+
+  function commitPanelWidths() {
+    const dashboard = dashboardRef.current;
+    if (!dashboard) return;
+    const { left, right } = measurePanelLayout(dashboard);
+    if (left < PANEL_MIN_LEFT || right < PANEL_MIN_RIGHT) return;
+    const rounded = { left: Math.round(left), right: Math.round(right) };
+    setPanelWidths(rounded);
+    try {
+      localStorage.setItem(PANEL_STORAGE_KEY, JSON.stringify(rounded));
+    } catch {
+      // 隐私模式下无法写入，保持本次会话内的宽度即可。
+    }
+  }
+
+  function resetPanelWidths() {
+    const dashboard = dashboardRef.current;
+    dashboard?.style.removeProperty('--orbit-left-width');
+    dashboard?.style.removeProperty('--orbit-right-width');
+    setPanelWidths({ left: null, right: null });
+    try {
+      localStorage.removeItem(PANEL_STORAGE_KEY);
+    } catch {
+      // 隐私模式下无法写入。
+    }
+    scheduleMapResize();
+  }
+
   function searchEvents(query) {
     const normalized = query.trim().toLowerCase();
     if (!normalized) return;
-    const matches = events.filter(event => event.search.includes(normalized));
+    const matches = searchEventIds(query).map(id => eventById.get(id)).filter(Boolean);
     const match = matches.find(event => event.title.toLowerCase() === normalized) ??
       matches.find(event => event.featured) ?? matches[0];
     if (match) selectEvent(match.id, true);
     else message.info('未找到匹配的历史事件');
   }
 
+  const monthOptions = useMemo(() => {
+    const start = monthNumber(firstMonth);
+    const end = monthNumber(lastMonth);
+    return Array.from({ length: end - start + 1 }, (_, index) => {
+      const value = monthAt(start + index);
+      return { value, label: value };
+    });
+  }, []);
+
+  function openCompare() {
+    setCompareStart(monthAt(Math.max(monthNumber(firstMonth), monthNumber(currentMonth) - 6)));
+    setCompareEnd(currentMonth);
+    setCompareOpen(true);
+  }
+
   function toggleLayer(name) {
     const enabled = !layers[name];
     setLayers({ ...layers, [name]: enabled });
+    setPreset('custom');
     map?.setLayer(name, enabled);
   }
 
+  function applyPreset(value) {
+    const config = presetConfig[value];
+    if (!config) return;
+    setPreset(value);
+    setLayers({ ...layers, ...config.layers });
+    setFillMode(config.fillMode);
+    for (const [name, enabled] of Object.entries(config.layers)) map?.setLayer(name, enabled);
+    map?.setAtlasFillMode?.(config.fillMode);
+  }
+
+  function changeFillMode(mode) {
+    setFillMode(mode);
+    setPreset('custom');
+    map?.setAtlasFillMode?.(mode);
+  }
+
   const dossier = selected && <Suspense fallback={<Spin size="small" />}>
-    <Dossier key={selected.id} event={selected} cutoff={cutoff} onSelect={id => selectEvent(id, true)} />
+    <Dossier key={selected.id} event={selected} cutoff={cutoff} related={related}
+      onSelect={id => selectEvent(id, true)} onOpenIntel={openIntel} />
   </Suspense>;
+  const dashboardStyle = panelWidths.left && panelWidths.right
+    ? { '--orbit-left-width': panelWidths.left + 'px', '--orbit-right-width': panelWidths.right + 'px' }
+    : undefined;
+  const layerCount = Object.values(layers).filter(Boolean).length;
+  const mapFailed = !mapReady && /失败/.test(mapStatus);
 
   return (
-    <div className={'app-shell' + (activeView === 'analysis' ? ' analysis-mode' : '')}>
+    <div className={'app-shell' + (activeView === 'analysis' ? ' analysis-mode' : '') + (mapReady ? ' is-live' : '')}>
       <GlobeBackdrop />
-      <TopBar activeView={activeView} currentMonth={currentMonth} onViewChange={setActiveView} onSearch={searchEvents}
+      <BootSequence ready={mapReady} failed={mapFailed} />
+      <TopBar activeView={activeView} currentMonth={currentMonth} layerCount={layerCount}
+        onViewChange={setActiveView} onSearch={searchEvents}
+        onStory={startStory} onShare={shareLink} onExport={exportMap}
         onFullscreen={() => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()} />
       {activeView === 'analysis' ? (
         <Suspense fallback={<div className="analysis-loading"><Spin /></div>}>
@@ -134,26 +471,112 @@ export default function App() {
         </Suspense>
       ) : (
         <>
-          <main className="dashboard orbit-dashboard">
+          <main className="dashboard orbit-dashboard" ref={dashboardRef} style={dashboardStyle}>
             <LeftReportPanel items={visible} selectedId={selected?.id} filter={filter} onFilter={setFilter} onSelect={selectEvent} />
             <MapView locationName={location.name} locationCoords={location.coords}
-              currentMonth={currentMonth} mapStatus={mapStatus} layers={layers} onToggleLayer={toggleLayer}
+              currentMonth={currentMonth} mapStatus={mapStatus} layers={layers} onToggleLayer={toggleLayer} monthSummary={monthSummary}
+              preset={preset} onPreset={applyPreset} fillMode={fillMode} onFillMode={changeFillMode}
               onRetry={() => window.location.reload()} onReturnHome={() => { map?.returnHome(); setLocation(overview); }}
               errors={[frontlines, tracks].filter(item => item.error)} inspection={inspection} onDismissInspection={() => setInspection(null)} />
-            <aside className="right-column orbit-desktop-dossier" aria-label="战役档案">
-              <section className="panel orbit-dossier-panel">{dossier ?? <p>从地图或事件索引打开档案。</p>}</section>
+            <aside className="right-column orbit-desktop-dossier" aria-label={country ? '国家档案' : '战役档案'}>
+              <section className="panel orbit-dossier-panel">
+                {country
+                  ? <CountryDossier country={country} currentMonth={currentMonth} cutoff={cutoff} onSelect={id => selectEvent(id, true)} onClose={() => setCountry(null)} />
+                  : dossier ?? <CommandBrief month={currentMonth} summary={monthSummary} items={visibleReports}
+                    events={filtered} onSelect={id => selectEvent(id, true)} onCompare={openCompare} onStory={startStory} />}
+              </section>
             </aside>
-            {selected && <Button className="orbit-mobile-open" onClick={() => setDrawerOpen(true)}>打开档案 · {selected.title}</Button>}
+            {(country || selected) && <Button className="orbit-mobile-open" onClick={() => setDrawerOpen(true)}>
+              打开{country ? '国家' : ''}档案 · {country?.nameZh ?? selected?.title}
+            </Button>}
+            <PanelResizer side="left" dashboardRef={dashboardRef}
+              onResize={applyPanelWidths} onCommit={commitPanelWidths} onReset={resetPanelWidths} />
+            <PanelResizer side="right" dashboardRef={dashboardRef}
+              onResize={applyPanelWidths} onCommit={commitPanelWidths} onReset={resetPanelWidths} />
           </main>
-          <Timeline value={currentMonth} onChange={setCurrentMonth} events={filtered} eventCount={visible.length} />
-          <MobileDossier open={Boolean(selected && drawerOpen)} onClose={() => setDrawerOpen(false)}>{dossier}</MobileDossier>
+          <StoryPanel stops={storyStops} index={storyIndex} onPrev={() => goStory(storyIndex - 1)}
+            onNext={() => goStory(storyIndex + 1)} onJump={goStory} onClose={() => setStoryIndex(-1)} />
+          <Timeline value={currentMonth} onChange={setCurrentMonth} events={filtered} eventCount={visibleReports.length} onCompare={openCompare}
+            frontlines={frontlines.data ?? []} playing={playing} speed={speed} onPlayingChange={setPlaying} onSpeedChange={setSpeed} />
+          <CompareModal open={compareOpen} onClose={() => setCompareOpen(false)} start={compareStart} end={compareEnd}
+            onStart={setCompareStart} onEnd={setCompareEnd} months={monthOptions} events={events} frontlines={frontlines.data ?? []} />
+          <MobileDossier open={Boolean((country || selected) && drawerOpen)} title={country ? '国家档案' : '历史档案'} onClose={() => setDrawerOpen(false)}>
+            {country
+              ? <CountryDossier country={country} currentMonth={currentMonth} cutoff={cutoff} onSelect={id => selectEvent(id, true)} onClose={() => setCountry(null)} />
+              : dossier}
+          </MobileDossier>
+          <Drawer open={intelOpen} onClose={closeIntel} placement="right" width="min(920px, 100vw)"
+            rootClassName="orbit-intel-drawer" styles={{ body: { padding: 0 } }} closable={false} destroyOnHidden>
+            <Suspense fallback={<div className="orbit-intel-loading"><Spin /></div>}>
+              {intelCase && <IntelWorkbench caseData={intelCase} onClose={closeIntel} />}
+            </Suspense>
+          </Drawer>
         </>
       )}
     </div>
   );
 }
 
-function MobileDossier({ open, onClose, children }) {
+// 侧栏拖拽手柄位于网格间隙内：拖动时直接修改变量，松手或按键后才持久化。
+function PanelResizer({ side, dashboardRef, onResize, onCommit, onReset }) {
+  const drag = useRef(null);
+
+  function slide(base, delta) {
+    const available = Math.max(0, base.total - base.gap * 2 - panelMapMinimum(base.total));
+    if (side === 'left') {
+      onResize(clampValue(base.left + delta, PANEL_MIN_LEFT, available - base.right), base.right);
+    } else {
+      onResize(base.left, clampValue(base.right - delta, PANEL_MIN_RIGHT, available - base.left));
+    }
+  }
+
+  function start(event) {
+    if (event.button !== 0) return;
+    const dashboard = dashboardRef.current;
+    if (!dashboard) return;
+    drag.current = { ...measurePanelLayout(dashboard), startX: event.clientX };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    event.currentTarget.classList.add('dragging');
+    event.preventDefault();
+  }
+
+  function move(event) {
+    if (!drag.current) return;
+    slide(drag.current, event.clientX - drag.current.startX);
+  }
+
+  function finish(event) {
+    if (!drag.current) return;
+    drag.current = null;
+    event.currentTarget.classList.remove('dragging');
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    onCommit();
+  }
+
+  function keyDown(event) {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const dashboard = dashboardRef.current;
+    if (!dashboard) return;
+    event.preventDefault();
+    const step = (event.key === 'ArrowLeft' ? -1 : 1) * (event.shiftKey ? PANEL_STEP * 4 : PANEL_STEP);
+    slide(measurePanelLayout(dashboard), step);
+    onCommit();
+  }
+
+  return (
+    <div className={'panel-resizer ' + side} role="separator" aria-orientation="vertical" tabIndex={0}
+      aria-label={side === 'left' ? '调整左侧栏宽度' : '调整右侧栏宽度'}
+      title="拖动调整宽度 · 双击恢复默认"
+      onPointerDown={start} onPointerMove={move} onPointerUp={finish} onPointerCancel={finish}
+      onDoubleClick={onReset} onKeyDown={keyDown}>
+      <span aria-hidden="true" />
+    </div>
+  );
+}
+
+function MobileDossier({ open, onClose, title = '历史档案', children }) {
   const query = '(max-width: 760px)';
   const [mobile, setMobile] = useState(() => matchMedia(query).matches);
   useEffect(() => {
@@ -162,5 +585,5 @@ function MobileDossier({ open, onClose, children }) {
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
   }, []);
-  return mobile ? <Drawer title="历史档案" placement="bottom" height="82dvh" open={open} onClose={onClose} destroyOnHidden>{children}</Drawer> : null;
+  return mobile ? <Drawer title={title} placement="bottom" height="82dvh" open={open} onClose={onClose} destroyOnHidden>{children}</Drawer> : null;
 }

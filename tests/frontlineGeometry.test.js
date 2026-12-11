@@ -4,6 +4,7 @@ import {
   averageFrontlineShift,
   crossesDateLine,
   frontlinePointDistance,
+  interpolateFrontline,
   normalizeLongitude,
   offsetFrontline,
   resampleFrontline
@@ -32,6 +33,16 @@ test('offset lines sit on opposite sides of the original frontline', () => {
     assert.ok(north[index][0] > line[index][0]);
     assert.ok(south[index][0] < line[index][0]);
   }
+});
+
+test('frontline interpolation moves smoothly between two anchors', () => {
+  const previous = [[50, 10], [50, 14], [50, 18]];
+  const current = [[51, 10], [51, 14], [51, 18]];
+  const middle = interpolateFrontline(previous, current, 0.5);
+  assert.equal(middle.length, 40);
+  for (const point of middle) assert.ok(Math.abs(point[0] - 50.5) < 0.01);
+  const end = interpolateFrontline(previous, current, 1);
+  for (const point of end) assert.ok(Math.abs(point[0] - 51) < 0.01);
 });
 
 test('average shift measures movement between two sampled frontlines', () => {

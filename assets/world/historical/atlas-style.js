@@ -1,15 +1,24 @@
-const atlasPalette = [
-  '#9b5b51', '#678da5', '#a28d5a', '#708765', '#90778d',
-  '#7b8b9b', '#a3785d', '#558985', '#9c8b7b', '#7977a2',
-];
-const atlasColors = {
-  'Germany (Prussia)': '#736f85', 'Russia (Soviet Union)': '#a45148',
-  'France': '#658bab', 'United Kingdom': '#a77558', 'United States of America': '#688c97',
-  'China': '#aa945f', 'Japan': '#a67b80', 'Italy/Sardinia': '#6e8966',
-  'Poland': '#c19c72', 'Canada': '#7f9a77', 'India': '#a77458',
-  'Algeria': '#a48860', 'Libya': '#6e8966', 'Egypt': '#ae785b',
-  'Morocco': '#768d7d', 'Sweden': '#789096', 'Finland': '#bcaa86',
-};
+import { territorialChanges } from './territorial-changes.js';
+import { atlasFaction, factionColor } from './factions.js';
+
+// 中性底图只提供“陆地”这一层信息，避免国名配色被误读成阵营。
+// 阵营模式才按轴心 / 盟军 / 共产国际 / 中立着色。
+const neutralFill = '#a39a86';
+function atlasFillColor(name, date, fillMode) {
+  return fillMode === 'faction' ? factionColor(atlasFaction(name, date)) : neutralFill;
+}
+function atlasFillAlpha(fillMode) {
+  // 阵营色再淡一层，让卫星地形透出来；透明度配合国家内部的南北渐变，
+  // 避免整块纯色压住底图。中性模式更轻薄。
+  return fillMode === 'faction' ? '68' : '52';
+}
+function hexToRgb(hex) {
+  const value = parseInt(hex.slice(1), 16);
+  return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+}
+function mixRgb(rgb, target, amount) {
+  return rgb.map((channel, index) => Math.round(channel + (target[index] - channel) * amount));
+}
 // Generalized country-level occupation states. Each country holds one or more
 // [from, to, occupier] ranges. These hatches show who held the country as a
 // whole; the separate frontline layer shows changing military control.
@@ -19,8 +28,6 @@ export const atlasOccupations = {
   'Netherlands': [['19400515', '19450505', 'Germany (Prussia)']],
   'Belgium': [['19400528', '19440903', 'Germany (Prussia)']],
   'Luxembourg': [['19400510', '19440910', 'Germany (Prussia)']],
-  'Czechoslovakia': [['19390315', '19450508', 'Germany (Prussia)']],
-  'Austria': [['19380312', '19450508', 'Germany (Prussia)']],
   'Greece': [['19410427', '19450508', 'Germany (Prussia)']],
   'Yugoslavia': [['19410417', '19450508', 'Germany (Prussia)']],
   'Hungary': [
@@ -46,10 +53,7 @@ export const atlasOccupations = {
     ['19410622', '19441013', 'Germany (Prussia)'],
     ['19441013', '19450508', 'Russia (Soviet Union)'],
   ],
-  'Albania': [
-    ['19390407', '19430908', 'Italy/Sardinia'],
-    ['19430908', '19441129', 'Germany (Prussia)'],
-  ],
+  'Albania': [['19430908', '19441129', 'Germany (Prussia)']],
   'Tunisia': [['19421117', '19430513', 'Germany (Prussia)']],
   'Romania': [['19440823', '19450512', 'Russia (Soviet Union)']],
   'Bulgaria': [['19440908', '19450509', 'Russia (Soviet Union)']],
@@ -70,8 +74,10 @@ export const atlasYearLabels = {
   'France': (year, month) => year >= 1940 && year <= 1943 ? (year === 1940 && month < 7 ? '法国' : '维希法国') : '法国',
   'Germany (Prussia)': year => year === 1945 ? '盟占德国' : '德国',
   'German Federal Republic': year => year === 1945 ? '盟占德国' : '德国',
-  'Austria': year => year >= 1938 && year <= 1944 ? '' : '奥地利',
+  'Austria': (year, month) => year < 1938 || (year === 1938 && month < 3) ? '奥地利' : year <= 1944 ? '' : '奥地利',
   'Poland': year => year >= 1939 && year <= 1944 ? '波兰（被占）' : '波兰',
+  'Czechoslovakia': year => year >= 1939 && year <= 1944 ? '' : '捷克斯洛伐克',
+  'Albania': year => year >= 1939 && year <= 1943 ? '阿尔巴尼亚（意占）' : '阿尔巴尼亚',
 };
 export function atlasYearLabel(name, year, month = 12) {
   return atlasYearLabels[name]?.(year, month);
@@ -97,43 +103,210 @@ const atlasNamePositions = {
   'German Federal Republic': [[10.2, 50.6, 8.2, 0], [10, 48.8, 6, 0]],
 };
 const atlasCanvasWidth = 4096;
-function atlasColor(feature) {
-  let index = 0;
-  for (const char of feature.name) index = (index * 31 + char.charCodeAt(0)) >>> 0;
-  return atlasColors[feature.name] || atlasPalette[index % atlasPalette.length];
+
+// 奇偶规则点在多边形内测试，支持 CShapes 的多环（含飞地/孔洞）结构。
+export function pointInRings(lon, lat, rings) {
+  let inside = false;
+  for (const ring of rings) {
+    for (let index = 0, previous = ring.length - 2; index < ring.length; previous = index, index += 2) {
+      const x = ring[index], y = ring[index + 1];
+      const previousX = ring[previous], previousY = ring[previous + 1];
+      if ((y > lat) !== (previousY > lat) &&
+          lon < (previousX - x) * (lat - y) / (previousY - y) + x) inside = !inside;
+    }
+  }
+  return inside;
 }
 
-export function atlasTexture(features, date, landBorders) {
+function pathForRings(rings, toX, toY) {
+  const area = new Path2D();
+  for (const ring of rings) {
+    if (ring.length < 8) continue;
+    area.moveTo(toX(ring[0]), toY(ring[1]));
+    for (let index = 2; index < ring.length; index += 2) area.lineTo(toX(ring[index]), toY(ring[index + 1]));
+    area.closePath();
+  }
+  return area;
+}
+
+// 点到多边形边界的距离测试，用于识别“贴着兼并方”的内部边界。
+// 经纬度在这里直接当作平面坐标；中欧纬度下误差远小于容差本身。
+function pointNearRings(lon, lat, rings, tolerance) {
+  const limit = tolerance * tolerance;
+  for (const ring of rings) {
+    for (let index = 2; index < ring.length; index += 2) {
+      const x1 = ring[index - 2], y1 = ring[index - 1];
+      const x2 = ring[index], y2 = ring[index + 1];
+      const dx = x2 - x1, dy = y2 - y1;
+      const lengthSquared = dx * dx + dy * dy || 1;
+      const t = Math.max(0, Math.min(1, ((lon - x1) * dx + (lat - y1) * dy) / lengthSquared));
+      const distanceX = lon - (x1 + t * dx);
+      const distanceY = lat - (y1 + t * dy);
+      if (distanceX * distanceX + distanceY * distanceY <= limit) return true;
+    }
+  }
+  return false;
+}
+
+function ringsBounds(rings) {
+  let minLon = 180, minLat = 90, maxLon = -180, maxLat = -90;
+  for (const ring of rings) {
+    for (let index = 0; index < ring.length; index += 2) {
+      minLon = Math.min(minLon, ring[index]);
+      maxLon = Math.max(maxLon, ring[index]);
+      minLat = Math.min(minLat, ring[index + 1]);
+      maxLat = Math.max(maxLat, ring[index + 1]);
+    }
+  }
+  return [minLon, minLat, maxLon, maxLat];
+}
+
+// 判断一条边界是否位于“被兼并地区”和“兼并方”之间，是则应从旧国界中移除。
+function isInternalAnnexBorder(start, end, overlayRings, overlayBounds, occupierRings, occupierBounds) {
+  if (!occupierRings.length) return false;
+  const middleLon = (start[0] + end[0]) / 2;
+  const middleLat = (start[1] + end[1]) / 2;
+  // 先用包围盒排除全球范围内的绝大多数边界段，避免逐段扫描上万个顶点。
+  if (middleLon < overlayBounds[0] - 0.16 || middleLon > overlayBounds[2] + 0.16 ||
+      middleLat < overlayBounds[1] - 0.16 || middleLat > overlayBounds[3] + 0.16) return false;
+  if (middleLon < occupierBounds[0] - 0.2 || middleLon > occupierBounds[2] + 0.2 ||
+      middleLat < occupierBounds[1] - 0.2 || middleLat > occupierBounds[3] + 0.2) return false;
+  const onOverlay = pointInRings(middleLon, middleLat, overlayRings) ||
+    pointNearRings(middleLon, middleLat, overlayRings, 0.08);
+  if (!onOverlay) return false;
+  return pointInRings(middleLon, middleLat, occupierRings) ||
+    pointNearRings(middleLon, middleLat, occupierRings, 0.15);
+}
+
+function changeRings(change, featureByName) {
+  if (change.rings?.length) return change.rings;
+  return (change.countries ?? []).flatMap(name => featureByName.get(name)?.rings ?? []);
+}
+
+function changeSourceRings(change, featureByName, fallback) {
+  const rings = (change.countries ?? []).flatMap(name => featureByName.get(name)?.rings ?? []);
+  return rings.length ? rings : fallback;
+}
+
+// 矢量国界与纹理使用同一套兼并判断。CShapes 的 landBorders 在德奥合并、
+// 德国吞并捷克后仍保留旧国界，需要在绘制前把兼并区内部的线段剔除；
+// 被剔除的折线按剩余部分拆成多条，保证其他国界不受影响。
+export function filterLandBordersForChanges(landBorders, date, features) {
+  const featuresByName = featureByName(features);
+  const activeChanges = territorialChanges
+    .filter(change => date >= change.from && date <= change.to)
+    .map(change => ({ change, rings: changeRings(change, featuresByName) }))
+    .filter(item => item.rings.length && item.change.kind === 'annex');
+  if (!activeChanges.length) return landBorders;
+  const overlays = activeChanges.map(({ change, rings }) => {
+    const sourceRings = changeSourceRings(change, featuresByName, rings);
+    const occupierRings = [
+      ...(featuresByName.get(change.occupier)?.rings ?? []),
+      ...activeChanges
+        .filter(other => other.change.id !== change.id && other.change.occupier === change.occupier)
+        .flatMap(other => other.rings)
+    ];
+    return {
+      sourceRings,
+      sourceBounds: ringsBounds(sourceRings),
+      occupierRings,
+      occupierBounds: ringsBounds(occupierRings)
+    };
+  });
+  const output = [];
+  for (const line of landBorders) {
+    let current = [];
+    for (let index = 2; index < line.length; index += 2) {
+      const start = [line[index - 2], line[index - 1]];
+      const end = [line[index], line[index + 1]];
+      const internal = overlays.some(overlay => isInternalAnnexBorder(
+        start, end, overlay.sourceRings, overlay.sourceBounds, overlay.occupierRings, overlay.occupierBounds
+      ));
+      if (internal) {
+        if (current.length >= 4) output.push(current);
+        current = [];
+      } else {
+        if (!current.length) current.push(start[0], start[1]);
+        current.push(end[0], end[1]);
+      }
+    }
+    if (current.length >= 4) output.push(current);
+  }
+  return output;
+}
+
+function featureByName(features) {
+  return new Map(features.map(feature => [feature.name, feature]));
+}
+
+export function atlasTexture(features, date, landBorders, options = {}) {
+  const fillMode = options.fillMode === 'faction' ? 'faction' : 'neutral';
+  const fillAlpha = atlasFillAlpha(fillMode);
+  // 播放时用较低分辨率换取逐月更新速度；暂停后恢复 4096 宽的高清纹理。
+  const width = Math.max(1024, Math.round(options.width ?? atlasCanvasWidth));
+  const scale = width / atlasCanvasWidth;
   const canvas = document.createElement('canvas');
-  canvas.width = atlasCanvasWidth;
-  canvas.height = atlasCanvasWidth / 2;
+  canvas.width = width;
+  canvas.height = width / 2;
   const context = canvas.getContext('2d');
   const toX = lon => (lon + 180) * canvas.width / 360;
   const toY = lat => (90 - lat) * canvas.height / 180;
+  // 阵营填色在每个国家自己的南北范围内做渐变：北部偏亮、南部偏沉。
+  // 之前整张画布共用一个渐变，单个国家几乎落在同一档颜色上，看起来仍是
+  // 一块纯色；按国家包围盒生成后，每个国家内部都能看到柔和的过渡。
+  const fillPaintFor = (tone, topY = 0, bottomY = canvas.height) => {
+    if (fillMode !== 'faction') return tone + fillAlpha;
+    const rgb = hexToRgb(tone);
+    const alpha = parseInt(fillAlpha, 16) / 255;
+    // 亮端只轻微提亮，保持阵营色本身的色相；暗端稍微压深，
+    // 这样国家内部有层次，但不会在上半部褪成灰白。
+    const top = mixRgb(rgb, [255, 248, 240], 0.18);
+    const bottom = mixRgb(rgb, [14, 12, 16], 0.3);
+    const gradient = context.createLinearGradient(0, topY, 0, bottomY);
+    gradient.addColorStop(0, 'rgba(' + top.join(',') + ',' + alpha + ')');
+    gradient.addColorStop(1, 'rgba(' + bottom.join(',') + ',' + alpha + ')');
+    return gradient;
+  };
+  const featureByName = new Map(features.map(feature => [feature.name, feature]));
+  const activeChanges = territorialChanges
+    .filter(change => date >= change.from && date <= change.to)
+    .map(change => ({ change, rings: changeRings(change, featureByName) }))
+    .filter(item => item.rings.length);
+  const overlays = activeChanges.map(({ change, rings }) => {
+    const sourceRings = changeSourceRings(change, featureByName, rings);
+    // 同一占领方的多个兼并区连成一片：判断内部边界时按并集处理，
+    // 例如 1939 年后的奥地利与捷克地区都属于德国。
+    const occupierRings = [
+      ...(featureByName.get(change.occupier)?.rings ?? []),
+      ...activeChanges
+        .filter(other => other.change.id !== change.id && other.change.occupier === change.occupier)
+        .flatMap(other => other.rings)
+    ];
+    return {
+      change, rings, sourceRings, occupierRings,
+      bounds: ringsBounds(rings),
+      sourceBounds: ringsBounds(sourceRings),
+      occupierBounds: ringsBounds(occupierRings)
+    };
+  });
+
   for (const feature of features) {
     if (!feature.rings?.length) continue;
-    const area = new Path2D();
-    for (const ring of feature.rings) {
-      if (ring.length < 8) continue;
-      area.moveTo(toX(ring[0]), toY(ring[1]));
-      for (let i = 2; i < ring.length; i += 2) {
-        const x = toX(ring[i]), y = toY(ring[i + 1]);
-        area.lineTo(x, y);
-      }
-      area.closePath();
-    }
-    const tone = atlasColor(feature);
+    const area = pathForRings(feature.rings, toX, toY);
+    const tone = atlasFillColor(feature.name, date, fillMode);
+    const [, minLat, , maxLat] = ringsBounds(feature.rings);
     context.save();
     context.clip(area, 'evenodd');
-    // Translucent country colors preserve the shaded relief.
-    context.fillStyle = tone + '66';
+    // 半透明填色保留地形阴影；中性模式只提示陆地轮廓，不暗示阵营。
+    context.fillStyle = fillPaintFor(tone, toY(maxLat), toY(minLat));
     context.fillRect(0, 0, canvas.width, canvas.height);
     const occupation = atlasOccupations[feature.name]?.find(([from, to]) => date >= from && date <= to);
     if (occupation) {
-      context.strokeStyle = atlasColors[occupation[2]] + 'e8';
-      context.lineWidth = 1.8;
+      // 占领斜线使用占领方的阵营色，与“国家填色”表达两套不同信息。
+      context.strokeStyle = factionColor(atlasFaction(occupation[2], date)) + 'e8';
+      context.lineWidth = 1.8 * scale;
       context.beginPath();
-      for (let offset = -canvas.height; offset < canvas.width; offset += 7) {
+      for (let offset = -canvas.height; offset < canvas.width; offset += 7 * scale) {
         context.moveTo(offset, 0);
         context.lineTo(offset + canvas.height, canvas.height);
       }
@@ -141,24 +314,85 @@ export function atlasTexture(features, date, landBorders) {
     }
     context.restore();
   }
+
+  // 兼并区先擦除原属国底色，再按兼并方的常规透明度重绘，
+  // 这样奥地利、捷克地区与德国本土看起来是同一块领土。
+  for (const overlay of overlays) {
+    const { change, rings, occupierRings } = overlay;
+    const tone = atlasFillColor(change.occupier, date, fillMode);
+    const occupierFactionColor = factionColor(atlasFaction(change.occupier, date));
+    const area = pathForRings(rings, toX, toY);
+    context.save();
+    context.clip(area, 'evenodd');
+    if (change.kind === 'annex') {
+      context.globalCompositeOperation = 'destination-out';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.globalCompositeOperation = 'source-over';
+      context.fillStyle = fillPaintFor(tone, toY(overlay.bounds[3]), toY(overlay.bounds[1]));
+    } else context.fillStyle = tone + '40';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    if (change.kind !== 'annex') {
+      context.strokeStyle = occupierFactionColor + 'd0';
+      context.lineWidth = 1.6 * scale;
+      context.beginPath();
+      for (let offset = -canvas.height; offset < canvas.width; offset += 7 * scale) {
+        context.moveTo(offset, 0);
+        context.lineTo(offset + canvas.height, canvas.height);
+      }
+      context.stroke();
+    }
+    context.restore();
+
+    const outline = new Path2D();
+    let hasOutline = false;
+    for (const ring of rings) {
+      for (let index = 2; index < ring.length; index += 2) {
+        const start = [ring[index - 2], ring[index - 1]];
+        const end = [ring[index], ring[index + 1]];
+        if (change.kind === 'annex' && isInternalAnnexBorder(start, end, rings, overlay.bounds, occupierRings, overlay.occupierBounds)) continue;
+        outline.moveTo(toX(start[0]), toY(start[1]));
+        outline.lineTo(toX(end[0]), toY(end[1]));
+        hasOutline = true;
+      }
+    }
+    if (hasOutline) {
+      context.save();
+      context.globalCompositeOperation = 'source-over';
+      context.strokeStyle = tone + 'ee';
+      context.lineWidth = (change.kind === 'annex' ? 3 : 1.8) * scale;
+      context.setLineDash(change.kind === 'annex' ? [] : [6 * scale, 4 * scale]);
+      context.stroke(outline);
+      context.restore();
+    }
+  }
+
   const borders = new Path2D();
   for (const line of landBorders) {
-    borders.moveTo(toX(line[0]), toY(line[1]));
-    for (let i = 2; i < line.length; i += 2) {
-      borders.lineTo(toX(line[i]), toY(line[i + 1]));
+    for (let index = 2; index < line.length; index += 2) {
+      const start = [line[index - 2], line[index - 1]];
+      const end = [line[index], line[index + 1]];
+      if (overlays.some(overlay => overlay.change.kind === 'annex' &&
+        isInternalAnnexBorder(start, end, overlay.sourceRings, overlay.sourceBounds, overlay.occupierRings, overlay.occupierBounds))) continue;
+      borders.moveTo(toX(start[0]), toY(start[1]));
+      borders.lineTo(toX(end[0]), toY(end[1]));
     }
   }
   context.globalCompositeOperation = 'source-atop';
   context.lineJoin = 'round';
   context.strokeStyle = '#17151c14';
-  for (let width = 18; width >= 2; width -= 2) {
-    context.lineWidth = width;
+  for (let lineWidth = 18; lineWidth >= 2; lineWidth -= 2) {
+    context.lineWidth = lineWidth * scale;
     context.stroke(borders);
   }
-  return new Promise(resolve => canvas.toBlob(resolve));
+  // 直接返回画布，交给 Cesium 作为纹理；跳过 PNG 编码可以把逐月更新时间
+  // 从数秒降到百毫秒级，播放时不会再因为编码回调被主线程拖住而跳月。
+  return canvas;
 }
 
+// 国名图像只取决于文字，跨月份复用，避免播放时每个月重画一百多张标签。
+const atlasNameImageCache = new Map();
 function atlasNameImage(text) {
+  if (atlasNameImageCache.has(text)) return atlasNameImageCache.get(text);
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d');
   const font = 'bold 42px "Noto Serif SC", "Songti SC", SimSun, serif';
@@ -179,6 +413,7 @@ function atlasNameImage(text) {
     context.fillText(character, x, 34);
     x += context.measureText(character).width + spacing;
   }
+  atlasNameImageCache.set(text, canvas);
   return canvas;
 }
 
@@ -206,6 +441,8 @@ export function atlasLabelData(feature, year, countryLabel, month = 12) {
   const text = countryLabel(feature.name, year, month);
   if (!text) return null;
   return {
+    // 国家名作为 billboard 的复用键；同一国家跨月份沿用同一张纹理。
+    name: feature.name,
     image: atlasNameImage(text),
     width: Math.max(...anchors.map(anchor => anchor.width)),
     anchors,

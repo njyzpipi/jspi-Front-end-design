@@ -1,21 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { loadOrbitData } from './orbit.js';
 
+// 档案、战线和情报资源都走同一套查询缓存：相同路径只请求一次，
+// 失效、重试和并发去重由 TanStack Query 处理。
 export function useOrbitData(path) {
-  const [result, setResult] = useState({});
-  const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    if (!path) return undefined;
-    let active = true;
-    loadOrbitData(path).then(data => {
-      if (active) setResult({ path, attempt, data });
-    }, error => {
-      if (active) setResult({ path, attempt, error });
-    });
-    return () => { active = false; };
-  }, [path, attempt]);
+  const query = useQuery({
+    queryKey: ['orbit-data', path],
+    queryFn: () => loadOrbitData(path),
+    enabled: Boolean(path),
+    staleTime: Infinity,
+    gcTime: 30 * 60 * 1000,
+    retry: 1,
+    refetchOnWindowFocus: false
+  });
   return {
-    ...(result.path === path && result.attempt === attempt ? result : {}),
-    retry: () => setAttempt(value => value + 1)
+    data: query.data,
+    error: query.error ?? undefined,
+    retry: () => query.refetch()
   };
 }

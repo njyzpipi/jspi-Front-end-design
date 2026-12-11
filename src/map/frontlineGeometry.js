@@ -14,6 +14,17 @@ export function crossesDateLine(points) {
   return points.some((point, index) => index > 0 && Math.abs(point[1] - points[index - 1][1]) > 180);
 }
 
+// 在两个战线节点之间插值，t=0 为旧位置，t=1 为新位置。
+export function interpolateFrontline(previous, current, t) {
+  const count = 40;
+  const from = resampleFrontline(previous, count);
+  const to = resampleFrontline(current, count);
+  return from.map(([latitude, longitude], index) => [
+    latitude + (to[index][0] - latitude) * t,
+    normalizeLongitude(longitude + longitudeDelta(to[index][1], longitude) * t)
+  ]);
+}
+
 // 沿线等距重采样，便于比较两个不同节点数的战线。
 export function resampleFrontline(points, count) {
   const meanLatitude = points.reduce((sum, point) => sum + point[0], 0) / points.length;

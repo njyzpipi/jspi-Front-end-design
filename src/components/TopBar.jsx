@@ -1,10 +1,22 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button, Input, Modal, Segmented, Tooltip } from 'antd';
-import { BarChartOutlined, FullscreenOutlined, GlobalOutlined, SearchOutlined } from '@ant-design/icons';
+import { BarChartOutlined, BookOutlined, DownloadOutlined, FullscreenOutlined, GlobalOutlined, SearchOutlined, ShareAltOutlined } from '@ant-design/icons';
 
-export default function TopBar({ activeView, currentMonth, onViewChange, onSearch, onFullscreen }) {
+function utcClock() {
+  const now = new Date();
+  return [now.getUTCHours(), now.getUTCMinutes(), now.getUTCSeconds()]
+    .map(value => String(value).padStart(2, '0')).join(':');
+}
+
+export default function TopBar({ activeView, currentMonth, layerCount = 0, onViewChange, onSearch, onFullscreen, onStory, onShare, onExport }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [clock, setClock] = useState(utcClock);
+
+  useEffect(() => {
+    const timer = setInterval(() => setClock(utcClock()), 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   function submitSearch() {
     onSearch(query.trim());
@@ -12,20 +24,24 @@ export default function TopBar({ activeView, currentMonth, onViewChange, onSearc
   }
 
   return (
-    <header className="topbar">
+    <header className="topbar command-topbar">
       <div className="brand-lockup">
         <div className="brand-mark"><span /><span /><span /></div>
-        <div>
-          <div className="brand-name">ORBIT <span>历史图谱</span></div>
+        <div className="brand-copy">
+          <span className="brand-kicker">TACTICAL HISTORICAL INTELLIGENCE</span>
+          <div className="brand-name">ORBIT <span>// 历史图谱</span></div>
           <div className="brand-sub">历史冲突情报分析系统</div>
         </div>
       </div>
-      <div className="header-center">
-        <span className="live-dot" />
-        <span>全球冲突监测</span>
-        <i />
-        <span className="classification">历史情报 · 实体关联 · 月度态势</span>
+
+      <div className="command-strip" aria-label="系统状态">
+        <span className="command-chip live"><i className="live-dot" /><b>信号在线</b><small>LIVE</small></span>
+        <span className="command-chip"><small>ARCHIVE</small><b>1937—1945</b></span>
+        <span className="command-chip frame"><small>FRAME</small><b>{currentMonth}</b></span>
+        <span className="command-chip"><small>LAYERS</small><b>{String(layerCount).padStart(2, '0')}</b></span>
+        <span className="command-clock"><small>UTC</small><b>{clock}</b></span>
       </div>
+
       <div className="header-tools">
         <Segmented
           className="view-switcher"
@@ -37,7 +53,16 @@ export default function TopBar({ activeView, currentMonth, onViewChange, onSearc
             { label: '关联分析', value: 'analysis', icon: <BarChartOutlined /> }
           ]}
         />
-        <div className="utc-clock"><b>{currentMonth}</b><span>情报截面</span></div>
+        <span className="header-divider" aria-hidden="true" />
+        <Tooltip title="故事模式 · 十站导览">
+          <Button className="icon-button" aria-label="故事模式" icon={<BookOutlined />} onClick={onStory} />
+        </Tooltip>
+        <Tooltip title="复制当前视图链接">
+          <Button className="icon-button" aria-label="分享当前视图" icon={<ShareAltOutlined />} onClick={onShare} />
+        </Tooltip>
+        <Tooltip title="导出地图 PNG">
+          <Button className="icon-button" aria-label="导出地图" icon={<DownloadOutlined />} onClick={onExport} />
+        </Tooltip>
         <Tooltip title="搜索历史事件">
           <Button className="icon-button" aria-label="搜索历史事件" icon={<SearchOutlined />} onClick={() => setSearchOpen(true)} />
         </Tooltip>
@@ -45,6 +70,7 @@ export default function TopBar({ activeView, currentMonth, onViewChange, onSearc
           <Button className="icon-button" aria-label="全屏" icon={<FullscreenOutlined />} onClick={onFullscreen} />
         </Tooltip>
       </div>
+
       <Modal
         title="搜索历史事件"
         open={searchOpen}
@@ -52,7 +78,7 @@ export default function TopBar({ activeView, currentMonth, onViewChange, onSearc
         onOk={submitSearch}
         okText="搜索"
         cancelText="取消"
-        width={420}
+        width={460}
         className="orbit-modal"
       >
         <Input

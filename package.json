@@ -6,17 +6,35 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "node scripts/check-bundle-budget.mjs",
+    "budget": "node scripts/check-bundle-budget.mjs",
+    "build:zones": "node scripts/build-control-zones.mjs",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "node --test",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@ant-design/icons": "^6.3.4",
+    "@dagrejs/dagre": "^1.1.8",
+    "@tanstack/react-query": "^5.108.7",
+    "@visx/text": "^3.12.0",
+    "@visx/wordcloud": "^3.12.0",
+    "@xyflow/react": "^12.12.1",
     "antd": "^5.29.3",
+    "d3-cloud": "^1.2.9",
     "echarts": "^6.1.0",
+    "leaflet": "1.9",
+    "minisearch": "^7.2.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "react-leaflet": "^4.2.1",
+    "react-router-dom": "^7.18.7",
+    "zod": "^3.25.76",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@turf/turf": "^7.5.1",
     "@vitejs/plugin-react": "^4.3.4",
     "vite": "^6.0.5"
   }

@@ -2,8 +2,17 @@ import '../app.js';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { App as AntdApp, ConfigProvider, theme } from 'antd';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import AppErrorBoundary from './components/AppErrorBoundary.jsx';
+
+// 本地 JSON 数据在会话内不会变化，缓存可以一直复用；重试交给 Query 统一处理。
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: { staleTime: Infinity, gcTime: 30 * 60 * 1000, retry: 1, refetchOnWindowFocus: false }
+  }
+});
 
 const darkTheme = {
   algorithm: theme.darkAlgorithm,
@@ -35,9 +44,13 @@ const darkTheme = {
 createRoot(document.getElementById('react-root')).render(
   <ConfigProvider theme={darkTheme}>
     <AntdApp>
-      <React.StrictMode>
-        <AppErrorBoundary><App /></AppErrorBoundary>
-      </React.StrictMode>
+      <QueryClientProvider client={queryClient}>
+        <BrowserRouter>
+          <React.StrictMode>
+            <AppErrorBoundary><App /></AppErrorBoundary>
+          </React.StrictMode>
+        </BrowserRouter>
+      </QueryClientProvider>
     </AntdApp>
   </ConfigProvider>
 );
