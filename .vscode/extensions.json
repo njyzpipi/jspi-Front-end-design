@@ -1,22 +1,12 @@
 {
-<<<<<<< HEAD
-  "recommendations": [
-    "ms-python.python",
-    "ms-python.vscode-pylance",
-    "ms-python.debugpy",
-    "ms-python.black-formatter",
-    "dbaeumer.vscode-eslint",
-    "esbenp.prettier-vscode",
-    "formulahendry.auto-rename-tag",
-    "ritwickdey.LiveServer"
-  ]
-}
-=======
     "recommendations": [
         "ms-python.python",
         "ms-python.vscode-pylance",
+        "ms-python.debugpy",
         "ms-python.black-formatter",
-        "esbenp.prettier-vscode"
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "formulahendry.auto-rename-tag",
+        "ritwickdey.LiveServer"
     ]
 }
->>>>>>> 9ac9dba7d0204ec5239914388438436d04aac6df
