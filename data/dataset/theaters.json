@@ -10,7 +10,12 @@
    "west": -10,
    "east": 50
   },
-  "description": "西线（法国/低地/德国）、东线（苏联）、北欧、地中海与巴尔干的总体战区。"
+  "description": "西线（法国/低地/德国）、东线（苏联）、北欧、地中海与巴尔干的总体战区。",
+  "center": {
+   "lat": 53.0,
+   "lng": 20.0,
+   "source": "bounds"
+  }
  },
  {
   "slug": "eastern_front",
@@ -23,7 +28,12 @@
    "west": 18,
    "east": 45
   },
-  "description": "1941-06 至 1945-05 德苏最大陆战战场：巴巴罗萨→莫斯科→斯大林格勒→库尔斯克→巴格拉季昂→柏林。"
+  "description": "1941-06 至 1945-05 德苏最大陆战战场：巴巴罗萨→莫斯科→斯大林格勒→库尔斯克→巴格拉季昂→柏林。",
+  "center": {
+   "lat": 52.0,
+   "lng": 31.5,
+   "source": "bounds"
+  }
  },
  {
   "slug": "western_front",
@@ -36,7 +46,12 @@
    "west": -5,
    "east": 14
   },
-  "description": "法国战役(1940)、诺曼底(1944)与阿登反击、莱茵河与德国本土。"
+  "description": "法国战役(1940)、诺曼底(1944)与阿登反击、莱茵河与德国本土。",
+  "center": {
+   "lat": 48.5,
+   "lng": 4.5,
+   "source": "bounds"
+  }
  },
  {
   "slug": "mediterranean",
@@ -49,7 +64,12 @@
    "west": 3,
    "east": 22
   },
-  "description": "北非、西西里、意大利本土（Salerno/Anzio/卡西诺/哥特防线）。"
+  "description": "北非、西西里、意大利本土（Salerno/Anzio/卡西诺/哥特防线）。",
+  "center": {
+   "lat": 40.0,
+   "lng": 12.5,
+   "source": "bounds"
+  }
  },
  {
   "slug": "pacific",
@@ -62,7 +82,12 @@
    "west": 110,
    "east": -120
   },
-  "description": "珍珠港、中途岛、瓜岛、跳岛反攻、菲律宾、硫磺岛、冲绳。"
+  "description": "珍珠港、中途岛、瓜岛、跳岛反攻、菲律宾、硫磺岛、冲绳。",
+  "center": {
+   "lat": 17.5,
+   "lng": 175.0,
+   "source": "bounds"
+  }
  },
  {
   "slug": "china",
@@ -75,7 +100,12 @@
    "west": 85,
    "east": 130
   },
-  "description": "1937 全面抗战、淞沪/南京/武汉/长沙、缅甸战役、豫湘桂。"
+  "description": "1937 全面抗战、淞沪/南京/武汉/长沙、缅甸战役、豫湘桂。",
+  "center": {
+   "lat": 30.0,
+   "lng": 107.5,
+   "source": "bounds"
+  }
  },
  {
   "slug": "atlantic",
@@ -88,6 +118,11 @@
    "west": -60,
    "east": 10
   },
-  "description": "护航与 U 艇狼群之战、不列颠空战、北欧战役。"
+  "description": "护航与 U 艇狼群之战、不列颠空战、北欧战役。",
+  "center": {
+   "lat": 45.0,
+   "lng": -25.0,
+   "source": "bounds"
+  }
  }
 ]

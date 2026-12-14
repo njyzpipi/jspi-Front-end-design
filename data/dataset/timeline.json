@@ -6087,16 +6087,17 @@
   "title": "Battle of Los Angeles",
   "nameZh": null,
   "date": "1942-02-25",
-  "theater": "europe",
+  "theater": "pacific",
   "coords": {
-   "lat": null,
-   "lng": null,
-   "precision": ""
+   "lat": 34.05223,
+   "lng": -118.24368,
+   "precision": "city"
   },
   "countries": [],
   "factions": [],
   "outcome": null,
-  "description": ""
+  "description": "",
+  "coordSource": "wikidata:Q65:place=Los Angeles"
  },
  {
   "type": "battle",
@@ -6127,11 +6128,11 @@
   "title": "Battle of Sunda Strait",
   "nameZh": null,
   "date": "1942-02-28",
-  "theater": "europe",
+  "theater": "pacific",
   "coords": {
-   "lat": null,
-   "lng": null,
-   "precision": ""
+   "lat": -5.97028,
+   "lng": 105.76972,
+   "precision": "place"
   },
   "countries": [
    "USA"
@@ -6140,7 +6141,8 @@
    "allies"
   ],
   "outcome": "japanese_victory",
-  "description": ""
+  "description": "",
+  "coordSource": "wikidata:Q192790:place=Sunda Strait"
  },
  {
   "type": "battle",
@@ -7275,11 +7277,11 @@
   "title": "Battle for Velikiye Luki",
   "nameZh": null,
   "date": "1942-11-19",
-  "theater": "europe",
+  "theater": "eastern_front",
   "coords": {
-   "lat": null,
-   "lng": null,
-   "precision": ""
+   "lat": 56.35,
+   "lng": 30.51667,
+   "precision": "place"
   },
   "countries": [
    "DEU",
@@ -7290,7 +7292,8 @@
    "comintern"
   ],
   "outcome": "soviet_victory",
-  "description": ""
+  "description": "",
+  "coordSource": "wikidata:Q101825:place=Velikiye Luki"
  },
  {
   "type": "battle",
@@ -9785,11 +9788,11 @@
   "title": "Battle of Cape St. George",
   "nameZh": null,
   "date": "1943-11-25",
-  "theater": "europe",
+  "theater": "pacific",
   "coords": {
-   "lat": null,
-   "lng": null,
-   "precision": ""
+   "lat": -4.85,
+   "lng": 152.877,
+   "precision": "place"
   },
   "countries": [
    "JPN"
@@ -9798,7 +9801,8 @@
    "axis"
   ],
   "outcome": "allied_victory",
-  "description": ""
+  "description": "",
+  "coordSource": "wikidata:Q5035067:place=Cape St. George"
  },
  {
   "type": "battle",

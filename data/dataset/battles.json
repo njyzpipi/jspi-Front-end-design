@@ -172,7 +172,9 @@
    "wikidata": "Q705319",
    "wikipedia": "https://en.wikipedia.org/wiki/1939–1940_Winter_Offensive",
    "url": "https://thewaratlas.co/battles/1939_1940_winter_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-1939_invasion_of_poland_b",
@@ -305,7 +307,9 @@
    "wikidata": "Q150812",
    "wikipedia": "https://en.wikipedia.org/wiki/1939_Invasion_of_Poland",
    "url": "https://thewaratlas.co/battles/1939_invasion_of_poland_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-20_july_plot_b",
@@ -859,7 +863,9 @@
    "wikidata": "Q2050460",
    "wikipedia": "https://en.wikipedia.org/wiki/Allied_occupation_of_Iceland",
    "url": "https://thewaratlas.co/battles/allied_occupation_of_iceland_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-altmark_incident_b",
@@ -1097,7 +1103,9 @@
    "wikidata": "Q625218",
    "wikipedia": "https://en.wikipedia.org/wiki/Aragon_Offensive",
    "url": "https://thewaratlas.co/battles/aragon_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-arctic_convoys_of_world_war_ii_b",
@@ -1139,7 +1147,9 @@
    "wikidata": "Q1505845",
    "wikipedia": "https://en.wikipedia.org/wiki/Arctic_convoys_of_World_War_II",
    "url": "https://thewaratlas.co/battles/arctic_convoys_of_world_war_ii_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-asturias_offensive_b",
@@ -1258,7 +1268,9 @@
    "wikidata": "Q3349531",
    "wikipedia": "https://en.wikipedia.org/wiki/Asturias_Offensive",
    "url": "https://thewaratlas.co/battles/asturias_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-attack_on_sydney_harbour_b",
@@ -1355,7 +1367,9 @@
    "wikidata": "Q703550",
    "wikipedia": "https://en.wikipedia.org/wiki/Axis_occupation_of_Greece",
    "url": "https://thewaratlas.co/battles/axis_occupation_of_greece_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-baltic_offensive_b",
@@ -1476,7 +1490,9 @@
    "wikidata": "Q687465",
    "wikipedia": "https://en.wikipedia.org/wiki/Baltic_Offensive",
    "url": "https://thewaratlas.co/battles/baltic_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-baltic_operation_b",
@@ -1638,7 +1654,9 @@
    "wikidata": "Q1324428",
    "wikipedia": "https://en.wikipedia.org/wiki/Baltic_Operation",
    "url": "https://thewaratlas.co/battles/baltic_operation_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-baltic_sea_campaigns_b",
@@ -1966,7 +1984,9 @@
    "wikidata": "Q2890968",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_for_Australia",
    "url": "https://thewaratlas.co/battles/battle_for_australia_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_for_narva_b",
@@ -2237,16 +2257,16 @@
    "name": "第二次世界大战"
   },
   "campaign": null,
-  "theater": "europe",
+  "theater": "eastern_front",
   "dateStart": "1942-11-19",
   "dateEnd": null,
   "dateDisplay": "November 19, 1942",
   "year": 1942,
   "location": "",
   "coords": {
-   "lat": null,
-   "lng": null,
-   "precision": ""
+   "lat": 56.35,
+   "lng": 30.51667,
+   "precision": "place"
   },
   "belligerents": [
    {
@@ -2339,7 +2359,8 @@
    "wikidata": "Q701195",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_for_Velikiye_Luki",
    "url": "https://thewaratlas.co/battles/battle_for_velikiye_luki_b"
-  }
+  },
+  "coordSource": "wikidata:Q101825:place=Velikiye Luki"
  },
  {
   "id": "wa-battle_of_aachen_b",
@@ -4403,7 +4424,9 @@
    "wikidata": "Q327061",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_Białystok–Minsk",
    "url": "https://thewaratlas.co/battles/battle_of_biaystok_minsk_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_of_bielsa_pocket_b",
@@ -5588,16 +5611,16 @@
    "name": "第二次世界大战"
   },
   "campaign": null,
-  "theater": "europe",
+  "theater": "pacific",
   "dateStart": "1943-11-25",
   "dateEnd": null,
   "dateDisplay": "November 25, 1943",
   "year": 1943,
   "location": "",
   "coords": {
-   "lat": null,
-   "lng": null,
-   "precision": ""
+   "lat": -4.85,
+   "lng": 152.877,
+   "precision": "place"
   },
   "belligerents": [
    {
@@ -5658,7 +5681,8 @@
    "wikidata": "Q700530",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_Cape_St._George",
    "url": "https://thewaratlas.co/battles/battle_of_cape_st_george_b"
-  }
+  },
+  "coordSource": "wikidata:Q5035067:place=Cape St. George"
  },
  {
   "id": "wa-battle_of_castle_itter_b",
@@ -7794,7 +7818,9 @@
    "wikidata": "Q4871088",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_Genale_Doria",
    "url": "https://thewaratlas.co/battles/battle_of_genale_doria_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_of_gjorm_b",
@@ -9828,7 +9854,9 @@
    "wikidata": "Q890631",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_Khalkhyn_Temple",
    "url": "https://thewaratlas.co/battles/battle_of_khalkhyn_temple_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_of_kiev_b",
@@ -11356,7 +11384,9 @@
    "wikidata": "Q4259110",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_Lepel",
    "url": "https://thewaratlas.co/battles/battle_of_lepel_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_of_leyte_gulf_b",
@@ -11669,16 +11699,16 @@
    "name": "第二次世界大战"
   },
   "campaign": null,
-  "theater": "europe",
+  "theater": "pacific",
   "dateStart": "1942-02-25",
   "dateEnd": null,
   "dateDisplay": "February 25, 1942",
   "year": 1942,
   "location": "",
   "coords": {
-   "lat": null,
-   "lng": null,
-   "precision": ""
+   "lat": 34.05223,
+   "lng": -118.24368,
+   "precision": "city"
   },
   "belligerents": [],
   "factions": [],
@@ -11698,7 +11728,8 @@
    "wikidata": "Q1066650",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_Los_Angeles",
    "url": "https://thewaratlas.co/battles/battle_of_los_angeles_b"
-  }
+  },
+  "coordSource": "wikidata:Q65:place=Los Angeles"
  },
  {
   "id": "wa-battle_of_lwow_1939_b",
@@ -14756,7 +14787,9 @@
    "wikidata": "Q18693666",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_Porlampi",
    "url": "https://thewaratlas.co/battles/battle_of_porlampi_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_of_prokhorovka_b",
@@ -15446,7 +15479,9 @@
    "wikidata": "Q169436",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_Rostov",
    "url": "https://thewaratlas.co/battles/battle_of_rostov_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_of_rovaniemi_b",
@@ -18006,16 +18041,16 @@
    "name": "第二次世界大战"
   },
   "campaign": null,
-  "theater": "europe",
+  "theater": "pacific",
   "dateStart": "1942-02-28",
   "dateEnd": null,
   "dateDisplay": "February 28, 1942",
   "year": 1942,
   "location": "",
   "coords": {
-   "lat": null,
-   "lng": null,
-   "precision": ""
+   "lat": -5.97028,
+   "lng": 105.76972,
+   "precision": "place"
   },
   "belligerents": [
    {
@@ -18088,7 +18123,8 @@
    "wikidata": "Q1536686",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_Sunda_Strait",
    "url": "https://thewaratlas.co/battles/battle_of_sunda_strait_b"
-  }
+  },
+  "coordSource": "wikidata:Q192790:place=Sunda Strait"
  },
  {
   "id": "wa-battle_of_suomussalmi_b",
@@ -19928,7 +19964,9 @@
    "wikidata": "Q157627",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_the_Atlantic",
    "url": "https://thewaratlas.co/battles/battle_of_the_atlantic_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_of_the_barents_sea_b",
@@ -20123,7 +20161,9 @@
    "wikidata": "Q443057",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_the_Caribbean",
    "url": "https://thewaratlas.co/battles/battle_of_the_caribbean_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_of_the_caucasus_b",
@@ -20294,7 +20334,9 @@
    "wikidata": "Q653470",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_the_Caucasus",
    "url": "https://thewaratlas.co/battles/battle_of_the_caucasus_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_of_the_dnieper_b",
@@ -20455,7 +20497,9 @@
    "wikidata": "Q313836",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_the_Dnieper",
    "url": "https://thewaratlas.co/battles/battle_of_the_dnieper_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_of_the_dukla_pass_b",
@@ -21366,7 +21410,9 @@
    "wikidata": "Q2890466",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_the_Ogaden",
    "url": "https://thewaratlas.co/battles/battle_of_the_ogaden_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_of_the_scheldt_b",
@@ -21634,7 +21680,9 @@
    "wikidata": "Q2236679",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_the_Sea_of_Azov",
    "url": "https://thewaratlas.co/battles/battle_of_the_sea_of_azov_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_of_the_seelow_heights_b",
@@ -23269,7 +23317,9 @@
    "wikidata": "Q695943",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_Voronezh",
    "url": "https://thewaratlas.co/battles/battle_of_voronezh_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_of_wanjialing_b",
@@ -23387,7 +23437,9 @@
    "wikidata": "Q698138",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_Wanjialing",
    "url": "https://thewaratlas.co/battles/battle_of_wanjialing_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_of_west_hubei_b",
@@ -23723,7 +23775,9 @@
    "wikidata": "Q697247",
    "wikipedia": "https://en.wikipedia.org/wiki/Battle_of_West_Hunan",
    "url": "https://thewaratlas.co/battles/battle_of_west_hunan_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-battle_of_wuhan_b",
@@ -24852,7 +24906,9 @@
    "wikidata": "Q709484",
    "wikipedia": "https://en.wikipedia.org/wiki/Belgorod–Kharkov_offensive_operation",
    "url": "https://thewaratlas.co/battles/belgorod_kharkov_offensive_operation_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-belgrade_offensive_b",
@@ -25022,7 +25078,9 @@
    "wikidata": "Q328357",
    "wikipedia": "https://en.wikipedia.org/wiki/Belgrade_offensive",
    "url": "https://thewaratlas.co/battles/belgrade_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-black_friday_b",
@@ -25227,7 +25285,9 @@
    "wikidata": "Q2042421",
    "wikipedia": "https://en.wikipedia.org/wiki/bombing_of_Bucharest_in_World_War_II",
    "url": "https://thewaratlas.co/battles/bombing_of_bucharest_in_world_war_ii_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-bombing_of_chongqing_b",
@@ -25521,7 +25581,9 @@
    "wikidata": "Q833119",
    "wikipedia": "https://en.wikipedia.org/wiki/Bratislava-Brno_Offensive",
    "url": "https://thewaratlas.co/battles/bratislava_brno_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-british_occupation_of_the_faroe_islands_b",
@@ -25582,7 +25644,9 @@
    "wikidata": "Q929437",
    "wikipedia": "https://en.wikipedia.org/wiki/British_occupation_of_the_Faroe_Islands",
    "url": "https://thewaratlas.co/battles/british_occupation_of_the_faroe_islands_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-budapest_offensive_b",
@@ -25709,7 +25773,9 @@
    "wikidata": "Q717146",
    "wikipedia": "https://en.wikipedia.org/wiki/Budapest_offensive",
    "url": "https://thewaratlas.co/battles/budapest_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-bulge_b",
@@ -26727,7 +26793,9 @@
    "wikidata": "Q166495",
    "wikipedia": "https://en.wikipedia.org/wiki/Catalonia_Offensive",
    "url": "https://thewaratlas.co/battles/catalonia_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-colmar_pocket_b",
@@ -27017,7 +27085,9 @@
    "wikidata": "Q697172",
    "wikipedia": "https://en.wikipedia.org/wiki/Courland_Pocket",
    "url": "https://thewaratlas.co/battles/courland_pocket_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-crimean_campaign_b",
@@ -27915,7 +27985,9 @@
    "wikidata": "Q1473722",
    "wikipedia": "https://en.wikipedia.org/wiki/Dekemvriana",
    "url": "https://thewaratlas.co/battles/dekemvriana_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-dnieper_carpathian_offensive_b",
@@ -28144,7 +28216,9 @@
    "wikidata": "Q701719",
    "wikipedia": "https://en.wikipedia.org/wiki/Dnieper–Carpathian_Offensive",
    "url": "https://thewaratlas.co/battles/dnieper_carpathian_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-donbass_strategic_offensive_august_1943_b",
@@ -28271,7 +28345,9 @@
    "wikidata": "Q323772",
    "wikipedia": "https://en.wikipedia.org/wiki/Donbass_Strategic_Offensive_(August_1943)",
    "url": "https://thewaratlas.co/battles/donbass_strategic_offensive_august_1943_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-donbass_strategic_offensive_b",
@@ -28388,7 +28464,9 @@
    "wikidata": "Q1241187",
    "wikipedia": "https://en.wikipedia.org/wiki/Donbass_Strategic_Offensive",
    "url": "https://thewaratlas.co/battles/donbass_strategic_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-east_pomeranian_offensive_b",
@@ -28491,7 +28569,9 @@
    "wikidata": "Q698067",
    "wikipedia": "https://en.wikipedia.org/wiki/East_Pomeranian_Offensive",
    "url": "https://thewaratlas.co/battles/east_pomeranian_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-east_prussian_offensive_b",
@@ -28654,7 +28734,9 @@
    "wikidata": "Q636087",
    "wikipedia": "https://en.wikipedia.org/wiki/East_Prussian_Offensive",
    "url": "https://thewaratlas.co/battles/east_prussian_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-exercise_tiger_b",
@@ -29016,7 +29098,9 @@
    "wikidata": "Q2756512",
    "wikipedia": "https://en.wikipedia.org/wiki/Finnish_invasion_of_East_Karelia",
    "url": "https://thewaratlas.co/battles/finnish_invasion_of_east_karelia_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-finnish_reconquest_of_the_karelian_isthmus_b",
@@ -29331,7 +29415,9 @@
    "wikidata": "Q2713036",
    "wikipedia": "https://en.wikipedia.org/wiki/First_Battle_of_Tembien",
    "url": "https://thewaratlas.co/battles/first_battle_of_tembien_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-first_jassy_kishinev_offensive_b",
@@ -29452,7 +29538,9 @@
    "wikidata": "Q715700",
    "wikipedia": "https://en.wikipedia.org/wiki/First_Jassy–Kishinev_Offensive",
    "url": "https://thewaratlas.co/battles/first_jassy_kishinev_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-frontier_battles_of_operation_barbarossa_b",
@@ -29494,7 +29582,9 @@
    "wikidata": "Q4378114",
    "wikipedia": "https://en.wikipedia.org/wiki/Frontier_battles_of_Operation_Barbarossa",
    "url": "https://thewaratlas.co/battles/frontier_battles_of_operation_barbarossa_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-german_invasion_of_belgium_b",
@@ -29639,7 +29729,9 @@
    "wikidata": "Q697625",
    "wikipedia": "https://en.wikipedia.org/wiki/German_invasion_of_Belgium",
    "url": "https://thewaratlas.co/battles/german_invasion_of_belgium_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-german_invasion_of_denmark_b",
@@ -29740,7 +29832,9 @@
    "wikidata": "Q2308186",
    "wikipedia": "https://en.wikipedia.org/wiki/German_invasion_of_Denmark",
    "url": "https://thewaratlas.co/battles/german_invasion_of_denmark_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-german_invasion_of_the_netherlands_b",
@@ -29867,7 +29961,9 @@
    "wikidata": "Q2649081",
    "wikipedia": "https://en.wikipedia.org/wiki/German_invasion_of_the_Netherlands",
    "url": "https://thewaratlas.co/battles/german_invasion_of_the_netherlands_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-german_occupation_of_norway_b",
@@ -29909,7 +30005,9 @@
    "wikidata": "Q819274",
    "wikipedia": "https://en.wikipedia.org/wiki/German_occupation_of_Norway",
    "url": "https://thewaratlas.co/battles/german_occupation_of_norway_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-german_occupation_of_the_channel_islands_b",
@@ -30698,7 +30796,9 @@
    "wikidata": "Q697842",
    "wikipedia": "https://en.wikipedia.org/wiki/Invasion_of_Yugoslavia",
    "url": "https://thewaratlas.co/battles/invasion_of_yugoslavia_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-italian_bombing_of_mandatory_palestine_in_world_war_ii_b",
@@ -30896,7 +30996,9 @@
    "wikidata": "Q162333",
    "wikipedia": "https://en.wikipedia.org/wiki/Italian_Campaign",
    "url": "https://thewaratlas.co/battles/italian_campaign_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-iwo_jima_b",
@@ -31231,7 +31333,9 @@
    "wikidata": "Q140025",
    "wikipedia": "https://en.wikipedia.org/wiki/Japanese_invasion_of_French_Indochina",
    "url": "https://thewaratlas.co/battles/japanese_invasion_of_french_indochina_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-japanese_invasion_of_manchuria_b",
@@ -31382,7 +31486,9 @@
    "wikidata": "Q1551794",
    "wikipedia": "https://en.wikipedia.org/wiki/Japanese_invasion_of_Manchuria",
    "url": "https://thewaratlas.co/battles/japanese_invasion_of_manchuria_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-jassy_kishinev_offensive_b",
@@ -31587,7 +31693,9 @@
    "wikidata": "Q311765",
    "wikipedia": "https://en.wikipedia.org/wiki/Jassy–Kishinev_Offensive",
    "url": "https://thewaratlas.co/battles/jassy_kishinev_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-kanchazu_island_incident_b",
@@ -31666,7 +31774,9 @@
    "wikidata": "Q11370625",
    "wikipedia": "https://en.wikipedia.org/wiki/Kanchazu_Island_incident",
    "url": "https://thewaratlas.co/battles/kanchazu_island_incident_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-kassa_attack_b",
@@ -31863,7 +31973,9 @@
    "wikidata": "Q552727",
    "wikipedia": "https://en.wikipedia.org/wiki/Kerch–Eltigen_Operation",
    "url": "https://thewaratlas.co/battles/kerch_eltigen_operation_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-kerch_feodosia_landing_operation_b",
@@ -32143,7 +32255,9 @@
    "wikidata": "Q709370",
    "wikipedia": "https://en.wikipedia.org/wiki/Kuril_Islands_landing_operation",
    "url": "https://thewaratlas.co/battles/kuril_islands_landing_operation_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-kursk_arc_b",
@@ -32185,7 +32299,9 @@
    "wikidata": "Q60849900",
    "wikipedia": "https://en.wikipedia.org/wiki/Kursk_Arc",
    "url": "https://thewaratlas.co/battles/kursk_arc_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-leningrad_novgorod_offensive_b",
@@ -32325,7 +32441,9 @@
    "wikidata": "Q692065",
    "wikipedia": "https://en.wikipedia.org/wiki/Leningrad–Novgorod_Offensive",
    "url": "https://thewaratlas.co/battles/leningrad_novgorod_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-lower_silesian_offensive_b",
@@ -32380,7 +32498,9 @@
    "wikidata": "Q636363",
    "wikipedia": "https://en.wikipedia.org/wiki/Lower_Silesian_Offensive",
    "url": "https://thewaratlas.co/battles/lower_silesian_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-lvov_sandomierz_offensive_b",
@@ -32561,7 +32681,9 @@
    "wikidata": "Q313748",
    "wikipedia": "https://en.wikipedia.org/wiki/Lvov–Sandomierz_Offensive",
    "url": "https://thewaratlas.co/battles/lvov_sandomierz_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-malaya_zemlya_b",
@@ -33300,7 +33422,9 @@
    "wikidata": "Q557873",
    "wikipedia": "https://en.wikipedia.org/wiki/Moravia–Ostrava_offensive",
    "url": "https://thewaratlas.co/battles/moravia_ostrava_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-narva_offensive_b",
@@ -33961,7 +34085,9 @@
    "wikidata": "Q966525",
    "wikipedia": "https://en.wikipedia.org/wiki/North_Campaign",
    "url": "https://thewaratlas.co/battles/north_campaign_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-norwegian_campaign_b",
@@ -34088,7 +34214,9 @@
    "wikidata": "Q5084679",
    "wikipedia": "https://en.wikipedia.org/wiki/Norwegian_Campaign",
    "url": "https://thewaratlas.co/battles/norwegian_campaign_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-norwegian_heavy_water_sabotage_b",
@@ -34715,7 +34843,9 @@
    "wikidata": "Q151052",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Bagration",
    "url": "https://thewaratlas.co/battles/operation_bagration_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_barbarossa_b",
@@ -34968,7 +35098,9 @@
    "wikidata": "Q83055",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Barbarossa",
    "url": "https://thewaratlas.co/battles/operation_barbarossa_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_bernhard_b",
@@ -35010,7 +35142,9 @@
    "wikidata": "Q422326",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Bernhard",
    "url": "https://thewaratlas.co/battles/operation_bernhard_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_biting_b",
@@ -35230,7 +35364,9 @@
    "wikidata": "Q835881",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Bodenplatte",
    "url": "https://thewaratlas.co/battles/operation_bodenplatte_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_carthage_b",
@@ -35355,7 +35491,9 @@
    "wikidata": "Q845203",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Chastise",
    "url": "https://thewaratlas.co/battles/operation_chastise_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_claymore_b",
@@ -35702,7 +35840,9 @@
    "wikidata": "Q685521",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Cottbus",
    "url": "https://thewaratlas.co/battles/operation_cottbus_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_cowboy_b",
@@ -35968,7 +36108,9 @@
    "wikidata": "Q694983",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Edelweiss",
    "url": "https://thewaratlas.co/battles/operation_edelweiss_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_gauntlet_b",
@@ -36080,7 +36222,9 @@
    "wikidata": "Q167002",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Greif",
    "url": "https://thewaratlas.co/battles/operation_greif_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_hailstone_b",
@@ -36284,7 +36428,9 @@
    "wikidata": "Q717561",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_I-Go",
    "url": "https://thewaratlas.co/battles/operation_i_go_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_ichi_go_b",
@@ -36622,7 +36768,9 @@
    "wikidata": "Q672571",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Kutuzov",
    "url": "https://thewaratlas.co/battles/operation_kutuzov_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_luttich_b",
@@ -36877,7 +37025,9 @@
    "wikidata": "Q1960162",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_München",
    "url": "https://thewaratlas.co/battles/operation_munchen_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_nordlicht_b",
@@ -36919,7 +37069,9 @@
    "wikidata": "Q12007951",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Nordlicht",
    "url": "https://thewaratlas.co/battles/operation_nordlicht_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_paravane_b",
@@ -37180,7 +37332,9 @@
    "wikidata": "Q885019",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Queen",
    "url": "https://thewaratlas.co/battles/operation_queen_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_rail_war_b",
@@ -37222,7 +37376,9 @@
    "wikidata": "Q18275134",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Rail_War",
    "url": "https://thewaratlas.co/battles/operation_rail_war_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_silver_fox_b",
@@ -37510,7 +37666,9 @@
    "wikidata": "Q2684105",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Source",
    "url": "https://thewaratlas.co/battles/operation_source_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_spring_awakening_b",
@@ -37817,7 +37975,9 @@
    "wikidata": "Q695203",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Tanne_Ost",
    "url": "https://thewaratlas.co/battles/operation_tanne_ost_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_tannenberg_b",
@@ -37859,7 +38019,9 @@
    "wikidata": "Q702638",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Tannenberg",
    "url": "https://thewaratlas.co/battles/operation_tannenberg_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_teardrop_b",
@@ -37957,7 +38119,9 @@
    "wikidata": "Q1573520",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Teardrop",
    "url": "https://thewaratlas.co/battles/operation_teardrop_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_tempest_b",
@@ -38024,7 +38188,9 @@
    "wikidata": "Q422376",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Tempest",
    "url": "https://thewaratlas.co/battles/operation_tempest_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_tiderace_b",
@@ -38145,7 +38311,9 @@
    "wikidata": "Q7097635",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Tiderace",
    "url": "https://thewaratlas.co/battles/operation_tiderace_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_torch_b",
@@ -38605,7 +38773,9 @@
    "wikidata": "Q65246453",
    "wikipedia": "https://en.wikipedia.org/wiki/Operation_Wirbelwind",
    "url": "https://thewaratlas.co/battles/operation_wirbelwind_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-operation_zitronella_b",
@@ -38773,7 +38943,9 @@
    "wikidata": "Q11292506",
    "wikipedia": "https://en.wikipedia.org/wiki/Orahodoga_Incident",
    "url": "https://thewaratlas.co/battles/orahodoga_incident_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-ostrogozhsk_rossosh_offensive_b",
@@ -39422,7 +39594,9 @@
    "wikidata": "Q157445",
    "wikipedia": "https://en.wikipedia.org/wiki/Prague_offensive",
    "url": "https://thewaratlas.co/battles/prague_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-q4312710_b",
@@ -39480,7 +39654,9 @@
    "wikidata": "Q4312710",
    "wikipedia": "https://en.wikipedia.org/wiki/Q4312710",
    "url": "https://thewaratlas.co/battles/q4312710_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-raid_at_cabanatuan_b",
@@ -39800,7 +39976,9 @@
    "wikidata": "Q2290429",
    "wikipedia": "https://en.wikipedia.org/wiki/Raid_on_Kirkenes_and_Petsamo",
    "url": "https://thewaratlas.co/battles/raid_on_kirkenes_and_petsamo_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-roytta_landing_b",
@@ -39870,7 +40048,9 @@
    "wikidata": "Q11891607",
    "wikipedia": "https://en.wikipedia.org/wiki/Röyttä_Landing",
    "url": "https://thewaratlas.co/battles/roytta_landing_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-schweinfurt_regensburg_mission_b",
@@ -39931,7 +40111,9 @@
    "wikidata": "Q575755",
    "wikipedia": "https://en.wikipedia.org/wiki/Schweinfurt–Regensburg_mission",
    "url": "https://thewaratlas.co/battles/schweinfurt_regensburg_mission_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-second_battle_of_kharkov_b",
@@ -40199,7 +40381,9 @@
    "wikidata": "Q2005204",
    "wikipedia": "https://en.wikipedia.org/wiki/Second_Battle_of_Tembien",
    "url": "https://thewaratlas.co/battles/second_battle_of_tembien_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-second_battle_of_the_java_sea_b",
@@ -40288,7 +40472,9 @@
    "wikidata": "Q2440134",
    "wikipedia": "https://en.wikipedia.org/wiki/Second_Battle_of_the_Java_Sea",
    "url": "https://thewaratlas.co/battles/second_battle_of_the_java_sea_b"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "wa-siege_of_breslau_b",
@@ -42295,7 +42481,9 @@
    "wikidata": "Q22082249",
    "wikipedia": "https://en.wikipedia.org/wiki/Soviet_invasion_of_South_Sakhalin",
    "url": "https://thewaratlas.co/battles/soviet_invasion_of_south_sakhalin_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-soviet_occupation_of_bessarabia_and_northern_bukovina_b",
@@ -42365,7 +42553,9 @@
    "wikidata": "Q2266004",
    "wikipedia": "https://en.wikipedia.org/wiki/Soviet_occupation_of_Bessarabia_and_Northern_Bukovina",
    "url": "https://thewaratlas.co/battles/soviet_occupation_of_bessarabia_and_northern_bukovina_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-suiyuan_campaign_b",
@@ -42525,7 +42715,9 @@
    "wikidata": "Q700207",
    "wikipedia": "https://en.wikipedia.org/wiki/Suiyuan_Campaign",
    "url": "https://thewaratlas.co/battles/suiyuan_campaign_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-tartu_offensive_b",
@@ -43041,7 +43233,9 @@
    "wikidata": "Q678537",
    "wikipedia": "https://en.wikipedia.org/wiki/Upper_Silesian_Offensive",
    "url": "https://thewaratlas.co/battles/upper_silesian_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-uss_panay_incident_b",
@@ -43217,7 +43411,9 @@
    "wikidata": "Q162546",
    "wikipedia": "https://en.wikipedia.org/wiki/Vienna_offensive",
    "url": "https://thewaratlas.co/battles/vienna_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-vistula_oder_offensive_b",
@@ -43368,7 +43564,9 @@
    "wikidata": "Q159065",
    "wikipedia": "https://en.wikipedia.org/wiki/Vistula–Oder_Offensive",
    "url": "https://thewaratlas.co/battles/vistula_oder_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-voronezh_kastornoye_offensive_b",
@@ -43689,7 +43887,9 @@
    "wikidata": "Q319488",
    "wikipedia": "https://en.wikipedia.org/wiki/Vyazemsky_operation",
    "url": "https://thewaratlas.co/battles/vyazemsky_operation_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-vyborg_petrozavodsk_offensive_b",
@@ -43810,7 +44010,9 @@
    "wikidata": "Q700533",
    "wikipedia": "https://en.wikipedia.org/wiki/Vyborg–Petrozavodsk_Offensive",
    "url": "https://thewaratlas.co/battles/vyborg_petrozavodsk_offensive_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-world_war_ii_in_the_balkans_b",
@@ -43968,7 +44170,9 @@
    "wikidata": "Q162362",
    "wikipedia": "https://en.wikipedia.org/wiki/World_War_II_in_the_Balkans",
    "url": "https://thewaratlas.co/battles/world_war_ii_in_the_balkans_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-zhejiang_jiangxi_campaign_b",
@@ -44275,7 +44479,9 @@
    "wikidata": "Q700499",
    "wikipedia": "https://en.wikipedia.org/wiki/Zhejiang-Jiangxi_Campaign",
    "url": "https://thewaratlas.co/battles/zhejiang_jiangxi_campaign_b"
-  }
+  },
+  "geoStatus": "multi-location",
+  "theaterEstimated": true
  },
  {
   "id": "wa-zhitomir_berdichev_offensive_b",
@@ -47522,7 +47728,9 @@
   "links": {
    "wikidata": "Q715649",
    "wikipedia": "Volturno Line"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "cdb-413",
@@ -59405,7 +59613,9 @@
   "links": {
    "wikidata": "Q159065",
    "wikipedia": "Vistula–Oder offensive"
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "cdb-512",
@@ -67429,7 +67639,9 @@
   "links": {
    "wikidata": "",
    "wikipedia": ""
-  }
+  },
+  "geoStatus": "unmapped",
+  "theaterEstimated": true
  },
  {
   "id": "china-001",

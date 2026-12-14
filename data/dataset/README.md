@@ -78,3 +78,17 @@ python scripts/build_dataset.py
 ```
 
 详细字段定义见 `../schema/README.md`。
+
+
+## 坐标缺失与地图显示策略（2026-12 补充）
+
+- 覆盖情况：632 场战役中 528 场有坐标；104 场无坐标（75 场是战役级/多地点，29 场是地点名未解析）。
+- 上游事实：这 104 场在 War Atlas 源数据里 `lat/lng` 为空；对应 Wikidata 实体没有 `P625`；英文维基条目普遍标注 `{{coord missing}}`。因此不存在可核实的单点坐标，本数据集**不补造**。
+- 字段约定：
+  - `coords.lat/lng` 为 `null`、`precision` 为空串，表示“无坐标”；
+  - `geoStatus`：`multi-location`（战役级/多地点，如 Operation Bagration）或 `unmapped`（地名待解析）；
+  - `theaterEstimated: true`：该场战役的战区由所属战争推定，没有坐标佐证；
+  - `theaters.json` 的 `center`：战区 `bounds` 的中心点（跨 180° 经线按环绕计算），供“区域近似”落点使用。
+- 前端显示规则：无坐标战役不在地图上打精确点；列表/详情显示“位置未详（多地点）”或“位置未详”；如需在地图展示，用所属战区的 `center` 画半透明/虚线“区域近似”标记并明确标注，不得伪装成精确坐标。
+- 战区修正规则：`waratlas` 且已有坐标的战役用 `theater_for()` 重算（本次修正 4 场：Velikiye Luki、Cape St. George、Los Angeles、Sunda Strait）；无坐标战役保留战争推定值并标 `theaterEstimated`。
+- 复算脚本：`python scripts/fix_theaters.py`（默认 dry-run，确认后加 `--write`）。

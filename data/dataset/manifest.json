@@ -55,5 +55,28 @@
   "timeline": 755,
   "people": 8406,
   "sources": 19020
+ },
+ "coordCoverage": {
+  "battles": {
+   "total": 632,
+   "withCoords": 528,
+   "backfilled": 4
+  },
+  "timeline": {
+   "total": 755,
+   "withCoords": 588,
+   "backfilled": 4
+  },
+  "method": "cdb90 coordinate table; battle name -> wikidata settlement/strait/island P625 (place level)",
+  "unresolved": 104,
+  "geoStatus": {
+   "multiLocation": 75,
+   "unmapped": 29,
+   "rule": "无坐标战役不落点：列表显示“位置未详/多地点”，地图用战区 center 作区域近似并明确标注"
+  },
+  "theaterFix": {
+   "recomputed": 4,
+   "rule": "waratlas 且已有坐标的战役按 theater_for() 重算；无坐标战役保留战争推定值并标 theaterEstimated"
+  }
  }
 }
