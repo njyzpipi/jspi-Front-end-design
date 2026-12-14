@@ -55,11 +55,13 @@ CesiumJS 是负责三维地球和地理图形的现成工具。Vite 负责开发
 - 使用鼠标滚轮，可以缩放地球。
 - 点击地图上的历史节点或左侧事件，可以查看对应史料摘要。
 - 点击左侧类别菜单，可以筛选军事行动、政治节点和平民影响事件。
-- 拖动底部时间轴可逐年回放 1937–1945 年的历史国界、国家名称和相关事件。
+- 拖动底部时间轴可按当前事件数据逐月回放；历史国界快照目前覆盖 1937–1945 年。
 - 地图旁的按钮可以开关历史事件、战区示意范围、国家边界和高清影像。
 - 点击返回地球图标，可以回到全球视角。
 - 搜索按钮可按地点或历史事件标题查找节点。
-- 顶部切换到“分析”视图，可查看环形层级分类、战区年代热力、多层参战方关系网络和多轨历史时间轴。
+- 顶部切换到“图表分析”可查看环形层级分类、战区年代热力、多层参战方关系网络和多轨历史时间轴；切换到“情报链路”可查看研判记录与关联情报。
+- 顶部太阳/月亮按钮可在写实白昼与史书黑夜主题间切换，主题会在本地记住。
+- 顶部首页按钮可返回沉浸式封面，再从封面进入全球态势、图表分析、历史起点或当前截面。
 
 ## 文件和目录说明
 
@@ -73,9 +75,10 @@ CesiumJS 是负责三维地球和地理图形的现成工具。Vite 负责开发
 | `start-local.bat` | Windows 启动脚本。它先切换到项目目录，再通过 Vite 启动页面。 |
 | `package.json` | 项目名称、React/Vite/Ant Design 依赖和 `dev`、`build`、`preview` 命令。 |
 | `vite.config.js` | Vite 的开发服务器、预览端口和 React 插件配置。 |
-| `src/main.jsx` | React 应用入口，创建 React 根节点并配置 Ant Design 深色主题 token。 |
-| `src/App.jsx` | 页面根组件，集中管理报告选择、筛选、图层、时间轴和地图联动状态。 |
-| `src/components/TopBar.jsx` | 顶部品牌栏、历史年份、搜索和全屏操作。 |
+| `src/main.jsx` | React 应用入口，创建 React 根节点并配置 Ant Design 基础 token。 |
+| `src/App.jsx` | 页面根组件，集中管理封面、昼夜主题、视图切换、筛选、图层、时间轴和地图联动状态。 |
+| `src/components/CoverScreen.jsx` | 沉浸式封面、双地图构图和四类功能入口。 |
+| `src/components/TopBar.jsx` | 顶部品牌栏、三视图导航、历史年份、昼夜切换、搜索和全屏操作。 |
 | `src/components/LeftReportPanel.jsx` | 历史节点摘要、年度趋势、事件筛选列表和战区入口。 |
 | `src/components/MapView.jsx` | Cesium 地球背景容器以及地图位置、图层开关、图例和状态。 |
 | `src/components/RightAnalysisPanel.jsx` | 历史事件详情、战区索引和资料口径。 |
@@ -89,6 +92,7 @@ CesiumJS 是负责三维地球和地理图形的现成工具。Vite 负责开发
 | `assets/world/historical/cshapes_wwii.js` | 从 CShapes 2.0 整理的离线历史边界数据，包含九个年末快照。 |
 | `scripts/build_historical_boundaries.py` | 使用 Python 标准库将 CShapes 2.0 压缩包整理为项目使用的离线边界文件。 |
 | `tests/reportAnalytics.test.js` | Node 内置测试，检查历史年份筛选和图表统计口径。 |
+| `REDESIGN_PLAN.md` | 视觉升级的分期任务、验收状态、变更记录和后续可调整项。 |
 | `ARCHITECTURE.md` | 项目模块关系和数据流架构图。 |
 | `.gitattributes` | Git 的文本文件和换行符设置，不参与网页运行。 |
 | `.vscode/` | VS Code 编辑器的可选设置，不参与网页运行。 |
@@ -144,6 +148,8 @@ CesiumJS 是负责三维地球和地理图形的现成工具。Vite 负责开发
 第四阶段已完成：分析视图提供环形层级分类、战区年代热力、多层主体关系网络和多轨历史时间轴。类型与历史年份筛选共同作用于节点，点击事件或热力格可跳转到对应地图位置。ECharts 仅在切换到分析视图时加载。
 
 第五阶段已完成：报告数据结构统一，增加视图切换、地图和图表加载/错误/空数据状态，补充统计单元测试与架构说明。详情见 [`ARCHITECTURE.md`](./ARCHITECTURE.md)。运行 `npm test` 可验证筛选和图表统计口径。
+
+第六阶段已完成：新增沉浸式封面、白昼/黑夜主题、玻璃化工作台、三视图导航和正式四图表分析入口。战区顺序、历史年份和来源数量改为从当前事件数据动态生成，并完成桌面、宽屏与移动端视觉验收。详细状态记录在 [`REDESIGN_PLAN.md`](./REDESIGN_PLAN.md)。
 
 完整分阶段目标记录在 [`PROJECT_ROADMAP.md`](./PROJECT_ROADMAP.md)。
 

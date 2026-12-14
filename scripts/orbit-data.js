@@ -97,20 +97,23 @@ export function buildOrbitData() {
     const { lng, lat, precision } = row.coords ?? {};
     const coords = Number.isFinite(lng) && Math.abs(lng) <= 180 && Number.isFinite(lat) && Math.abs(lat) <= 90 ? [lng, lat] : report?.coords ?? null;
     if (!time) throw new Error('Missing date for ' + row.id);
-    events.push({ id: row.id, kind, title, time, end: end >= time ? end : time, timestamp: time + 'T12:00:00Z',
-      type: report?.type ?? (kind === 'intel' ? 'political' : 'military'), tag: tags[kind], regionId, regionLabel,
-      factions, actors, coords, precision, place: report?.place ?? value.location ?? regionLabel, city: report?.city ?? title, search, featured: Boolean(report) });
     const citations = [value, ...alternatives].flatMap(item => [
       ...(item.sources ?? []).filter(source => typeof source === 'string').map(title => ({ title })),
       ...(item.sourceRefs ?? []).map(slug => sources.get(slug)).filter(Boolean).map(({ title, url }) => ({ title, url })),
       ...[item.links?.url].filter(Boolean).map(url => ({ title: item.title + ' · The War Atlas', url }))
     ]);
     if (report?.source) citations.unshift({ title: report.source, url: report.sourceUrl });
+    const uniqueCitations = [...by(citations, 'title').values()];
+    events.push({ id: row.id, kind, title, time, end: end >= time ? end : time, timestamp: time + 'T12:00:00Z',
+      type: report?.type ?? (kind === 'intel' ? 'political' : 'military'), tag: tags[kind], regionId, regionLabel,
+      factions, actors, coords, precision, place: report?.place ?? value.location ?? regionLabel, city: report?.city ?? title,
+      search, featured: Boolean(report), sourceCount: uniqueCitations.length || 1,
+      sourceKind: uniqueCitations[0]?.title ?? regionLabel, sources: uniqueCitations });
     const commanders = unique([value, ...alternatives].flatMap(item => [
       ...(item.commanders ?? []), ...(item.belligerents ?? []).flatMap(side => Array.isArray(side.commanders) ? side.commanders : [])
     ].map(person => typeof person === 'string' ? person : person.slug ?? person.name)));
     files.set('dossiers/' + encodeURIComponent(row.id) + '.json', {
-      ...dossier, featured: report, alternatives, citations: [...by(citations, 'title').values()],
+      ...dossier, featured: report, alternatives, citations: uniqueCitations,
       people: commanders.map(slug => {
         const person = people.get(slug);
         return person ? { name: person.nameZh ?? person.name, url: person.url ?? (person.wikidataQid ? 'https://www.wikidata.org/wiki/' + person.wikidataQid : null) } : { name: slug };

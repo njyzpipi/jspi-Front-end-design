@@ -3,8 +3,8 @@ import { Button, Empty, Select, Tag } from 'antd';
 import { FileTextOutlined } from '@ant-design/icons';
 import EChart from './EChart.jsx';
 import { reportTypes } from '../data/reports.js';
-import { regionLabels, regionOrder } from '../data/reports.js';
 import {
+  getRegionMeta,
   makeMultiLaneTimelineOption,
   makeMultiTrackHeatmapOption,
   makeNetworkOption,
@@ -34,12 +34,16 @@ export default function AnalysisDashboard({ reports, currentMonth, currentFilter
   const heatmapOption = useMemo(() => makeMultiTrackHeatmapOption(data), [data]);
   const networkOption = useMemo(() => makeNetworkOption(data, relationFilter, focusedNodeId), [data, relationFilter, focusedNodeId]);
   const timelineOption = useMemo(() => makeMultiLaneTimelineOption(data), [data]);
-  const totalSources = data.reduce((sum, report) => sum + report.sourceCount, 0);
+  const regionMeta = useMemo(() => getRegionMeta(data), [data]);
+  const sourceCount = report => Number.isFinite(report.sourceCount)
+    ? report.sourceCount
+    : report.sources?.length || (report.source || report.sourceUrl ? 1 : 0);
+  const totalSources = data.reduce((sum, report) => sum + sourceCount(report), 0);
   const theatres = new Set(data.map(report => report.regionId)).size;
   const recentCutoff = new Date(`${currentMonth}-01T00:00:00Z`);
   recentCutoff.setUTCMonth(recentCutoff.getUTCMonth() - 11);
   const recentEvents = data.filter(report => new Date(report.timestamp) >= recentCutoff);
-  const regionalCounts = regionOrder.map(regionId => ({
+  const regionalCounts = regionMeta.ids.map(regionId => ({
     regionId,
     count: recentEvents.filter(report => report.regionId === regionId).length
   })).sort((left, right) => right.count - left.count);
@@ -57,8 +61,8 @@ export default function AnalysisDashboard({ reports, currentMonth, currentFilter
 
   function selectHeatmapCell(params) {
     const [yearIndex, regionIndex] = params.value;
-    const year = String(1937 + yearIndex);
-    const regionId = regionOrder[regionIndex];
+    const year = String(heatmapOption.xAxis.data[yearIndex]);
+    const regionId = regionMeta.ids[regionIndex];
     const event = data.find(report => report.regionId === regionId && report.timestamp.startsWith(year));
     if (event) onSelectReport(event.id, true);
   }
@@ -124,8 +128,8 @@ export default function AnalysisDashboard({ reports, currentMonth, currentFilter
           <FileTextOutlined />
           <div>
             <span className="analysis-eyebrow">前瞻研判 · 推断</span>
-            <h2>{outlookRegion?.count ? `关注${regionLabels[outlookRegion.regionId]}后续态势` : '当前截面缺少可用信号'}</h2>
-            <p>根据发生于 {currentMonth} 及以前的史料节点，{outlookRegion?.count ? `${regionLabels[outlookRegion.regionId]}在近 12 个月出现 ${outlookRegion.count} 个记录，可作为后续观察方向。` : '当前截面前 12 个月没有已收录节点，暂不形成方向判断。'} 这是基于后整理史料密度的演示性推断，不代表当时的真实情报或确定预测。</p>
+            <h2>{outlookRegion?.count ? `关注${regionMeta.labels.get(outlookRegion.regionId)}后续态势` : '当前截面缺少可用信号'}</h2>
+            <p>根据发生于 {currentMonth} 及以前的史料节点，{outlookRegion?.count ? `${regionMeta.labels.get(outlookRegion.regionId)}在近 12 个月出现 ${outlookRegion.count} 个记录，可作为后续观察方向。` : '当前截面前 12 个月没有已收录节点，暂不形成方向判断。'} 这是基于后整理史料密度的演示性推断，不代表当时的真实情报或确定预测。</p>
             <small>观察窗口 {outlookStart}—{outlookEnd} · 仅使用发生日期不晚于 {currentMonth} 的记录</small>
           </div>
         </section>

@@ -22,11 +22,19 @@ const eventLanes = [
   { id: 'humanitarian', label: '平民影响', color: typeMeta.humanitarian.color }
 ];
 
+export function getRegionMeta(reports = []) {
+  const ids = [...new Set(reports.map(report => report.regionId).filter(Boolean))];
+  const fallbackIds = ids.length ? ids : regionOrder;
+  const labels = new Map(fallbackIds.map(id => [id, regionLabels[id] ?? reports.find(report => report.regionId === id)?.regionLabel ?? id]));
+  return { ids: fallbackIds, labels };
+}
+
 export function makeRadialTreeOption(reports) {
+  const { ids: regionIds, labels } = getRegionMeta(reports);
   const root = {
     name: '全球战事',
-    children: regionOrder.map(regionId => ({
-      name: regionLabels[regionId],
+    children: regionIds.map(regionId => ({
+      name: labels.get(regionId),
       children: Object.keys(typeMeta).map(type => ({
         name: typeMeta[type].label,
         children: reports.filter(report => report.regionId === regionId && report.type === type).map(report => ({
@@ -40,6 +48,7 @@ export function makeRadialTreeOption(reports) {
   };
 
   return {
+    animation:false,
     tooltip: { trigger: 'item', formatter: params => {
       const eventId = params?.data?.eventId;
       const event = reports.find(report => report.id === eventId);
@@ -68,8 +77,14 @@ export function makeRadialTreeOption(reports) {
 }
 
 export function makeMultiTrackHeatmapOption(reports) {
-  const years = Array.from({ length: 9 }, (_, index) => String(1937 + index));
-  const data = regionOrder.flatMap((regionId, regionIndex) => years.map((year, yearIndex) => [
+  const { ids: regionIds, labels } = getRegionMeta(reports);
+  const eventYears = reports
+    .map(report => Number(report.timestamp?.slice(0, 4)))
+    .filter(Number.isFinite);
+  const firstYear = Math.min(1937, ...eventYears);
+  const lastYear = Math.max(1945, ...eventYears);
+  const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => String(firstYear + index));
+  const data = regionIds.flatMap((regionId, regionIndex) => years.map((year, yearIndex) => [
     yearIndex,
     regionIndex,
     reports.filter(report => report.regionId === regionId && report.timestamp.startsWith(year)).length
@@ -77,13 +92,14 @@ export function makeMultiTrackHeatmapOption(reports) {
   const max = Math.max(1, ...data.map(cell => cell[2]));
 
   return {
+    animation:false,
     tooltip: {
       position: 'top',
-      formatter: params => `${years[params.value[0]]} · ${regionLabels[regionOrder[params.value[1]]]}<br/>${params.value[2]} 个关键事件`
+      formatter: params => `${years[params.value[0]]} · ${labels.get(regionIds[params.value[1]])}<br/>${params.value[2]} 个关键事件`
     },
     grid: { left: 104, right: 22, top: 22, bottom: 34 },
     xAxis: { type: 'category', data: years, axisLabel: { color: '#a7bbcd', fontSize: 9 }, axisLine: { lineStyle: { color: '#294157' } }, axisTick: { show: false } },
-    yAxis: { type: 'category', data: regionOrder.map(regionId => regionLabels[regionId]), axisLabel: { color: '#c0d0dc', fontSize: 10 }, axisLine: { show: false }, axisTick: { show: false } },
+    yAxis: { type: 'category', data: regionIds.map(regionId => labels.get(regionId)), axisLabel: { color: '#c0d0dc', fontSize: 10 }, axisLine: { show: false }, axisTick: { show: false } },
     visualMap: { min: 0, max, calculable: false, orient: 'horizontal', right: 8, bottom: 0, itemWidth: 72, itemHeight: 7, textStyle: { color: '#829ab0', fontSize: 8 }, inRange: { color: ['#102235', '#13506a', '#35a6bd', '#83e2dc'] } },
     series: [{
       type: 'heatmap',
@@ -96,8 +112,9 @@ export function makeMultiTrackHeatmapOption(reports) {
 }
 
 export function makeNetworkOption(reports, relationFilter = 'all', focusedNodeId = '') {
+  const { ids: regionIds, labels } = getRegionMeta(reports);
   const actors = [...new Set(reports.flatMap(report => report.actors || []))];
-  const theatres = regionOrder.filter(regionId => reports.some(report => report.regionId === regionId));
+  const theatres = regionIds.filter(regionId => reports.some(report => report.regionId === regionId));
   const sources = [...new Set(reports.map(report => report.sourceKind))];
   const categories = [
     { name: '参战方', itemStyle: { color: '#f3b856' } },
@@ -107,7 +124,7 @@ export function makeNetworkOption(reports, relationFilter = 'all', focusedNodeId
   ];
   const nodes = [
     ...actors.map(name => ({ id: `actor:${name}`, name, category: 0, symbolSize: 11, value: reports.filter(report => report.actors?.includes(name)).length })),
-    ...theatres.map(regionId => ({ id: `theatre:${regionId}`, name: regionLabels[regionId], category: 1, symbolSize: 16, value: reports.filter(report => report.regionId === regionId).length })),
+    ...theatres.map(regionId => ({ id: `theatre:${regionId}`, name: labels.get(regionId), category: 1, symbolSize: 16, value: reports.filter(report => report.regionId === regionId).length })),
     ...reports.map(report => ({ id: `event:${report.id}`, name: report.title, category: 2, symbolSize: 10, eventId: report.id, value: 1 })),
     ...sources.map(name => ({ id: `source:${name}`, name, category: 3, symbolSize: 10, value: reports.filter(report => report.sourceKind === name).length }))
   ];
@@ -135,6 +152,7 @@ export function makeNetworkOption(reports, relationFilter = 'all', focusedNodeId
   }));
 
   return {
+    animation:false,
     color: categories.map(category => category.itemStyle.color),
     tooltip: { formatter: params => params.dataType === 'edge' ? params.data.relation : params.data.name },
     legend: { top: 0, right: 0, data: categories.map(category => category.name), textStyle: { color: '#a9bdce', fontSize: 9 }, itemWidth: 9, itemHeight: 9 },
@@ -175,6 +193,7 @@ export function makeMultiLaneTimelineOption(reports) {
   }));
 
   return {
+    animation:false,
     tooltip: { trigger: 'item', formatter: params => `${params.data.name}<br/>${new Date(params.data.value[0]).toISOString().slice(0, 10)}` },
     legend: { top: 0, right: 0, textStyle: { color: '#a9bdce', fontSize: 9 }, itemWidth: 9, itemHeight: 9 },
     grid: { left: 92, right: 20, top: 30, bottom: 24 },

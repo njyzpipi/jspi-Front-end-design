@@ -1,20 +1,36 @@
 import { App as AntdApp, Button, Drawer, Spin } from 'antd';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { events, eventById, intersectsMonth, monthEnd } from './data/orbit.js';
+import { events, eventById, firstMonth, intersectsMonth, monthEnd } from './data/orbit.js';
 import { useOrbitData } from './data/useOrbitData.js';
+import CoverScreen from './components/CoverScreen.jsx';
 import LeftReportPanel from './components/LeftReportPanel.jsx';
 import MapView, { GlobeBackdrop } from './components/MapView.jsx';
 import Timeline from './components/Timeline.jsx';
 import TopBar from './components/TopBar.jsx';
 
 const Dossier = lazy(() => import('./components/Dossier.jsx'));
+const AnalysisDashboard = lazy(() => import('./components/AnalysisDashboard.jsx'));
 const Intelligence = lazy(() => import('./components/Intelligence.jsx'));
 const initialMonth = '1945-09';
 const initialLayers = { events: true, zones: false, borders: true, highResolution: true, ...window.ORBIT_MAP_API?.initialLayers() };
 const overview = { name: '欧洲总览', coords: '51.0° N · 18.0° E' };
+const regionCount = new Set(events.map(event => event.regionId)).size;
+
+function initialTheme() {
+  const requested = new URLSearchParams(window.location.search).get('theme');
+  if (requested === 'day' || requested === 'night') return requested;
+  try {
+    return localStorage.getItem('orbit-theme') === 'day' ? 'day' : 'night';
+  } catch {
+    return 'night';
+  }
+}
 
 export default function App() {
-  const [activeView, setActiveView] = useState('situation');
+  const requestedView = new URLSearchParams(window.location.search).get('view');
+  const [activeView, setActiveView] = useState(['analysis', 'intelligence'].includes(requestedView) ? requestedView : 'situation');
+  const [theme, setTheme] = useState(initialTheme);
+  const [coverOpen, setCoverOpen] = useState(!requestedView);
   const [currentMonth, setCurrentMonth] = useState(initialMonth);
   const [selectedId, setSelectedId] = useState('');
   const [filter, setFilter] = useState({ kind: 'all', theater: '', faction: '', query: '' });
@@ -71,6 +87,15 @@ export default function App() {
   }, [map, cutoff, visible]);
 
   useEffect(() => {
+    document.documentElement.dataset.orbitTheme = theme;
+    try {
+      localStorage.setItem('orbit-theme', theme);
+    } catch {
+      // Private browsing modes can deny storage; visual state still works for this session.
+    }
+  }, [theme]);
+
+  useEffect(() => {
     if (!mapReady) return;
     const fly = Boolean(selected && flyTo.current === selected.id && activeView === 'situation');
     map?.selectReport(selected?.id, fly, false);
@@ -115,16 +140,37 @@ export default function App() {
     map?.setLayer(name, enabled);
   }
 
+  function enterWorkspace(view, month) {
+    if (month) setCurrentMonth(month);
+    setActiveView(view);
+    setCoverOpen(false);
+  }
+
   const dossier = selected && <Suspense fallback={<Spin size="small" />}>
     <Dossier key={selected.id} event={selected} cutoff={cutoff} onSelect={id => selectEvent(id, true)} />
   </Suspense>;
 
   return (
-    <div className={'app-shell' + (activeView === 'analysis' ? ' analysis-mode' : '')}>
+    <div
+      className={'app-shell' + (['analysis', 'intelligence'].includes(activeView) ? ' analysis-mode' : '') + (coverOpen ? ' cover-open' : '')}
+      data-theme={theme}
+    >
       <GlobeBackdrop />
       <TopBar activeView={activeView} currentMonth={currentMonth} onViewChange={setActiveView} onSearch={searchEvents}
-        onFullscreen={() => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()} />
+        onFullscreen={() => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()}
+        theme={theme} onThemeToggle={() => setTheme(theme === 'night' ? 'day' : 'night')}
+        onOpenCover={() => setCoverOpen(true)} />
       {activeView === 'analysis' ? (
+        <Suspense fallback={<div className="analysis-loading"><Spin /></div>}>
+          <AnalysisDashboard
+            reports={events}
+            currentMonth={currentMonth}
+            currentFilter={filter.kind}
+            onFilter={kind => setFilter({ ...filter, kind })}
+            onSelectReport={selectEvent}
+          />
+        </Suspense>
+      ) : activeView === 'intelligence' ? (
         <Suspense fallback={<div className="analysis-loading"><Spin /></div>}>
           <Intelligence cutoff={cutoff} theater={filter.theater} onSelect={id => selectEvent(id, true)} />
         </Suspense>
@@ -137,7 +183,7 @@ export default function App() {
               onRetry={() => window.location.reload()} onReturnHome={() => { map?.returnHome(); setLocation(overview); }}
               errors={[frontlines, tracks].filter(item => item.error)} inspection={inspection} onDismissInspection={() => setInspection(null)} />
             <aside className="right-column orbit-desktop-dossier" aria-label="战役档案">
-              <section className="panel orbit-dossier-panel">{dossier ?? <p>从地图或事件索引打开档案。</p>}</section>
+              <section className="panel orbit-dossier-panel">{dossier ?? <DossierPlaceholder />}</section>
             </aside>
             {selected && <Button className="orbit-mobile-open" onClick={() => setDrawerOpen(true)}>打开档案 · {selected.title}</Button>}
           </main>
@@ -145,6 +191,26 @@ export default function App() {
           <MobileDossier open={Boolean(selected && drawerOpen)} onClose={() => setDrawerOpen(false)}>{dossier}</MobileDossier>
         </>
       )}
+      {coverOpen && <CoverScreen currentMonth={currentMonth} startMonth={firstMonth} eventCount={events.length}
+        regionCount={regionCount} onEnter={enterWorkspace} />}
+    </div>
+  );
+}
+
+function DossierPlaceholder() {
+  return (
+    <div className="orbit-dossier-empty">
+      <div className="dossier-radar" aria-hidden="true">
+        <i /><i /><i /><b>ORBIT</b>
+      </div>
+      <span>DOSSIER CHANNEL / STANDBY</span>
+      <h2>等待档案接入</h2>
+      <p>从地图历史节点或事件索引选择一个条目，右侧将展开对应的战役、行动或情报档案。</p>
+      <div className="dossier-empty-guide">
+        <span><b>01</b> 选择地图节点</span>
+        <span><b>02</b> 查看史料摘要</span>
+        <span><b>03</b> 切换档案维度</span>
+      </div>
     </div>
   );
 }

@@ -1,8 +1,26 @@
 import { useState } from 'react';
 import { Button, Input, Modal, Segmented, Tooltip } from 'antd';
-import { BarChartOutlined, FullscreenOutlined, GlobalOutlined, SearchOutlined } from '@ant-design/icons';
+import {
+  BarChartOutlined,
+  FullscreenOutlined,
+  GlobalOutlined,
+  HomeOutlined,
+  MoonOutlined,
+  NodeIndexOutlined,
+  SearchOutlined,
+  SunOutlined
+} from '@ant-design/icons';
 
-export default function TopBar({ activeView, currentMonth, onViewChange, onSearch, onFullscreen }) {
+export default function TopBar({
+  activeView,
+  currentMonth,
+  onViewChange,
+  onSearch,
+  onFullscreen,
+  theme,
+  onThemeToggle,
+  onOpenCover
+}) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
 
@@ -34,15 +52,27 @@ export default function TopBar({ activeView, currentMonth, onViewChange, onSearc
           onChange={onViewChange}
           options={[
             { label: '全球态势', value: 'situation', icon: <GlobalOutlined /> },
-            { label: '关联分析', value: 'analysis', icon: <BarChartOutlined /> }
+            { label: '图表分析', value: 'analysis', icon: <BarChartOutlined /> },
+            { label: '情报链路', value: 'intelligence', icon: <NodeIndexOutlined /> }
           ]}
         />
         <div className="utc-clock"><b>{currentMonth}</b><span>情报截面</span></div>
+        <Tooltip title={theme === 'night' ? '切换白昼地图' : '切换黑夜地图'}>
+          <Button
+            className="icon-button theme-button"
+            aria-label={theme === 'night' ? '切换白昼地图' : '切换黑夜地图'}
+            icon={theme === 'night' ? <SunOutlined /> : <MoonOutlined />}
+            onClick={onThemeToggle}
+          />
+        </Tooltip>
+        <Tooltip title="返回沉浸式封面">
+          <Button className="icon-button cover-home-button" aria-label="返回沉浸式封面" icon={<HomeOutlined />} onClick={onOpenCover} />
+        </Tooltip>
         <Tooltip title="搜索历史事件">
-          <Button className="icon-button" aria-label="搜索历史事件" icon={<SearchOutlined />} onClick={() => setSearchOpen(true)} />
+          <Button className="icon-button history-search-button" aria-label="搜索历史事件" icon={<SearchOutlined />} onClick={() => setSearchOpen(true)} />
         </Tooltip>
         <Tooltip title="全屏">
-          <Button className="icon-button" aria-label="全屏" icon={<FullscreenOutlined />} onClick={onFullscreen} />
+          <Button className="icon-button fullscreen-button" aria-label="全屏" icon={<FullscreenOutlined />} onClick={onFullscreen} />
         </Tooltip>
       </div>
       <Modal
