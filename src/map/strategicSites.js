@@ -1,10 +1,11 @@
-// 战略设施图层的纯数据工具：城市、铁路、机场、工厂与行动箭头。
+// 战略设施图层的纯数据工具：城市、铁路、机场、工厂、港口与行动箭头。
 // 与 Cesium 解耦，月份筛选和控制权变化可以直接在单元测试里验证。
 export const STRATEGIC_KIND_LABELS = {
   city: '城市',
   railway: '铁路',
   airfield: '机场',
   factory: '工厂',
+  port: '港口',
   operation: '行动'
 };
 
@@ -13,6 +14,11 @@ export const AIRFIELD_LABELS = {
   bomber: '轰炸机基地',
   transport: '运输机场',
   recon: '侦察机场'
+};
+
+export const PORT_LABELS = {
+  naval: '海军基地',
+  commercial: '商港/综合港'
 };
 
 export const OPERATION_LABELS = {
@@ -87,6 +93,7 @@ export function arrowMidpoint(arrow) {
 }
 
 // faction 只过滤设施与行动箭头；城市保留全部，方便观察占领区变化。
+// 港口带 control 时间线，按当月实际控制方过滤，海军基地易手后不会仍挂在旧阵营。
 export function visibleStrategic(data, month, faction = '') {
   const cities = (data?.cities ?? []).filter(site => periodIncludes(site.period, month));
   const railways = (data?.railways ?? []).filter(line => periodIncludes(line.period, month));
@@ -96,8 +103,11 @@ export function visibleStrategic(data, month, faction = '') {
   const factories = (data?.factories ?? [])
     .filter(site => periodIncludes(site.period, month))
     .filter(site => !faction || site.faction === faction);
+  const ports = (data?.ports ?? [])
+    .filter(site => periodIncludes(site.period, month))
+    .filter(site => !faction || controlAt(site, month).faction === faction);
   const operations = (data?.operationArrows ?? [])
     .filter(arrow => operationActive(arrow, month))
     .filter(arrow => !faction || arrow.faction === faction);
-  return { cities, railways, airfields, factories, operations };
+  return { cities, railways, airfields, factories, ports, operations };
 }

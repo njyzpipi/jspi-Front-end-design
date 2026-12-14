@@ -11,7 +11,7 @@ const stanceValues = new Set(['supports', 'contradicts', 'neutral']);
 const sourceTypes = new Set(['SIGINT', 'HUMINT', 'IMINT', 'OSINT', 'POW', 'RESISTANCE']);
 
 test('情报卷宗覆盖多个代表事件并保持稳定索引', () => {
-  assert.ok(intelCases.length >= 6);
+  assert.ok(intelCases.length >= 27, '卷宗数量应达到初版九案的三倍');
   assert.equal(intelCaseById.size, intelCases.length);
   const eventIds = new Set();
   for (const caseData of intelCases) {

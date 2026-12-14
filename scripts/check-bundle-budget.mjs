@@ -23,7 +23,9 @@ for (const file of files) {
     initialGzip += compressed;
   }
 }
-const budget = { raw: 3.0 * 1024 * 1024, gzip: 0.95 * 1024 * 1024, initialRaw: 2.0 * 1024 * 1024 };
+// 33 份情报卷宗把数据层扩大到原来的三倍，总预算随之上调；
+// 首屏主包仍保持 2 MiB 上限，卷宗与图表继续走懒加载分块。
+const budget = { raw: 3.35 * 1024 * 1024, gzip: 1.03 * 1024 * 1024, initialRaw: 2.0 * 1024 * 1024 };
 console.log(`JS bundle: ${(raw / 1024).toFixed(0)} KiB raw · ${(gzip / 1024).toFixed(0)} KiB gzip (${files.length} files)`);
 console.log(`Initial JS: ${(initialRaw / 1024).toFixed(0)} KiB raw · ${(initialGzip / 1024).toFixed(0)} KiB gzip (${initialFiles.length} files)`);
 if (raw > budget.raw || gzip > budget.gzip || initialRaw > budget.initialRaw) {

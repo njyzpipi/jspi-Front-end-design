@@ -7,7 +7,14 @@ import stalingrad from './cases/stalingrad-lucy.js';
 import yamamoto from './cases/yamamoto.js';
 import fortitude from './cases/fortitude.js';
 import bulge from './cases/bulge.js';
+import { westernFrontCases } from './cases/western-front.js';
+import { easternFrontCases } from './cases/eastern-front-major.js';
+import { mediterraneanAtlanticCases } from './cases/mediterranean-atlantic.js';
+import { pacificCases } from './cases/pacific-major.js';
+import { chinaBurmaCases } from './cases/china-burma-major.js';
 
+// 九份初版卷宗保持原有顺序，扩展卷宗按战区成组追加，
+// 仪表盘与词云的统计口径不需要随文件拆分而改变。
 export const intelCases = [
   weserubung,
   britainRadar,
@@ -17,7 +24,12 @@ export const intelCases = [
   stalingrad,
   yamamoto,
   fortitude,
-  bulge
+  bulge,
+  ...westernFrontCases,
+  ...easternFrontCases,
+  ...mediterraneanAtlanticCases,
+  ...pacificCases,
+  ...chinaBurmaCases
 ];
 
 export const intelCaseById = new Map(intelCases.map(item => [item.id, item]));

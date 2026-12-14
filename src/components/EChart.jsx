@@ -1,21 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
 import * as echarts from 'echarts/core';
-import { BarChart, GraphChart, HeatmapChart, LineChart, PieChart, SankeyChart, ScatterChart } from 'echarts/charts';
-import { GridComponent, LegendComponent, TooltipComponent, VisualMapComponent } from 'echarts/components';
+import {
+  BarChart, ChordChart, GraphChart, HeatmapChart, LineChart, ParallelChart,
+  PieChart, SankeyChart, ScatterChart
+} from 'echarts/charts';
+import {
+  DataZoomComponent, GridComponent, LegendComponent, MarkLineComponent,
+  ParallelComponent, TooltipComponent, VisualMapComponent
+} from 'echarts/components';
 import { LabelLayout } from 'echarts/features';
 import { CanvasRenderer } from 'echarts/renderers';
 import { Alert, Spin } from 'antd';
 
 echarts.use([
   BarChart,
+  ChordChart,
   GraphChart,
   HeatmapChart,
   LineChart,
+  ParallelChart,
   PieChart,
   SankeyChart,
   ScatterChart,
+  DataZoomComponent,
   GridComponent,
   LegendComponent,
+  MarkLineComponent,
+  ParallelComponent,
   TooltipComponent,
   VisualMapComponent,
   LabelLayout,

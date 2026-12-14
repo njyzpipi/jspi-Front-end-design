@@ -13,63 +13,37 @@ import MapView, { GlobeBackdrop } from './components/MapView.jsx';
 import StoryPanel from './components/StoryPanel.jsx';
 import Timeline from './components/Timeline.jsx';
 import TopBar from './components/TopBar.jsx';
+import { getAudioPreferences, playUiSound, setMusicScene, setAudioPreferences as applyAudioPreferences } from './audio/audioEngine.js';
 import { storyStops } from './data/story.js';
 import { intelCaseById, intelCaseForEvent } from './data/intel/index.js';
 import { searchEventIds } from './data/search.js';
 
 const Dossier = lazy(() => import('./components/Dossier.jsx'));
 const Intelligence = lazy(() => import('./components/Intelligence.jsx'));
+const IntelMode = lazy(() => import('./components/IntelMode.jsx'));
 const IntelWorkbench = lazy(() => import('./components/IntelWorkbench.jsx'));
 const initialMonth = '1944-06';
-const initialLayers = { events: true, zones: false, strategic: false, unitLabels: true, operationArrows: true, borders: true, highResolution: true, ...window.ORBIT_MAP_API?.initialLayers() };
-const overview = { name: '欧洲总览', coords: '51.0° N · 18.0° E' };
-// 四个预设各自只讲一件事：图层、事件类型和填色语义一起切换。
-// eventFilter 只影响地图节点和左侧索引；用户仍可切到“自定义”自由组合。
-const presetConfig = {
-  political: {
-    label: '政治态势',
-    layers: { borders: true, frontlines: false, controlZones: false, tracks: false, unitLabels: false, strategic: false, operationArrows: false, events: true, zones: false, graticule: false },
-    fillMode: 'faction',
-    eventFilter: event => event.type === 'political'
-  },
-  military: {
-    label: '军事战线',
-    layers: { borders: false, frontlines: true, controlZones: false, tracks: true, unitLabels: true, strategic: true, operationArrows: true, events: true, zones: false, graticule: false },
-    fillMode: 'neutral',
-    eventFilter: event => event.type === 'military'
-  },
-  intel: {
-    label: '情报决策',
-    layers: { borders: false, frontlines: false, controlZones: false, tracks: false, unitLabels: false, strategic: false, operationArrows: false, events: true, zones: true, graticule: false },
-    fillMode: 'neutral',
-    eventFilter: event => event.kind === 'intel'
-  },
-  civilian: {
-    label: '平民代价',
-    layers: { borders: false, frontlines: false, controlZones: false, tracks: false, unitLabels: false, strategic: false, operationArrows: false, events: true, zones: false, graticule: false },
-    fillMode: 'neutral',
-    eventFilter: event => event.type === 'humanitarian'
-  }
+// 统一战略地图：默认同时呈现国界、战线、部队与战略设施，
+// 由右侧图层轨道逐项关闭，不再用四种预设替用户过滤内容。
+const initialLayers = {
+  events: true, zones: false, strategic: true, unitLabels: true,
+  operationArrows: true, borders: true, highResolution: true,
+  frontlines: true, tracks: true, controlZones: false, graticule: false,
+  ...window.ORBIT_MAP_API?.initialLayers()
 };
-const presetLayers = Object.fromEntries(Object.entries(presetConfig).map(([key, config]) => [key, config.layers]));
-const legacyPresets = { all: 'political', atlas: 'political' };
-// 分享链接只携带月份、事件和预设，刷新或换设备打开即可回到同一截面。
+const overview = { name: '欧洲总览', coords: '51.0° N · 18.0° E' };
+// 分享链接只携带月份、事件和地图着色，刷新或换设备打开即可回到同一截面。
 const initialParams = new URLSearchParams(window.location.search);
 const urlMonth = initialParams.get('m');
 const urlEventId = initialParams.get('e');
-const urlPreset = initialParams.get('p');
+const urlFill = initialParams.get('f');
 const initialEvent = urlEventId && eventById.get(urlEventId);
-// 首次打开直接进入政治态势：阵营填色是这张历史地图的基础语义，
-// 不能再要求用户先点一次预设才看得到轴心 / 盟军 / 共产国际的分布。
-const initialPreset = presetConfig[urlPreset] ? urlPreset : legacyPresets[urlPreset] ?? 'political';
+const initialFillMode = urlFill === 'neutral' ? 'neutral' : 'faction';
 // 旧分享链接可能指向 1937 年之前；落到区间外时夹到最近的档案边界，
 // 不再退回默认月份，避免打开链接后突然跳到 1944 年。
 const initialUrlMonth = /^\d{4}-\d{2}$/.test(urlMonth ?? '')
   ? (urlMonth < firstMonth ? firstMonth : urlMonth > lastMonth ? lastMonth : urlMonth)
   : initialEvent?.time.slice(0, 7) ?? initialMonth;
-const initialPresetLayers = { ...initialLayers, ...presetLayers[initialPreset] };
-// 分享链接如果同时带有情报事件和情报预设，直接打开卷宗工作台。
-const initialIntelCase = initialPreset === 'intel' && initialEvent ? intelCaseForEvent(initialEvent.id) : null;
 // 左右栏宽度保存在本地；拖动过程中只写 CSS 变量，松手后才落盘。
 const PANEL_STORAGE_KEY = 'orbit.panel-widths';
 const PANEL_MIN_LEFT = 210;
@@ -109,9 +83,8 @@ export default function App() {
   const [currentMonth, setCurrentMonth] = useState(initialUrlMonth);
   const [selectedId, setSelectedId] = useState(initialEvent?.id ?? '');
   const [filter, setFilter] = useState({ kind: 'all', theater: '', faction: '', query: '' });
-  const [layers, setLayers] = useState(initialPresetLayers);
-  const [preset, setPreset] = useState(initialPreset);
-  const [fillMode, setFillMode] = useState(presetConfig[initialPreset].fillMode);
+  const [layers, setLayers] = useState(initialLayers);
+  const [fillMode, setFillMode] = useState(initialFillMode);
   const [mapStatus, setMapStatus] = useState('正在初始化地球');
   const [mapReady, setMapReady] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(Boolean(initialEvent));
@@ -126,12 +99,12 @@ export default function App() {
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [storyIndex, setStoryIndex] = useState(-1);
+  const [audioPreferences, setAudioPreferences] = useState(getAudioPreferences);
   const [panelWidths, setPanelWidths] = useState(readSavedPanelWidths);
-  const [intelOpen, setIntelOpen] = useState(Boolean(initialIntelCase));
-  const [intelCaseId, setIntelCaseId] = useState(initialIntelCase?.id ?? '');
+  const [intelOpen, setIntelOpen] = useState(false);
+  const [intelCaseId, setIntelCaseId] = useState('');
   const dashboardRef = useRef(null);
   const resizeFrame = useRef(0);
-  const presetRef = useRef(preset);
   const intelCase = intelCaseId ? intelCaseById.get(intelCaseId) : null;
   const { message } = AntdApp.useApp();
   const map = window.ORBIT_MAP_API;
@@ -141,14 +114,12 @@ export default function App() {
   const flyTo = useRef('');
   const search = filter.query.trim();
   const searchMatches = useMemo(() => new Set(searchEventIds(search)), [search]);
-  const presetEventFilter = presetConfig[preset]?.eventFilter;
   const filtered = useMemo(() => events.filter(event =>
-    (!presetEventFilter || presetEventFilter(event)) &&
     (filter.kind === 'all' || (filter.kind === 'featured' ? event.featured : filter.kind === event.kind)) &&
     (!filter.theater || filter.theater === event.regionId) &&
     (!filter.faction || event.factions.includes(filter.faction)) &&
     (!search || searchMatches.has(event.id))
-  ), [presetEventFilter, filter.kind, filter.theater, filter.faction, search, searchMatches]);
+  ), [filter.kind, filter.theater, filter.faction, search, searchMatches]);
   const visible = useMemo(() => filtered.filter(event => intersectsMonth(event, currentMonth)), [filtered, currentMonth]);
   // 选中的事件不受预设类型限制：故事模式和国家档案会跨类别跳转，
   // 档案与地图标记必须继续跟随当前选择，否则会出现“点了但打不开”的空档。
@@ -175,8 +146,46 @@ export default function App() {
   }, [selected]);
 
   useEffect(() => {
-    presetRef.current = preset;
-  }, [preset]);
+    const handleClick = event => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target || target.closest('[data-sound-control="true"]')) return;
+      if (target.closest('.timeline-play')) return playUiSound('playback');
+      if (target.closest('.map-tool')) return playUiSound('layer');
+      if (target.closest('.orbit-event')) return playUiSound('select');
+      if (target.closest('.timeline input[type="range"]')) return playUiSound('scrub');
+      if (target.closest('.view-switcher, .ant-segmented, .ant-select-item')) return playUiSound('navigation');
+      if (target.closest('button, a, [role="button"]')) playUiSound('action');
+    };
+    const handleHotkey = event => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const key = event.key.toLowerCase();
+      if (!['h', 'l', 'a', 's', 'e', 'b', 't'].includes(key)) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (
+        target.isContentEditable || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' ||
+        (target.tagName === 'INPUT' && !['radio', 'checkbox', 'button', 'submit', 'range'].includes(target.type))
+      )) return;
+      playUiSound(key === 'h' ? 'action' : 'layer');
+    };
+    const handleMapSelection = () => playUiSound('select');
+    document.addEventListener('click', handleClick, true);
+    window.addEventListener('keydown', handleHotkey, true);
+    window.addEventListener('orbit:select-report', handleMapSelection);
+    return () => {
+      document.removeEventListener('click', handleClick, true);
+      window.removeEventListener('keydown', handleHotkey, true);
+      window.removeEventListener('orbit:select-report', handleMapSelection);
+    };
+  }, []);
+
+  useEffect(() => {
+    setMusicScene(playing ? 'playback' : activeView);
+  }, [activeView, playing]);
+
+  function updateAudioPreferences(patch) {
+    const updated = applyAudioPreferences({ ...audioPreferences, ...patch });
+    setAudioPreferences(updated);
+  }
 
   useEffect(() => {
     let active = true;
@@ -185,13 +194,6 @@ export default function App() {
       setDrawerOpen(true);
       setCountry(null);
       setLocation({ name: detail.place, coords: detail.coords.map(value => value.toFixed(2) + '°').join(' / ') });
-      const caseData = intelCaseForEvent(detail.id);
-      if (presetRef.current === 'intel') {
-        if (caseData) {
-          setIntelCaseId(caseData.id);
-          setIntelOpen(true);
-        } else setIntelOpen(false);
-      }
     }
     const handleStatus = event => setMapStatus(event.detail);
     const handleInspection = event => setInspection(event.detail);
@@ -244,9 +246,10 @@ export default function App() {
     const next = new URLSearchParams(urlParams);
     next.set('m', currentMonth);
     if (selectedId) next.set('e', selectedId); else next.delete('e');
-    if (presetConfig[preset]) next.set('p', preset); else next.delete('p');
+    if (fillMode === 'neutral') next.set('f', 'neutral'); else next.delete('f');
+    next.delete('p');
     if (next.toString() !== urlParams.toString()) setUrlParams(next, { replace: true });
-  }, [currentMonth, selectedId, preset, urlParams, setUrlParams]);
+  }, [currentMonth, selectedId, fillMode, urlParams, setUrlParams]);
 
   useEffect(() => {
     if (!mapReady) return;
@@ -317,11 +320,6 @@ export default function App() {
     setSelectedId(id);
     setDrawerOpen(true);
     setLocation({ name: event.place, coords: event.coords?.map(value => value.toFixed(2) + '°').join(' / ') ?? '地点未定位' });
-    const caseData = intelCaseForEvent(id);
-    if (preset === 'intel') {
-      if (caseData) openIntel(caseData.id);
-      else closeIntel();
-    }
     if (mapReady && selected?.id === id && activeView === 'situation' && event.coords) {
       map.selectReport(id, true, false);
       flyTo.current = '';
@@ -427,23 +425,11 @@ export default function App() {
   function toggleLayer(name) {
     const enabled = !layers[name];
     setLayers({ ...layers, [name]: enabled });
-    setPreset('custom');
     map?.setLayer(name, enabled);
-  }
-
-  function applyPreset(value) {
-    const config = presetConfig[value];
-    if (!config) return;
-    setPreset(value);
-    setLayers({ ...layers, ...config.layers });
-    setFillMode(config.fillMode);
-    for (const [name, enabled] of Object.entries(config.layers)) map?.setLayer(name, enabled);
-    map?.setAtlasFillMode?.(config.fillMode);
   }
 
   function changeFillMode(mode) {
     setFillMode(mode);
-    setPreset('custom');
     map?.setAtlasFillMode?.(mode);
   }
 
@@ -458,10 +444,11 @@ export default function App() {
   const mapFailed = !mapReady && /失败/.test(mapStatus);
 
   return (
-    <div className={'app-shell' + (activeView === 'analysis' ? ' analysis-mode' : '') + (mapReady ? ' is-live' : '')}>
+    <div className={'app-shell' + (activeView !== 'situation' ? ' analysis-mode' : '') + (mapReady ? ' is-live' : '')}>
       <GlobeBackdrop />
       <BootSequence ready={mapReady} failed={mapFailed} />
       <TopBar activeView={activeView} currentMonth={currentMonth} layerCount={layerCount}
+        audioPreferences={audioPreferences} onAudioChange={updateAudioPreferences}
         onViewChange={setActiveView} onSearch={searchEvents}
         onStory={startStory} onShare={shareLink} onExport={exportMap}
         onFullscreen={() => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()} />
@@ -469,13 +456,17 @@ export default function App() {
         <Suspense fallback={<div className="analysis-loading"><Spin /></div>}>
           <Intelligence cutoff={cutoff} theater={filter.theater} onSelect={id => selectEvent(id, true)} />
         </Suspense>
+      ) : activeView === 'intel' ? (
+        <Suspense fallback={<div className="analysis-loading"><Spin /></div>}>
+          <IntelMode onOpenCase={openIntel} />
+        </Suspense>
       ) : (
         <>
           <main className="dashboard orbit-dashboard" ref={dashboardRef} style={dashboardStyle}>
             <LeftReportPanel items={visible} selectedId={selected?.id} filter={filter} onFilter={setFilter} onSelect={selectEvent} />
             <MapView locationName={location.name} locationCoords={location.coords}
               currentMonth={currentMonth} mapStatus={mapStatus} layers={layers} onToggleLayer={toggleLayer} monthSummary={monthSummary}
-              preset={preset} onPreset={applyPreset} fillMode={fillMode} onFillMode={changeFillMode}
+              fillMode={fillMode} onFillMode={changeFillMode}
               onRetry={() => window.location.reload()} onReturnHome={() => { map?.returnHome(); setLocation(overview); }}
               errors={[frontlines, tracks].filter(item => item.error)} inspection={inspection} onDismissInspection={() => setInspection(null)} />
             <aside className="right-column orbit-desktop-dossier" aria-label={country ? '国家档案' : '战役档案'}>
@@ -505,14 +496,14 @@ export default function App() {
               ? <CountryDossier country={country} currentMonth={currentMonth} cutoff={cutoff} onSelect={id => selectEvent(id, true)} onClose={() => setCountry(null)} />
               : dossier}
           </MobileDossier>
-          <Drawer open={intelOpen} onClose={closeIntel} placement="right" width="min(920px, 100vw)"
-            rootClassName="orbit-intel-drawer" styles={{ body: { padding: 0 } }} closable={false} destroyOnHidden>
-            <Suspense fallback={<div className="orbit-intel-loading"><Spin /></div>}>
-              {intelCase && <IntelWorkbench caseData={intelCase} onClose={closeIntel} />}
-            </Suspense>
-          </Drawer>
         </>
       )}
+      <Drawer open={intelOpen} onClose={closeIntel} placement="right" width="min(920px, 100vw)"
+        rootClassName="orbit-intel-drawer" styles={{ body: { padding: 0 } }} closable={false} destroyOnHidden>
+        <Suspense fallback={<div className="orbit-intel-loading"><Spin /></div>}>
+          {intelCase && <IntelWorkbench caseData={intelCase} onClose={closeIntel} />}
+        </Suspense>
+      </Drawer>
     </div>
   );
 }

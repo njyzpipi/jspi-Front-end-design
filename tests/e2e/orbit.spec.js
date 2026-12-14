@@ -2,15 +2,15 @@ import { expect, test } from '@playwright/test';
 
 async function ready(page) {
   await page.goto('/');
-  // 无头 SwiftShader 首次编译 Cesium 着色器可能超过 15 秒，给画布更宽的等待窗口。
-  await expect(page.locator('#cesiumContainer canvas')).toBeVisible({ timeout: 45_000 });
-  await page.waitForFunction(() => Boolean(window.ORBIT_MAP_API && window.__ORBIT_VIEWER__), null, { timeout: 40_000 });
+  // 无头 SwiftShader 首次编译 Cesium 着色器可能超过半分钟；机器同时跑着
+  // 其他浏览器任务时会进一步变慢，因此给足 90 秒，避免把环境抖动误判为回归。
+  await expect(page.locator('#cesiumContainer canvas')).toBeVisible({ timeout: 60_000 });
+  await page.waitForFunction(() => Boolean(window.ORBIT_MAP_API && window.__ORBIT_VIEWER__), null, { timeout: 90_000 });
   // 等 React 初始的 1944-06 截面和国界纹理都应用完毕，避免和用例里的时间跳转互相覆盖。
-  // 无头 SwiftShader 下首次纹理构建可能超过 40 秒，因此这里同时等待 features。
   await page.waitForFunction(() => {
     const state = window.ORBIT_MAP_API.debugState?.();
     return state?.history === '19440630' && state.features > 0;
-  }, null, { timeout: 60_000 });
+  }, null, { timeout: 90_000 });
   await expect(page.locator('.orbit-timeline-date strong')).toHaveText('1944-06');
 }
 
@@ -35,8 +35,8 @@ test('loads the Cesium globe and control-range layer', async ({ page }) => {
   expect(zones).toBeGreaterThan(0);
 });
 
-test('strategic layer shows cities, railways, airfields, factories and operation arrows', async ({ page }) => {
-  await page.goto('/?m=1944-06&p=military');
+test('strategic layer shows cities, railways, facility symbols and operation arrows', async ({ page }) => {
+  await page.goto('/?m=1944-06');
   await page.waitForFunction(() => {
     const state = window.ORBIT_MAP_API?.debugState?.();
     return state?.history === '19440630' && state.strategicEntities > 0;
@@ -49,6 +49,8 @@ test('strategic layer shows cities, railways, airfields, factories and operation
   expect(names).toContain('柏林—莫斯科干线');
   expect(names).toContain('比金山机场');
   expect(names).toContain('克虏伯埃森工厂');
+  expect(names).toContain('利物浦港');
+  expect(names).toContain('汉堡港');
   expect(names).toContain('英加军向卡昂');
   expect(names).toContain('明斯克合围');
   expect(names.some(name => name.includes('巴黎'))).toBe(true);
@@ -66,8 +68,54 @@ test('strategic layer shows cities, railways, airfields, factories and operation
   })).toBe(true);
 });
 
+test('airfields, factories and ports render as symbol billboards', async ({ page }) => {
+  await page.goto('/?m=1942-09');
+  await page.waitForFunction(() => {
+    const state = window.ORBIT_MAP_API?.debugState?.();
+    return state?.history === '19420930' && state.strategicEntities > 0;
+  }, null, { timeout: 60_000 });
+  // 等 React 初始的时间轴同步完成，避免随后调用 setTimeCutoff 被首帧的 URL 月份覆盖。
+  await page.waitForFunction(() => document.querySelector('.orbit-boot')?.classList.contains('ready'), null, { timeout: 90_000 });
+  await page.waitForTimeout(500);
+
+  const symbols = await page.evaluate(() => {
+    const entities = window.__ORBIT_VIEWER__.entities.values;
+    const find = name => entities.find(entity => entity.name === name);
+    const airfield = find('比金山机场');
+    const factory = find('克虏伯埃森工厂');
+    const port = find('塞瓦斯托波尔港');
+    const time = window.__ORBIT_VIEWER__.clock.currentTime;
+    return {
+      airfieldBillboard: Boolean(airfield?.billboard),
+      airfieldPoint: Boolean(airfield?.point),
+      factoryBillboard: Boolean(factory?.billboard),
+      factoryPoint: Boolean(factory?.point),
+      portBillboard: Boolean(port?.billboard),
+      portShown: port?.show === true,
+      portImage: decodeURIComponent(port?.billboard.image.getValue(time) ?? '')
+    };
+  });
+  expect(symbols.airfieldBillboard).toBe(true);
+  expect(symbols.airfieldPoint).toBe(false);
+  expect(symbols.factoryBillboard).toBe(true);
+  expect(symbols.factoryPoint).toBe(false);
+  expect(symbols.portBillboard).toBe(true);
+  expect(symbols.portShown).toBe(true);
+  // 1942-09 塞瓦斯托波尔由轴心国控制，锚形图标外环应为轴心砖红。
+  expect(symbols.portImage).toContain('#b25e4e');
+
+  await setCutoff(page, '1944-06-30T23:59:59Z', '19440630');
+  const restored = await page.evaluate(() => {
+    const port = window.__ORBIT_VIEWER__.entities.values.find(entity => entity.name === '塞瓦斯托波尔港');
+    const time = window.__ORBIT_VIEWER__.clock.currentTime;
+    return decodeURIComponent(port?.billboard.image.getValue(time) ?? '');
+  });
+  // 苏军收复后，同一实体切换为共产国际阵营色，不再保留轴心外环。
+  expect(restored).toContain('#8f4e5e');
+});
+
 test('strategic facilities and operation arrows follow the selected month', async ({ page }) => {
-  await page.goto('/?m=1941-12&p=military');
+  await page.goto('/?m=1941-12');
   await page.waitForFunction(() => {
     const state = window.ORBIT_MAP_API?.debugState?.();
     return state?.history === '19411231' && state.strategicEntities > 0;
@@ -84,14 +132,16 @@ test('strategic facilities and operation arrows follow the selected month', asyn
   expect(shown).toContain('中央集团军群');
 });
 
-test('political preset uses faction colors and opens a country dossier', async ({ page }) => {
-  await page.goto('/?m=1938-04&p=political');
+test('default political map opens a country dossier with focus, economy and military tabs', async ({ page }) => {
+  await page.goto('/?m=1938-04');
   await page.waitForFunction(() => {
     const state = window.ORBIT_MAP_API?.debugState?.();
     return state?.history === '19380430' && state.features > 0;
-  }, null, { timeout: 40_000 });
+  }, null, { timeout: 90_000 });
+  // 单张战略地图默认使用阵营着色，四个预设已移除。
   await expect(page.locator('.map-legend')).toContainText('轴心国');
   await expect(page.locator('.map-legend')).toContainText('共产国际');
+  await expect(page.locator('.map-fill-switcher')).toContainText('政治地图');
   const detail = await page.evaluate(() => window.ORBIT_MAP_API.describeCountryAt(13.4, 52.5));
   expect(detail?.name).toBe('Germany (Prussia)');
   expect(detail?.faction).toBe('axis');
@@ -100,17 +150,28 @@ test('political preset uses faction colors and opens a country dossier', async (
   await expect(dossier).toContainText('纳粹德国');
   await expect(dossier).toContainText('阿道夫·希特勒');
   await expect(dossier).toContainText('660 万');
-  await page.getByText('军事战线', { exact: true }).click();
-  await expect(page.locator('.map-legend')).toContainText('战事节点');
-  await expect(page.locator('.map-legend')).not.toContainText('主权国界');
+
+  await dossier.getByRole('tab', { name: '国策' }).click();
+  await expect(dossier.locator('.orbit-focus-card').first()).toBeVisible();
+  await expect(dossier).toContainText('重整军备');
+  await expect(dossier).toContainText('已完成');
+
+  await dossier.getByRole('tab', { name: '经济' }).click();
+  await expect(dossier.locator('.orbit-economy-card')).toHaveCount(4);
+  await expect(dossier).toContainText('钢产量');
+  await expect(dossier).toContainText('437'); // 1944 年 GDP，十亿 1990 国际元
+
+  await dossier.getByRole('tab', { name: '军事' }).click();
+  await expect(dossier).toContainText('武装力量');
+  await expect(dossier).toContainText('67,429 辆');
 });
 
 test('faction-switching countries are marked on the political map', async ({ page }) => {
-  await page.goto('/?m=1943-10&p=political');
+  await page.goto('/?m=1943-10');
   await page.waitForFunction(() => {
     const state = window.ORBIT_MAP_API?.debugState?.();
     return state?.history === '19431031' && state.factionMarkers > 0;
-  }, null, { timeout: 40_000 });
+  }, null, { timeout: 60_000 });
   const markers = await page.evaluate(() =>
     window.__ORBIT_VIEWER__.entities.values
       .filter(entity => entity.name?.startsWith('阵营变更'))
@@ -120,11 +181,11 @@ test('faction-switching countries are marked on the political map', async ({ pag
 });
 
 test('archive clamps pre-1937 links to the first CShapes snapshot', async ({ page }) => {
-  await page.goto('/?m=1934-06&p=political');
+  await page.goto('/?m=1934-06');
   await page.waitForFunction(() => {
     const state = window.ORBIT_MAP_API?.debugState?.();
     return state?.history === '19370131';
-  }, null, { timeout: 40_000 });
+  }, null, { timeout: 90_000 });
   await expect(page.locator('.orbit-timeline-date strong')).toHaveText('1937-01');
   await expect(page.locator('.map-nodata')).toHaveCount(0);
   await expect(page.locator('.map-legend')).not.toContainText('该月无主权国界资料');
@@ -177,16 +238,41 @@ test('borders morph between months instead of snapping', async ({ page }) => {
   expect(remaining).toBe(0);
 });
 
-test('intel workbench opens a case file with network, filters and review mode', async ({ page }) => {
-  await page.goto('/?m=1944-06&p=intel&e=wa-normandy_b');
+test('admin reference layer appears at regional zoom and can be toggled', async ({ page }) => {
+  await page.goto('/?m=1944-06');
+  await page.waitForFunction(() => document.querySelector('.orbit-boot')?.classList.contains('ready'), null, { timeout: 90_000 });
+  await page.waitForFunction(() => {
+    const state = window.ORBIT_MAP_API?.debugState?.();
+    return state?.history === '19440630' && state.features > 0 && state.adminLines > 0;
+  }, null, { timeout: 90_000 });
+  // 全球视角保持干净：行政区划只在缩进到区域尺度后才显示。
+  await expect.poll(() => page.evaluate(() => window.ORBIT_MAP_API.debugState().adminVisible)).toBe(false);
+  await page.evaluate(() => {
+    window.__ORBIT_VIEWER__.camera.setView({
+      destination: Cesium.Cartesian3.fromDegrees(20, 45, 1_800_000),
+      orientation: { heading: 0, pitch: -Math.PI / 2, roll: 0 },
+    });
+  });
+  await expect.poll(() => page.evaluate(() => window.ORBIT_MAP_API.debugState().adminVisible)).toBe(true);
+  await expect(page.locator('.map-legend')).toContainText('行政区划参照');
+  const button = page.locator('.map-tool[data-layer="admin"]');
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+  await expect.poll(() => page.evaluate(() => window.ORBIT_MAP_API.debugState().adminVisible)).toBe(false);
+});
+
+test('intel workbench opens from the event dossier with network, filters and review mode', async ({ page }) => {
+  await page.goto('/?m=1944-06&e=wa-normandy_b');
   await page.waitForFunction(() => Boolean(window.ORBIT_MAP_API && window.__ORBIT_VIEWER__), null, { timeout: 60_000 });
   await page.waitForFunction(() => {
     const state = window.ORBIT_MAP_API?.debugState?.();
     return state?.history === '19440630';
   }, null, { timeout: 60_000 });
-  // 带情报预设和情报事件的分享链接会直接打开工作台，档案入口仍在抽屉后面。
+  // 预设移除后工作台不再自动弹出，入口保留在事件卷宗里。
   const entry = page.locator('.orbit-dossier-intel-entry');
-  await expect(entry).toHaveCount(1, { timeout: 30_000 });
+  await expect(entry).toBeVisible({ timeout: 30_000 });
+  await entry.click();
 
   const workbench = page.locator('.orbit-intel-workbench');
   await expect(workbench).toBeVisible({ timeout: 30_000 });
@@ -227,6 +313,65 @@ test('intel workbench opens a case file with network, filters and review mode', 
   expect(await page.evaluate(() => window.ORBIT_MAP_API.debugState().intelEntities)).toBe(0);
 });
 
+test('intel mode aggregates the case archive and filters down to one case', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => document.querySelector('.orbit-boot')?.classList.contains('ready'), null, { timeout: 90_000 });
+  await expect(page.locator('.view-switcher')).toBeVisible();
+  await page.locator('.view-switcher .ant-segmented-item', { hasText: '情报模式' }).click();
+
+  const mode = page.locator('.orbit-intel-mode');
+  await expect(mode).toBeVisible({ timeout: 20_000 });
+  await expect(mode).toContainText('情报判断实验室');
+  await expect(mode.locator('.intel-mode-metric')).toHaveCount(6);
+  await expect(mode.locator('.intel-mode-panel')).toHaveCount(6);
+  await expect(mode.locator('.intel-mode-panel canvas').first()).toBeVisible({ timeout: 30_000 });
+
+  // 选中单份卷宗后，六个指标与全部图表使用同一份筛选结果。
+  await mode.locator('.intel-mode-cases button', { hasText: '珍珠港' }).click();
+  await expect(mode.locator('.intel-mode-metric b').first()).toHaveText('1案');
+  await expect(mode.locator('.intel-mode-metric b').nth(1)).toHaveText('6份');
+  await expect(mode.locator('.intel-mode-cases button.active')).toContainText('珍珠港');
+
+  await mode.locator('.intel-mode-survival .ant-segmented-item', { hasText: '报告时延' }).click();
+  await mode.locator('.intel-mode-parallel .ant-segmented-item', { hasText: '情景空间' }).click();
+  await expect(mode.locator('.intel-mode-panel canvas').first()).toBeVisible();
+
+  await mode.getByRole('button', { name: /打开《珍珠港》卷宗/ }).click();
+  const workbench = page.locator('.orbit-intel-workbench');
+  await expect(workbench).toBeVisible({ timeout: 30_000 });
+  await workbench.locator('.orbit-intel-close').click();
+  await expect(workbench).toHaveCount(0);
+});
+
+test('intel mode projects source nodes into a 3D flow over the battlefield', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => document.querySelector('.orbit-boot')?.classList.contains('ready'), null, { timeout: 90_000 });
+  await page.locator('.view-switcher .ant-segmented-item', { hasText: '情报模式' }).click();
+
+  const mode = page.locator('.orbit-intel-mode');
+  await expect(mode).toBeVisible({ timeout: 20_000 });
+  await mode.locator('.intel-mode-view-switch .ant-segmented-item', { hasText: '3D 流向' }).click();
+  await expect(mode).toHaveClass(/intel-flow-mode/);
+  await expect(mode.locator('.intel-flow-case-card')).toBeVisible({ timeout: 20_000 });
+  await expect(mode.locator('.intel-flow-sources li').first()).toBeVisible();
+
+  // Cesium 侧应生成每个来源一条弧线，以及战场信标与情报包。
+  await expect.poll(() => page.evaluate(() => window.ORBIT_MAP_API?.debugState?.().intelFlowEntities ?? 0),
+    { timeout: 30_000 }).toBeGreaterThan(10);
+  const flow = await page.evaluate(() => window.ORBIT_MAP_API.debugState());
+  expect(flow.intelFlowArcs).toBeGreaterThanOrEqual(4);
+
+  await mode.locator('.intel-mode-cases button', { hasText: '库尔斯克' }).click();
+  await expect(mode.locator('.intel-flow-case-card h2')).toContainText('库尔斯克');
+  await expect.poll(() => page.evaluate(() => window.ORBIT_MAP_API.debugState().intelFlowCase)).toBe('kursk-1943');
+
+  await mode.locator('.intel-mode-view-switch .ant-segmented-item', { hasText: '统计仪表' }).click();
+  await expect(mode).not.toHaveClass(/intel-flow-mode/);
+  await expect.poll(() => page.evaluate(() => window.ORBIT_MAP_API.debugState().intelFlowEntities)).toBe(0);
+  expect(await page.evaluate(() => window.ORBIT_MAP_API.debugState().layers.frontlines)).toBe(true);
+  await expect(mode.locator('.intel-mode-metric')).toHaveCount(6);
+});
+
 test('story mode walks through the ten stops and moves the timeline', async ({ page }) => {
   await ready(page);
   await page.getByRole('button', { name: '故事模式' }).click();
@@ -244,11 +389,11 @@ test('story mode walks through the ten stops and moves the timeline', async ({ p
 });
 
 test('share links restore the month and selected event', async ({ page }) => {
-  await page.goto('/?m=1942-06&e=wa-midway_b&p=military');
-  await page.waitForFunction(() => Boolean(window.ORBIT_MAP_API && window.__ORBIT_VIEWER__), null, { timeout: 40_000 });
+  await page.goto('/?m=1942-06&e=wa-midway_b');
+  await page.waitForFunction(() => Boolean(window.ORBIT_MAP_API && window.__ORBIT_VIEWER__), null, { timeout: 90_000 });
   await expect(page.locator('.orbit-timeline-date strong')).toHaveText('1942-06');
   await expect(page.locator('.orbit-dossier-panel')).toContainText('中途岛海战');
-  await page.waitForFunction(() => window.ORBIT_MAP_API.debugState?.().history === '19420630', null, { timeout: 40_000 });
+  await page.waitForFunction(() => window.ORBIT_MAP_API.debugState?.().history === '19420630', null, { timeout: 90_000 });
 });
 
 test('map export downloads a PNG', async ({ page }) => {

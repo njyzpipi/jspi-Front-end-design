@@ -1,15 +1,16 @@
 /* 全局颜色和字体设置：后续 var(--cyan) 等写法会读取这里的变量。 */
 :root {
   font-family:'Noto Sans SC','Microsoft YaHei',sans-serif;
-  color:#d9e5f1;
-  background:#050a11;
+  color:#ece2cd;
+  background:#080b0f;
   font-synthesis:none;
   text-rendering:optimizeLegibility;
-  --cyan:#58d9ff;
-  --blue:#4c9fff;
-  --muted:#748ba4;
-  --line:rgba(105,157,199,.2);
-  --panel:rgba(9,18,31,.89)
+  /* 钢铁雄心式战略界面：深蓝黑底、黄铜描边、羊皮纸文字。 */
+  --cyan:#d9c08c;
+  --blue:#c9a45e;
+  --muted:#948a73;
+  --line:rgba(196,168,110,.25);
+  --panel:rgba(12,15,20,.94)
 }
 
 * {
@@ -32,7 +33,7 @@ body {
   min-height:760px;
   position:relative;
   overflow:hidden;
-  background:#050a11
+  background:#080b0f
 }
 
 .app-shell.analysis-mode {
@@ -44,7 +45,7 @@ body {
   position:absolute;
   inset:0;
   z-index:0;
-  background:radial-gradient(ellipse at 50% 42%,#0e2638,#050a11 68%)
+  background:radial-gradient(ellipse at 50% 42%,#173047,#080b0f 68%)
 }
 
 /* 地球画布占满容器，Cesium 自带的底部版权区域在此项目中隐藏。 */
@@ -53,62 +54,23 @@ body {
   height:100%
 }
 
+/* 只对 WebGL 画布做轻微提亮：海面从近黑抬到钢蓝，
+   陆地细节和国名对比一起变清楚，不会让面板文字发灰。 */
+#cesiumContainer canvas {
+  filter:brightness(1.14) saturate(1.05)
+}
+
 .cesium-viewer-bottom {
   display:none
 }
 
+/* 只做轻微边缘压暗，中央保持完全清晰；不再叠加漂移雾带。 */
 .map-vignette {
   position:absolute;
   inset:0;
   z-index:1;
   pointer-events:none;
-  background:radial-gradient(ellipse at 50% 49%,transparent 28%,rgba(2,7,13,.2) 58%,rgba(2,6,12,.72) 100%)
-}
-
-/* 战争迷雾：两层冷灰雾带缓慢漂移，压住远景但保留近景地表细节。
-   只是视觉叠层，不拦截鼠标，也不参与 Cesium 拾取。 */
-.map-fog {
-  position:absolute;
-  inset:0;
-  z-index:1;
-  overflow:hidden;
-  pointer-events:none;
-  opacity:.9;
-  background:
-    radial-gradient(ellipse 46% 32% at 24% 34%,rgba(150,168,181,.2),transparent 72%),
-    radial-gradient(ellipse 52% 36% at 78% 62%,rgba(99,122,139,.22),transparent 74%),
-    radial-gradient(ellipse 70% 48% at 50% 100%,rgba(120,140,155,.12),transparent 76%)
-}
-
-.map-fog::before,
-.map-fog::after {
-  content:'';
-  position:absolute;
-  inset:-18%;
-  background:
-    radial-gradient(ellipse 34% 22% at 28% 34%,rgba(190,205,215,.18),transparent 70%),
-    radial-gradient(ellipse 30% 20% at 68% 24%,rgba(152,172,187,.15),transparent 72%),
-    radial-gradient(ellipse 38% 24% at 48% 76%,rgba(124,148,166,.16),transparent 72%);
-  animation:map-fog-drift 150s ease-in-out infinite alternate;
-  will-change:transform
-}
-
-.map-fog::after {
-  background:
-    radial-gradient(ellipse 30% 20% at 72% 68%,rgba(172,188,201,.16),transparent 72%),
-    radial-gradient(ellipse 36% 24% at 18% 62%,rgba(113,138,157,.17),transparent 74%);
-  animation-duration:210s;
-  animation-direction:alternate-reverse;
-  opacity:.8
-}
-
-@keyframes map-fog-drift {
-  from { transform:translate3d(-2.5%,-1.6%,0) scale(1.02) }
-  to { transform:translate3d(2.8%,1.8%,0) scale(1.08) }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .map-fog::before,.map-fog::after { animation:none }
+  background:radial-gradient(ellipse at 50% 48%,transparent 42%,rgba(3,5,8,.16) 72%,rgba(3,5,8,.52) 100%)
 }
 
 .map-grid {
@@ -116,8 +78,8 @@ body {
   inset:86px 0 102px;
   z-index:1;
   pointer-events:none;
-  opacity:.18;
-  background:linear-gradient(90deg,transparent 49.95%,rgba(90,181,239,.13) 50%,transparent 50.05%),linear-gradient(0deg,transparent 49.95%,rgba(90,181,239,.1) 50%,transparent 50.05%)
+  opacity:.1;
+  background:linear-gradient(90deg,transparent 49.95%,rgba(201,164,94,.16) 50%,transparent 50.05%),linear-gradient(0deg,transparent 49.95%,rgba(201,164,94,.12) 50%,transparent 50.05%)
 }
 
 /* 顶部品牌栏、状态文字和右侧搜索/全屏按钮。 */
@@ -398,7 +360,7 @@ body {
   background:linear-gradient(145deg,rgba(11,23,39,.94),rgba(6,14,25,.88));
   border:1px solid rgba(83,148,193,.34);
   box-shadow:0 12px 32px rgba(0,0,0,.3),inset 0 0 24px rgba(49,124,178,.035);
-  backdrop-filter:blur(12px);
+  backdrop-filter:none;
   clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)
 }
 
@@ -840,7 +802,7 @@ body {
   padding:5px;
   background:rgba(7,17,28,.6);
   border:1px solid rgba(92,154,190,.2);
-  backdrop-filter:blur(6px)
+  backdrop-filter:none
 }
 
 .map-tool {
@@ -964,6 +926,14 @@ body {
   width: 10px;
   height: 8px;
   background: repeating-linear-gradient(45deg, #a29bb6 0 1px, transparent 1px 3px);
+}
+
+/* 行政区划参照是地图上的淡墨色虚线，图例里用同样的虚线示意。 */
+.legend-admin {
+  display: inline-block;
+  width: 13px;
+  height: 8px;
+  border-top: 1px dashed #8d8474;
 }
 
 .legend-dot {
@@ -1428,7 +1398,7 @@ body {
   background:linear-gradient(0deg,rgba(5,13,22,.97),rgba(7,17,28,.86));
   border:1px solid rgba(84,149,190,.29);
   box-shadow:0 -10px 36px #03080c99;
-  backdrop-filter:blur(12px);
+  backdrop-filter:none;
   pointer-events:auto
 }
 
@@ -2471,7 +2441,7 @@ body {
     padding: 0 10px 103px;
   }
   #cesiumContainer { inset: 88px 0 auto; height: var(--mobile-map-height) }
-  .map-vignette, .map-fog, .map-grid { inset: 88px 0 auto; height: var(--mobile-map-height) }
+  .map-vignette, .map-grid { inset: 88px 0 auto; height: var(--mobile-map-height) }
   .map-hud { order: -1; height: var(--mobile-map-height) }
   .map-location { top: 8px }
   .map-preset-switcher, .orbit-country-panel { display: none }
@@ -2741,9 +2711,10 @@ body {
 .orbit-line-solid, .orbit-line-dash, .orbit-line-track { display: inline-block; vertical-align: middle; width: 13px; margin-right: 4px; border-top: 2px solid #f59573 }
 .orbit-line-dash { border-top-style: dashed }
 .orbit-line-track { border-color: #79cce5 }
-.orbit-site-city, .orbit-site-air, .orbit-site-factory { display: inline-block; width: 7px; height: 7px; margin-right: 4px; vertical-align: middle; border-radius: 50%; background: #6ebce5; box-shadow: 0 0 4px rgba(110,188,229,.55) }
+.orbit-site-city, .orbit-site-air, .orbit-site-factory, .orbit-site-port { display: inline-block; width: 7px; height: 7px; margin-right: 4px; vertical-align: middle; border-radius: 50%; background: #6ebce5; box-shadow: 0 0 4px rgba(110,188,229,.55) }
 .orbit-site-air { background: #e2b45c; box-shadow: 0 0 4px rgba(226,180,92,.5) }
 .orbit-site-factory { background: #d98d68; box-shadow: 0 0 4px rgba(217,141,104,.5) }
+.orbit-site-port { background: #7cc9ea; box-shadow: 0 0 4px rgba(124,201,234,.55) }
 .orbit-site-rail { display: inline-block; width: 14px; margin-right: 4px; vertical-align: middle; border-top: 2px dashed #c9b77f }
 .orbit-site-arrow { display: inline-block; width: 14px; margin-right: 4px; vertical-align: middle; border-top: 2px solid #e2603f; position: relative }
 .orbit-site-arrow::after { content: ''; position: absolute; right: -1px; top: -4px; border-left: 4px solid #e2603f; border-top: 3px solid transparent; border-bottom: 3px solid transparent }
@@ -2765,7 +2736,7 @@ body {
 .orbit-dimension-events .ant-btn small { color: #7fa9c2; margin-right: 6px; font-family: ui-monospace, monospace }
 .orbit-story { position: fixed; left: 50%; bottom: 116px; transform: translateX(-50%); width: min(560px, calc(100vw - 36px)); z-index: 32;
   background: linear-gradient(160deg, rgba(12,30,45,.96), rgba(8,18,28,.97)); border: 1px solid rgba(92,190,225,.42);
-  box-shadow: 0 18px 48px rgba(0,0,0,.55), inset 0 0 40px rgba(42,143,190,.06); backdrop-filter: blur(10px); padding: 12px 14px 11px }
+  box-shadow: 0 18px 48px rgba(0,0,0,.55), inset 0 0 40px rgba(42,143,190,.06); backdrop-filter: none; padding: 12px 14px 11px }
 .orbit-story header { display: flex; align-items: center; justify-content: space-between; color: #7fc6e4; font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase }
 .orbit-story header .ant-btn { color: #88a9bd; padding: 0 4px; height: 20px }
 .orbit-story-body small { display: block; margin-top: 6px; color: #e0b16a; font: 10px ui-monospace, monospace; letter-spacing: 1px }
@@ -2826,7 +2797,7 @@ body {
   padding: 2px;
   background: rgba(6,15,25,.72);
   border: 1px solid rgba(111,157,189,.2);
-  backdrop-filter: blur(6px)
+  backdrop-filter: none
 }
 .map-fill-switcher .ant-segmented-item { font-size: 10px }
 .map-fill-switcher .ant-segmented-item-label { min-height: 20px; line-height: 20px; padding-inline: 8px }
@@ -3005,7 +2976,7 @@ body {
 .intel-head-actions .ant-segmented-item-selected { color: #e8f6ff; background: #1b4358 }
 .intel-review-hint { color: #e7bc78; font-size: 9.5px }
 
-.intel-sticky-shell { position: sticky; top: 0; z-index: 9; background: rgba(7,18,28,.96); border-bottom: 1px solid rgba(111,157,189,.2); backdrop-filter: blur(12px) }
+.intel-sticky-shell { position: sticky; top: 0; z-index: 9; background: rgba(7,18,28,.96); border-bottom: 1px solid rgba(111,157,189,.2); backdrop-filter: none }
 .intel-sticky-head { display: flex; align-items: center; gap: 12px; padding: 8px 24px 6px; border-bottom: 1px solid rgba(111,157,189,.1) }
 .intel-sticky-title { display: flex; align-items: baseline; gap: 8px; min-width: 0 }
 .intel-sticky-title b { color: #eaf6ff; font-size: 11.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }

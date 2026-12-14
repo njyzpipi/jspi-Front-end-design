@@ -181,6 +181,7 @@ test('replay and intelligence are available as independent assets', () => {
   assert.equal(files.get('intelligence.json').flow.length, 55);
   assert.equal(files.get('intelligence.json').intel.length, 49);
   assert.equal(files.get('strategic.json').cities.length, 55);
+  assert.equal(files.get('strategic.json').ports.length, 37);
   assert.equal(files.get('strategic.json').operationArrows.length, 24);
 });
 

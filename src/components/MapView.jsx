@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Alert, Button, Segmented, Spin, Tooltip } from 'antd';
-import { AimOutlined, BankOutlined, BorderOutlined, CompassOutlined, EyeInvisibleOutlined, EyeOutlined, FontSizeOutlined, GlobalOutlined, HomeOutlined, PictureOutlined, ApartmentOutlined, NodeIndexOutlined, SendOutlined } from '@ant-design/icons';
+import { AimOutlined, BankOutlined, BorderOutlined, CompassOutlined, EyeInvisibleOutlined, EyeOutlined, FontSizeOutlined, GlobalOutlined, HomeOutlined, PartitionOutlined, PictureOutlined, ApartmentOutlined, NodeIndexOutlined, SendOutlined } from '@ant-design/icons';
 import { atlasFactionMeta } from '../../assets/world/historical/factions.js';
 
 const layerButtons = [
@@ -8,37 +8,29 @@ const layerButtons = [
   { id: 'controlZones', code: 'CTL', label: '控制区', title: '陆地控制范围面（战线缓冲裁剪到陆地，仅供趋势浏览）', icon: <AimOutlined /> },
   { id: 'tracks', code: 'TRK', label: '部队轨迹', title: '部队运动方向与轨迹（快捷键 T）', icon: <NodeIndexOutlined /> },
   { id: 'unitLabels', code: 'LBL', label: '部队标签', title: '部队名称与兵力标签（快捷键 L）', icon: <FontSizeOutlined /> },
-  { id: 'strategic', code: 'STR', label: '战略设施', title: '主要城市、铁路、机场与工厂（快捷键 S）', icon: <BankOutlined /> },
+  { id: 'strategic', code: 'STR', label: '战略设施', title: '主要城市、铁路、机场、工厂与港口（快捷键 S）', icon: <BankOutlined /> },
   { id: 'operationArrows', code: 'ARR', label: '行动箭头', title: '进攻行动箭头、光点与行动标注（快捷键 A）', icon: <SendOutlined /> },
   { id: 'events', code: 'EVT', label: '事件标记', title: '历史事件标记（快捷键 E）', icon: <EyeOutlined /> },
   { id: 'zones', code: 'ZON', label: '战区范围', title: '战区关联范围示意', icon: <GlobalOutlined /> },
   { id: 'borders', code: 'BRD', label: '历史国界', title: '当年主权国界与历史国名；斜线为国家级占领示意（快捷键 B）', icon: <BorderOutlined /> },
+  { id: 'admin', code: 'ADM', label: '行政区划', title: '一级行政区界线（Natural Earth 现代参照，非历史边界；缩进到区域尺度后显示）', icon: <PartitionOutlined /> },
   { id: 'graticule', code: 'GRT', label: '经纬网', title: '经纬网', icon: <CompassOutlined /> },
   { id: 'highResolution', code: 'IMG', label: '高清影像', title: '高清地表影像', icon: <PictureOutlined /> }
 ];
-const presets = [
-  { label: '政治态势', value: 'political' },
-  { label: '军事战线', value: 'military' },
-  { label: '情报决策', value: 'intel' },
-  { label: '平民代价', value: 'civilian' }
-];
-
 export function GlobeBackdrop() {
   return (
     <>
       <div id="cesiumContainer" aria-label="可交互三维地球" />
-      <div className="map-fog" aria-hidden="true" />
       <div className="map-vignette" />
       <div className="map-grid" />
     </>
   );
 }
 
-export default function MapView({ locationName, locationCoords, currentMonth, mapStatus, layers, onToggleLayer, preset, onPreset, fillMode = 'neutral', onFillMode, onReturnHome, onRetry, errors = [], inspection, onDismissInspection, monthSummary }) {
+export default function MapView({ locationName, locationCoords, currentMonth, mapStatus, layers, onToggleLayer, fillMode = 'faction', onFillMode, onReturnHome, onRetry, errors = [], inspection, onDismissInspection, monthSummary }) {
   const [hudHidden, setHudHidden] = useState(false);
   const mapFailed = /失败|不可用|超时/.test(mapStatus);
   const noData = /暂缺/.test(mapStatus);
-  const presetOptions = preset === 'custom' ? [...presets, { label: '自定义', value: 'custom' }] : presets;
   const activeLayers = layerButtons.filter(button => layers[button.id]).length;
 
   // 地图上有大量会挡住视野的 HUD 与标注：H 收起 HUD，
@@ -114,11 +106,10 @@ export default function MapView({ locationName, locationCoords, currentMonth, ma
         </div>
 
         <div className="hud-mode">
-          <span className="hud-mode-label">VIEW MODE / 视图</span>
-          <Segmented className="map-preset-switcher" size="small" value={preset} options={presetOptions} onChange={onPreset} />
-          {layers.borders && !noData && <Segmented className="map-fill-switcher" size="small" value={fillMode} onChange={onFillMode}
-            options={[{ value: 'neutral', label: '中性底图' }, { value: 'faction', label: '阵营着色' }]}
-            title="国家填色只表达政府阵营；占领关系由斜线单独表示" />}
+          <span className="hud-mode-label">MAP MODE / 地图着色</span>
+          {!noData && <Segmented className="map-fill-switcher" size="small" value={fillMode} onChange={onFillMode}
+            options={[{ value: 'faction', label: '政治地图' }, { value: 'neutral', label: '地形地图' }]}
+            title="政治地图按阵营着色；地形地图只保留陆地与地貌，不表达政治立场" />}
         </div>
 
         <div className="map-controls">
@@ -169,64 +160,41 @@ export default function MapView({ locationName, locationCoords, currentMonth, ma
 
         <div className="hud-bottom">
           <div className="map-scale" title="比例尺随相机高度实时估算；斜视和地球曲率会带来透视误差"><span id="mapScaleBar" /><b id="mapScaleLabel">—</b></div>
-          <div className="map-legend" data-preset={preset}>
+          <div className="map-legend" data-fill={fillMode}>
             <header className="legend-head"><span>SIGNAL KEY / 图例</span><b>{activeLayers} 层激活</b></header>
             <div className="legend-body">
               {noData && <span><i className="legend-faction neutral" />该月无主权国界资料</span>}
-              {!noData && preset === 'political' && <>
+              {!noData && layers.borders && <>
                 <span><i className="legend-border" />主权国界</span>
-                <span title="斜线表示占领方，按国家整体示意，不表示精确控制线"><i className="legend-occupation" />占领/兼并（国家级示意）</span>
+                <span title="斜线表示占领方，按国家整体示意，不表示精确控制线"><i className="legend-occupation" />占领/兼并</span>
                 {fillMode === 'faction' && <span title="双色圆点表示该国在本月切换阵营"><i className="legend-switch" />本月阵营变更</span>}
-                {fillMode === 'faction'
-                  ? Object.entries(atlasFactionMeta).map(([code, meta]) => <span key={code}><i className={'legend-faction ' + code} />{meta.label}</span>)
-                  : <span><i className="legend-faction neutral" />中性陆地底色</span>}
               </>}
-              {!noData && preset === 'military' && <>
+              {layers.admin && <span title="一级行政区界线为现代参照数据，不随历史年份变化，不代表 1937–1945 年的实际行政区划"><i className="legend-admin" />行政区划参照</span>}
+              {!noData && (fillMode === 'faction'
+                ? Object.entries(atlasFactionMeta).map(([code, meta]) => <span key={code}><i className={'legend-faction ' + code} />{meta.label}</span>)
+                : <span><i className="legend-faction neutral" />中性陆地底色</span>)}
+              {layers.events && <>
                 <span><i className="legend-dot red" />战事节点</span>
-                <span><i className="orbit-line-solid" />人工战线</span>
-                <span><i className="orbit-line-dash" />插值战线</span>
-                <span><i className="orbit-control-band" />战线缓冲估算</span>
-                <span><i className="orbit-change-area" />近期变化区域</span>
-                {layers.controlZones && <span><i className="orbit-control-zone" />陆地控制范围</span>}
-                {layers.tracks && <span><i className="orbit-line-track" />部队运动方向</span>}
-                {layers.unitLabels && <span><i className="orbit-label-swatch" />部队名称</span>}
-                {layers.strategic && <>
-                  <span><i className="orbit-site-city" />主要城市</span>
-                  <span><i className="orbit-site-rail" />铁路示意</span>
-                  <span><i className="orbit-site-air" />机场</span>
-                  <span><i className="orbit-site-factory" />工厂</span>
-                  {layers.operationArrows && <span><i className="orbit-site-arrow" />行动箭头</span>}
-                </>}
-              </>}
-              {!noData && preset === 'intel' && <>
-                <span><i className="legend-dot violet" />情报研判事件</span>
-                <span><i className="legend-dot amber" />政治与外交节点</span>
-                <span><i className="orbit-zone-swatch" />战区关联范围</span>
-              </>}
-              {!noData && preset === 'civilian' && <>
-                <span><i className="legend-dot cyan" />社会影响事件</span>
-                <span><i className="legend-dot red" />战事与空袭</span>
-                <span><i className="legend-civilian" />平民代价档案</span>
-              </>}
-              {!noData && preset === 'custom' && <>
-                <span><i className="legend-dot red" />战事节点</span>
-                <span><i className="legend-dot amber" />外交与控制</span>
+                <span><i className="legend-dot amber" />政治与外交</span>
                 <span><i className="legend-dot cyan" />社会影响</span>
                 <span><i className="legend-dot violet" />情报研判</span>
-                {layers.borders && <span><i className="legend-border" />陆地国界</span>}
-                {layers.borders && <span><i className="legend-occupation" />占领/兼并</span>}
-                {layers.frontlines && <><span><i className="orbit-line-solid" />人工战线</span><span><i className="orbit-line-dash" />插值战线</span><span><i className="orbit-control-band" />战线缓冲估算</span><span><i className="orbit-change-area" />近期变化区域</span></>}
-                {layers.controlZones && <span><i className="orbit-control-zone" />陆地控制范围</span>}
-                {layers.tracks && <span><i className="orbit-line-track" />部队运动方向</span>}
-                {layers.unitLabels && <span><i className="orbit-label-swatch" />部队名称</span>}
-                {layers.strategic && <>
-                  <span><i className="orbit-site-city" />主要城市</span>
-                  <span><i className="orbit-site-rail" />铁路示意</span>
-                  <span><i className="orbit-site-air" />机场</span>
-                  <span><i className="orbit-site-factory" />工厂</span>
-                  {layers.operationArrows && <span><i className="orbit-site-arrow" />行动箭头</span>}
-                </>}
               </>}
+              {layers.frontlines && <>
+                <span><i className="orbit-line-solid" />人工战线</span>
+                <span><i className="orbit-line-dash" />插值战线</span>
+                {layers.controlZones && <span><i className="orbit-control-zone" />陆地控制范围</span>}
+              </>}
+              {layers.tracks && <span><i className="orbit-line-track" />部队运动方向</span>}
+              {layers.unitLabels && <span><i className="orbit-label-swatch" />部队名称</span>}
+              {layers.strategic && <>
+                <span><i className="orbit-site-city" />主要城市</span>
+                <span><i className="orbit-site-rail" />铁路示意</span>
+                <span><i className="orbit-site-air" />机场</span>
+                <span><i className="orbit-site-factory" />工厂</span>
+                <span><i className="orbit-site-port" />港口</span>
+              </>}
+              {layers.operationArrows && <span><i className="orbit-site-arrow" />行动箭头</span>}
+              {layers.zones && <span><i className="orbit-zone-swatch" />战区关联范围</span>}
             </div>
           </div>
           <div className={`map-attribution ${mapFailed ? 'map-status-error' : ''}`} id="mapStatus" role="status" aria-live="polite">
@@ -245,7 +213,7 @@ export default function MapView({ locationName, locationCoords, currentMonth, ma
             action={<Button size="small" onClick={onRetry}>重试</Button>}
           />
         )}
-        <div className="map-credit">国界按月显示主权边界；国家填色表示政府阵营或中性陆地，战线、占领斜线与控制范围均为历史示意 · 国界资料 <a href="https://icr.ethz.ch/data/cshapes/" target="_blank" rel="noreferrer">CShapes 2.0</a></div>
+        <div className="map-credit">国界按月显示主权边界；国家填色表示政府阵营或中性陆地，战线、占领斜线与控制范围均为历史示意；行政区划为现代参照，不代表 1937–1945 年的实际区划 · 国界资料 <a href="https://icr.ethz.ch/data/cshapes/" target="_blank" rel="noreferrer">CShapes 2.0</a></div>
       </section>
   );
 }

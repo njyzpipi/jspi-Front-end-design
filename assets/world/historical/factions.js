@@ -3,10 +3,10 @@
 // 阵营色需要在地形底图上直接可读：轴心用偏橙的砖红，盟军用明确的蓝，
 // 共产国际用更深的酒红，避免轴心与苏联在同一张图上混成一种红色。
 export const atlasFactionMeta = {
-  axis: { label: '轴心国', color: '#c25a41' },
-  allies: { label: '盟军', color: '#3f7fb5' },
-  comintern: { label: '共产国际', color: '#a1304a' },
-  neutral: { label: '中立', color: '#938b78' },
+  axis: { label: '轴心国', color: '#b25e4e' },
+  allies: { label: '盟军', color: '#5d82a8' },
+  comintern: { label: '共产国际', color: '#8f4e5e' },
+  neutral: { label: '中立', color: '#a39880' },
 };
 
 // [开始日期, 结束日期, 阵营]。日期为 YYYYMMDD，闭区间。

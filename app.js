@@ -6,7 +6,7 @@ import { chineseHistoricalNames } from './src/data/historicalNames.js';
 import { averageFrontlineShift, crossesDateLine, frontlinePointDistance, interpolateFrontline, offsetFrontline, resampleFrontline } from './src/map/frontlineGeometry.js';
 import { interpolateLine, matchBorderLines, resampleLine } from './src/map/borderGeometry.js';
 import { zonesForMonth } from './src/map/controlZones.js';
-import { AIRFIELD_LABELS, arrowMidpoint, controlAt, operationLabel, visibleStrategic } from './src/map/strategicSites.js';
+import { AIRFIELD_LABELS, PORT_LABELS, arrowMidpoint, controlAt, operationLabel, visibleStrategic } from './src/map/strategicSites.js';
 import { nextSnapshotDate, playbackInterval, transitionDuration } from './src/map/playbackTiming.js';
 
 // React supplies the shared report records before Cesium creates its entities.
@@ -22,13 +22,14 @@ const replayEntities = [];
 // 情报卷宗的设施与来源站单独存放，关闭工作台时整体移除，不影响战线与事件实体。
 const intelEntities = [];
 const entities = new Map();
-const layerState = {frontlines:true,tracks:false,unitLabels:true,events:true,zones:false,controlZones:false,strategic:false,operationArrows:true,borders:true,graticule:false,highResolution:true};
+const layerState = {frontlines:true,tracks:true,unitLabels:true,events:true,zones:false,controlZones:false,strategic:true,operationArrows:true,borders:true,admin:true,graticule:false,highResolution:true};
 // 地球背面的点、标签和光点不应透过球体出现。这里为带位置的实体维护一个
 // “本来是否该显示”的状态，相机移动时再用椭球遮挡体统一剔除背面实体。
 const horizonTracked = new Set();
 const entityIntendedShow = new WeakMap();
 let horizonOccluder = null;
 const horizonLastCamera = new Cesium.Cartesian3();
+let horizonLastCheck = 0;
 function isOnNearSide(entity) {
   if (!horizonOccluder || !entity.position) return true;
   let position;
@@ -49,7 +50,12 @@ function setShown(entity, show) {
 function updateHorizonCulling(force = false) {
   if (!viewer) return;
   const camera = viewer.camera.positionWC;
+  // 相机连续旋转时 postRender 每帧都会调用这里。把背面判断限制在约 8 Hz，
+  // 既不会让地球背后的点长时间泄漏到正面，也不会在每次交互时遍历所有实体。
+  const now = performance.now();
+  if (!force && now - horizonLastCheck < 120) return;
   if (!force && Cesium.Cartesian3.distance(camera, horizonLastCamera) < 20000) return;
+  horizonLastCheck = now;
   Cesium.Cartesian3.clone(camera, horizonLastCamera);
   horizonOccluder = new Cesium.EllipsoidalOccluder(Cesium.Ellipsoid.WGS84, camera);
   let changed = false;
@@ -84,7 +90,7 @@ let historicalBorderLines=[];
 // 相同的标识直接复用现有矢量折线，避免每次换月都重建整批地面图元。
 let historicalBorderKey;
 // 纹理的视觉状态：同一组国界、阵营和占领关系可以复用上个月的贴图，
-// 避免播放时每个月都重新栅格化整张 4096×2048 画布。
+// 避免播放时每个月都重新栅格化整张 3072×1536 画布。
 let historicalFillKey;
 let historicalBorderDebug;
 let borderAnimation=null;
@@ -93,9 +99,10 @@ let borderAnimationEntities=[];
 let historicalBoundaryData;
 let historicalDataRequest;
 let historicalBuildSequence=0;
-// 月份回放会反复经过同一截面；缓存最近绘制的地图纹理，避免重复栅格化 4096×2048 画布。
+// 月份回放会反复经过同一截面；缓存最近绘制的地图纹理，避免重复栅格化 3072×1536 画布。
 const historicalTextureCache=new Map();
-const historicalTextureCacheLimit=8;
+// 每张 3072×1536 画布约占 19 MB；缓存太多会把显存吃满并引发纹理换入换出。
+const historicalTextureCacheLimit=4;
 let replayAnimationFrame=0;
 let frontlineAnimations=[];
 // 控制带是多边形，逐帧重建 hierarchy 会反复三角化，代价远高于折线。
@@ -146,21 +153,16 @@ function initGlobe(){
   return globeInitialization;
 }
 
-// 指挥舱画面质感：轻微泛光 + 冷色分级 + 边缘压暗。
-// 后处理只改变最终像素，不影响拾取、实体坐标或任何业务数据。
+// 画面质感：清晰优先。只保留 FXAA 与轻微边缘压暗，
+// 不再叠加泛光和全屏调色，避免后期处理把国界、文字和地形糊成一片。
 function setupSceneGrade(){
   const scene = viewer?.scene;
   if (!scene?.postProcessStages) return;
   try {
     if (scene.postProcessStages.fxaa) scene.postProcessStages.fxaa.enabled = true;
-    scene.skyAtmosphere.show = true;
-    scene.skyAtmosphere.hueShift = -0.03;
-    scene.skyAtmosphere.saturationShift = -0.04;
-    scene.skyAtmosphere.brightnessShift = -0.12;
-    scene.globe.showGroundAtmosphere = true;
-    scene.globe.atmosphereBrightnessShift = -0.04;
-    scene.globe.atmosphereSaturationShift = -0.03;
-    // 软件渲染和自动化环境关闭泛光，只保留单遍调色；真实 GPU 仍获得完整效果。
+    scene.skyAtmosphere.show = false;
+    scene.globe.showGroundAtmosphere = false;
+    // 软件渲染和自动化环境仍然记录标记，供播放分辨率与光点静态化使用。
     let softwareRenderer = Boolean(navigator.webdriver);
     try {
       const gl = scene.context?._gl;
@@ -171,45 +173,6 @@ function setupSceneGrade(){
       // 无法读取渲染器名称时按正常 GPU 处理。
     }
     softwareScene = softwareRenderer;
-    const bloom = softwareRenderer ? null : Cesium.PostProcessStageLibrary.createBloomStage();
-    if (bloom) {
-      bloom.enabled = true;
-      bloom.uniforms.glowOnly = false;
-      bloom.uniforms.contrast = 118;
-      bloom.uniforms.brightness = -0.46;
-      bloom.uniforms.delta = 0.9;
-      bloom.uniforms.sigma = 1.9;
-      bloom.uniforms.stepSize = 1.0;
-      scene.postProcessStages.add(bloom);
-    }
-    const grade = new Cesium.PostProcessStage({
-      name: 'orbit_command_grade',
-      uniforms: {
-        u_saturation: 1.08,
-        u_vignette: 0.14,
-        u_cool: 0.12
-      },
-      fragmentShader: `
-        uniform sampler2D colorTexture;
-        uniform float u_saturation;
-        uniform float u_vignette;
-        uniform float u_cool;
-        in vec2 v_textureCoordinates;
-        void main(void) {
-          vec4 color = texture(colorTexture, v_textureCoordinates);
-          float luma = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
-          vec3 graded = mix(vec3(luma), color.rgb, u_saturation);
-          graded *= 1.08;
-          graded *= vec3(1.0 - u_cool * 0.5, 1.0 - u_cool * 0.08, 1.0 + u_cool * 0.34);
-          vec2 offset = v_textureCoordinates - 0.5;
-          float vignette = smoothstep(0.82, 0.24, length(offset));
-          graded *= mix(1.0 - u_vignette, 1.0, vignette);
-          out_FragColor = vec4(graded, color.a);
-        }
-      `
-    });
-    grade.enabled = true;
-    if (!softwareRenderer) scene.postProcessStages.add(grade);
     scene.requestRender();
   } catch (error) {
     // 后处理失败时保留原始影像，地图本身仍可正常使用。
@@ -249,10 +212,11 @@ async function initGlobeOnce(){
   // 整体压暗、提高对比并降低饱和度，让地球像一张冷色军用底图，
   // 同时避免亮部过曝，使国界、战线和标签保持可读。
   const baseLayer=new Cesium.ImageryLayer(baseImagery);
-  baseLayer.brightness=.62;
-  baseLayer.contrast=1.26;
-  baseLayer.saturation=.32;
-  baseLayer.gamma=.9;
+  // 钢铁雄心式战略地图：地形要亮得起来、颜色分得开，文字和国界才不会糊。
+  baseLayer.brightness=.93;
+  baseLayer.contrast=1.16;
+  baseLayer.saturation=.66;
+  baseLayer.gamma=1;
   try{
     viewer = new Cesium.Viewer('cesiumContainer',{
       baseLayer,
@@ -261,6 +225,9 @@ async function initGlobeOnce(){
       navigationHelpButton:false,animation:false,timeline:false,fullscreenButton:false,
       infoBox:false,selectionIndicator:false,shouldAnimate:false,requestRenderMode:true,
       maximumRenderTimeChange:Number.POSITIVE_INFINITY,
+      // 4× MSAA 对国界折线帮助有限，却会让每帧多采样一倍以上；2× 配合 FXAA
+      // 已能保持线条干净，也显著降低集显和软件渲染的填充压力。
+      msaaSamples:2,
       scene3DOnly:true,useBrowserRecommendedResolution:false
     });
   }catch(error){
@@ -272,19 +239,20 @@ async function initGlobeOnce(){
   window.__ORBIT_VIEWER__=viewer;
   // 统一设置地球外观、相机范围和交互惯性。
   viewer.scene.globe.enableLighting=false;
-  viewer.scene.globe.maximumScreenSpaceError=2;
-  viewer.scene.globe.tileCacheSize=1200;
-  viewer.resolutionScale=1;
+  viewer.scene.globe.maximumScreenSpaceError=1.6;
+  // 1200 会让相机移动时缓存大量不再需要的瓦片；800 足够覆盖回看路径，
+  // 也能明显降低显存与纹理上传压力。
+  viewer.scene.globe.tileCacheSize=800;
+  viewer.resolutionScale=baseResolutionScale();
   viewer.scene.moon.show=false;
-  viewer.scene.globe.baseColor=Cesium.Color.fromCssColorString('#0a1724');
+  viewer.scene.globe.baseColor=Cesium.Color.fromCssColorString('#173047');
   viewer.scene.globe.showGroundAtmosphere=false;
   viewer.scene.skyAtmosphere.show=false;
   if(viewer.scene.skyBox)viewer.scene.skyBox.show=false;
-  // 战争迷雾：更浓的地球边缘雾化把远景压进灰蓝色调，近景仍保留地表细节。
-  viewer.scene.fog.enabled=true;
-  viewer.scene.fog.density=0.00018;
-  viewer.scene.fog.minimumBrightness=0.02;
-  viewer.scene.backgroundColor=Cesium.Color.fromCssColorString('#111923');
+  // 清晰的战略地图不再使用全屏雾化：雾会把国界、标签和地形一起糊掉。
+  // 深度感改由海面底色、边缘压暗和地表明暗关系提供。
+  viewer.scene.fog.enabled=false;
+  viewer.scene.backgroundColor=Cesium.Color.fromCssColorString('#070c12');
   viewer.scene.screenSpaceCameraController.minimumZoomDistance=1800;
   viewer.scene.screenSpaceCameraController.maximumZoomDistance=29000000;
   viewer.scene.screenSpaceCameraController.inertiaZoom=.35;
@@ -294,10 +262,10 @@ async function initGlobeOnce(){
   setupSceneGrade();
   // NASA 影像覆盖全球中近景。瓦片缺失时 Cesium 仍可显示下面的 8K 底图。
   highResolutionLayer=new Cesium.ImageryLayer(highResolutionProvider);
-  highResolutionLayer.brightness=.60;
-  highResolutionLayer.contrast=1.34;
-  highResolutionLayer.saturation=.32;
-  highResolutionLayer.gamma=.92;
+  highResolutionLayer.brightness=.93;
+  highResolutionLayer.contrast=1.18;
+  highResolutionLayer.saturation=.68;
+  highResolutionLayer.gamma=1;
   viewer.imageryLayers.add(highResolutionLayer);
   highResolutionLayer.show=layerState.highResolution;
   let imageryErrors=0;
@@ -317,11 +285,11 @@ async function initGlobeOnce(){
     credit:'Esri · World Imagery'
   });
   closeUpImageryLayer=new Cesium.ImageryLayer(closeUpProvider);
-  closeUpImageryLayer.alpha=.54;
-  closeUpImageryLayer.brightness=.58;
-  closeUpImageryLayer.contrast=1.3;
-  closeUpImageryLayer.saturation=.3;
-  closeUpImageryLayer.gamma=.9;
+  closeUpImageryLayer.alpha=.72;
+  closeUpImageryLayer.brightness=.87;
+  closeUpImageryLayer.contrast=1.2;
+  closeUpImageryLayer.saturation=.6;
+  closeUpImageryLayer.gamma=.98;
   closeUpImageryLayer.show=false;
   viewer.imageryLayers.add(closeUpImageryLayer);
   closeUpProvider.errorEvent.addEventListener(error=>{
@@ -336,6 +304,7 @@ async function initGlobeOnce(){
   viewer.camera.changed.addEventListener(updateCloseUpImagery);
   viewer.camera.changed.addEventListener(updateScaleBar);
   viewer.scene.postRender.addEventListener(updateCountryNameLabels);
+  viewer.scene.postRender.addEventListener(updateAdminBoundaryVisibility);
   viewer.scene.postRender.addEventListener(() => updateHorizonCulling());
   viewer.scene.postRender.addEventListener(flushPendingExport);
   updateScaleBar();
@@ -610,10 +579,10 @@ class CanvasImageryProvider {
   }
   requestImage(){return Promise.resolve(this._canvas);}
 }
-// 播放时降低纹理分辨率：4096×2048 的全量绘制会超过一个月的播放间隔。
-// 1024 宽足够覆盖全球视角，暂停后再恢复到 2048 宽的高清纹理。
+// 播放时降低纹理分辨率：3072×1536 的全量绘制会超过一个月的播放间隔。
+// 1024 宽足够覆盖全球视角，暂停后恢复到 3072 宽的高清纹理。
 function historicalTextureWidth(){
-  return playbackState.playing?1024:2048;
+  return playbackState.playing?1024:3072;
 }
 // 同一国界形状、阵营和占领关系生成同一张贴图，主线程和预生成共用这个签名。
 function historicalFillSignature(features,date,snapshotIndex,changeIds,fillMode,width){
@@ -661,24 +630,77 @@ function prewarmHistoricalTexture(data,snapshotDate){
 // 陆地国界使用矢量折线绘制，而不是把国界烘死在月度纹理里。
 // 相邻月份完全相同的线段保留为静态几何，发生变化的线段逐帧插值，
 // 兼并后消失的旧国界则淡出；这样播放时国界是连续移动的，而不是整月跳换。
+// 国界只保留一条干净的象牙色细线。之前加过深色衬线，近景会像一圈
+// 黑边，和底图、国名叠在一起显脏；单线加高透明度反而更清楚。
+const BORDER_COLOR=Cesium.Color.fromCssColorString('#f0e3c7').withAlpha(.9);
 function createBorderPrimitive(lines){
   if(!viewer||!lines.length)return null;
-  // 影像压暗后，接近黑色的国界会消失在底图里；改用冷灰蓝细线，
-  // 在暗色地表上保持可读，同时不抢战线和部队标注的视觉层级。
-  const color=Cesium.Color.fromCssColorString('#b4c3ce').withAlpha(.58);
   // 一个 PolylineCollection 批量承载全部静态国界，创建和上传都比
   // 每条线一个 GeometryInstance 的地面图元轻得多。
   const primitive=new Cesium.PolylineCollection();
   for(const line of lines){
     primitive.add({
       positions:borderCartesians(line),
-      width:1.3,
-      material:Cesium.Material.fromType('Color',{color}),
+      width:1.5,
+      material:Cesium.Material.fromType('Color',{color:BORDER_COLOR}),
     });
   }
   primitive.show=layerState.borders;
   viewer.scene.primitives.add(primitive);
   return primitive;
+}
+// 行政区划参照层：Natural Earth 1:10m 一级行政区界线。
+// 这份公开数据只有现代边界，不能冒充 1937–1945 年的真实行政区划；
+// 因此单独成层、在缩进到区域尺度后才显示，并在图例中标注“现代参照”。
+// 线条用很淡的墨色虚线，压在国名和国界之下，只提供地理纹理。
+const ADMIN_HEIGHT=100;
+const ADMIN_VISIBLE_HEIGHT=5600000;
+let adminBoundaryPrimitive=null;
+let adminBoundaryLineCount=0;
+let adminBoundaryLoad=null;
+function updateAdminBoundaryVisibility(){
+  if(!adminBoundaryPrimitive||!viewer)return;
+  const show=layerState.admin!==false&&viewer.camera.positionCartographic.height<ADMIN_VISIBLE_HEIGHT;
+  if(adminBoundaryPrimitive.show!==show){
+    adminBoundaryPrimitive.show=show;
+    viewer.scene.requestRender();
+  }
+}
+async function loadAdminBoundaries(){
+  if(!viewer||adminBoundaryPrimitive||adminBoundaryLoad)return adminBoundaryLoad;
+  adminBoundaryLoad=(async()=>{
+    try{
+      const response=await fetch('./assets/world/historical/admin1-lines.json');
+      if(!response.ok)throw new Error('HTTP '+response.status);
+      const data=await response.json();
+      if(!viewer)return;
+      const primitive=new Cesium.PolylineCollection();
+      // 同一份材质被所有虚线共用，避免为几千条线各建一个 Material。
+      const material=Cesium.Material.fromType('PolylineDash',{
+        color:Cesium.Color.fromCssColorString('#16120e').withAlpha(.26),
+        dashLength:11,
+        dashPattern:0b1111000011110000,
+      });
+      for(const line of data.lines??[]){
+        if(line.length<4)continue;
+        primitive.add({
+          positions:borderCartesians(line,ADMIN_HEIGHT),
+          width:.65,
+          material,
+        });
+      }
+      adminBoundaryLineCount=(data.lines??[]).length;
+      primitive.show=false;
+      viewer.scene.primitives.add(primitive);
+      adminBoundaryPrimitive=primitive;
+      updateAdminBoundaryVisibility();
+      viewer.scene.requestRender();
+    }catch(error){
+      console.warn('行政区划参照数据加载失败',error);
+      adminBoundaryLoad=null;
+    }
+  })();
+  return adminBoundaryLoad;
 }
 function clearStaticBorderPrimitives(){
   historicalBoundaryLayers.filter(liveBoundaryLayer).forEach(removeBoundaryPrimitive);
@@ -716,10 +738,10 @@ function addAnimatedBorder(sampledLine,alpha,positions){
     properties:{borderAnimation:true},
     polyline:{
       positions:positions??borderCartesians(sampledLine),
-      width:1.3,
+      width:1.5,
       clampToGround:false,
       material:new Cesium.ColorMaterialProperty(new Cesium.CallbackProperty(
-        ()=>Cesium.Color.fromCssColorString('#b4c3ce').withAlpha(Math.max(0,Math.min(.58,alpha()))),false))
+        ()=>BORDER_COLOR.withAlpha(Math.max(0,Math.min(.92,alpha()))),false))
     }
   });
   entity.show=layerState.borders;
@@ -1050,7 +1072,7 @@ const countryLabelRules=[
   {farthest:23500000, preferred:.34, minimum:.25, growth:.21, minimumGrowth:.14, padding:5},
   {farthest:5400000, preferred:.23, minimum:.18, growth:.15, minimumGrowth:.10, padding:7},
 ];
-const countryLabelSize=.92;
+const countryLabelSize=.85;
 let labelViewportNodes;
 let labelViewportCache;
 let labelViewportDirty=true;
@@ -1154,9 +1176,11 @@ function placeCountryLabel(label,scene,camera,viewport,bounds,height,zoom){
     const span=Math.hypot(dx,dy)*width/step;
     const scale=Math.min(desired,span*.92/(image.width-12))*countryLabelSize;
     if(scale<minimum)continue;
-    const rotation=dx<0?Math.atan2(dy,-dx):Math.atan2(-dy,dx);
-    const cosine=Math.abs(Math.cos(rotation));
-    const sine=Math.abs(Math.sin(rotation));
+    // 国名保持水平：跟着国土方向旋转虽然省空间，但文字会显得歪斜，
+    // 短国名尤其像被拉斜了。水平摆放更接近战史地图的阅读习惯。
+    const rotation=0;
+    const cosine=1;
+    const sine=0;
     const halfWidth=((image.width-8)*cosine+46*sine)/2;
     const halfHeight=(46*cosine+(image.width-8)*sine)/2;
     for(const size of [scale,minimum]){
@@ -1203,8 +1227,10 @@ async function addReports(){
       position: Cesium.Cartesian3.fromDegrees(...report.coords),
       properties: { reportId: report.id },
       point: { pixelSize: report.featured ? 9 : 6, color, outlineColor: Cesium.Color.BLACK, outlineWidth: 1 },
-      label: { text: report.city, show: false, font: '12px Microsoft YaHei', fillColor: Cesium.Color.WHITE,
-        outlineColor: Cesium.Color.BLACK, outlineWidth: 3, style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+      label: { text: report.city, show: false, font: '600 11px "Microsoft YaHei", sans-serif',
+        fillColor: Cesium.Color.fromCssColorString('#f3ead6'),
+        outlineColor: Cesium.Color.fromCssColorString('#12100d').withAlpha(0.7),
+        outlineWidth: 1, style: Cesium.LabelStyle.FILL_AND_OUTLINE,
         pixelOffset: new Cesium.Cartesian2(0, -13) }
     });
     entities.set(report.id, entity);
@@ -1215,7 +1241,9 @@ async function addReports(){
 function updateReportMarkers(){
   if (!markers) return;
   const detail = viewer.camera.positionCartographic.height < 3900000;
-  markers.clustering.enabled = !detail;
+  // 每月实际显示的事件只有几十条，逐帧聚合反而比直接画点更贵。
+  // 关闭 Cesium 聚类后，事件点保持稳定，也少了一次每帧的空间索引维护。
+  markers.clustering.enabled = false;
   markerDetail = detail;
   for (const [id, entity] of entities) {
     setShown(entity, layerState.events && visibleReports.has(id) && selectedMapReport !== id);
@@ -1264,8 +1292,10 @@ function highlightReport(report){
     position: Cesium.Cartesian3.fromDegrees(...report.coords),
     properties: { reportId: report.id },
     point: { pixelSize: 16, color: color.withAlpha(.25), outlineColor: color, outlineWidth: 2 },
-    label: { text: report.city, font: '13px Microsoft YaHei', fillColor: Cesium.Color.WHITE,
-      outlineColor: Cesium.Color.BLACK, outlineWidth: 3, style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+    label: { text: report.city, font: '600 12px "Microsoft YaHei", sans-serif',
+      fillColor: Cesium.Color.fromCssColorString('#f6eeda'),
+      outlineColor: Cesium.Color.fromCssColorString('#12100d').withAlpha(0.72),
+      outlineWidth: 1, style: Cesium.LabelStyle.FILL_AND_OUTLINE,
       pixelOffset: new Cesium.Cartesian2(0, -17) }
   });
 }
@@ -1278,6 +1308,8 @@ function setLayers(){
   });
   historicalBoundaryLayers.filter(liveBoundaryLayer).forEach(layer=>{layer.show=layerState.borders;});
   borderAnimationEntities.forEach(entity=>{entity.show=layerState.borders;});
+  if(layerState.admin)void loadAdminBoundaries();
+  updateAdminBoundaryVisibility();
   historicalFactionMarkers.forEach(entity=>setShown(entity,layerState.borders&&atlasFillMode==='faction'));
   if(historicalNames)historicalNames.show=layerState.borders;
   if(historicalTint)historicalTint.show=layerState.borders;
@@ -1321,6 +1353,29 @@ const strategicFacilitySlots = [];
 const strategicOperationSlots = [];
 let strategicMonth = '';
 let strategicFaction = '';
+// 机场、工厂和港口不再用圆点加文字前缀，而是画成可直接辨认的示意图标：
+// 深色圆底 + 阵营色外环，内部是飞机、厂房或锚。图标按“类型 + 阵营色”缓存，
+// 换月或换阵营时只切换 billboard.image，不重复生成 SVG。
+const strategicIconCache = new Map();
+const STRATEGIC_ICON_GLYPHS = {
+  airfield: '<path d="M32 9.5c2.2 0 3.4 2.3 3.4 5.3v9.5l16.3 8.4v4.6l-16.3-4.2v9.6l5.5 5v3.9L32 49.2l-8.9 2.4v-3.9l5.5-5v-9.6l-16.3 4.2v-4.6l16.3-8.4v-9.5c0-3 1.2-5.3 3.4-5.3z" fill="#ffd27a"/>',
+  factory: '<path d="M12.5 47.5V31.2l9 5v-5l9 5v-5l8.5 4.7V18.4h6.5v29.1z" fill="#ffa878"/><rect x="18" y="39" width="4.2" height="4.2" rx=".7" fill="#08151f"/><rect x="27.2" y="39" width="4.2" height="4.2" rx=".7" fill="#08151f"/><rect x="36.4" y="39" width="4.2" height="4.2" rx=".7" fill="#08151f"/><rect x="41.8" y="11.5" width="4.8" height="10" rx="1" fill="#ffa878"/>',
+  port: '<g fill="none" stroke="#93ddff" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="15.5" r="4.2"/><path d="M32 21.5v23"/><path d="M22.5 28.5h19"/><path d="M14.5 36c0 9.2 7.8 15.3 17.5 15.3S49.5 45.2 49.5 36"/><path d="M14.5 36l6.3 6.6M49.5 36l-6.3 6.6"/></g>'
+};
+function strategicFacilityIcon(kind, faction) {
+  const ring = factionCssColor(faction);
+  const key = kind + ':' + ring;
+  const cached = strategicIconCache.get(key);
+  if (cached) return cached;
+  const glyph = STRATEGIC_ICON_GLYPHS[kind] ?? STRATEGIC_ICON_GLYPHS.factory;
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'
+    + '<circle cx="32" cy="32" r="27" fill="#08151f" fill-opacity=".96" stroke="' + ring + '" stroke-width="3.4"/>'
+    + '<circle cx="32" cy="32" r="30.5" fill="none" stroke="' + ring + '" stroke-opacity=".35" stroke-width="1.6"/>'
+    + glyph + '</svg>';
+  const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  strategicIconCache.set(key, url);
+  return url;
+}
 // 行动箭头上的移动光点和本月易手城市的脉冲环，只在战略层开启时播放。
 let strategicPulseFrame = 0;
 let strategicPulseLast = 0;
@@ -1744,6 +1799,9 @@ function startStrategicPulses() {
       return;
     }
     if (document.hidden || now - strategicPulseLast < 80) return;
+    // 月份回放时国界、战线和部队动画已经占满渲染预算，装饰性光点暂停推进；
+    // 播放结束后自动恢复，不需要重新启动循环。
+    if (playbackState.playing) return;
     // 全球视角下箭头和城市标签都不可见，暂停逐帧更新，保留交互时的按需重绘。
     if (viewer.camera.positionCartographic.height > 14000000) return;
     strategicPulseLast = now;
@@ -1831,14 +1889,14 @@ function buildStrategicScene(data) {
       },
       label: {
         text: (tier === 0 ? '★ ' : tier === 1 ? '◆ ' : '◇ ') + site.nameZh,
-        font: (tier === 0 ? '600 13px' : tier === 1 ? '600 12px' : '11px') + ' "Microsoft YaHei", sans-serif',
-        fillColor: Cesium.Color.fromCssColorString('#f4f8ff'),
-        outlineColor: Cesium.Color.fromCssColorString('#050b12'),
-        outlineWidth: 3,
+        // 城市名与国名使用同一套风格：奶油白无衬线，只留 1 px 深色描边。
+        // 原来的 3 px 黑描边加不透明底牌，在缩小时会变成一圈发糊的黑边。
+        font: (tier === 0 ? '600 12px' : tier === 1 ? '600 11px' : '11px') + ' "Microsoft YaHei", sans-serif',
+        fillColor: Cesium.Color.fromCssColorString('#f3ead6'),
+        outlineColor: Cesium.Color.fromCssColorString('#12100d').withAlpha(0.72),
+        outlineWidth: 1,
         style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-        showBackground: tier === 0,
-        backgroundColor: Cesium.Color.fromCssColorString('#071421').withAlpha(0.5),
-        backgroundPadding: new Cesium.Cartesian2(5, 2),
+        showBackground: false,
         horizontalOrigin: Cesium.HorizontalOrigin.LEFT,
         verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
         pixelOffset: new Cesium.Cartesian2(9, -5),
@@ -1868,9 +1926,9 @@ function buildStrategicScene(data) {
         label: {
           text: '约 ' + formatTroops(site.population),
           font: '10px "Microsoft YaHei", sans-serif',
-          fillColor: Cesium.Color.fromCssColorString('#b9cede'),
-          outlineColor: Cesium.Color.fromCssColorString('#050b12'),
-          outlineWidth: 2,
+          fillColor: Cesium.Color.fromCssColorString('#d8c9ac'),
+          outlineColor: Cesium.Color.fromCssColorString('#12100d').withAlpha(0.6),
+          outlineWidth: 1,
           style: Cesium.LabelStyle.FILL_AND_OUTLINE,
           horizontalOrigin: Cesium.HorizontalOrigin.LEFT,
           verticalOrigin: Cesium.VerticalOrigin.TOP,
@@ -1909,7 +1967,19 @@ function buildStrategicScene(data) {
         distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 15000000)
       }
     });
-    const middle = line.points[Math.floor(line.points.length / 2)];
+    // 铁路名标在线段中点，而不是节点上；节点通常正好是城市，
+    // 两个标签叠在一起会互相遮挡。取最长一段的中点，标在开阔地带上。
+    let middle = line.points[0];
+    let longest = -1;
+    for (let index = 1; index < line.points.length; index++) {
+      const [startX, startY] = line.points[index - 1];
+      const [endX, endY] = line.points[index];
+      const length = (endX - startX) ** 2 + (endY - startY) ** 2;
+      if (length > longest) {
+        longest = length;
+        middle = [(startX + endX) / 2, (startY + endY) / 2];
+      }
+    }
     const labelEntity = addStrategicEntity({
       name: line.nameZh + ' · 标注',
       position: Cesium.Cartesian3.fromDegrees(middle[0], middle[1], SURFACE_LINE_HEIGHT),
@@ -1917,15 +1987,14 @@ function buildStrategicScene(data) {
       label: {
         text: line.nameZh,
         font: '10px "Microsoft YaHei", sans-serif',
-        fillColor: Cesium.Color.fromCssColorString('#e2d4a6'),
-        outlineColor: Cesium.Color.fromCssColorString('#050b12'),
-        outlineWidth: 2,
+        fillColor: Cesium.Color.fromCssColorString('#e7dcc1'),
+        outlineColor: Cesium.Color.fromCssColorString('#12100d').withAlpha(0.62),
+        outlineWidth: 1,
         style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-        showBackground: true,
-        backgroundColor: Cesium.Color.fromCssColorString('#071421').withAlpha(0.52),
-        backgroundPadding: new Cesium.Cartesian2(4, 1),
+        showBackground: false,
         horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
         verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+        pixelOffset: new Cesium.Cartesian2(0, -8),
         disableDepthTestDistance: Number.POSITIVE_INFINITY,
         distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 2200000)
       }
@@ -1934,7 +2003,6 @@ function buildStrategicScene(data) {
   }
 
   for (const site of data.airfields ?? []) {
-    const color = Cesium.Color.fromCssColorString('#e2b45c');
     const inspection = makeStrategicInspection(
       site.nameZh,
       '',
@@ -1950,29 +2018,35 @@ function buildStrategicScene(data) {
       name: site.nameZh,
       position: Cesium.Cartesian3.fromDegrees(site.coords[0], site.coords[1], SURFACE_LINE_HEIGHT),
       properties: { inspection },
-      point: {
-        pixelSize: 7,
-        color,
-        outlineColor: factionColor(site.faction).withAlpha(0.9),
-        outlineWidth: 2,
-        disableDepthTestDistance: Number.POSITIVE_INFINITY
+      billboard: {
+        image: strategicFacilityIcon('airfield', site.faction),
+        width: 31,
+        height: 31,
+        horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
+        verticalOrigin: Cesium.VerticalOrigin.CENTER,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+        scaleByDistance: new Cesium.NearFarScalar(260000, 1.16, 3200000, 0.62),
+        distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 3200000)
       },
       label: {
-        text: '✈ ' + site.nameZh,
+        text: site.nameZh,
         font: '11px "Microsoft YaHei", sans-serif',
-        fillColor: Cesium.Color.fromCssColorString('#f0d79b'),
-        outlineColor: Cesium.Color.fromCssColorString('#050b12'),
-        outlineWidth: 2,
+        fillColor: Cesium.Color.fromCssColorString('#f4d79b'),
+        outlineColor: Cesium.Color.fromCssColorString('#12100d').withAlpha(0.65),
+        outlineWidth: 1,
         style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+        showBackground: true,
+        backgroundColor: Cesium.Color.fromCssColorString('#071018').withAlpha(0.52),
+        backgroundPadding: new Cesium.Cartesian2(5, 2),
         horizontalOrigin: Cesium.HorizontalOrigin.LEFT,
-        verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-        pixelOffset: new Cesium.Cartesian2(8, -4),
+        verticalOrigin: Cesium.VerticalOrigin.CENTER,
+        pixelOffset: new Cesium.Cartesian2(21, 0),
         disableDepthTestDistance: Number.POSITIVE_INFINITY,
         scaleByDistance: new Cesium.NearFarScalar(300000, 1, 1600000, 0.62),
-        distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 1250000)
+        distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 1450000)
       }
     });
-    strategicFacilitySlots.push({ site, entity });
+    strategicFacilitySlots.push({ site, entity, kind: 'airfield' });
   }
 
   for (const site of data.factories ?? []) {
@@ -1992,29 +2066,88 @@ function buildStrategicScene(data) {
       name: site.nameZh,
       position: Cesium.Cartesian3.fromDegrees(site.coords[0], site.coords[1], SURFACE_LINE_HEIGHT),
       properties: { inspection },
-      point: {
-        pixelSize: 7,
-        color: Cesium.Color.fromCssColorString('#d98d68'),
-        outlineColor: factionColor(site.faction).withAlpha(0.9),
-        outlineWidth: 2,
-        disableDepthTestDistance: Number.POSITIVE_INFINITY
+      billboard: {
+        image: strategicFacilityIcon('factory', site.faction),
+        width: 31,
+        height: 31,
+        horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
+        verticalOrigin: Cesium.VerticalOrigin.CENTER,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+        scaleByDistance: new Cesium.NearFarScalar(240000, 1.16, 3000000, 0.6),
+        distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 3000000)
       },
       label: {
-        text: '▣ ' + site.nameZh,
+        text: site.nameZh,
         font: '11px "Microsoft YaHei", sans-serif',
         fillColor: Cesium.Color.fromCssColorString('#efb69a'),
-        outlineColor: Cesium.Color.fromCssColorString('#050b12'),
-        outlineWidth: 2,
+        outlineColor: Cesium.Color.fromCssColorString('#12100d').withAlpha(0.65),
+        outlineWidth: 1,
         style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+        showBackground: true,
+        backgroundColor: Cesium.Color.fromCssColorString('#071018').withAlpha(0.52),
+        backgroundPadding: new Cesium.Cartesian2(5, 2),
         horizontalOrigin: Cesium.HorizontalOrigin.LEFT,
-        verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-        pixelOffset: new Cesium.Cartesian2(8, -4),
+        verticalOrigin: Cesium.VerticalOrigin.CENTER,
+        pixelOffset: new Cesium.Cartesian2(21, 0),
         disableDepthTestDistance: Number.POSITIVE_INFINITY,
         scaleByDistance: new Cesium.NearFarScalar(250000, 1, 1400000, 0.6),
+        distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 1250000)
+      }
+    });
+    strategicFacilitySlots.push({ site, entity, kind: 'factory' });
+  }
+
+  // 港口单独一层：锚形图标 + 当月实际控制方着色，控制权变化时图标外环同步换色。
+  for (const site of data.ports ?? []) {
+    const inspectionFor = month => {
+      const control = controlAt(site, month);
+      return makeStrategicInspection(
+        site.nameZh,
+        month,
+        site.note,
+        [
+          { label: '类型', value: PORT_LABELS[site.kind] ?? '港口' },
+          { label: '控制', value: factionLabel(control.faction) + (control.label ? ' · ' + control.label : '') },
+          ...(control.changed ? [{ label: '本月变化', value: control.label ?? '控制权变更' }] : []),
+          { label: '英文名', value: site.nameEn }
+        ],
+        site.source
+      );
+    };
+    const control = controlAt(site, strategicMonth || '1937-07');
+    const entity = addStrategicEntity({
+      name: site.nameZh,
+      position: Cesium.Cartesian3.fromDegrees(site.coords[0], site.coords[1], SURFACE_LINE_HEIGHT),
+      properties: { inspection: inspectionFor(strategicMonth || '1937-07') },
+      billboard: {
+        image: strategicFacilityIcon('port', control.faction),
+        width: 30,
+        height: 30,
+        horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
+        verticalOrigin: Cesium.VerticalOrigin.CENTER,
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+        scaleByDistance: new Cesium.NearFarScalar(240000, 1.14, 2800000, 0.58),
+        distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 2800000)
+      },
+      label: {
+        text: site.nameZh,
+        font: '11px "Microsoft YaHei", sans-serif',
+        fillColor: Cesium.Color.fromCssColorString('#a9d9ef'),
+        outlineColor: Cesium.Color.fromCssColorString('#061019').withAlpha(0.7),
+        outlineWidth: 1,
+        style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+        showBackground: true,
+        backgroundColor: Cesium.Color.fromCssColorString('#061019').withAlpha(0.55),
+        backgroundPadding: new Cesium.Cartesian2(5, 2),
+        horizontalOrigin: Cesium.HorizontalOrigin.LEFT,
+        verticalOrigin: Cesium.VerticalOrigin.CENTER,
+        pixelOffset: new Cesium.Cartesian2(21, 0),
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+        scaleByDistance: new Cesium.NearFarScalar(220000, 1, 1300000, 0.58),
         distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 1050000)
       }
     });
-    strategicFacilitySlots.push({ site, entity });
+    strategicFacilitySlots.push({ site, entity, kind: 'port', inspectionFor, iconFaction: control.faction });
   }
 
   for (const arrow of data.operationArrows ?? []) {
@@ -2129,6 +2262,7 @@ function applyStrategicMonth(month, faction = '') {
   const railwayIds = new Set(visible.railways.map(item => item.id));
   const airfieldIds = new Set(visible.airfields.map(item => item.id));
   const factoryIds = new Set(visible.factories.map(item => item.id));
+  const portIds = new Set(visible.ports.map(item => item.id));
   const operationIds = new Set(visible.operations.map(item => item.id));
   controlPulses = [];
   operationPulses = [];
@@ -2170,7 +2304,15 @@ function applyStrategicMonth(month, faction = '') {
   }
 
   for (const slot of strategicFacilitySlots) {
-    const active = base && (airfieldIds.has(slot.site.id) || factoryIds.has(slot.site.id));
+    const active = base && (airfieldIds.has(slot.site.id) || factoryIds.has(slot.site.id) || portIds.has(slot.site.id));
+    if (slot.kind === 'port') {
+      const control = controlAt(slot.site, month);
+      if (slot.iconFaction !== control.faction) {
+        slot.entity.billboard.image = strategicFacilityIcon('port', control.faction);
+        slot.iconFaction = control.faction;
+      }
+      slot.entity.properties = { inspection: slot.inspectionFor(month) };
+    }
     setShown(slot.entity, active);
   }
 
@@ -2585,14 +2727,20 @@ function factionColor(faction) {
 function updateMapStatus(message){
   window.dispatchEvent(new CustomEvent('orbit:map-status',{detail:message}));
 }
+// 高 DPI 屏幕上把有效像素比限制在 1.5 倍：4K/Retina 画布不再按 2–3 倍
+// 逐像素填充，静态阅读仍然清晰，交互时帧率更稳。
+function baseResolutionScale(){
+  return Math.min(1, 1.5 / Math.max(1, window.devicePixelRatio || 1));
+}
 // 高 DPI 或大尺寸画布在播放时降低一档渲染分辨率，暂停后立刻恢复。
 // 连续播放时国界与战线动画占满每一帧，稍微柔化比掉帧更容易接受。
 function applyPlaybackRenderScale(playing){
   if(!viewer)return;
   const heavy=window.devicePixelRatio>1.5||window.innerWidth*window.innerHeight>2600000;
-  // 软件渲染器和超大画布在播放时再降一档；暂停后立即恢复原始分辨率，
+  // 软件渲染器和超大画布在播放时再降一档；暂停后立即恢复基础分辨率，
   // 保证静态阅读清晰，同时把每一帧的像素填充成本压下来。
-  const target=playing?(softwareScene?0.7:heavy?0.84:0.94):1;
+  const base=baseResolutionScale();
+  const target=Math.min(base,playing?(softwareScene?0.62:heavy?0.76:0.9):base);
   if(Math.abs(viewer.resolutionScale-target)>.01){
     viewer.resolutionScale=target;
     viewer.resize();
@@ -2715,6 +2863,272 @@ function showIntelCase(caseData){
   viewer.scene.requestRender();
 }
 
+// 3D 情报流向：来源站以低空节点起飞，沿约 10 公里峰值的弧线汇聚到战场。
+// 弧线按测地线采样并叠加正弦高度剖面，动画光点沿弧线循环，
+// 相机随后拉到一个倾斜视角，让“从天而降”的方向感可见。
+const intelFlowEntities=[];
+let intelFlowTimer=0;
+let intelFlowCase=null;
+let intelFlowArcCount=0;
+let intelFlowLayerSnapshot=null;
+const intelFlowHiddenReplay=[];
+
+// 流向视图需要干净的球面：临时收起战线、事件、部队与战略设施，
+// 只保留国界与水系参照；退出时恢复用户原来的图层选择。
+function setIntelFlowBackdrop(active){
+  if(active){
+    if(!intelFlowLayerSnapshot)intelFlowLayerSnapshot={...layerState};
+    Object.assign(layerState,{
+      frontlines:false,tracks:false,unitLabels:false,events:false,
+      strategic:false,operationArrows:false,controlZones:false,zones:false,
+      admin:false,graticule:false
+    });
+  }else if(intelFlowLayerSnapshot){
+    Object.assign(layerState,intelFlowLayerSnapshot);
+    intelFlowLayerSnapshot=null;
+  }
+  // 战线回放实体不在 layerState 的控制范围内，需要单独收起再恢复。
+  if(active){
+    for(const entity of replayEntities){
+      if(entity.show){intelFlowHiddenReplay.push(entity);entity.show=false;}
+    }
+  }else{
+    for(const entity of intelFlowHiddenReplay)entity.show=true;
+    intelFlowHiddenReplay.length=0;
+  }
+  setLayers();
+}
+
+function clearIntelFlows(){
+  if(intelFlowTimer){clearInterval(intelFlowTimer);intelFlowTimer=0;}
+  if(viewer){
+    for(const entity of intelFlowEntities){
+      viewer.entities.remove(entity);
+      horizonTracked.delete(entity);
+    }
+    viewer.scene.requestRender();
+  }
+  intelFlowEntities.length=0;
+  intelFlowCase=null;
+  intelFlowArcCount=0;
+  if(intelFlowLayerSnapshot)setIntelFlowBackdrop(false);
+}
+
+function intelArcPositions(from,to,sourceAltitude,targetAltitude,samples=72){
+  const start=Cesium.Cartographic.fromDegrees(from[0],from[1]);
+  const end=Cesium.Cartographic.fromDegrees(to[0],to[1]);
+  const geodesic=new Cesium.EllipsoidGeodesic(start,end);
+  // 情报来源弧线在地表上方约 10 公里达到峰值，避免旧版数百公里的太空弧线。
+  const peak=Math.min(9000,Math.max(7500,geodesic.surfaceDistance*0.002));
+  const positions=[];
+  for(let index=0;index<=samples;index++){
+    const t=index/samples;
+    const carto=geodesic.interpolateUsingFraction(t);
+    const altitude=sourceAltitude+(targetAltitude-sourceAltitude)*t+Math.sin(Math.PI*t)*peak;
+    positions.push(Cesium.Cartesian3.fromRadians(carto.longitude,carto.latitude,altitude));
+  }
+  return positions;
+}
+
+function intelPacketPosition(positions,offset){
+  const now=performance.now();
+  const progress=(now*0.00007+offset)%1;
+  const raw=progress*(positions.length-1);
+  const index=Math.min(positions.length-2,Math.floor(raw));
+  const fraction=raw-index;
+  return Cesium.Cartesian3.lerp(positions[index],positions[index+1],fraction,new Cesium.Cartesian3());
+}
+
+function showIntelFlows(caseData){
+  clearIntelFlows();
+  if(!viewer||!caseData)return false;
+  const focus=Array.isArray(caseData.focus)&&caseData.focus.length===2?caseData.focus:null;
+  if(!focus)return false;
+  intelFlowCase=caseData;
+  setIntelFlowBackdrop(true);
+  const targetSurface=Cesium.Cartesian3.fromDegrees(focus[0],focus[1],4000);
+  const targetTop=Cesium.Cartesian3.fromDegrees(focus[0],focus[1],10000);
+  const framing=[targetSurface,targetTop];
+  const sourceAltitude=1800;
+  const targetAltitude=900;
+  const sources=(caseData.sources??[]).filter(source=>Array.isArray(source.coords)&&source.coords.length===2);
+
+  // 战场信标：地表脉冲环 + 垂直光柱 + 顶部汇聚点。
+  intelFlowEntities.push(viewer.entities.add({
+    name:'情报战场 · '+caseData.title,
+    position:Cesium.Cartesian3.fromDegrees(focus[0],focus[1],200),
+    ellipse:{
+      semiMajor:new Cesium.CallbackProperty(()=>15000+9000*((Math.sin(performance.now()*0.0022)+1)/2),false),
+      semiMinor:new Cesium.CallbackProperty(()=>15000+9000*((Math.sin(performance.now()*0.0022)+1)/2),false),
+      height:120,
+      material:Cesium.Color.fromCssColorString('#e2c78d').withAlpha(0.16),
+      outline:true,
+      outlineColor:Cesium.Color.fromCssColorString('#f0d79c').withAlpha(0.92),
+      outlineWidth:2
+    }
+  }));
+  intelFlowEntities.push(viewer.entities.add({
+    name:'战场外环',
+    position:Cesium.Cartesian3.fromDegrees(focus[0],focus[1],120),
+    ellipse:{
+      semiMajor:new Cesium.CallbackProperty(()=>42000+16000*((Math.sin(performance.now()*0.0016+1.4)+1)/2),false),
+      semiMinor:new Cesium.CallbackProperty(()=>42000+16000*((Math.sin(performance.now()*0.0016+1.4)+1)/2),false),
+      height:80,
+      material:Cesium.Color.TRANSPARENT,
+      outline:true,
+      outlineColor:Cesium.Color.fromCssColorString('#e2c78d').withAlpha(0.3),
+      outlineWidth:1
+    }
+  }));
+  intelFlowEntities.push(viewer.entities.add({
+    name:'战场光柱',
+    polyline:{
+      positions:[targetSurface,targetTop],
+      width:5,
+      material:new Cesium.PolylineGlowMaterialProperty({
+        glowPower:0.22,
+        taperPower:0.7,
+        color:Cesium.Color.fromCssColorString('#e2c78d').withAlpha(0.7)
+      })
+    }
+  }));
+  intelFlowEntities.push(viewer.entities.add({
+    name:'战场汇聚点',
+    position:targetTop,
+    point:{
+      pixelSize:new Cesium.CallbackProperty(()=>12+5*((Math.sin(performance.now()*0.003)+1)/2),false),
+      color:Cesium.Color.fromCssColorString('#f6e2ae'),
+      outlineColor:Cesium.Color.fromCssColorString('#6d5224'),
+      outlineWidth:2,
+      disableDepthTestDistance:Number.POSITIVE_INFINITY
+    },
+    label:{
+      text:caseData.title.split('：')[0]+' · 情报汇聚',
+      font:'600 13px "Microsoft YaHei", sans-serif',
+      fillColor:Cesium.Color.fromCssColorString('#f6ead0'),
+      outlineColor:Cesium.Color.fromCssColorString('#070c12'),
+      outlineWidth:4,
+      style:Cesium.LabelStyle.FILL_AND_OUTLINE,
+      showBackground:true,
+      backgroundColor:Cesium.Color.fromCssColorString('#0a1118').withAlpha(0.78),
+      backgroundPadding:new Cesium.Cartesian2(7,4),
+      pixelOffset:new Cesium.Cartesian2(0,-22),
+      horizontalOrigin:Cesium.HorizontalOrigin.CENTER,
+      verticalOrigin:Cesium.VerticalOrigin.BOTTOM,
+      disableDepthTestDistance:Number.POSITIVE_INFINITY
+    }
+  }));
+
+  sources.forEach((source,index)=>{
+    const color=Cesium.Color.fromCssColorString(INTEL_SOURCE_COLORS[source.type]??'#8fc7df');
+    const positions=intelArcPositions(source.coords,focus,sourceAltitude,targetAltitude);
+    const apex=positions[Math.floor(positions.length/2)];
+    framing.push(positions[0],apex,positions.at(-1));
+    intelFlowArcCount++;
+
+    // 来源站：地表到高空的垂直光柱，顶端是悬浮的情报节点。
+    intelFlowEntities.push(viewer.entities.add({
+      name:'情报来源光柱 · '+source.name,
+      polyline:{
+        positions:[Cesium.Cartesian3.fromDegrees(source.coords[0],source.coords[1],100),positions[0]],
+        width:2,
+        material:new Cesium.PolylineGlowMaterialProperty({
+          glowPower:0.3,
+          taperPower:0.4,
+          color:color.withAlpha(0.55)
+        })
+      }
+    }));
+    intelFlowEntities.push(viewer.entities.add({
+      name:'情报来源节点 · '+source.name,
+      position:positions[0],
+      point:{
+        pixelSize:9,
+        color,
+        outlineColor:Cesium.Color.fromCssColorString('#05111d'),
+        outlineWidth:2,
+        disableDepthTestDistance:Number.POSITIVE_INFINITY
+      },
+      label:{
+        text:source.name,
+        font:'600 10px "Microsoft YaHei", sans-serif',
+        fillColor:Cesium.Color.fromCssColorString('#e7f4fb'),
+        outlineColor:Cesium.Color.fromCssColorString('#050b12'),
+        outlineWidth:3,
+        style:Cesium.LabelStyle.FILL_AND_OUTLINE,
+        showBackground:true,
+        backgroundColor:Cesium.Color.fromCssColorString('#071421').withAlpha(0.7),
+        backgroundPadding:new Cesium.Cartesian2(5,2),
+        horizontalOrigin:Cesium.HorizontalOrigin.LEFT,
+        verticalOrigin:Cesium.VerticalOrigin.BOTTOM,
+        pixelOffset:new Cesium.Cartesian2(9,-6),
+        disableDepthTestDistance:Number.POSITIVE_INFINITY
+      }
+    }));
+
+    // 立体弧线：底层辉光 + 上层箭头材质，箭头方向由来源指向战场。
+    intelFlowEntities.push(viewer.entities.add({
+      name:'情报辉光 · '+source.name,
+      polyline:{
+        positions,
+        width:8,
+        material:new Cesium.PolylineGlowMaterialProperty({
+          glowPower:0.18,
+          taperPower:0.5,
+          color:color.withAlpha(0.26)
+        })
+      }
+    }));
+    intelFlowEntities.push(viewer.entities.add({
+      name:'情报箭头 · '+source.name,
+      polyline:{
+        positions,
+        width:7,
+        material:new Cesium.PolylineArrowMaterialProperty(color.withAlpha(0.95))
+      }
+    }));
+    intelFlowEntities.push(viewer.entities.add({
+      name:'情报弧顶 · '+source.name+' · 约 10 km',
+      position:apex,
+      point:{
+        pixelSize:8,
+        color:color.withAlpha(0.95),
+        outlineColor:Cesium.Color.WHITE.withAlpha(0.92),
+        outlineWidth:1.5,
+        disableDepthTestDistance:Number.POSITIVE_INFINITY
+      }
+    }));
+
+    // 沿弧线循环的情报包，让“多源汇聚”保持动态。
+    const offset=(index*0.173)%1;
+    intelFlowEntities.push(viewer.entities.add({
+      name:'情报包 · '+source.name,
+      position:new Cesium.CallbackProperty(()=>intelPacketPosition(positions,offset),false),
+      point:{
+        pixelSize:6,
+        color:Cesium.Color.WHITE.withAlpha(0.95),
+        outlineColor:color,
+        outlineWidth:3,
+        disableDepthTestDistance:Number.POSITIVE_INFINITY
+      }
+    }));
+  });
+
+  // 相机从斜上方框住所有来源与战场，弧线的高度剖面因此可见。
+  const sphere=Cesium.BoundingSphere.fromPoints(framing);
+  viewer.camera.flyToBoundingSphere(sphere,{
+    offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-43),Math.max(720000,sphere.radius*1.35)),
+    duration:1.6
+  });
+  // 需要持续重绘，CallbackProperty 的脉冲与光点才会移动。
+  intelFlowTimer=setInterval(()=>{
+    if(!viewer){clearIntelFlows();return;}
+    viewer.scene.requestRender();
+  },50);
+  viewer.scene.requestRender();
+  return true;
+}
+
 window.ORBIT_MAP_API={
   init:(reportData)=>{
     reports=reportData;
@@ -2739,7 +3153,7 @@ window.ORBIT_MAP_API={
       if(window.cancelIdleCallback)cancelIdleCallback(prewarmHandle);else clearTimeout(prewarmHandle);
       prewarmHandle=0;
     }
-    // 暂停后恢复 4096 宽高清纹理；播放期间使用的是轻量分辨率。
+    // 暂停后恢复 3072 宽高清纹理；播放期间使用的是轻量分辨率。
     if(wasPlaying&&!playbackState.playing&&viewer&&currentHistorySnapshot){
       setTimeout(()=>{
         if(!playbackState.playing&&viewer&&currentHistorySnapshot){
@@ -2764,6 +3178,10 @@ window.ORBIT_MAP_API={
     const lastDay=new Date(Date.UTC(year,month,0)).getUTCDate();
     const snapshotDate=`${year}${String(month).padStart(2,'0')}${String(lastDay).padStart(2,'0')}`;
     if(Number.isFinite(year)&&snapshotDate!==currentHistorySnapshot)void updateHistoricalBoundaries(year,snapshotDate);
+    // 调试/分享接口不经过 React 的 setReplay 时，也要让战略设施切换到对应月份，
+    // 否则机场、工厂和港口的显隐会停在上一个时间截面。
+    const monthKey=String(timestamp).slice(0,7);
+    if(strategicData&&/^\d{4}-\d{2}$/.test(monthKey))applyStrategicMonth(monthKey,strategicFaction);
     setLayers();
   },
   returnHome:()=>{
@@ -2778,6 +3196,8 @@ window.ORBIT_MAP_API={
   },
   showIntelCase:caseData=>showIntelCase(caseData),
   clearIntelCase:()=>clearIntelEntities(),
+  showIntelFlows:caseData=>showIntelFlows(caseData),
+  clearIntelFlows:()=>clearIntelFlows(),
   describeCountryAt:(longitude,latitude)=>describeCountry(longitude,latitude),
   // 侧栏拖动改变地图可用宽度后调用；同时让标签遮挡缓存失效。
   resize:()=>{
@@ -2792,7 +3212,7 @@ window.ORBIT_MAP_API={
     viewer.scene.requestRender();
     return true;
   },
-  debugState:()=>({replayEntities:replayEntities.length,intelEntities:intelEntities.length,strategicEntities:strategicEntities.length,history:currentHistorySnapshot,features:currentHistoryFeatures.length,
+  debugState:()=>({replayEntities:replayEntities.length,intelEntities:intelEntities.length,intelFlowEntities:intelFlowEntities.length,intelFlowArcs:intelFlowArcCount,intelFlowCase:intelFlowCase?.id??null,strategicEntities:strategicEntities.length,history:currentHistorySnapshot,features:currentHistoryFeatures.length,
     tintAlpha:historicalTint?historicalTint.alpha:null,fadingAlpha:historicalFadingTint?historicalFadingTint.alpha:null,fadeDebug:historicalFadeDebug,buildTiming:historicalBuildTiming,
     borderLines:historicalBorderLines.length,
     factionMarkers:historicalFactionMarkers.length,
@@ -2803,6 +3223,8 @@ window.ORBIT_MAP_API={
     borderPairs:borderAnimation?.pairs.length??0,
     borderRemoved:borderAnimation?.removed.length??0,
     borderAdded:borderAnimation?.added.length??0,
+    adminLines:adminBoundaryLineCount,
+    adminVisible:Boolean(adminBoundaryPrimitive?.show),
     playback:{...playbackState},layers:{...layerState},fillMode:atlasFillMode}),
   initialLayers:()=>({...layerState})
 };

@@ -3,14 +3,14 @@ import { atlasFaction, factionColor } from './factions.js';
 
 // 中性底图只提供“陆地”这一层信息，避免国名配色被误读成阵营。
 // 阵营模式才按轴心 / 盟军 / 共产国际 / 中立着色。
-const neutralFill = '#a39a86';
+const neutralFill = '#9c9079';
 function atlasFillColor(name, date, fillMode) {
   return fillMode === 'faction' ? factionColor(atlasFaction(name, date)) : neutralFill;
 }
 function atlasFillAlpha(fillMode) {
-  // 阵营色再淡一层，让卫星地形透出来；透明度配合国家内部的南北渐变，
-  // 避免整块纯色压住底图。中性模式更轻薄。
-  return fillMode === 'faction' ? '68' : '52';
+  // 钢铁雄心式政治地图：国家颜色要一眼能分辨，同时保留地形明暗。
+  // 政治地图用接近实色的覆盖，地形地图只铺一层薄薄的羊皮纸色。
+  return fillMode === 'faction' ? 'aa' : '5c';
 }
 function hexToRgb(hex) {
   const value = parseInt(hex.slice(1), 16);
@@ -18,6 +18,32 @@ function hexToRgb(hex) {
 }
 function mixRgb(rgb, target, amount) {
   return rgb.map((channel, index) => Math.round(channel + (target[index] - channel) * amount));
+}
+// 细颗粒纸纹：整张底图共用一张缓存的噪声瓦片，只在每月绘制时平铺一次。
+// 纯色填色加上极轻的颗粒后，才像印刷地图而不是塑料色块。
+let atlasGrainTile;
+function paperGrainTile() {
+  if (atlasGrainTile) return atlasGrainTile;
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const context = canvas.getContext('2d');
+  const image = context.createImageData(size, size);
+  let seed = 0x2f6e2b1;
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  for (let index = 0; index < image.data.length; index += 4) {
+    const value = 118 + Math.round(random() * 76);
+    image.data[index] = value;
+    image.data[index + 1] = value - 3;
+    image.data[index + 2] = value - 9;
+    image.data[index + 3] = 24 + Math.round(random() * 30);
+  }
+  context.putImageData(image, 0, 0);
+  atlasGrainTile = canvas;
+  return canvas;
 }
 // Generalized country-level occupation states. Each country holds one or more
 // [from, to, occupier] ranges. These hatches show who held the country as a
@@ -258,10 +284,10 @@ export function atlasTexture(features, date, landBorders, options = {}) {
     if (fillMode !== 'faction') return tone + fillAlpha;
     const rgb = hexToRgb(tone);
     const alpha = parseInt(fillAlpha, 16) / 255;
-    // 亮端只轻微提亮，保持阵营色本身的色相；暗端稍微压深，
-    // 这样国家内部有层次，但不会在上半部褪成灰白。
-    const top = mixRgb(rgb, [255, 248, 240], 0.18);
-    const bottom = mixRgb(rgb, [14, 12, 16], 0.3);
+    // 亮端稍微提亮，保持阵营色本身的色相；暗端只轻轻压深。压得太重时
+    // 半透明色块会和下方地形混成脏灰，近景看像褪色的旧纸。
+    const top = mixRgb(rgb, [255, 246, 226], 0.16);
+    const bottom = mixRgb(rgb, [20, 16, 13], 0.18);
     const gradient = context.createLinearGradient(0, topY, 0, bottomY);
     gradient.addColorStop(0, 'rgba(' + top.join(',') + ',' + alpha + ')');
     gradient.addColorStop(1, 'rgba(' + bottom.join(',') + ',' + alpha + ')');
@@ -303,10 +329,10 @@ export function atlasTexture(features, date, landBorders, options = {}) {
     const occupation = atlasOccupations[feature.name]?.find(([from, to]) => date >= from && date <= to);
     if (occupation) {
       // 占领斜线使用占领方的阵营色，与“国家填色”表达两套不同信息。
-      context.strokeStyle = factionColor(atlasFaction(occupation[2], date)) + 'e8';
-      context.lineWidth = 1.8 * scale;
+      context.strokeStyle = factionColor(atlasFaction(occupation[2], date)) + '52';
+      context.lineWidth = .85 * scale;
       context.beginPath();
-      for (let offset = -canvas.height; offset < canvas.width; offset += 7 * scale) {
+      for (let offset = -canvas.height; offset < canvas.width; offset += 15 * scale) {
         context.moveTo(offset, 0);
         context.lineTo(offset + canvas.height, canvas.height);
       }
@@ -332,10 +358,10 @@ export function atlasTexture(features, date, landBorders, options = {}) {
     } else context.fillStyle = tone + '40';
     context.fillRect(0, 0, canvas.width, canvas.height);
     if (change.kind !== 'annex') {
-      context.strokeStyle = occupierFactionColor + 'd0';
-      context.lineWidth = 1.6 * scale;
+      context.strokeStyle = occupierFactionColor + '4e';
+      context.lineWidth = .85 * scale;
       context.beginPath();
-      for (let offset = -canvas.height; offset < canvas.width; offset += 7 * scale) {
+      for (let offset = -canvas.height; offset < canvas.width; offset += 15 * scale) {
         context.moveTo(offset, 0);
         context.lineTo(offset + canvas.height, canvas.height);
       }
@@ -366,24 +392,16 @@ export function atlasTexture(features, date, landBorders, options = {}) {
     }
   }
 
-  const borders = new Path2D();
-  for (const line of landBorders) {
-    for (let index = 2; index < line.length; index += 2) {
-      const start = [line[index - 2], line[index - 1]];
-      const end = [line[index], line[index + 1]];
-      if (overlays.some(overlay => overlay.change.kind === 'annex' &&
-        isInternalAnnexBorder(start, end, overlay.sourceRings, overlay.sourceBounds, overlay.occupierRings, overlay.occupierBounds))) continue;
-      borders.moveTo(toX(start[0]), toY(start[1]));
-      borders.lineTo(toX(end[0]), toY(end[1]));
-    }
-  }
+  // 纸纹铺在填色之上，并用 source-atop 只落在陆地上：海洋保持干净，
+  // 色块获得细微材质。国界由矢量层单独绘制，不再烘进纹理，避免同一根
+  // 线在纹理和屏幕上各画一次，近景出现双重边缘。
+  context.save();
   context.globalCompositeOperation = 'source-atop';
-  context.lineJoin = 'round';
-  context.strokeStyle = '#17151c14';
-  for (let lineWidth = 18; lineWidth >= 2; lineWidth -= 2) {
-    context.lineWidth = lineWidth * scale;
-    context.stroke(borders);
-  }
+  context.globalAlpha = .2;
+  context.fillStyle = context.createPattern(paperGrainTile(), 'repeat');
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.restore();
+
   // 直接返回画布，交给 Cesium 作为纹理；跳过 PNG 编码可以把逐月更新时间
   // 从数秒降到百毫秒级，播放时不会再因为编码回调被主线程拖住而跳月。
   return canvas;
@@ -395,22 +413,24 @@ function atlasNameImage(text) {
   if (atlasNameImageCache.has(text)) return atlasNameImageCache.get(text);
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d');
-  const font = 'bold 42px "Noto Serif SC", "Songti SC", SimSun, serif';
+  // 地图上的国名用清晰的无衬线体，和界面文字保持一致。之前用衬线体
+  // 加 7 px 黑描边，缩小时笔画会糊成一团；改成柔和投影后，压在色块
+  // 和地形上仍有对比，但不会出现一圈发脏的黑边。
+  const font = '600 44px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif';
   context.font = font;
-  const spacing = 12;
-  canvas.width = Math.ceil(context.measureText(text).width + spacing * (text.length - 1) + 12);
-  canvas.height = 65;
+  const spacing = 5;
+  canvas.width = Math.ceil(context.measureText(text).width + spacing * (text.length - 1) + 20);
+  canvas.height = 70;
   context.font = font;
   context.textBaseline = 'middle';
   context.textAlign = 'left';
-  context.lineJoin = 'round';
-  context.lineWidth = 4;
-  context.strokeStyle = '#161718';
-  context.fillStyle = '#e4d8bd';
-  let x = 6;
+  context.shadowColor = 'rgba(8, 10, 14, .62)';
+  context.shadowBlur = 2;
+  context.shadowOffsetY = 1;
+  context.fillStyle = '#f7efd9';
+  let x = 10;
   for (const character of text) {
-    context.strokeText(character, x, 34);
-    context.fillText(character, x, 34);
+    context.fillText(character, x, 36);
     x += context.measureText(character).width + spacing;
   }
   atlasNameImageCache.set(text, canvas);

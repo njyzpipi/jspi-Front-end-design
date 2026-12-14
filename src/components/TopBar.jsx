@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Button, Input, Modal, Segmented, Tooltip } from 'antd';
-import { BarChartOutlined, BookOutlined, DownloadOutlined, FullscreenOutlined, GlobalOutlined, SearchOutlined, ShareAltOutlined } from '@ant-design/icons';
+import { AudioMutedOutlined, BarChartOutlined, BookOutlined, DownloadOutlined, FullscreenOutlined, GlobalOutlined, RadarChartOutlined, SearchOutlined, ShareAltOutlined, SoundOutlined } from '@ant-design/icons';
 
 function utcClock() {
   const now = new Date();
@@ -8,10 +8,11 @@ function utcClock() {
     .map(value => String(value).padStart(2, '0')).join(':');
 }
 
-export default function TopBar({ activeView, currentMonth, layerCount = 0, onViewChange, onSearch, onFullscreen, onStory, onShare, onExport }) {
+export default function TopBar({ activeView, currentMonth, layerCount = 0, audioPreferences, onAudioChange, onViewChange, onSearch, onFullscreen, onStory, onShare, onExport }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [clock, setClock] = useState(utcClock);
+  const [audioSettingsOpen, setAudioSettingsOpen] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => setClock(utcClock()), 1000);
@@ -50,7 +51,8 @@ export default function TopBar({ activeView, currentMonth, layerCount = 0, onVie
           onChange={onViewChange}
           options={[
             { label: '全球态势', value: 'situation', icon: <GlobalOutlined /> },
-            { label: '关联分析', value: 'analysis', icon: <BarChartOutlined /> }
+            { label: '关联分析', value: 'analysis', icon: <BarChartOutlined /> },
+            { label: '情报模式', value: 'intel', icon: <RadarChartOutlined /> }
           ]}
         />
         <span className="header-divider" aria-hidden="true" />
@@ -69,6 +71,24 @@ export default function TopBar({ activeView, currentMonth, layerCount = 0, onVie
         <Tooltip title="全屏">
           <Button className="icon-button" aria-label="全屏" icon={<FullscreenOutlined />} onClick={onFullscreen} />
         </Tooltip>
+        <div className="orbit-audio-control-wrap" data-sound-control="true">
+          <Button className="icon-button orbit-audio-button"
+            aria-label={audioPreferences.bgm ? '关闭背景音乐' : '开启背景音乐'} aria-pressed={audioPreferences.bgm}
+            icon={audioPreferences.bgm ? <SoundOutlined /> : <AudioMutedOutlined />}
+            onClick={() => onAudioChange({ bgm: !audioPreferences.bgm })} />
+          <Button className="icon-button orbit-audio-settings-button" aria-label="声音设置" aria-expanded={audioSettingsOpen}
+            onClick={() => setAudioSettingsOpen(open => !open)}>⚙</Button>
+          {audioSettingsOpen && <div className="orbit-audio-panel">
+            <b>声音设置</b>
+            <label className="orbit-audio-setting"><span>背景音乐</span><input type="checkbox" checked={audioPreferences.bgm}
+              onChange={event => onAudioChange({ bgm: event.target.checked })} /></label>
+            <label className="orbit-audio-setting"><span>操作音效</span><input type="checkbox" checked={audioPreferences.effects}
+              onChange={event => onAudioChange({ effects: event.target.checked })} /></label>
+            <label className="orbit-audio-volume"><span>音量</span><input type="range" min="0" max="0.6" step="0.01" value={audioPreferences.volume}
+              onChange={event => onAudioChange({ volume: Number(event.target.value) })} /></label>
+            <small>声音由浏览器本地合成</small>
+          </div>}
+        </div>
       </div>
 
       <Modal

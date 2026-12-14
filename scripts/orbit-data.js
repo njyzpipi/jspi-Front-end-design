@@ -888,6 +888,7 @@ export function buildOrbitData() {
     return {
       slug: unit.slug,
       name: unit.nameZh ?? unit.name,
+      country: unit.country ?? null,
       faction: unit.faction,
       period: unit.period,
       path: unit.path,
@@ -915,6 +916,7 @@ export function buildOrbitData() {
       theaters: unique([unit.theater, ...battleIds.map(id => timeline.get(id)?.theater)])
     };
   }));
+  files.set('weapons.json', read('weapons'));
   // 战略设施与行动箭头独立成层，只在打开“城市·设施”时请求，避免拖慢首屏。
   files.set('strategic.json', readStrategic());
   events.sort((left, right) => left.time.localeCompare(right.time) || left.id.localeCompare(right.id));
