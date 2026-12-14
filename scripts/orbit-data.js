@@ -99,7 +99,8 @@ export function buildOrbitData() {
     if (!time) throw new Error('Missing date for ' + row.id);
     events.push({ id: row.id, kind, title, time, end: end >= time ? end : time, timestamp: time + 'T12:00:00Z',
       type: report?.type ?? (kind === 'intel' ? 'political' : 'military'), tag: tags[kind], regionId, regionLabel,
-      factions, actors, coords, precision, place: report?.place ?? value.location ?? regionLabel, city: report?.city ?? title, search, featured: Boolean(report) });
+      factions, actors, coords, precision, place: report?.place ?? value.location ?? regionLabel, city: report?.city ?? title, search, featured: Boolean(report),
+      geoStatus: row.geoStatus ?? value.geoStatus ?? null, theaterEstimated: Boolean(row.theaterEstimated ?? value.theaterEstimated) });
     const citations = [value, ...alternatives].flatMap(item => [
       ...(item.sources ?? []).filter(source => typeof source === 'string').map(title => ({ title })),
       ...(item.sourceRefs ?? []).map(slug => sources.get(slug)).filter(Boolean).map(({ title, url }) => ({ title, url })),

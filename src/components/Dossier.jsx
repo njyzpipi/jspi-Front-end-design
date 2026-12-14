@@ -62,14 +62,17 @@ export default function Dossier({ event, cutoff, onSelect }) {
   const derived = process?.source === 'derived';
   const phases = process?.phases ?? operation?.phases ?? [];
   const visiblePhases = phases.filter(phase => !phase.dateStart || phase.dateStart.slice(0, 10) <= cutoff);
-  const position = !event.coords ? '无坐标' : event.precision === 'place' ? '已定位' : '约略位置';
+  const position = event.coords
+    ? (event.precision === 'place' ? '已定位' : '约略位置')
+    : (event.geoStatus === 'multi-location' ? '位置未详（多地点）' : '位置未详');
+  const theaterNote = event.theaterEstimated ? ' · 战区按所属战争推定' : '';
   const abstract = featured?.description ?? battle?.narrative ?? battle?.significance ?? operation?.objective ?? intel?.description;
   const tabs = [
     { key: 'summary', label: '概览', children: <>
       <p>{abstract || '暂无叙述资料'}</p>
       {featured?.impact && <p>{featured.impact}</p>}
       <Descriptions column={1} size="small" items={[
-        { key: 'place', label: '地点', children: event.place + ' · ' + position },
+        { key: 'place', label: '地点', children: event.place + ' · ' + position + theaterNote },
         { key: 'actors', label: '参与方', children: event.actors.join(' / ') || '资料缺失' },
         { key: 'factions', label: '阵营', children: event.factions.map(id => factionLabels[id] ?? id).join(' / ') || '资料缺失' }
       ]} />
