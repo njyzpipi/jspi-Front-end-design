@@ -7,6 +7,7 @@ import { reportsWithinCutoff } from '../data/intel/aggregate.js';
 export default function IntelFlowView({ caseData, onReset }) {
   const retryRef = useRef(0);
   const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [caseInfoOpen, setCaseInfoOpen] = useState(false);
 
   const reports = useMemo(() => reportsWithinCutoff(caseData), [caseData]);
   const sourceCount = caseData.sources?.length ?? 0;
@@ -46,11 +47,15 @@ export default function IntelFlowView({ caseData, onReset }) {
       cancelled = true;
       if (retryRef.current) window.clearInterval(retryRef.current);
       retryRef.current = 0;
-      window.ORBIT_MAP_API?.clearIntelFlows?.();
     };
   }, [caseData]);
 
-  useEffect(() => setSourcesOpen(false), [caseData.id]);
+  useEffect(() => () => window.ORBIT_MAP_API?.clearIntelFlows?.(), []);
+
+  useEffect(() => {
+    setSourcesOpen(false);
+    setCaseInfoOpen(false);
+  }, [caseData.id]);
 
   function resetCamera() {
     window.ORBIT_MAP_API?.showIntelFlows?.(caseData);
@@ -58,7 +63,14 @@ export default function IntelFlowView({ caseData, onReset }) {
   }
 
   return <div className="intel-flow-stage" aria-label="三维情报流向视图">
-    <aside className="intel-flow-case-card">
+    <button type="button" className="intel-flow-case-toggle" aria-expanded={caseInfoOpen}
+      onClick={() => setCaseInfoOpen(open => !open)}>
+      <span>{caseInfoOpen ? '收起卷宗信息' : caseData.title.split('：')[0]}</span>
+      <b>{caseData.assessment?.probability ?? '—'}%</b>
+      <small>{caseInfoOpen ? '−' : '＋'}</small>
+    </button>
+
+    {caseInfoOpen && <aside className="intel-flow-case-card">
       <span className="intel-flow-kicker">MULTI-SOURCE CONVERGENCE / 多源汇聚</span>
       <h2>{caseData.title}</h2>
       <p className="intel-flow-headline">{caseData.assessment?.headline}</p>
@@ -74,7 +86,7 @@ export default function IntelFlowView({ caseData, onReset }) {
       <button type="button" className="intel-flow-reset" onClick={resetCamera}>
         重置视角
       </button>
-    </aside>
+    </aside>}
 
     <button type="button" className="intel-flow-source-toggle" aria-expanded={sourcesOpen}
       onClick={() => setSourcesOpen(open => !open)}>

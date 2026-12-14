@@ -132,6 +132,7 @@ let historicalRenderKey;
 let atlasFillMode='neutral';
 let reportHighlight;
 let selectedMapReport;
+let reportFlightToken=0;
 // 导出时不再长期开启 preserveDrawingBuffer，而是在下一帧渲染结束、画布内容还有效时回读。
 let pendingExport;
 let highResolutionLayer;
@@ -1271,14 +1272,40 @@ function selectReport(id,fly=false,notify=true){
     if (layerState.events && report?.coords && visibleReports.has(id)) highlightReport(report);
     updateReportMarkers();
     if (fly && report?.coords) {
-      const focus = Cesium.BoundingSphere.fromPoints([Cesium.Cartesian3.fromDegrees(...report.coords)]);
-      viewer.camera.flyToBoundingSphere(focus, {
-        duration: 1.6,
-        offset: new Cesium.HeadingPitchRange(0, -Math.PI / 2, 1050000)
-      });
+      flyToReport(report.coords);
     }
   }
   if (notify && report) window.dispatchEvent(new CustomEvent('orbit:select-report', { detail: report }));
+}
+
+function flyToReport(coords){
+  const camera=viewer?.camera;
+  if(!camera)return;
+  const token=++reportFlightToken;
+  camera.cancelFlight();
+  const current=Cesium.Cartographic.clone(camera.positionCartographic);
+  const liftHeight=Math.max(current.height+1800000,5000000);
+  const transitHeight=Math.min(8000000,Math.max(3400000,current.height*.42));
+  const orientation={heading:0,pitch:Cesium.Math.toRadians(-90),roll:0};
+  const isCurrent=()=>token===reportFlightToken;
+  camera.flyTo({
+    destination:Cesium.Cartesian3.fromRadians(current.longitude,current.latitude,liftHeight),
+    orientation,duration:0.9,
+    complete:()=>{
+      if(!isCurrent())return;
+      camera.flyTo({
+        destination:Cesium.Cartesian3.fromDegrees(coords[0],coords[1],transitHeight),
+        orientation,duration:1.45,
+        complete:()=>{
+          if(!isCurrent())return;
+          camera.flyTo({
+            destination:Cesium.Cartesian3.fromDegrees(coords[0],coords[1],1050000),
+            orientation,duration:1.25
+          });
+        }
+      });
+    }
+  });
 }
 function clearReportHighlight(){
   if (reportHighlight) viewer.entities.remove(reportHighlight);
@@ -2871,6 +2898,7 @@ let intelFlowTimer=0;
 let intelFlowCase=null;
 let intelFlowArcCount=0;
 let intelFlowLayerSnapshot=null;
+let intelFlowReturnView=null;
 const intelFlowHiddenReplay=[];
 
 // 流向视图需要干净的球面：临时收起战线、事件、部队与战略设施，
@@ -2899,19 +2927,29 @@ function setIntelFlowBackdrop(active){
   setLayers();
 }
 
-function clearIntelFlows(){
+function clearIntelFlows(restoreCamera=true){
   if(intelFlowTimer){clearInterval(intelFlowTimer);intelFlowTimer=0;}
   if(viewer){
     for(const entity of intelFlowEntities){
       viewer.entities.remove(entity);
       horizonTracked.delete(entity);
     }
+    if(restoreCamera&&intelFlowReturnView){
+      viewer.camera.cancelFlight();
+      const {longitude,latitude,height}=intelFlowReturnView;
+      viewer.camera.flyTo({
+        destination:Cesium.Cartesian3.fromRadians(longitude,latitude,height),
+        orientation:{heading:0,pitch:Cesium.Math.toRadians(-90),roll:0},
+        duration:1.35
+      });
+    }
     viewer.scene.requestRender();
   }
   intelFlowEntities.length=0;
   intelFlowCase=null;
   intelFlowArcCount=0;
-  if(intelFlowLayerSnapshot)setIntelFlowBackdrop(false);
+  if(restoreCamera&&intelFlowLayerSnapshot)setIntelFlowBackdrop(false);
+  if(restoreCamera)intelFlowReturnView=null;
 }
 
 function intelArcPositions(from,to,sourceAltitude,targetAltitude,samples=72){
@@ -2940,15 +2978,24 @@ function intelPacketPosition(positions,offset){
 }
 
 function showIntelFlows(caseData){
-  clearIntelFlows();
+  clearIntelFlows(false);
   if(!viewer||!caseData)return false;
   const focus=Array.isArray(caseData.focus)&&caseData.focus.length===2?caseData.focus:null;
   if(!focus)return false;
+  if(!intelFlowReturnView){
+    const cameraPosition=viewer.camera.positionCartographic;
+    intelFlowReturnView={
+      longitude:cameraPosition.longitude,
+      latitude:cameraPosition.latitude,
+      height:cameraPosition.height
+    };
+  }
+  reportFlightToken++;
+  viewer.camera.cancelFlight();
   intelFlowCase=caseData;
   setIntelFlowBackdrop(true);
   const targetSurface=Cesium.Cartesian3.fromDegrees(focus[0],focus[1],4000);
   const targetTop=Cesium.Cartesian3.fromDegrees(focus[0],focus[1],10000);
-  const framing=[targetSurface,targetTop];
   const sourceAltitude=1800;
   const targetAltitude=900;
   const sources=(caseData.sources??[]).filter(source=>Array.isArray(source.coords)&&source.coords.length===2);
@@ -3023,7 +3070,6 @@ function showIntelFlows(caseData){
     const color=Cesium.Color.fromCssColorString(INTEL_SOURCE_COLORS[source.type]??'#8fc7df');
     const positions=intelArcPositions(source.coords,focus,sourceAltitude,targetAltitude);
     const apex=positions[Math.floor(positions.length/2)];
-    framing.push(positions[0],apex,positions.at(-1));
     intelFlowArcCount++;
 
     // 来源站：地表到高空的垂直光柱，顶端是悬浮的情报节点。
@@ -3114,11 +3160,16 @@ function showIntelFlows(caseData){
     }));
   });
 
-  // 相机从斜上方框住所有来源与战场，弧线的高度剖面因此可见。
-  const sphere=Cesium.BoundingSphere.fromPoints(framing);
-  viewer.camera.flyToBoundingSphere(sphere,{
-    offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-43),Math.max(720000,sphere.radius*1.35)),
-    duration:1.6
+  // 以目标战场为视野中心，按最远来源距离留出俯视范围，避免包围球把构图中心拉偏。
+  const farthestSourceDistance=sources.reduce((maximum,source)=>{
+    const start=Cesium.Cartographic.fromDegrees(source.coords[0],source.coords[1]);
+    const end=Cesium.Cartographic.fromDegrees(focus[0],focus[1]);
+    return Math.max(maximum,new Cesium.EllipsoidGeodesic(start,end).surfaceDistance);
+  },0);
+  const focusHeight=Math.min(12000000,Math.max(1800000,farthestSourceDistance*2.25));
+  viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(targetTop,0),{
+    offset:new Cesium.HeadingPitchRange(0,Cesium.Math.toRadians(-48),focusHeight),
+    duration:2.4
   });
   // 需要持续重绘，CallbackProperty 的脉冲与光点才会移动。
   intelFlowTimer=setInterval(()=>{

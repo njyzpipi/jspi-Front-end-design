@@ -667,8 +667,13 @@
 }
 
 .intel-flow-mode .intel-mode-header {
+  padding-top: 12px;
+  padding-bottom: 10px;
   background: linear-gradient(180deg, rgba(4, 9, 13, .9), rgba(4, 9, 13, .52) 72%, transparent);
 }
+
+.intel-flow-mode .intel-mode-header h1 { margin: 5px 0 3px; font-size: clamp(22px, 2.4vw, 30px); }
+.intel-flow-mode .intel-mode-header p { max-width: 720px; margin: 0; font-size: 11px; }
 
 .intel-flow-mode .intel-mode-header h1 {
   text-shadow: 0 2px 18px rgba(0, 0, 0, .8);
@@ -694,6 +699,7 @@
 }
 
 .intel-flow-case-card,
+.intel-flow-case-toggle,
 .intel-flow-source-toggle,
 .intel-flow-sources,
 .intel-flow-legend,
@@ -788,6 +794,32 @@
   border-color: rgba(226, 199, 141, .7);
   background: rgba(226, 199, 141, .16);
 }
+
+.intel-flow-case-toggle {
+  position: absolute;
+  top: 212px;
+  left: 2px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(340px, 36vw);
+  padding: 8px 10px;
+  overflow: hidden;
+  border: 1px solid rgba(196, 168, 110, .32);
+  border-left: 2px solid rgba(226, 199, 141, .72);
+  background: rgba(7, 12, 16, .84);
+  color: #e0d2b3;
+  font: 9px/1.2 var(--cmd-sans);
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(7px);
+}
+
+.intel-flow-case-toggle span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.intel-flow-case-toggle b { flex: none; color: #e2c78d; font: 9px/1 var(--cmd-mono); }
+.intel-flow-case-toggle small { flex: none; color: #a99a7c; font: 12px/1 var(--cmd-mono); }
+.intel-flow-case-toggle:hover { border-color: rgba(226, 199, 141, .72); background: rgba(18, 25, 29, .94); }
 
 .intel-flow-source-toggle {
   position: absolute;
@@ -943,7 +975,8 @@
 }
 
 @media (max-width: 760px) {
-  .intel-flow-case-card { top: 166px; width: calc(100% - 28px); }
+  .intel-flow-case-toggle { top: 166px; max-width: calc(100% - 28px); }
+  .intel-flow-case-card { top: 206px; width: calc(100% - 28px); }
   .intel-flow-source-toggle { top: 126px; right: 2px; }
   .intel-flow-sources { top: 170px; width: calc(100% - 28px); max-height: calc(100vh - 400px); }
   .intel-op-force-charts { grid-template-columns: minmax(0, 1fr); }
