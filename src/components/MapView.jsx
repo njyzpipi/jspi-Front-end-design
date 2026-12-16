@@ -139,6 +139,25 @@ export default function MapView({ locationName, locationCoords, currentMonth, ma
 
         {inspection && <div className="orbit-map-inspection panel">
           <Button size="small" type="text" aria-label="关闭图层详情" onClick={onDismissInspection}>×</Button>
+          {!!inspection.commanders?.length && <div className="orbit-map-people">
+            <small>UNIT COMMAND / 指挥官</small>
+            {inspection.commanders.map(person => <article key={person.slug}>
+              {person.portraitUrl
+                ? <img src={person.portraitUrl} alt={person.nameZh} loading="lazy" />
+                : <span className="orbit-person-placeholder" aria-hidden="true">{person.nameZh?.slice(0, 1) ?? '将'}</span>}
+              <div><b>{person.nameZh}</b><small>{person.name}</small></div>
+            </article>)}
+          </div>}
+          {inspection.person && <div className="orbit-map-person-full">
+            <div className="orbit-map-people"><small>HISTORICAL PROFILE / 人物档案</small><article>
+              {inspection.person.portraitUrl
+                ? <img src={inspection.person.portraitUrl} alt={inspection.person.nameZh + ' 肖像'} loading="lazy" />
+                : <span className="orbit-person-placeholder">{inspection.person.nameZh?.slice(0, 1) ?? '人'}</span>}
+              <div><b>{inspection.person.nameZh}</b><small>{inspection.person.name}</small></div>
+            </article></div>
+            <p>{inspection.person.bio ?? '暂无人物简介。'}</p>
+            {inspection.person.sourceUrl && <a href={inspection.person.sourceUrl} target="_blank" rel="noreferrer">人物资料来源 ↗</a>}
+          </div>}
           <b>{inspection.name}</b><small>{inspection.date} · {inspection.source}</small>
           <p>{inspection.note}</p>
           {!!inspection.facts?.length && <dl className="orbit-inspection-facts">
@@ -155,6 +174,7 @@ export default function MapView({ locationName, locationCoords, currentMonth, ma
                 : source.title}
             </li>)}
           </ul>}
+          {inspection.personSource && <a className="orbit-person-source" href={inspection.personSource} target="_blank" rel="noreferrer">人物资料来源</a>}
         </div>}
         {errors.map((error, index) => <Alert key={index} className="orbit-layer-error" type="warning" message="回放图层加载失败" action={<Button size="small" onClick={error.retry}>重试</Button>} />)}
 

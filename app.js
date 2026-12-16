@@ -154,8 +154,7 @@ function initGlobe(){
   return globeInitialization;
 }
 
-// 画面质感：清晰优先。只保留 FXAA 与轻微边缘压暗，
-// 不再叠加泛光和全屏调色，避免后期处理把国界、文字和地形糊成一片。
+// 地表纹理承担主要质感，星空填充画布空域；关闭大气雾化以保持边缘与地图细节清晰。
 function setupSceneGrade(){
   const scene = viewer?.scene;
   if (!scene?.postProcessStages) return;
@@ -210,13 +209,12 @@ async function initGlobeOnce(){
     credit:'NASA GIBS · Blue Marble (MODIS)'
   });
   // 第一层是全球底图，后面再叠加更清晰的影像图层。
-  // 整体压暗、提高对比并降低饱和度，让地球像一张冷色军用底图，
-  // 同时避免亮部过曝，使国界、战线和标签保持可读。
+  // 保持战情图的冷色基调，同时让本地卫星纹理与地形阴影能够透过历史阵营色。
   const baseLayer=new Cesium.ImageryLayer(baseImagery);
   // 钢铁雄心式战略地图：地形要亮得起来、颜色分得开，文字和国界才不会糊。
-  baseLayer.brightness=.93;
-  baseLayer.contrast=1.16;
-  baseLayer.saturation=.66;
+  baseLayer.brightness=.96;
+  baseLayer.contrast=1.12;
+  baseLayer.saturation=.78;
   baseLayer.gamma=1;
   try{
     viewer = new Cesium.Viewer('cesiumContainer',{
@@ -249,11 +247,19 @@ async function initGlobeOnce(){
   viewer.scene.globe.baseColor=Cesium.Color.fromCssColorString('#173047');
   viewer.scene.globe.showGroundAtmosphere=false;
   viewer.scene.skyAtmosphere.show=false;
-  if(viewer.scene.skyBox)viewer.scene.skyBox.show=false;
+  // Cesium 自带的 Tycho 星场提供克制的太空背景，不覆盖地球或战情标记。
+  viewer.scene.skyBox=new Cesium.SkyBox({sources:{
+    positiveX:'./assets/cesium/Assets/Textures/SkyBox/tycho2t3_80_px.jpg',
+    negativeX:'./assets/cesium/Assets/Textures/SkyBox/tycho2t3_80_mx.jpg',
+    positiveY:'./assets/cesium/Assets/Textures/SkyBox/tycho2t3_80_py.jpg',
+    negativeY:'./assets/cesium/Assets/Textures/SkyBox/tycho2t3_80_my.jpg',
+    positiveZ:'./assets/cesium/Assets/Textures/SkyBox/tycho2t3_80_pz.jpg',
+    negativeZ:'./assets/cesium/Assets/Textures/SkyBox/tycho2t3_80_mz.jpg'
+  }});
   // 清晰的战略地图不再使用全屏雾化：雾会把国界、标签和地形一起糊掉。
   // 深度感改由海面底色、边缘压暗和地表明暗关系提供。
   viewer.scene.fog.enabled=false;
-  viewer.scene.backgroundColor=Cesium.Color.fromCssColorString('#070c12');
+  viewer.scene.backgroundColor=Cesium.Color.fromCssColorString('#030811');
   viewer.scene.screenSpaceCameraController.minimumZoomDistance=1800;
   viewer.scene.screenSpaceCameraController.maximumZoomDistance=29000000;
   viewer.scene.screenSpaceCameraController.inertiaZoom=.35;
@@ -263,9 +269,9 @@ async function initGlobeOnce(){
   setupSceneGrade();
   // NASA 影像覆盖全球中近景。瓦片缺失时 Cesium 仍可显示下面的 8K 底图。
   highResolutionLayer=new Cesium.ImageryLayer(highResolutionProvider);
-  highResolutionLayer.brightness=.93;
+  highResolutionLayer.brightness=.96;
   highResolutionLayer.contrast=1.18;
-  highResolutionLayer.saturation=.68;
+  highResolutionLayer.saturation=.78;
   highResolutionLayer.gamma=1;
   viewer.imageryLayers.add(highResolutionLayer);
   highResolutionLayer.show=layerState.highResolution;
@@ -400,8 +406,15 @@ function describeCountry(longitude,latitude){
     .filter(change=>change.countries?.includes(feature.name)||(change.rings?.length&&pointInRings(longitude,latitude,change.rings)))
     .filter(change=>!(czechSplit&&!annex&&change.id==='czech-annexation'))
     .map(change=>({id:change.id,label:change.shortLabel??change.label,from:change.from,source:change.source}));
+  const leaderSlug=({
+    'Germany (Prussia)':'hitler','Austria':'hitler','Czechoslovakia':'hitler',
+    'Poland':'sikorski','France':'de_gaulle','United Kingdom':'churchill',
+    'United States of America':'roosevelt','Russia (Soviet Union)':'stalin',
+    'Italy':'mussolini','Japan':'hirohito','China':'chiang'
+  })[feature.name];
   return {
     name:feature.name,nameZh,status,tone,occupier,events,changes,
+    leaderSlug,
     faction:atlasFaction(feature.name,currentHistorySnapshot),
     longitude:Number(longitude.toFixed(2)),latitude:Number(latitude.toFixed(2))
   };
@@ -2582,6 +2595,7 @@ function setReplay(input) {
       source: strength?.interpolated ? '部队轨迹 · 兵力插值' : '部队轨迹记录',
       evidence: '轨迹点在史料节点之间按日期连续插值；箭头起点跟随当前推进位置，兵力节点之间按月份线性插值',
       facts: trackInspectionFacts(unit, strength),
+      commanders: unit.commanders ?? [],
       sources: unit.sources ?? []
     };
     // 已行进路线保持低亮度虚线，作为上下文；当前箭头只覆盖最近一段行程。

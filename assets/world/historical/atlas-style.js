@@ -10,7 +10,7 @@ function atlasFillColor(name, date, fillMode) {
 function atlasFillAlpha(fillMode) {
   // 钢铁雄心式政治地图：国家颜色要一眼能分辨，同时保留地形明暗。
   // 政治地图用接近实色的覆盖，地形地图只铺一层薄薄的羊皮纸色。
-  return fillMode === 'faction' ? 'aa' : '5c';
+  return fillMode === 'faction' ? '78' : '5c';
 }
 function hexToRgb(hex) {
   const value = parseInt(hex.slice(1), 16);

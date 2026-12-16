@@ -15,7 +15,6 @@ import Timeline from './components/Timeline.jsx';
 import TopBar from './components/TopBar.jsx';
 import { getAudioPreferences, playUiSound, setMusicScene, setAudioPreferences as applyAudioPreferences } from './audio/audioEngine.js';
 import { storyStops } from './data/story.js';
-import { intelCaseById, intelCaseForEvent } from './data/intel/index.js';
 import { searchEventIds } from './data/search.js';
 
 const Dossier = lazy(() => import('./components/Dossier.jsx'));
@@ -93,6 +92,8 @@ export default function App() {
     : overview);
   const [inspection, setInspection] = useState(null);
   const [country, setCountry] = useState(null);
+  const currentMonthRef = useRef(currentMonth);
+  currentMonthRef.current = currentMonth;
   const [compareOpen, setCompareOpen] = useState(false);
   const [compareStart, setCompareStart] = useState(monthAt(monthNumber(initialMonth) - 6));
   const [compareEnd, setCompareEnd] = useState(initialMonth);
@@ -103,13 +104,15 @@ export default function App() {
   const [panelWidths, setPanelWidths] = useState(readSavedPanelWidths);
   const [intelOpen, setIntelOpen] = useState(false);
   const [intelCaseId, setIntelCaseId] = useState('');
+  const [intelCase, setIntelCase] = useState(null);
+  const [intelLoadError, setIntelLoadError] = useState(false);
   const dashboardRef = useRef(null);
   const resizeFrame = useRef(0);
-  const intelCase = intelCaseId ? intelCaseById.get(intelCaseId) : null;
   const { message } = AntdApp.useApp();
   const map = window.ORBIT_MAP_API;
   const frontlines = useOrbitData(layers.frontlines ? 'frontlines.json' : null);
   const tracks = useOrbitData(layers.tracks ? 'tracks.json' : null);
+  const leaders = useOrbitData('leaders.json');
   const strategic = useOrbitData(layers.strategic ? 'strategic.json' : null);
   const flyTo = useRef('');
   const search = filter.query.trim();
@@ -196,9 +199,23 @@ export default function App() {
       setLocation({ name: detail.place, coords: detail.coords.map(value => value.toFixed(2) + '°').join(' / ') });
     }
     const handleStatus = event => setMapStatus(event.detail);
-    const handleInspection = event => setInspection(event.detail);
+    const handleInspection = event => {
+      const detail = event.detail ?? {};
+      const leaderRows = leaders.data ?? [];
+      const commanderRecords = (detail.commanders ?? []).map(person => ({
+        ...leaderRows.find(row => row.slug === person.slug), ...person
+      }));
+      const leader = leaderRows.find(row => row.slug === detail.personSlug);
+      setInspection({ ...detail, commanders: commanderRecords, person: leader ?? null });
+    };
     const handleCountry = event => {
       setCountry(event.detail ?? null);
+      setInspection(event.detail?.leaderSlug ? {
+        personSlug: event.detail.leaderSlug,
+        name: event.detail.nameZh + ' · 国家领导人',
+        date: currentMonthRef.current,
+        source: '历史国家档案'
+      } : null);
       if (event.detail) {
         setDrawerOpen(true);
         setIntelOpen(false);
@@ -221,7 +238,7 @@ export default function App() {
       window.removeEventListener('orbit:inspect-layer', handleInspection);
       window.removeEventListener('orbit:select-country', handleCountry);
     };
-  }, [map]);
+    }, [map, leaders.data]);
 
   useEffect(() => {
     map?.setTimeCutoff(cutoff + 'T23:59:59Z');
@@ -234,6 +251,17 @@ export default function App() {
     for (const [name, enabled] of Object.entries(layers)) map?.setLayer(name, enabled);
     map?.setAtlasFillMode?.(fillMode);
   }, [map, mapReady]);
+
+  useEffect(() => {
+    if (!intelOpen || !intelCaseId) return;
+    let active = true;
+    import('./data/intel/index.js').then(({ intelCaseById }) => {
+      if (active) setIntelCase(intelCaseById.get(intelCaseId) ?? null);
+    }).catch(() => {
+      if (active) setIntelLoadError(true);
+    });
+    return () => { active = false; };
+  }, [intelOpen, intelCaseId]);
 
   useEffect(() => {
     if (!mapReady) return;
@@ -300,6 +328,8 @@ export default function App() {
 
   function openIntel(caseId) {
     if (!caseId) return;
+    setIntelCase(null);
+    setIntelLoadError(false);
     setIntelCaseId(caseId);
     setIntelOpen(true);
   }
@@ -501,7 +531,7 @@ export default function App() {
       <Drawer open={intelOpen} onClose={closeIntel} placement="right" width="min(920px, 100vw)"
         rootClassName="orbit-intel-drawer" styles={{ body: { padding: 0 } }} closable={false} destroyOnHidden>
         <Suspense fallback={<div className="orbit-intel-loading"><Spin /></div>}>
-          {intelCase && <IntelWorkbench caseData={intelCase} onClose={closeIntel} />}
+          {intelCase ? <IntelWorkbench caseData={intelCase} onClose={closeIntel} /> : intelOpen && <div className="orbit-intel-loading">{intelLoadError ? <span>卷宗载入失败，请关闭后重试</span> : <Spin />}</div>}
         </Suspense>
       </Drawer>
     </div>

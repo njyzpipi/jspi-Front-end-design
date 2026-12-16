@@ -555,12 +555,13 @@ export default function IntelWorkbench({ caseData, onClose }) {
             const stanceInfo = stanceMeta[report.stance] ?? stanceMeta.neutral;
             const isLate = reportIsLate(caseData, report);
             return <article key={report.id} id={'intel-report-' + report.id}
-              className={'intel-report ' + (activeReport === report.id ? 'active ' : '') + (isLate ? 'late' : '')}>
+              className={'intel-report ' + (activeReport === report.id ? 'active ' : '') + (isLate ? 'late ' : '') + (report.isSynthetic ? 'synthetic' : '')}>
               <header>
                 <span className="intel-source-dot" style={{ background: type.color }} />
                 <div><b>{source?.name ?? '未知来源'}</b><small>{type.label} · {source?.reliability}{source?.credibility}</small></div>
                 <Tag className="intel-report-grade">{report.grade}</Tag>
                 <span className="intel-stance" style={{ color: stanceInfo.color }}>{stanceInfo.label}</span>
+                {report.isSynthetic && <Tag color="blue">模拟演示</Tag>}
                 {isLate && <Tag color="gold">截止后收到</Tag>}
                 {!report.verified && <Tag>未交叉印证</Tag>}
               </header>

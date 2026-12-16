@@ -3,6 +3,8 @@ import { Button, Descriptions, Empty, Progress, Tag } from 'antd';
 import { countryProfile } from '../data/countries.js';
 import { countryStatsFor, focusState, statSources } from '../data/countryStats.js';
 import { atlasFactionMeta } from '../../assets/world/historical/factions.js';
+import { useOrbitData } from '../data/useOrbitData.js';
+import PersonCard from './PersonCard.jsx';
 
 function formatLoss(value) {
   if (!Number.isFinite(value)) return null;
@@ -146,6 +148,7 @@ function MilitaryPanel({ military }) {
 }
 
 export default function CountryDossier({ country, currentMonth, cutoff, onSelect, onClose }) {
+  const leadersData = useOrbitData('leaders.json');
   const profile = countryProfile(country.name, currentMonth);
   const stats = countryStatsFor(country.name);
   const period = profile?.period;
@@ -155,6 +158,14 @@ export default function CountryDossier({ country, currentMonth, cutoff, onSelect
   const score = completeness(profile, country, stats);
   const periods = profile?.periods ?? [];
   const [tab, setTab] = useState('overview');
+  const leader = (leadersData.data ?? []).find(person => person.nameZh === period?.leader || person.name === period?.leader);
+  const countryAliases = {
+    'Germany (Prussia)': ['DEU'], Austria: ['AUT'], Czechoslovakia: ['CZE'], Poland: ['POL'],
+    France: ['FRA'], 'United Kingdom': ['GBR'], 'United States of America': ['USA'],
+    'Russia (Soviet Union)': ['SUN'], Italy: ['ITA'], Japan: ['JPN'], China: ['CHN']
+  };
+  const keyCountry = countryAliases[country.name] ?? [];
+  const countryPeople = (leadersData.data ?? []).filter(person => keyCountry.includes(person.country) && person.slug !== leader?.slug);
 
   return <article className="orbit-country-dossier">
     <Button className="orbit-country-dossier-close" size="small" type="text" aria-label="关闭国家档案" onClick={onClose}>×</Button>
@@ -189,6 +200,12 @@ export default function CountryDossier({ country, currentMonth, cutoff, onSelect
         { key: 'occupier', label: '占领方', children: country.occupier || '无（主权国家）' },
         { key: 'events', label: '关联事件', children: `${events.length} 条 · 战役/行动 ${battles.length} 条` },
       ]} />
+
+      {(leader || countryPeople.length > 0) && <section className="orbit-country-people">
+        <h4>领导人与重要人物 <small>{(leader ? 1 : 0) + countryPeople.length}</small></h4>
+        {leader && <PersonCard person={leader} />}
+        {!!countryPeople.length && <div className="orbit-country-people-grid">{countryPeople.slice(0, 5).map(person => <PersonCard key={person.slug} person={person} compact />)}</div>}
+      </section>}
 
       <div className="orbit-country-loss">
         <div><b>全国人口损失估计</b><small>军民合计 · 学界常用区间</small></div>
