@@ -4,12 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#050a11" />
+    <script>
+      (function () {
+        try {
+          if (window.localStorage.getItem('orbit-ui-theme') === 'light') {
+            document.documentElement.dataset.theme = 'light';
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (error) {}
+      })();
+    </script>
     <link rel="icon" href="data:," />
     <title>ORBIT // 全球态势情报系统</title>
     <link rel="stylesheet" href="./assets/cesium/Widgets/widgets.css" />
     <link rel="stylesheet" href="./styles.css?v=orbit-20261212-hoi4" />
-    <link rel="stylesheet" href="./styles-command.css?v=orbit-hoi4-2" />
+    <link rel="stylesheet" href="./styles-command.css?v=orbit-hoi4-4" />
     <link rel="stylesheet" href="./styles-intel.css?v=orbit-intel-4" />
+    <link rel="stylesheet" href="./styles-light.css?v=orbit-light-5" />
   </head>
   <body>
     <!-- React 挂载整张态势工作台；Cesium 与原始模拟数据脚本提前加载。 -->

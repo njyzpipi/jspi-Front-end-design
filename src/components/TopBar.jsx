@@ -1,6 +1,48 @@
 import { useEffect, useState } from 'react';
 import { Button, Input, Modal, Segmented, Tooltip } from 'antd';
 import { AudioMutedOutlined, BarChartOutlined, BookOutlined, DownloadOutlined, FullscreenOutlined, GlobalOutlined, RadarChartOutlined, SearchOutlined, ShareAltOutlined, SoundOutlined } from '@ant-design/icons';
+import { useTheme } from '../theme.jsx';
+
+function SunIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+      <path d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.4 5.4l1.7 1.7M16.9 16.9l1.7 1.7M18.6 5.4l-1.7 1.7M7.1 16.9l-1.7 1.7" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+      <path d="M20.1 14.6A8.5 8.5 0 0 1 9.4 3.9 8.7 8.7 0 1 0 20.1 14.6z" />
+    </svg>
+  );
+}
+
+function ThemeSwitch({ mode, onToggle }) {
+  const isLight = mode === 'light';
+  const label = isLight ? '切换到深色模式' : '切换到浅色模式';
+  return (
+    <Tooltip title={label}>
+      <button
+        type="button"
+        className={'orbit-theme-switch' + (isLight ? ' is-light' : ' is-dark')}
+        role="switch"
+        aria-checked={isLight}
+        aria-label={label}
+        onClick={onToggle}
+      >
+        <span className="orbit-theme-switch-ghost sun" aria-hidden="true"><SunIcon /></span>
+        <span className="orbit-theme-switch-ghost moon" aria-hidden="true"><MoonIcon /></span>
+        <span className="orbit-theme-switch-knob" aria-hidden="true">
+          {isLight ? <SunIcon /> : <MoonIcon />}
+        </span>
+      </button>
+    </Tooltip>
+  );
+}
 
 function utcClock() {
   const now = new Date();
@@ -13,6 +55,7 @@ export default function TopBar({ activeView, currentMonth, layerCount = 0, audio
   const [query, setQuery] = useState('');
   const [clock, setClock] = useState(utcClock);
   const [audioSettingsOpen, setAudioSettingsOpen] = useState(false);
+  const { mode, toggleTheme } = useTheme();
 
   useEffect(() => {
     const timer = setInterval(() => setClock(utcClock()), 1000);
@@ -89,6 +132,7 @@ export default function TopBar({ activeView, currentMonth, layerCount = 0, audio
             <small>声音由浏览器本地合成</small>
           </div>}
         </div>
+        <ThemeSwitch mode={mode} onToggle={toggleTheme} />
       </div>
 
       <Modal

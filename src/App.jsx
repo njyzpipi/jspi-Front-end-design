@@ -7,10 +7,8 @@ import { useOrbitData } from './data/useOrbitData.js';
 import LeftReportPanel from './components/LeftReportPanel.jsx';
 import BootSequence from './components/BootSequence.jsx';
 import CommandBrief from './components/CommandBrief.jsx';
-import CompareModal from './components/CompareModal.jsx';
 import CountryDossier from './components/CountryDossier.jsx';
 import MapView, { GlobeBackdrop } from './components/MapView.jsx';
-import StoryPanel from './components/StoryPanel.jsx';
 import Timeline from './components/Timeline.jsx';
 import TopBar from './components/TopBar.jsx';
 import { getAudioPreferences, playUiSound, setMusicScene, setAudioPreferences as applyAudioPreferences } from './audio/audioEngine.js';
@@ -22,6 +20,8 @@ const Dossier = lazy(() => import('./components/Dossier.jsx'));
 const Intelligence = lazy(() => import('./components/Intelligence.jsx'));
 const IntelMode = lazy(() => import('./components/IntelMode.jsx'));
 const IntelWorkbench = lazy(() => import('./components/IntelWorkbench.jsx'));
+const CompareModal = lazy(() => import('./components/CompareModal.jsx'));
+const StoryPanel = lazy(() => import('./components/StoryPanel.jsx'));
 const initialMonth = '1944-06';
 // 统一战略地图：默认同时呈现国界、战线、部队与战略设施，
 // 由右侧图层轨道逐项关闭，不再用四种预设替用户过滤内容。
@@ -485,12 +485,16 @@ export default function App() {
             <PanelResizer side="right" dashboardRef={dashboardRef}
               onResize={applyPanelWidths} onCommit={commitPanelWidths} onReset={resetPanelWidths} />
           </main>
-          <StoryPanel stops={storyStops} index={storyIndex} onPrev={() => goStory(storyIndex - 1)}
-            onNext={() => goStory(storyIndex + 1)} onJump={goStory} onClose={() => setStoryIndex(-1)} />
+          {storyIndex >= 0 && <Suspense fallback={null}>
+            <StoryPanel stops={storyStops} index={storyIndex} onPrev={() => goStory(storyIndex - 1)}
+              onNext={() => goStory(storyIndex + 1)} onJump={goStory} onClose={() => setStoryIndex(-1)} />
+          </Suspense>}
           <Timeline value={currentMonth} onChange={setCurrentMonth} events={filtered} eventCount={visibleReports.length} onCompare={openCompare}
             frontlines={frontlines.data ?? []} playing={playing} speed={speed} onPlayingChange={setPlaying} onSpeedChange={setSpeed} />
-          <CompareModal open={compareOpen} onClose={() => setCompareOpen(false)} start={compareStart} end={compareEnd}
-            onStart={setCompareStart} onEnd={setCompareEnd} months={monthOptions} events={events} frontlines={frontlines.data ?? []} />
+          {compareOpen && <Suspense fallback={null}>
+            <CompareModal open onClose={() => setCompareOpen(false)} start={compareStart} end={compareEnd}
+              onStart={setCompareStart} onEnd={setCompareEnd} months={monthOptions} events={events} frontlines={frontlines.data ?? []} />
+          </Suspense>}
           <MobileDossier open={Boolean((country || selected) && drawerOpen)} title={country ? '国家档案' : '历史档案'} onClose={() => setDrawerOpen(false)}>
             {country
               ? <CountryDossier country={country} currentMonth={currentMonth} cutoff={cutoff} onSelect={id => selectEvent(id, true)} onClose={() => setCountry(null)} />
