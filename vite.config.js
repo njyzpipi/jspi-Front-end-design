@@ -20,6 +20,8 @@ function copyMapAssets() {
 // Vite 负责开发服务器、热更新和生产构建。
 // Cesium 的本地资源路径由 index.html 中的 CESIUM_BASE_URL 指定。
 export default defineConfig({
+  // 相对 base 让 dist 可以部署在任意子路径，也兼容直接由静态服务器托管。
+  base: './',
   resolve: { dedupe: ['react', 'react-dom'] },
   optimizeDeps: { include: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'antd', '@ant-design/icons', 'echarts/core', 'echarts/charts', 'echarts/components', 'echarts/renderers'] },
   plugins: [react(), orbitDataPlugin(), copyMapAssets()],
