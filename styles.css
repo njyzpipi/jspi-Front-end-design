@@ -2403,7 +2403,7 @@ body {
   inset:0;
   z-index:1;
   pointer-events:none;
-  background:rgba(12,23,37,.075);
+  background:rgba(12,23,37,.035);
   mix-blend-mode:color
 }
 
@@ -3150,6 +3150,7 @@ body {
 .intel-report { padding: 11px 12px; background: rgba(11,28,41,.66); border: 1px solid rgba(111,157,189,.15); border-left: 2px solid rgba(111,157,189,.32) }
 .intel-report.active { border-left-color: #6fd0ec; background: rgba(17,42,58,.74) }
 .intel-report.late { border-left-color: #e0b06a; background: rgba(42,34,20,.42) }
+.intel-report.synthetic { border-top-style: dashed; border-top-color: rgba(111,208,236,.34) }
 .intel-report > header { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px }
 .intel-source-dot { width: 7px; height: 7px; border-radius: 50%; flex: none }
 .intel-report > header > div { display: flex; align-items: baseline; gap: 6px; min-width: 0 }

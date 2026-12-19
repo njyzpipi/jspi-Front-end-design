@@ -12,6 +12,7 @@ import { easternFrontCases } from './cases/eastern-front-major.js';
 import { mediterraneanAtlanticCases } from './cases/mediterranean-atlantic.js';
 import { pacificCases } from './cases/pacific-major.js';
 import { chinaBurmaCases } from './cases/china-burma-major.js';
+import { expandIntelCase } from './cases/shared.js';
 
 // 九份初版卷宗保持原有顺序，扩展卷宗按战区成组追加，
 // 仪表盘与词云的统计口径不需要随文件拆分而改变。
@@ -30,7 +31,7 @@ export const intelCases = [
   ...mediterraneanAtlanticCases,
   ...pacificCases,
   ...chinaBurmaCases
-];
+].map(caseData => expandIntelCase(caseData, 56));
 
 export const intelCaseById = new Map(intelCases.map(item => [item.id, item]));
 

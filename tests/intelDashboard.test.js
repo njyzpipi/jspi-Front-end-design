@@ -69,7 +69,7 @@ test('Kaplan–Meier warning curve is monotonic and gives a tactical median', ()
     assert.ok(curve[index].survival <= curve[index - 1].survival + 1e-9);
   }
   assert.equal(curve.at(-1).survival, 0);
-  assert.equal(medianSurvival(curve), 1.3);
+  assert.equal(medianSurvival(curve), 12.8);
 });
 
 test('event-aligned matrix covers every case and includes the event day', () => {

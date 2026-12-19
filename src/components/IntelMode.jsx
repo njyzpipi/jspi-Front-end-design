@@ -1,4 +1,4 @@
-import { Button, Empty, Segmented, Tag } from 'antd';
+import { Button, Descriptions, Empty, Modal, Segmented, Tag } from 'antd';
 import { useMemo, useState } from 'react';
 import { intelCaseById, intelCases } from '../data/intel/index.js';
 import { sourceTypeMeta } from '../data/intel/meta.js';
@@ -21,6 +21,7 @@ import { buildOperationalPicture, operationalLinkageLabel, operationalUnitsLabel
 import { useOrbitData } from '../data/useOrbitData.js';
 import EChart from './EChart.jsx';
 import IntelFlowView from './IntelFlowView.jsx';
+import IntelResearchAtlas from './IntelResearchAtlas.jsx';
 
 const axisLabel = { color: '#93aebb', fontSize: 9 };
 const axisLine = { lineStyle: { color: 'rgba(196,168,110,.28)' } };
@@ -141,7 +142,7 @@ function equipmentOption(weapons) {
     yAxis: { type: 'category', inverse: true, data: rows.map(item => item.nameZh ?? item.name), axisLabel: { color: '#c7c0ad', fontSize: 8, width: 118, overflow: 'truncate' }, axisLine, splitLine: { show: false } },
     series: [{
       type: 'bar', barMaxWidth: 13,
-      data: rows.map(item => ({ name: item.nameZh ?? item.name, value: item.specs?.production ?? 0,
+      data: rows.map((item, index) => ({ name: item.nameZh ?? item.name, value: item.specs?.production ?? 0, equipmentIndex: index,
         itemStyle: { color: item.category === 'aircraft' ? '#6e9fb5' : item.category === 'tank' ? '#bd8c58' : item.category === 'artillery' ? '#d2ad68' : '#8b9a77' } })),
       label: { show: true, position: 'right', color: '#b8a776', fontSize: 7, formatter: params => formatCount(params.value) }
     }]
@@ -238,7 +239,7 @@ function OperationalMap({ picture, focus }) {
   </div>;
 }
 
-function OperationalTheater({ caseData, picture, loading }) {
+function OperationalTheater({ caseData, picture, loading, onSelectEquipment }) {
   const headlineScenario = [...(caseData.scenarios ?? [])].sort((left, right) => right.probability - left.probability)[0];
   const chartScenarios = useMemo(() => scenarioOption(caseData), [caseData]);
   const chartBelief = useMemo(() => beliefOption(caseData), [caseData]);
@@ -359,7 +360,10 @@ function OperationalTheater({ caseData, picture, loading }) {
 
       <section className="intel-operational-card intel-op-equipment">
         <header><span>EQUIPMENT REFERENCE / 武器型号参照</span><b>{picture.weapons.length} 型 · {equipmentCountryCount} 国</b></header>
-        {picture.weapons.length ? <><EChart label="参战国各武器型号战争累计产量" option={chartEquipment} /><div className="intel-op-equipment-legend">
+        {picture.weapons.length ? <><EChart label="参战国各武器型号战争累计产量" option={chartEquipment} onPointClick={point => {
+          const selected = picture.weapons.find((item, index) => index === point.data?.equipmentIndex || (item.nameZh ?? item.name) === point.name);
+          if (selected) onSelectEquipment?.(selected);
+        }} /><div className="intel-op-equipment-legend">
           <span><i className="aircraft" />飞机</span><span><i className="tank" />坦克</span><span><i className="artillery" />火炮</span><span><i className="other" />其他装备</span>
         </div></> : <div className="intel-op-empty">缺少可与本案参战方对应的型号清单。</div>}
         <small>型号产量是国家层面的战争期间累计记录，不代表该战役、该战区或该日期的实装数量。</small>
@@ -388,6 +392,8 @@ export default function IntelMode({ onOpenCase }) {
   const [viewMode, setViewMode] = useState('dashboard');
   const [survivalMode, setSurvivalMode] = useState('lead');
   const [parallelMode, setParallelMode] = useState('decision');
+  const [analysisGroup, setAnalysisGroup] = useState('reliability');
+  const [selectedEquipment, setSelectedEquipment] = useState(null);
   const tracks = useOrbitData('tracks.json');
   const frontlines = useOrbitData('frontlines.json');
   const strategic = useOrbitData('strategic.json');
@@ -399,13 +405,13 @@ export default function IntelMode({ onOpenCase }) {
   const bins = useMemo(() => reliabilityBins(points, [0, 40, 60, 80, 100]), [points]);
   const selectedCase = caseId ? intelCases.find(item => item.id === caseId) : null;
   const flowCase = intelCaseById.get(flowCaseId) ?? selectedCase ?? intelCases[0];
-  const operationalCase = selectedCase ?? intelCaseById.get('barbarossa-1941') ?? intelCases[0];
-  const operationalPicture = useMemo(() => buildOperationalPicture(operationalCase, {
+  const operationalCase = selectedCase;
+  const operationalPicture = useMemo(() => operationalCase ? buildOperationalPicture(operationalCase, {
     tracks: tracks.data ?? [],
     frontlines: frontlines.data ?? [],
     strategic: strategic.data ?? {},
     weapons: weapons.data ?? []
-  }), [operationalCase, tracks.data, frontlines.data, strategic.data, weapons.data]);
+  }) : null, [operationalCase, tracks.data, frontlines.data, strategic.data, weapons.data]);
   const operationalLoading = !tracks.data || !frontlines.data || !strategic.data || !weapons.data;
 
   function switchView(next) {
@@ -458,12 +464,12 @@ export default function IntelMode({ onOpenCase }) {
           data: scored.map(point => ({
             value: [point.probability, (point.happened ? 1 : 0) + point.jitter],
             point,
-            symbolSize: 10 + Math.sqrt(point.reports) * 5,
+            symbolSize: Math.min(13, 5 + Math.sqrt(point.reports) * 1.8),
             itemStyle: {
-              color: point.happened ? '#7fce9a' : '#e06a5f',
-              opacity: .9,
-              borderColor: 'rgba(7,12,16,.85)',
-              borderWidth: 1.5
+              color: point.happened ? '#78b9a3' : '#d58b80',
+              opacity: .72,
+              borderColor: 'rgba(221,231,229,.38)',
+              borderWidth: 0.8
             }
           })),
           emphasis: {
@@ -836,7 +842,20 @@ export default function IntelMode({ onOpenCase }) {
     </nav>
 
     {viewMode === 'flow' ? <IntelFlowView caseData={flowCase} /> : <>
-    <OperationalTheater caseData={operationalCase} picture={operationalPicture} loading={operationalLoading} />
+    {operationalCase ? <OperationalTheater caseData={operationalCase} picture={operationalPicture} loading={operationalLoading} onSelectEquipment={setSelectedEquipment} /> :
+      <section className="intel-archive-overview" aria-label="全档案态势概览">
+        <div>
+          <span className="intel-mode-kicker">ARCHIVE OVERVIEW / 全档案态势</span>
+          <h2>跨案件情报总览</h2>
+          <p>当前汇总 {summary.cases} 份历史卷宗。选择下方任一案件，可查看对应的作战态势、兵力编制、武器装备与情景研判。</p>
+        </div>
+        <div className="intel-archive-overview-stats">
+          <article><small>覆盖时期</small><b>1937—1945</b></article>
+          <article><small>情报报告</small><b>{summary.reports.toLocaleString()} <em>份</em></b></article>
+          <article><small>情报来源</small><b>{summary.sources.toLocaleString()} <em>个</em></b></article>
+          <article><small>历史案件</small><b>{summary.cases} <em>案</em></b></article>
+        </div>
+      </section>}
     <section className="intel-mode-metrics" aria-label="情报模式指标">
       <Metric label="CASES / 案件" value={summary.cases} unit="案" note={intelCases.length + ' 份情报卷宗'} />
       <Metric label="REPORTS / 报告" value={summary.reports} unit="份" note="截至各自知识截止" />
@@ -846,7 +865,13 @@ export default function IntelMode({ onOpenCase }) {
       <Metric label="CORROBORATION / 印证率" value={summary.corroboration ?? '—'} unit="%" note="已核实报告占比" tone="green" />
     </section>
 
-    <div className="intel-mode-grid">
+    <IntelResearchAtlas cases={cases} selectedId={caseId} onSelect={chooseCase} />
+
+    <div className="intel-analysis-tabs" role="tablist" aria-label="统计分析分组">
+      <Segmented size="small" value={analysisGroup} onChange={setAnalysisGroup}
+        options={[{ value: 'reliability', label: '判断质量' }, { value: 'timing', label: '报告节律' }, { value: 'decisions', label: '决策与来源' }]} />
+    </div>
+    <div className="intel-mode-grid" data-analysis-group={analysisGroup}>
       <Panel className="intel-mode-calibration"
         kicker="RELIABILITY DIAGRAM" title="判断校准" meta={points.length + ' 个可检验判断'}
         reading="横轴是当时给出的概率，纵轴是战后事实；对角线为完美校准。气泡越大，报告越多，悬停可查看案件。">
@@ -937,5 +962,23 @@ export default function IntelMode({ onOpenCase }) {
       <p>校准使用 Brier 分数与可靠性分箱；预警窗口使用 Kaplan–Meier 生存估计；来源矩阵沿用 Admiralty 可靠性 A–F 与可信度 1–6；决策与情景使用平行坐标。{intelCases.length} 个案件只用于方法演示，统计结论不应外推为普遍规律。</p>
     </footer>
     </>}
+    <Modal open={Boolean(selectedEquipment)} title={selectedEquipment?.nameZh ?? selectedEquipment?.name ?? '装备资料'} footer={null} onCancel={() => setSelectedEquipment(null)} destroyOnClose>
+      {selectedEquipment && <div className="intel-equipment-detail">
+        <div className="intel-equipment-detail-heading"><Tag>{({ aircraft: '飞机', tank: '坦克', artillery: '火炮', other: '其他装备' })[selectedEquipment.category] ?? '装备'}</Tag><b>{selectedEquipment.name}</b></div>
+        <Descriptions size="small" column={1} items={[
+          { key: 'country', label: '装备国家', children: selectedEquipment.country },
+          { key: 'year', label: '服役/投产年份', children: selectedEquipment.year ?? '未整理' },
+          { key: 'production', label: '战争期间累计产量', children: selectedEquipment.specs?.production == null ? '未整理' : selectedEquipment.specs.production.toLocaleString() },
+          { key: 'weight', label: '重量', children: selectedEquipment.specs?.weight_t == null ? '未整理' : selectedEquipment.specs.weight_t + ' 吨' },
+          { key: 'speed', label: '最高速度', children: selectedEquipment.specs?.speed_kmh == null ? '未整理' : selectedEquipment.specs.speed_kmh + ' 千米/小时' },
+          { key: 'range', label: '航程/行程', children: selectedEquipment.specs?.range_km == null ? '未整理' : selectedEquipment.specs.range_km + ' 千米' },
+          { key: 'crew', label: '乘员', children: selectedEquipment.specs?.crew == null ? '未整理' : selectedEquipment.specs.crew + ' 人' },
+          { key: 'mainGun', label: '主要武器', children: selectedEquipment.specs?.main_gun ?? '未整理' },
+          { key: 'armor', label: '装甲', children: selectedEquipment.specs?.armor_mm == null ? '未整理' : selectedEquipment.specs.armor_mm + ' 毫米' },
+          { key: 'description', label: '简介', children: selectedEquipment.description ?? '暂无简介' }
+        ]} />
+        <p className="intel-equipment-detail-note">产量为国家层面的战争期间累计记录，不代表当前案件、战区或日期的实装数量。参数可能因型号批次和统计口径而异。</p>
+      </div>}
+    </Modal>
   </main>;
 }

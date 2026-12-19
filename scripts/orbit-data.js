@@ -897,6 +897,21 @@ export function buildOrbitData() {
       parent: unit.parent ?? null,
       parentName: groupsBySlug.get(unit.parent)?.nameZh ?? null,
       description: unit.description ?? '',
+      commanders: (unit.commanders ?? []).map(slug => people.get(slug)).filter(Boolean).map(person => ({
+        slug: person.slug,
+        name: person.name,
+        nameZh: person.nameZh ?? person.name,
+        role: person.role,
+        country: person.country,
+        faction: person.faction,
+        birthYear: person.birthYear,
+        deathYear: person.deathYear,
+        tenure: person.tenure,
+        portraitRef: person.portraitRef ?? null,
+        portraitUrl: person.portraitUrl ?? null,
+        bio: person.bio ?? '',
+        sourceUrl: person.sourceUrl ?? person.url ?? null
+      })),
       strength: unit.strength ?? null,
       strengthTimeline: unit.strengthTimeline ?? null,
       battleRefs: battleIds.map(id => {
@@ -917,6 +932,7 @@ export function buildOrbitData() {
     };
   }));
   files.set('weapons.json', read('weapons'));
+  files.set('leaders.json', read('leaders'));
   // 战略设施与行动箭头独立成层，只在打开“城市·设施”时请求，避免拖慢首屏。
   files.set('strategic.json', readStrategic());
   events.sort((left, right) => left.time.localeCompare(right.time) || left.id.localeCompare(right.id));
